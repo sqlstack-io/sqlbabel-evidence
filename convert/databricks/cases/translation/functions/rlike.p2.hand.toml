@@ -1,0 +1,47 @@
+category = "translation"
+construct = "db.functions.rlike"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "rlike where Java and RE2 may differ: dot and newline, dollar before a final newline, \\s, inline flags. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'a\\nb'", "'a.b'"],
+]
+query = "SELECT RLIKE ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "rlike where Java and RE2 may differ: dot and newline, dollar before a final newline, \\s, inline flags. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'ab\\n'", "'b$'"],
+]
+query = "SELECT RLIKE ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p003"
+description = "rlike where Java and RE2 may differ: dot and newline, dollar before a final newline, \\s, inline flags. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'a b'", "'a\\\\sb'"],
+]
+query = "SELECT RLIKE ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p004"
+description = "rlike where Java and RE2 may differ: dot and newline, dollar before a final newline, \\s, inline flags. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'AB'", "'(?i)ab'"],
+]
+query = "SELECT RLIKE ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

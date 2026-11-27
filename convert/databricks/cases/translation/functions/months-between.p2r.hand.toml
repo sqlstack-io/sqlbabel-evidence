@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.functions.months-between"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "months_between unrounded. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "TIMESTAMP_NTZ" }, { name = "x2", type = "DATE" }]
+rows = [
+  ["TIMESTAMP_NTZ'1997-02-28 10:30:00'", "DATE'1996-10-30'"],
+]
+query = "SELECT MONTHS_BETWEEN ( x1 , x2 , false ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

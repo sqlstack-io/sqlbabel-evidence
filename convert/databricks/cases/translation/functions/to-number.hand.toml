@@ -1,0 +1,37 @@
+category = "translation"
+construct = "db.functions.to-number"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_format"
+description = "to_number of formatted strings. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'$1,234.50'"],
+  ["'$0.00'"],
+]
+query = "SELECT to_number(x1, '$9,999.99') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_bad"
+description = "to_number of a string that does not match. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'abc'"],
+]
+query = "SELECT to_number(x1, '999') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "t003_null"
+description = "to_number of NULL. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT to_number(x1, '999') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]

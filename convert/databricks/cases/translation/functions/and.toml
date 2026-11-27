@@ -1,0 +1,50 @@
+category = "translation"
+construct = "db.functions.and"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "and with arguments of type BOOLEAN, BOOLEAN."
+columns = [{ name = "x1", type = "BOOLEAN" }, { name = "x2", type = "BOOLEAN" }]
+rows = [
+  ["true", "true"],
+  ["false", "false"],
+  ["true", "true"],
+]
+query = "SELECT x1 AND x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "and with NULL as argument 1."
+columns = [{ name = "x1", type = "BOOLEAN" }, { name = "x2", type = "BOOLEAN" }]
+rows = [
+  ["NULL", "true"],
+]
+query = "SELECT x1 AND x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "and with NULL as argument 2."
+columns = [{ name = "x1", type = "BOOLEAN" }, { name = "x2", type = "BOOLEAN" }]
+rows = [
+  ["true", "NULL"],
+]
+query = "SELECT x1 AND x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_wrong_kind"
+description = "and with a DATE value where the page documents BOOLEAN."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "BOOLEAN" }]
+rows = [
+  ["DATE'2016-07-30'", "true"],
+]
+query = "SELECT x1 AND x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

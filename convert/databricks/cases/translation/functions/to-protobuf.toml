@@ -1,0 +1,77 @@
+category = "translation"
+construct = "db.functions.to-protobuf"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "to-protobuf with arguments of type STRUCT<a:INT,b:STRING>, STRING."
+columns = [{ name = "x1", type = "STRUCT<a:INT,b:STRING>" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["named_struct('a', 1, 'b', 'x')", "'Spark SQL'"],
+  ["named_struct('a', -2, 'b', '')", "'a,b,c'"],
+  ["named_struct('a', 0, 'b', 'y')", "'2016-07-30'"],
+]
+query = "SELECT TO_PROTOBUF ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "to-protobuf with NULL as argument 1."
+columns = [{ name = "x1", type = "STRUCT<a:INT,b:STRING>" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["NULL", "'Spark SQL'"],
+]
+query = "SELECT TO_PROTOBUF ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "to-protobuf with NULL as argument 2."
+columns = [{ name = "x1", type = "STRUCT<a:INT,b:STRING>" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["named_struct('a', 1, 'b', 'x')", "NULL"],
+]
+query = "SELECT TO_PROTOBUF ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "to-protobuf with the boundary '' as argument 2."
+columns = [{ name = "x1", type = "STRUCT<a:INT,b:STRING>" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["named_struct('a', 1, 'b', 'x')", "''"],
+]
+query = "SELECT TO_PROTOBUF ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "to-protobuf with the boundary 'é😀 ü' as argument 2."
+columns = [{ name = "x1", type = "STRUCT<a:INT,b:STRING>" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["named_struct('a', 1, 'b', 'x')", "'é😀 ü'"],
+]
+query = "SELECT TO_PROTOBUF ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t006_wrong_kind"
+description = "to-protobuf with a STRING value where the page documents STRUCT<a:INT,b:STRING>."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'x'", "'Spark SQL'"],
+]
+query = "SELECT TO_PROTOBUF ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

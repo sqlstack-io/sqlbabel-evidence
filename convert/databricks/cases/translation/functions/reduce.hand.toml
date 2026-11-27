@@ -1,0 +1,60 @@
+category = "translation"
+construct = "db.functions.reduce"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_int"
+description = "reduce over an INT array, with a NULL element. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array(1, 2, 3)"],
+  ["array(3, NULL, -1)"],
+]
+query = "SELECT reduce(x1, 0, (acc, x) -> acc + x) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_string"
+description = "reduce over a STRING array. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<STRING>" }]
+rows = [
+  ["array('b', 'a', 'c')"],
+  ["array('', NULL)"],
+]
+query = "SELECT reduce(x1, '', (acc, x) -> concat(acc, x)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t003_null_array"
+description = "reduce over a NULL array. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT reduce(x1, 0, (acc, x) -> acc + x) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "t004_empty_array"
+description = "reduce over an empty array. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array()"],
+]
+query = "SELECT reduce(x1, 0, (acc, x) -> acc + x) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "t005_finish"
+description = "reduce with a finish function. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array(1, 2, 3)"],
+]
+query = "SELECT reduce(x1, 0, (acc, x) -> acc + x, acc -> acc * 10) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

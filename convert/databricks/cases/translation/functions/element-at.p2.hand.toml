@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.element-at"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "element_at counting from either end. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "INT" }]
+rows = [
+  ["array(1, 2, 3)", "-1"],
+  ["array(1, 2, 3)", "3"],
+  ["array(1, NULL, 3)", "2"],
+]
+query = "SELECT ELEMENT_AT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

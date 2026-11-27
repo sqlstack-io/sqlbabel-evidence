@@ -1,0 +1,25 @@
+category = "translation"
+construct = "db.functions.stack"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_constants"
+description = "stack(2, ...) of four constants. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT stack(2, 1, 'a', 2, 'b')"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_uneven"
+description = "stack(2, ...) of three constants pads NULL. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT stack(2, 1, 2, 3)"
+order = "bag"
+tags = ["null", "hand-written"]

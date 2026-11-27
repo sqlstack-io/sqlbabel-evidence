@@ -1,0 +1,37 @@
+category = "translation"
+construct = "db.functions.coloncolonsign"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_int"
+description = "a STRING cast to INT with ::. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'12'"],
+  ["'-7'"],
+]
+query = "SELECT x1::INT AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_null"
+description = "NULL cast with ::. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT x1::INT AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "t003_wrong"
+description = "a malformed STRING cast to INT with ::. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT x1::INT AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

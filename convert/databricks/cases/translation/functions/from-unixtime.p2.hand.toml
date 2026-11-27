@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.from-unixtime"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "from_unixtime at the ends of the four-digit years. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["253402300799"],
+  ["-62135596800"],
+  ["1700000000"],
+]
+query = "SELECT FROM_UNIXTIME ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

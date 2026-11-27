@@ -1,0 +1,25 @@
+category = "translation"
+construct = "db.functions.variant-explode-outer"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_null"
+description = "variant_explode_outer of a scalar gives one NULL row. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT pos, key, value FROM variant_explode_outer(parse_json('1'))"
+order = "bag"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "t002_object"
+description = "variant_explode_outer of an object. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT pos, key, to_json(value) AS v FROM variant_explode_outer(parse_json('{\"a\":1,\"b\":[2]}')) ORDER BY pos"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

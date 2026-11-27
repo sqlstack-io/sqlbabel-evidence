@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.functions.schema-of-csv"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_literal"
+description = "schema_of_csv of a constant. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT schema_of_csv('1,abc,2.5') AS r"
+order = "bag"
+tags = ["type-combination", "hand-written"]

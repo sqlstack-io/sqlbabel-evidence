@@ -1,0 +1,26 @@
+category = "translation"
+construct = "db.functions.try-variant-get"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_path"
+description = "try_variant_get with a path and type. Hand-written."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('{\"a\":1}')"],
+  ["parse_json('{\"a\":\"x\"}')"],
+]
+query = "SELECT try_variant_get(x1, '$.a', 'INT') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_null"
+description = "try_variant_get of NULL. Hand-written."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT try_variant_get(x1, '$.a', 'INT') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]

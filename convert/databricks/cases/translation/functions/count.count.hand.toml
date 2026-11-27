@@ -1,0 +1,27 @@
+category = "translation"
+construct = "db.functions.count.count"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_star"
+description = "COUNT(*) counts rows with NULLs. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["NULL"],
+  ["3"],
+]
+query = "SELECT COUNT(*) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_empty"
+description = "COUNT(*) over no rows. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT COUNT(*) FILTER (WHERE x1 > 5) AS r FROM input"
+order = "bag"
+tags = ["boundary", "hand-written"]

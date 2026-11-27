@@ -1,0 +1,143 @@
+category = "translation"
+construct = "db.functions.to-char"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1_lit"
+description = "to-char with arguments of type INT, INT. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT TO_CHAR ( x1 , CAST(-7 AS INT) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t002_types_2_lit"
+description = "to-char with arguments of type STRING, INT. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'Spark SQL'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT TO_CHAR ( x1 , CAST(-7 AS INT) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t003_types_3_lit"
+description = "to-char with arguments of type BINARY, INT. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "BINARY" }]
+rows = [
+  ["X'0102'"],
+  ["X'FF00'"],
+  ["X'537061726B'"],
+]
+query = "SELECT TO_CHAR ( x1 , CAST(-7 AS INT) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t004_types_4_lit"
+description = "to-char with arguments of type DECIMAL(10,2), INT. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "DECIMAL(10,2)" }]
+rows = [
+  ["-2.50"],
+  ["0.01"],
+  ["3.25"],
+]
+query = "SELECT TO_CHAR ( x1 , CAST(-7 AS INT) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t005_null_1_lit"
+description = "to-char with NULL as argument 1. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT TO_CHAR ( x1 , CAST(-7 AS INT) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null", "constant-arguments"]
+
+[[case]]
+id = "t006_null_2_lit"
+description = "to-char with NULL as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+]
+query = "SELECT TO_CHAR ( x1 , CAST(NULL AS INT) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null", "constant-arguments"]
+
+[[case]]
+id = "t007_boundary_1_lit"
+description = "to-char with the boundary 2147483647 as argument 1. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["2147483647"],
+]
+query = "SELECT TO_CHAR ( x1 , CAST(-7 AS INT) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t008_boundary_2_lit"
+description = "to-char with the boundary -2147483648 as argument 1. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-2147483648"],
+]
+query = "SELECT TO_CHAR ( x1 , CAST(-7 AS INT) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t009_boundary_3_lit"
+description = "to-char with the boundary 2147483647 as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+]
+query = "SELECT TO_CHAR ( x1 , CAST(2147483647 AS INT) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t010_boundary_4_lit"
+description = "to-char with the boundary -2147483648 as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+]
+query = "SELECT TO_CHAR ( x1 , CAST(-2147483648 AS INT) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t011_wrong_kind_lit"
+description = "to-char with a STRING value where the page documents INT. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT TO_CHAR ( x1 , CAST(-7 AS INT) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "constant-arguments"]

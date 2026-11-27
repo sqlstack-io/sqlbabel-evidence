@@ -1,0 +1,30 @@
+category = "translation"
+construct = "db.functions.percentile-disc"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_values"
+description = "percentile_disc over a column with a NULL. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+  ["4"],
+  ["NULL"],
+]
+query = "SELECT percentile_disc(0.5) WITHIN GROUP (ORDER BY x1) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_all_null"
+description = "percentile_disc over only NULLs. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["NULL"],
+  ["NULL"],
+]
+query = "SELECT percentile_disc(0.5) WITHIN GROUP (ORDER BY x1) AS r FROM input"
+order = "bag"
+tags = ["null", "hand-written"]

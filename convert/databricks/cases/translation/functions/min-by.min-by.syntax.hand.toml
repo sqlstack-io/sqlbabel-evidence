@@ -1,0 +1,29 @@
+category = "translation"
+construct = "db.functions.min-by.min-by.syntax"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_pairs"
+description = "min_by over value and ordering columns. Hand-written."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'a'", "1"],
+  ["'b'", "3"],
+  ["'c'", "NULL"],
+]
+query = "SELECT min_by(x1, x2) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_n"
+description = "min_by with a constant count. Hand-written."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'a'", "1"],
+  ["'b'", "3"],
+  ["'c'", "2"],
+]
+query = "SELECT min_by(x1, x2, 2) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

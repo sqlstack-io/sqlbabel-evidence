@@ -1,0 +1,105 @@
+category = "translation"
+construct = "db.functions.time-bucket"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "time-bucket with arguments of type INTERVAL DAY, TIMESTAMP."
+columns = [{ name = "x1", type = "INTERVAL DAY" }, { name = "x2", type = "TIMESTAMP" }]
+rows = [
+  ["INTERVAL '3' DAY", "TIMESTAMP'2016-07-30 12:34:56'"],
+  ["INTERVAL '-1' DAY", "TIMESTAMP'2024-02-29 00:00:00'"],
+  ["INTERVAL '0' DAY", "TIMESTAMP'1999-12-31 23:59:59.999999'"],
+]
+query = "SELECT TIME_BUCKET ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "time-bucket with arguments of type INTERVAL YEAR TO MONTH, TIMESTAMP."
+columns = [{ name = "x1", type = "INTERVAL YEAR TO MONTH" }, { name = "x2", type = "TIMESTAMP" }]
+rows = [
+  ["INTERVAL '1-2' YEAR TO MONTH", "TIMESTAMP'2016-07-30 12:34:56'"],
+  ["INTERVAL '-0-3' YEAR TO MONTH", "TIMESTAMP'2024-02-29 00:00:00'"],
+  ["INTERVAL '0-0' YEAR TO MONTH", "TIMESTAMP'1999-12-31 23:59:59.999999'"],
+]
+query = "SELECT TIME_BUCKET ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types_3"
+description = "time-bucket with arguments of type INTERVAL DAY, TIMESTAMP_NTZ."
+columns = [{ name = "x1", type = "INTERVAL DAY" }, { name = "x2", type = "TIMESTAMP_NTZ" }]
+rows = [
+  ["INTERVAL '3' DAY", "TIMESTAMP_NTZ'2016-07-30 12:34:56'"],
+  ["INTERVAL '-1' DAY", "TIMESTAMP_NTZ'2024-02-29 00:00:00'"],
+  ["INTERVAL '0' DAY", "TIMESTAMP_NTZ'1999-12-31 23:59:59.999999'"],
+]
+query = "SELECT TIME_BUCKET ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null_1"
+description = "time-bucket with NULL as argument 1."
+columns = [{ name = "x1", type = "INTERVAL DAY" }, { name = "x2", type = "TIMESTAMP" }]
+rows = [
+  ["NULL", "TIMESTAMP'2016-07-30 12:34:56'"],
+]
+query = "SELECT TIME_BUCKET ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null"]
+
+[[case]]
+id = "t005_null_2"
+description = "time-bucket with NULL as argument 2."
+columns = [{ name = "x1", type = "INTERVAL DAY" }, { name = "x2", type = "TIMESTAMP" }]
+rows = [
+  ["INTERVAL '3' DAY", "NULL"],
+]
+query = "SELECT TIME_BUCKET ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null"]
+
+[[case]]
+id = "t006_boundary_1"
+description = "time-bucket with the boundary TIMESTAMP'1970-01-01 00:00:00' as argument 2."
+columns = [{ name = "x1", type = "INTERVAL DAY" }, { name = "x2", type = "TIMESTAMP" }]
+rows = [
+  ["INTERVAL '3' DAY", "TIMESTAMP'1970-01-01 00:00:00'"],
+]
+query = "SELECT TIME_BUCKET ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_2"
+description = "time-bucket with the boundary TIMESTAMP'9999-12-31 23:59:59.999999' as argument 2."
+columns = [{ name = "x1", type = "INTERVAL DAY" }, { name = "x2", type = "TIMESTAMP" }]
+rows = [
+  ["INTERVAL '3' DAY", "TIMESTAMP'9999-12-31 23:59:59.999999'"],
+]
+query = "SELECT TIME_BUCKET ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t008_wrong_kind"
+description = "time-bucket with a STRING value where the page documents INTERVAL DAY."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "TIMESTAMP" }]
+rows = [
+  ["'x'", "TIMESTAMP'2016-07-30 12:34:56'"],
+]
+query = "SELECT TIME_BUCKET ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

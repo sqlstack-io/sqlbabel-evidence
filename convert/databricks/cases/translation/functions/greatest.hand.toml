@@ -1,0 +1,37 @@
+category = "translation"
+construct = "db.functions.greatest"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_int"
+description = "greatest of INTs. Hand-written."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["1", "5"],
+  ["-2", "-9"],
+]
+query = "SELECT greatest(x1, x2, 0) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_mixed"
+description = "greatest of INT and DOUBLE. Hand-written."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["1", "1.5"],
+]
+query = "SELECT greatest(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t003_null"
+description = "greatest skips NULL. Hand-written."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["NULL", "3"],
+]
+query = "SELECT greatest(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]

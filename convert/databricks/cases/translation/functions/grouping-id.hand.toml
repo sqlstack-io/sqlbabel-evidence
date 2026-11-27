@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.grouping-id"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_rollup"
+description = "grouping_id under ROLLUP. Hand-written."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'a'", "1"],
+  ["'b'", "2"],
+]
+query = "SELECT x1, grouping_id() AS g, sum(x2) FROM input GROUP BY ROLLUP(x1) ORDER BY g, x1"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

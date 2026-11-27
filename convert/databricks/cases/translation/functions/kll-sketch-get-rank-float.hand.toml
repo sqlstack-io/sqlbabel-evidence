@@ -1,0 +1,30 @@
+category = "translation"
+construct = "db.functions.kll-sketch-get-rank-float"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_values"
+description = "kll_sketch_get_rank_float over a column with a NULL. Hand-written."
+columns = [{ name = "x1", type = "FLOAT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+  ["4"],
+  ["NULL"],
+]
+query = "SELECT kll_sketch_get_rank_float(kll_sketch_agg_float(x1), 3.0F) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_all_null"
+description = "kll_sketch_get_rank_float over only NULLs. Hand-written."
+columns = [{ name = "x1", type = "FLOAT" }]
+rows = [
+  ["NULL"],
+  ["NULL"],
+]
+query = "SELECT kll_sketch_get_rank_float(kll_sketch_agg_float(x1), 3.0F) AS r FROM input"
+order = "bag"
+tags = ["null", "hand-written"]

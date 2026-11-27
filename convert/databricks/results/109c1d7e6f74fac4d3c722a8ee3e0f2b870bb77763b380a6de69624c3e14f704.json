@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "case_hash": "109c1d7e6f74fac4d3c722a8ee3e0f2b870bb77763b380a6de69624c3e14f704",
+  "outcome": "error",
+  "recorder": "sqlquack import-databricks 0.25.0",
+  "connector": "Databricks SQL Statement Execution API 2.0",
+  "query_id_sha256": "4b9d1eea1b914f99fb4fe6449df80291a531aacdea7ceb8d91970f19327be1b1",
+  "warehouse_version": "2026.45",
+  "duckdb_version": "v2.0.0",
+  "recorded_at": "2026-11-16T17:01:06.308779+00:00",
+  "session_parameters": {},
+  "columns": [],
+  "row_count": null,
+  "arrow_sha256": null,
+  "error": {
+    "errno": null,
+    "sqlstate": "42601",
+    "message": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near '\\'. SQLSTATE: 42601 (line 1, pos 186)\n\n== SQL ==\nWITH input AS (SELECT * FROM VALUES (1, CAST(array(1, 2, 3) AS ARRAY<INT>)), (2, CAST(array(3, 1, 2) AS ARRAY<INT>)), (3, CAST(array(-1) AS ARRAY<INT>)) AS input(ordinal, x1)) SELECT x1 \\ AS r FROM input ORDER BY ordinal\n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------^^^\n"
+  },
+  "source_dialect": "databricks"
+}

@@ -1,0 +1,30 @@
+category = "translation"
+construct = "db.functions.histogram-numeric"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_values"
+description = "histogram_numeric over a column with a NULL. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+  ["4"],
+  ["NULL"],
+]
+query = "SELECT histogram_numeric(x1, 2) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_all_null"
+description = "histogram_numeric over only NULLs. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["NULL"],
+  ["NULL"],
+]
+query = "SELECT histogram_numeric(x1, 2) AS r FROM input"
+order = "bag"
+tags = ["null", "hand-written"]

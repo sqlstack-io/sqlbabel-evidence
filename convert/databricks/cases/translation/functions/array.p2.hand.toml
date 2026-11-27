@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.array"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "string arrays holding quotes, backslashes, slashes and non-ASCII text. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'a\"b'", "'c\\\\d'"],
+  ["'e/f'", "'é😀'"],
+]
+query = "SELECT ARRAY ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

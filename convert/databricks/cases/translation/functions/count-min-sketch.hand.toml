@@ -1,0 +1,30 @@
+category = "translation"
+construct = "db.functions.count-min-sketch"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_values"
+description = "count_min_sketch over a column with a NULL. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+  ["4"],
+  ["NULL"],
+]
+query = "SELECT hex(count_min_sketch(x1, 0.5D, 0.5D, 1)) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_all_null"
+description = "count_min_sketch over only NULLs. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["NULL"],
+  ["NULL"],
+]
+query = "SELECT hex(count_min_sketch(x1, 0.5D, 0.5D, 1)) AS r FROM input"
+order = "bag"
+tags = ["null", "hand-written"]

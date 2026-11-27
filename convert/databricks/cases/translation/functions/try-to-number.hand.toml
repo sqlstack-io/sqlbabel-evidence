@@ -1,0 +1,26 @@
+category = "translation"
+construct = "db.functions.try-to-number"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_format"
+description = "try_to_number of good and bad strings. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'$1,234.50'"],
+  ["'abc'"],
+]
+query = "SELECT try_to_number(x1, '$9,999.99') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_null"
+description = "try_to_number of NULL. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT try_to_number(x1, '999') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]

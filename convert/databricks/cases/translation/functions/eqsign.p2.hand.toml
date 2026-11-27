@@ -1,0 +1,93 @@
+category = "translation"
+construct = "db.functions.eqsign"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "a string compared with an INT, as text Databricks reads as BIGINT. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'12'", "12"],
+  ["'-0'", "0"],
+  ["'007'", "7"],
+]
+query = "SELECT x1 = x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "a string compared with an INT, as text Databricks reads as BIGINT. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'  12 '", "12"],
+]
+query = "SELECT x1 = x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p003"
+description = "a string compared with an INT, as text Databricks reads as BIGINT. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'+3'", "3"],
+]
+query = "SELECT x1 = x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p004"
+description = "a string compared with an INT, as text Databricks reads as BIGINT. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'1.5'", "1"],
+]
+query = "SELECT x1 = x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p005"
+description = "a string compared with an INT, as text Databricks reads as BIGINT. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'1.0'", "1"],
+]
+query = "SELECT x1 = x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p006"
+description = "a string compared with an INT, as text Databricks reads as BIGINT. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'12345678901234567890'", "1"],
+]
+query = "SELECT x1 = x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p007"
+description = "a string compared with an INT, as text Databricks reads as BIGINT. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["''", "0"],
+]
+query = "SELECT x1 = x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p008"
+description = "a string compared with an INT, as text Databricks reads as BIGINT. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'1e3'", "1000"],
+]
+query = "SELECT x1 = x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

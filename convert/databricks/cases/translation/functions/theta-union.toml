@@ -1,0 +1,72 @@
+category = "translation"
+construct = "db.functions.theta-union"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "theta-union with arguments of type BINARY, BINARY."
+columns = [{ name = "x1", type = "BINARY" }, { name = "x2", type = "BINARY" }]
+rows = [
+  ["X'0102'", "X'0102'"],
+  ["X'FF00'", "X'FF00'"],
+  ["X'537061726B'", "X'537061726B'"],
+]
+query = "SELECT THETA_UNION ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "theta-union with NULL as argument 1."
+columns = [{ name = "x1", type = "BINARY" }, { name = "x2", type = "BINARY" }]
+rows = [
+  ["NULL", "X'0102'"],
+]
+query = "SELECT THETA_UNION ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "theta-union with NULL as argument 2."
+columns = [{ name = "x1", type = "BINARY" }, { name = "x2", type = "BINARY" }]
+rows = [
+  ["X'0102'", "NULL"],
+]
+query = "SELECT THETA_UNION ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "theta-union with the boundary X'' as argument 1."
+columns = [{ name = "x1", type = "BINARY" }, { name = "x2", type = "BINARY" }]
+rows = [
+  ["X''", "X'0102'"],
+]
+query = "SELECT THETA_UNION ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "theta-union with the boundary X'' as argument 2."
+columns = [{ name = "x1", type = "BINARY" }, { name = "x2", type = "BINARY" }]
+rows = [
+  ["X'0102'", "X''"],
+]
+query = "SELECT THETA_UNION ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_wrong_kind"
+description = "theta-union with a STRING value where the page documents BINARY."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "BINARY" }]
+rows = [
+  ["'x'", "X'0102'"],
+]
+query = "SELECT THETA_UNION ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

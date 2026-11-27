@@ -1,0 +1,100 @@
+category = "translation"
+construct = "db.functions.abs"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "abs with arguments of type INT."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT ABS ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "abs with arguments of type INTERVAL DAY."
+columns = [{ name = "x1", type = "INTERVAL DAY" }]
+rows = [
+  ["INTERVAL '3' DAY"],
+  ["INTERVAL '-1' DAY"],
+  ["INTERVAL '0' DAY"],
+]
+query = "SELECT ABS ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types_3"
+description = "abs with arguments of type DECIMAL(10,2)."
+columns = [{ name = "x1", type = "DECIMAL(10,2)" }]
+rows = [
+  ["-2.50"],
+  ["0.01"],
+  ["3.25"],
+]
+query = "SELECT ABS ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_types_4"
+description = "abs with arguments of type INTERVAL YEAR TO MONTH."
+columns = [{ name = "x1", type = "INTERVAL YEAR TO MONTH" }]
+rows = [
+  ["INTERVAL '1-2' YEAR TO MONTH"],
+  ["INTERVAL '-0-3' YEAR TO MONTH"],
+  ["INTERVAL '0-0' YEAR TO MONTH"],
+]
+query = "SELECT ABS ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null_1"
+description = "abs with NULL as argument 1."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT ABS ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_boundary_1"
+description = "abs with the boundary 2147483647 as argument 1."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["2147483647"],
+]
+query = "SELECT ABS ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_2"
+description = "abs with the boundary -2147483648 as argument 1."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-2147483648"],
+]
+query = "SELECT ABS ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_wrong_kind"
+description = "abs with a STRING value where the page documents INT."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT ABS ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

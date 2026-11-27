@@ -1,0 +1,26 @@
+category = "translation"
+construct = "db.functions.to-varchar"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_number"
+description = "to_varchar of a DECIMAL with a format. Hand-written."
+columns = [{ name = "x1", type = "DECIMAL(10,2)" }]
+rows = [
+  ["1234.50"],
+  ["-7.00"],
+]
+query = "SELECT to_varchar(x1, '$9,999.99') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_null"
+description = "to_varchar of NULL. Hand-written."
+columns = [{ name = "x1", type = "DECIMAL(10,2)" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT to_varchar(x1, '999.99') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]

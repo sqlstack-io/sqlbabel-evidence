@@ -1,0 +1,72 @@
+category = "translation"
+construct = "db.functions.kll-sketch-get-rank-bigint"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "kll-sketch-get-rank-bigint with arguments of type BINARY, ARRAY<BIGINT>."
+columns = [{ name = "x1", type = "BINARY" }, { name = "x2", type = "ARRAY<BIGINT>" }]
+rows = [
+  ["X'0102'", "array(1L, 2L, 3L)"],
+  ["X'FF00'", "array(3L, 1L, 2L)"],
+  ["X'537061726B'", "array(-1L)"],
+]
+query = "SELECT KLL_SKETCH_GET_RANK_BIGINT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "kll-sketch-get-rank-bigint with NULL as argument 1."
+columns = [{ name = "x1", type = "BINARY" }, { name = "x2", type = "ARRAY<BIGINT>" }]
+rows = [
+  ["NULL", "array(1L, 2L, 3L)"],
+]
+query = "SELECT KLL_SKETCH_GET_RANK_BIGINT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "kll-sketch-get-rank-bigint with NULL as argument 2."
+columns = [{ name = "x1", type = "BINARY" }, { name = "x2", type = "ARRAY<BIGINT>" }]
+rows = [
+  ["X'0102'", "NULL"],
+]
+query = "SELECT KLL_SKETCH_GET_RANK_BIGINT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "kll-sketch-get-rank-bigint with the boundary X'' as argument 1."
+columns = [{ name = "x1", type = "BINARY" }, { name = "x2", type = "ARRAY<BIGINT>" }]
+rows = [
+  ["X''", "array(1L, 2L, 3L)"],
+]
+query = "SELECT KLL_SKETCH_GET_RANK_BIGINT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "kll-sketch-get-rank-bigint with the boundary array() as argument 2."
+columns = [{ name = "x1", type = "BINARY" }, { name = "x2", type = "ARRAY<BIGINT>" }]
+rows = [
+  ["X'0102'", "array()"],
+]
+query = "SELECT KLL_SKETCH_GET_RANK_BIGINT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_wrong_kind"
+description = "kll-sketch-get-rank-bigint with a STRING value where the page documents BINARY."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "ARRAY<BIGINT>" }]
+rows = [
+  ["'x'", "array(1L, 2L, 3L)"],
+]
+query = "SELECT KLL_SKETCH_GET_RANK_BIGINT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

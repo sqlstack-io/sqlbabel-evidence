@@ -1,0 +1,36 @@
+category = "translation"
+construct = "db.functions.concat"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_strings"
+description = "concat of three strings. Hand-written."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'a'", "'b'"],
+]
+query = "SELECT concat(x1, '-', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_arrays"
+description = "concat of two arrays. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "ARRAY<INT>" }]
+rows = [
+  ["array(1)", "array(2, 3)"],
+]
+query = "SELECT concat(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t003_null"
+description = "concat with a NULL argument. Hand-written."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'a'", "NULL"],
+]
+query = "SELECT concat(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]

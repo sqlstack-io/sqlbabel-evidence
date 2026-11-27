@@ -1,0 +1,36 @@
+category = "translation"
+construct = "db.functions.map-zip-with"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_map"
+description = "map_zip_with over two maps with a missing key. Hand-written."
+columns = [{ name = "x1", type = "MAP<STRING,INT>" }, { name = "x2", type = "MAP<STRING,INT>" }]
+rows = [
+  ["map('a', 1, 'b', 2)", "map('a', 10)"],
+]
+query = "SELECT map_zip_with(x1, x2, (k, v1, v2) -> coalesce(v1, 0) + coalesce(v2, 0)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_null_map"
+description = "map_zip_with with a NULL map. Hand-written."
+columns = [{ name = "x1", type = "MAP<STRING,INT>" }, { name = "x2", type = "MAP<STRING,INT>" }]
+rows = [
+  ["NULL", "map('a', 1)"],
+]
+query = "SELECT map_zip_with(x1, x2, (k, v1, v2) -> v1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "t003_empty_map"
+description = "map_zip_with over empty maps. Hand-written."
+columns = [{ name = "x1", type = "MAP<STRING,INT>" }, { name = "x2", type = "MAP<STRING,INT>" }]
+rows = [
+  ["map()", "map()"],
+]
+query = "SELECT map_zip_with(x1, x2, (k, v1, v2) -> v1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]

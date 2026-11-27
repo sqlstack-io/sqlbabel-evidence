@@ -1,0 +1,37 @@
+category = "translation"
+construct = "db.functions.transform-values"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_map"
+description = "transform_values over a STRING to INT map. Hand-written."
+columns = [{ name = "x1", type = "MAP<STRING,INT>" }]
+rows = [
+  ["map('a', 1, 'b', 2)"],
+  ["map('c', -3)"],
+]
+query = "SELECT transform_values(x1, (k, v) -> v * 2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_null_map"
+description = "transform_values over a NULL map. Hand-written."
+columns = [{ name = "x1", type = "MAP<STRING,INT>" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT transform_values(x1, (k, v) -> v * 2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "t003_empty_map"
+description = "transform_values over an empty map. Hand-written."
+columns = [{ name = "x1", type = "MAP<STRING,INT>" }]
+rows = [
+  ["map()"],
+]
+query = "SELECT transform_values(x1, (k, v) -> v * 2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]

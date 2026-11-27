@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.cume-dist"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_window"
+description = "cume_dist over an ordered window with ties. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT x1, cume_dist() OVER (ORDER BY x1) FROM input ORDER BY x1"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

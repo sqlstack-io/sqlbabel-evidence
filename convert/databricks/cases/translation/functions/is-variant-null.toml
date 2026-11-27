@@ -1,0 +1,50 @@
+category = "translation"
+construct = "db.functions.is-variant-null"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "is-variant-null with arguments of type VARIANT."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('{\"a\":1}')"],
+  ["parse_json('[1,2]')"],
+  ["parse_json('\"s\"')"],
+]
+query = "SELECT IS_VARIANT_NULL ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "is-variant-null with NULL as argument 1."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT IS_VARIANT_NULL ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary_1"
+description = "is-variant-null with the boundary parse_json('null') as argument 1."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('null')"],
+]
+query = "SELECT IS_VARIANT_NULL ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_wrong_kind"
+description = "is-variant-null with a STRING value where the page documents VARIANT."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT IS_VARIANT_NULL ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

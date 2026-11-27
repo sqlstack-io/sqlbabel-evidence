@@ -1,0 +1,74 @@
+category = "translation"
+construct = "db.functions.ip-network-last"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "ip-network-last with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'Spark SQL'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT IP_NETWORK_LAST ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "ip-network-last with arguments of type BINARY."
+columns = [{ name = "x1", type = "BINARY" }]
+rows = [
+  ["X'0102'"],
+  ["X'FF00'"],
+  ["X'537061726B'"],
+]
+query = "SELECT IP_NETWORK_LAST ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null_1"
+description = "ip-network-last with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT IP_NETWORK_LAST ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "ip-network-last with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT IP_NETWORK_LAST ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "ip-network-last with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT IP_NETWORK_LAST ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_wrong_kind"
+description = "ip-network-last with a ARRAY<INT> value where the page documents STRING."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array(1)"],
+]
+query = "SELECT IP_NETWORK_LAST ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

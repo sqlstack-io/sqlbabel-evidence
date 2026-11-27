@@ -1,0 +1,120 @@
+category = "translation"
+construct = "db.functions.st-point"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "st-point with arguments of type DOUBLE, DOUBLE."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["-2.5", "-2.5"],
+  ["0.0", "0.0"],
+  ["1e-300", "1e-300"],
+]
+query = "SELECT ST_POINT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "st-point with arguments of type FLOAT, DOUBLE."
+columns = [{ name = "x1", type = "FLOAT" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["-2.5", "-2.5"],
+  ["0.0", "0.0"],
+  ["0.125", "1e-300"],
+]
+query = "SELECT ST_POINT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types_3"
+description = "st-point with arguments of type DOUBLE, FLOAT."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "FLOAT" }]
+rows = [
+  ["-2.5", "-2.5"],
+  ["0.0", "0.0"],
+  ["1e-300", "0.125"],
+]
+query = "SELECT ST_POINT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null_1"
+description = "st-point with NULL as argument 1."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["NULL", "-2.5"],
+]
+query = "SELECT ST_POINT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_null_2"
+description = "st-point with NULL as argument 2."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["-2.5", "NULL"],
+]
+query = "SELECT ST_POINT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_boundary_1"
+description = "st-point with the boundary 'NaN' as argument 1."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["'NaN'", "-2.5"],
+]
+query = "SELECT ST_POINT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_2"
+description = "st-point with the boundary 'Infinity' as argument 1."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["'Infinity'", "-2.5"],
+]
+query = "SELECT ST_POINT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary_3"
+description = "st-point with the boundary 'NaN' as argument 2."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["-2.5", "'NaN'"],
+]
+query = "SELECT ST_POINT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t009_boundary_4"
+description = "st-point with the boundary 'Infinity' as argument 2."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["-2.5", "'Infinity'"],
+]
+query = "SELECT ST_POINT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t010_wrong_kind"
+description = "st-point with a STRING value where the page documents DOUBLE."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["'x'", "-2.5"],
+]
+query = "SELECT ST_POINT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

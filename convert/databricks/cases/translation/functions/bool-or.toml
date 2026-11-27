@@ -1,0 +1,39 @@
+category = "translation"
+construct = "db.functions.bool-or"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "bool-or with arguments of type BOOLEAN."
+columns = [{ name = "x1", type = "BOOLEAN" }]
+rows = [
+  ["true"],
+  ["false"],
+  ["true"],
+]
+query = "SELECT BOOL_OR ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "bool-or with NULL as argument 1."
+columns = [{ name = "x1", type = "BOOLEAN" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT BOOL_OR ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["null"]
+
+[[case]]
+id = "t003_wrong_kind"
+description = "bool-or with a DATE value where the page documents BOOLEAN."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE'2016-07-30'"],
+]
+query = "SELECT BOOL_OR ( x1 ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["error-parity"]

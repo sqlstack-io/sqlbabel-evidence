@@ -1,0 +1,37 @@
+category = "translation"
+construct = "db.functions.map"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_pairs"
+description = "map from key and value columns. Hand-written."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'a'", "1"],
+  ["'b'", "NULL"],
+]
+query = "SELECT map(x1, x2, 'z', 0) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_null_key"
+description = "map with a NULL key. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT map(x1, 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "t003_empty"
+description = "map with no arguments. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT map() AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]

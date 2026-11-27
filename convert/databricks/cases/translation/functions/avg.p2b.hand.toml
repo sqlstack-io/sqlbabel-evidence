@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.avg"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "avg of BIGINT values past 2^53. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["9007199254740993"],
+  ["1"],
+]
+query = "SELECT AVG ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.functions.schema-of-xml"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_literal"
+description = "schema_of_xml of a constant. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT schema_of_xml('<p><a>1</a><b>x</b></p>') AS r"
+order = "bag"
+tags = ["type-combination", "hand-written"]

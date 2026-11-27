@@ -1,0 +1,42 @@
+category = "translation"
+construct = "db.functions.avg"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "avg of INT values with a fractional result, a large total, and a NULL. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+]
+query = "SELECT AVG ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "avg of INT values with a fractional result, a large total, and a NULL. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["2147483647"],
+  ["2147483647"],
+  ["1"],
+]
+query = "SELECT AVG ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p003"
+description = "avg of INT values with a fractional result, a large total, and a NULL. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+  ["NULL"],
+  ["12"],
+  ["0"],
+]
+query = "SELECT AVG ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

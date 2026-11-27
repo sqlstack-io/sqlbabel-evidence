@@ -1,0 +1,47 @@
+category = "translation"
+construct = "db.functions.zip-with"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_int"
+description = "zip_with over two INT arrays. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "ARRAY<INT>" }]
+rows = [
+  ["array(1, 2)", "array(10, 20)"],
+]
+query = "SELECT zip_with(x1, x2, (a, b) -> a + b) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_uneven"
+description = "zip_with pads the shorter array with NULL. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "ARRAY<STRING>" }]
+rows = [
+  ["array(1, 2, 3)", "array('a')"],
+]
+query = "SELECT zip_with(x1, x2, (a, b) -> concat(a, b)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t003_null_array"
+description = "zip_with with a NULL array. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "ARRAY<INT>" }]
+rows = [
+  ["NULL", "array(1)"],
+]
+query = "SELECT zip_with(x1, x2, (a, b) -> a + b) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "t004_empty_array"
+description = "zip_with over empty arrays. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "ARRAY<INT>" }]
+rows = [
+  ["array()", "array()"],
+]
+query = "SELECT zip_with(x1, x2, (a, b) -> a + b) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]

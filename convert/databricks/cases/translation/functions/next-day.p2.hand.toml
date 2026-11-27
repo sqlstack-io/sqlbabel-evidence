@@ -1,0 +1,19 @@
+category = "translation"
+construct = "db.functions.next-day"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "next_day by two-letter, three-letter and full names in mixed case. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["DATE'2015-01-14'", "'TU'"],
+  ["DATE'2016-07-30'", "'mon'"],
+  ["DATE'2016-07-30'", "'Su'"],
+  ["DATE'2016-07-31'", "'sunday'"],
+  ["DATE'2016-07-30'", "'Friday'"],
+  ["DATE'2016-07-30'", "'SAT'"],
+]
+query = "SELECT NEXT_DAY ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

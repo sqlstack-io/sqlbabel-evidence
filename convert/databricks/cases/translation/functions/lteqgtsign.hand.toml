@@ -1,0 +1,27 @@
+category = "translation"
+construct = "db.functions.lteqgtsign"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_int"
+description = "<=> on INTs. Hand-written."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["1", "1"],
+  ["1", "2"],
+]
+query = "SELECT x1 <=> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_null"
+description = "<=> with NULL on one or both sides. Hand-written."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["NULL", "NULL"],
+  ["NULL", "1"],
+]
+query = "SELECT x1 <=> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]

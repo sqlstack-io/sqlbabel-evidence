@@ -1,0 +1,94 @@
+category = "translation"
+construct = "db.functions.xpath-double"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1_lit"
+description = "xpath-double with arguments of type STRING, STRING. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'Spark SQL'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT XPATH_DOUBLE ( x1 , CAST('Spark SQL' AS STRING) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t002_null_1_lit"
+description = "xpath-double with NULL as argument 1. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT XPATH_DOUBLE ( x1 , CAST('Spark SQL' AS STRING) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "constant-arguments"]
+
+[[case]]
+id = "t003_null_2_lit"
+description = "xpath-double with NULL as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'Spark SQL'"],
+]
+query = "SELECT XPATH_DOUBLE ( x1 , CAST(NULL AS STRING) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "constant-arguments"]
+
+[[case]]
+id = "t004_boundary_1_lit"
+description = "xpath-double with the boundary '' as argument 1. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT XPATH_DOUBLE ( x1 , CAST('Spark SQL' AS STRING) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t005_boundary_2_lit"
+description = "xpath-double with the boundary 'é😀 ü' as argument 1. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT XPATH_DOUBLE ( x1 , CAST('Spark SQL' AS STRING) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t006_boundary_3_lit"
+description = "xpath-double with the boundary '' as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'Spark SQL'"],
+]
+query = "SELECT XPATH_DOUBLE ( x1 , CAST('' AS STRING) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t007_boundary_4_lit"
+description = "xpath-double with the boundary 'é😀 ü' as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'Spark SQL'"],
+]
+query = "SELECT XPATH_DOUBLE ( x1 , CAST('é😀 ü' AS STRING) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t008_wrong_kind_lit"
+description = "xpath-double with a ARRAY<INT> value where the page documents STRING. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array(1)"],
+]
+query = "SELECT XPATH_DOUBLE ( x1 , CAST('Spark SQL' AS STRING) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "constant-arguments"]

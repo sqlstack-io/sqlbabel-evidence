@@ -1,0 +1,72 @@
+category = "translation"
+construct = "db.functions.kll-sketch-get-quantile-double"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1_lit"
+description = "kll-sketch-get-quantile-double with arguments of type BINARY, ARRAY<DOUBLE>. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "BINARY" }]
+rows = [
+  ["X'0102'"],
+  ["X'FF00'"],
+  ["X'537061726B'"],
+]
+query = "SELECT KLL_SKETCH_GET_QUANTILE_DOUBLE ( x1 , CAST(array(1.5D, -2.0D) AS ARRAY<DOUBLE>) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t002_null_1_lit"
+description = "kll-sketch-get-quantile-double with NULL as argument 1. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "BINARY" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT KLL_SKETCH_GET_QUANTILE_DOUBLE ( x1 , CAST(array(1.5D, -2.0D) AS ARRAY<DOUBLE>) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "constant-arguments"]
+
+[[case]]
+id = "t003_null_2_lit"
+description = "kll-sketch-get-quantile-double with NULL as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "BINARY" }]
+rows = [
+  ["X'0102'"],
+]
+query = "SELECT KLL_SKETCH_GET_QUANTILE_DOUBLE ( x1 , CAST(NULL AS ARRAY<DOUBLE>) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "constant-arguments"]
+
+[[case]]
+id = "t004_boundary_1_lit"
+description = "kll-sketch-get-quantile-double with the boundary X'' as argument 1. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "BINARY" }]
+rows = [
+  ["X''"],
+]
+query = "SELECT KLL_SKETCH_GET_QUANTILE_DOUBLE ( x1 , CAST(array(1.5D, -2.0D) AS ARRAY<DOUBLE>) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t005_boundary_2_lit"
+description = "kll-sketch-get-quantile-double with the boundary array() as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "BINARY" }]
+rows = [
+  ["X'0102'"],
+]
+query = "SELECT KLL_SKETCH_GET_QUANTILE_DOUBLE ( x1 , CAST(array() AS ARRAY<DOUBLE>) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t006_wrong_kind_lit"
+description = "kll-sketch-get-quantile-double with a STRING value where the page documents BINARY. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT KLL_SKETCH_GET_QUANTILE_DOUBLE ( x1 , CAST(array(1.5D, -2.0D) AS ARRAY<DOUBLE>) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "constant-arguments"]

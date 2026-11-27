@@ -1,0 +1,155 @@
+category = "translation"
+construct = "db.functions.width-bucket"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "width-bucket with arguments of type INT, INT, INT, INT."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }, { name = "x3", type = "INT" }, { name = "x4", type = "INT" }]
+rows = [
+  ["-7", "-7", "-7", "-7"],
+  ["0", "0", "0", "0"],
+  ["12", "12", "12", "12"],
+]
+query = "SELECT WIDTH_BUCKET ( x1 , x2 , x3 , x4 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "width-bucket with arguments of type INTERVAL DAY, INT, INT, INT."
+columns = [{ name = "x1", type = "INTERVAL DAY" }, { name = "x2", type = "INT" }, { name = "x3", type = "INT" }, { name = "x4", type = "INT" }]
+rows = [
+  ["INTERVAL '3' DAY", "-7", "-7", "-7"],
+  ["INTERVAL '-1' DAY", "0", "0", "0"],
+  ["INTERVAL '0' DAY", "12", "12", "12"],
+]
+query = "SELECT WIDTH_BUCKET ( x1 , x2 , x3 , x4 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types_3"
+description = "width-bucket with arguments of type DECIMAL(10,2), INT, INT, INT."
+columns = [{ name = "x1", type = "DECIMAL(10,2)" }, { name = "x2", type = "INT" }, { name = "x3", type = "INT" }, { name = "x4", type = "INT" }]
+rows = [
+  ["-2.50", "-7", "-7", "-7"],
+  ["0.01", "0", "0", "0"],
+  ["3.25", "12", "12", "12"],
+]
+query = "SELECT WIDTH_BUCKET ( x1 , x2 , x3 , x4 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_types_4"
+description = "width-bucket with arguments of type INTERVAL YEAR TO MONTH, INT, INT, INT."
+columns = [{ name = "x1", type = "INTERVAL YEAR TO MONTH" }, { name = "x2", type = "INT" }, { name = "x3", type = "INT" }, { name = "x4", type = "INT" }]
+rows = [
+  ["INTERVAL '1-2' YEAR TO MONTH", "-7", "-7", "-7"],
+  ["INTERVAL '-0-3' YEAR TO MONTH", "0", "0", "0"],
+  ["INTERVAL '0-0' YEAR TO MONTH", "12", "12", "12"],
+]
+query = "SELECT WIDTH_BUCKET ( x1 , x2 , x3 , x4 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null_1"
+description = "width-bucket with NULL as argument 1."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }, { name = "x3", type = "INT" }, { name = "x4", type = "INT" }]
+rows = [
+  ["NULL", "-7", "-7", "-7"],
+]
+query = "SELECT WIDTH_BUCKET ( x1 , x2 , x3 , x4 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_null_2"
+description = "width-bucket with NULL as argument 2."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }, { name = "x3", type = "INT" }, { name = "x4", type = "INT" }]
+rows = [
+  ["-7", "NULL", "-7", "-7"],
+]
+query = "SELECT WIDTH_BUCKET ( x1 , x2 , x3 , x4 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_null_3"
+description = "width-bucket with NULL as argument 3."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }, { name = "x3", type = "INT" }, { name = "x4", type = "INT" }]
+rows = [
+  ["-7", "-7", "NULL", "-7"],
+]
+query = "SELECT WIDTH_BUCKET ( x1 , x2 , x3 , x4 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t008_null_4"
+description = "width-bucket with NULL as argument 4."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }, { name = "x3", type = "INT" }, { name = "x4", type = "INT" }]
+rows = [
+  ["-7", "-7", "-7", "NULL"],
+]
+query = "SELECT WIDTH_BUCKET ( x1 , x2 , x3 , x4 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t009_boundary_1"
+description = "width-bucket with the boundary 2147483647 as argument 1."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }, { name = "x3", type = "INT" }, { name = "x4", type = "INT" }]
+rows = [
+  ["2147483647", "-7", "-7", "-7"],
+]
+query = "SELECT WIDTH_BUCKET ( x1 , x2 , x3 , x4 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t010_boundary_2"
+description = "width-bucket with the boundary -2147483648 as argument 1."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }, { name = "x3", type = "INT" }, { name = "x4", type = "INT" }]
+rows = [
+  ["-2147483648", "-7", "-7", "-7"],
+]
+query = "SELECT WIDTH_BUCKET ( x1 , x2 , x3 , x4 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t011_boundary_3"
+description = "width-bucket with the boundary 2147483647 as argument 2."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }, { name = "x3", type = "INT" }, { name = "x4", type = "INT" }]
+rows = [
+  ["-7", "2147483647", "-7", "-7"],
+]
+query = "SELECT WIDTH_BUCKET ( x1 , x2 , x3 , x4 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t012_boundary_4"
+description = "width-bucket with the boundary -2147483648 as argument 2."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }, { name = "x3", type = "INT" }, { name = "x4", type = "INT" }]
+rows = [
+  ["-7", "-2147483648", "-7", "-7"],
+]
+query = "SELECT WIDTH_BUCKET ( x1 , x2 , x3 , x4 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t013_wrong_kind"
+description = "width-bucket with a STRING value where the page documents INT."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }, { name = "x3", type = "INT" }, { name = "x4", type = "INT" }]
+rows = [
+  ["'x'", "-7", "-7", "-7"],
+]
+query = "SELECT WIDTH_BUCKET ( x1 , x2 , x3 , x4 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

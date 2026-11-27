@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.upper"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "upper of accented, Greek and Cyrillic small letters. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'éçà ÿ αβγ абв'"],
+  ["'ſ ı ǆ'"],
+]
+query = "SELECT UPPER ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

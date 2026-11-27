@@ -1,0 +1,31 @@
+category = "translation"
+construct = "db.functions.ntile"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_window"
+description = "ntile(2) over four rows. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+  ["4"],
+]
+query = "SELECT x1, ntile(2) OVER (ORDER BY x1) FROM input ORDER BY x1"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_uneven"
+description = "ntile(3) over four rows. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+  ["4"],
+]
+query = "SELECT x1, ntile(3) OVER (ORDER BY x1) FROM input ORDER BY x1"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

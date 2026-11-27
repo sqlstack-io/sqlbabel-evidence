@@ -1,0 +1,28 @@
+category = "translation"
+construct = "db.functions.like.any-some-all"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_any"
+description = "LIKE ANY of patterns. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'abc'"],
+  ["'xyz'"],
+  ["NULL"],
+]
+query = "SELECT x1 LIKE ANY ('a%', '%z') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_all"
+description = "LIKE ALL of patterns. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'abc'"],
+  ["'ab'"],
+]
+query = "SELECT x1 LIKE ALL ('a%', '%c') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

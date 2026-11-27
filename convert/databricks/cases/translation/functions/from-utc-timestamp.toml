@@ -1,0 +1,107 @@
+category = "translation"
+construct = "db.functions.from-utc-timestamp"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "from-utc-timestamp with arguments of type TIMESTAMP, STRING."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["TIMESTAMP'2016-07-30 12:34:56'", "'Spark SQL'"],
+  ["TIMESTAMP'2024-02-29 00:00:00'", "'a,b,c'"],
+  ["TIMESTAMP'1999-12-31 23:59:59.999999'", "'2016-07-30'"],
+]
+query = "SELECT FROM_UTC_TIMESTAMP ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "from-utc-timestamp with arguments of type TIMESTAMP_NTZ, STRING."
+columns = [{ name = "x1", type = "TIMESTAMP_NTZ" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["TIMESTAMP_NTZ'2016-07-30 12:34:56'", "'Spark SQL'"],
+  ["TIMESTAMP_NTZ'2024-02-29 00:00:00'", "'a,b,c'"],
+  ["TIMESTAMP_NTZ'1999-12-31 23:59:59.999999'", "'2016-07-30'"],
+]
+query = "SELECT FROM_UTC_TIMESTAMP ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null_1"
+description = "from-utc-timestamp with NULL as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["NULL", "'Spark SQL'"],
+]
+query = "SELECT FROM_UTC_TIMESTAMP ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_null_2"
+description = "from-utc-timestamp with NULL as argument 2."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["TIMESTAMP'2016-07-30 12:34:56'", "NULL"],
+]
+query = "SELECT FROM_UTC_TIMESTAMP ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary_1"
+description = "from-utc-timestamp with the boundary TIMESTAMP'1970-01-01 00:00:00' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["TIMESTAMP'1970-01-01 00:00:00'", "'Spark SQL'"],
+]
+query = "SELECT FROM_UTC_TIMESTAMP ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_2"
+description = "from-utc-timestamp with the boundary TIMESTAMP'9999-12-31 23:59:59.999999' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["TIMESTAMP'9999-12-31 23:59:59.999999'", "'Spark SQL'"],
+]
+query = "SELECT FROM_UTC_TIMESTAMP ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_3"
+description = "from-utc-timestamp with the boundary '' as argument 2."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["TIMESTAMP'2016-07-30 12:34:56'", "''"],
+]
+query = "SELECT FROM_UTC_TIMESTAMP ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary_4"
+description = "from-utc-timestamp with the boundary 'é😀 ü' as argument 2."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["TIMESTAMP'2016-07-30 12:34:56'", "'é😀 ü'"],
+]
+query = "SELECT FROM_UTC_TIMESTAMP ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t009_wrong_kind"
+description = "from-utc-timestamp with a STRING value where the page documents TIMESTAMP."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'x'", "'Spark SQL'"],
+]
+query = "SELECT FROM_UTC_TIMESTAMP ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

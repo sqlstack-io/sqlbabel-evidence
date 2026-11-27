@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.cube"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_cube"
+description = "GROUP BY CUBE of two columns. Hand-written."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'a'", "'x'"],
+  ["'b'", "'x'"],
+]
+query = "SELECT x1, x2, count(*) AS n FROM input GROUP BY CUBE(x1, x2) ORDER BY x1 NULLS FIRST, x2 NULLS FIRST"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

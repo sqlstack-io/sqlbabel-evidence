@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.ilike.subscript"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_case"
+description = "ILIKE ignores case. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'ABC'"],
+  ["NULL"],
+]
+query = "SELECT x1 ILIKE 'a%' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

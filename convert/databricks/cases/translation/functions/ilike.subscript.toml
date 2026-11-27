@@ -1,0 +1,113 @@
+category = "translation"
+construct = "db.functions.ilike.subscript"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "ilike with arguments of type STRING, STRING, STRING."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["'Spark SQL'", "'Spark SQL'", "'Spark SQL'"],
+  ["'a,b,c'", "'a,b,c'", "'a,b,c'"],
+  ["'2016-07-30'", "'2016-07-30'", "'2016-07-30'"],
+]
+query = "SELECT x1 x2 ( x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "ilike with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["NULL", "'Spark SQL'", "'Spark SQL'"],
+]
+query = "SELECT x1 x2 ( x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "ilike with NULL as argument 2."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["'Spark SQL'", "NULL", "'Spark SQL'"],
+]
+query = "SELECT x1 x2 ( x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null"]
+
+[[case]]
+id = "t004_null_3"
+description = "ilike with NULL as argument 3."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["'Spark SQL'", "'Spark SQL'", "NULL"],
+]
+query = "SELECT x1 x2 ( x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary_1"
+description = "ilike with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["''", "'Spark SQL'", "'Spark SQL'"],
+]
+query = "SELECT x1 x2 ( x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_2"
+description = "ilike with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["'é😀 ü'", "'Spark SQL'", "'Spark SQL'"],
+]
+query = "SELECT x1 x2 ( x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_3"
+description = "ilike with the boundary '' as argument 2."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["'Spark SQL'", "''", "'Spark SQL'"],
+]
+query = "SELECT x1 x2 ( x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary_4"
+description = "ilike with the boundary 'é😀 ü' as argument 2."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["'Spark SQL'", "'é😀 ü'", "'Spark SQL'"],
+]
+query = "SELECT x1 x2 ( x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t009_wrong_kind"
+description = "ilike with a ARRAY<INT> value where the page documents STRING."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "STRING" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["array(1)", "'Spark SQL'", "'Spark SQL'"],
+]
+query = "SELECT x1 x2 ( x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

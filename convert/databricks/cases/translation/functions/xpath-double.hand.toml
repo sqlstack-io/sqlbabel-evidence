@@ -1,0 +1,26 @@
+category = "translation"
+construct = "db.functions.xpath-double"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_xml"
+description = "xpath_double with a constant path. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'<a><b>1</b><b>2</b><c>x</c></a>'"],
+  ["'<a/>'"],
+]
+query = "SELECT xpath_double(x1, 'sum(a/b)') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_null"
+description = "xpath_double of a NULL document. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT xpath_double(x1, 'sum(a/b)') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]

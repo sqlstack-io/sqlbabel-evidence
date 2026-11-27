@@ -1,0 +1,93 @@
+category = "translation"
+construct = "db.functions.range"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "range with arguments of type INT."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT RANGE ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "range with arguments of type BIGINT."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT RANGE ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types_3"
+description = "range with arguments of type SMALLINT."
+columns = [{ name = "x1", type = "SMALLINT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT RANGE ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null_1"
+description = "range with NULL as argument 1."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT RANGE ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary_1"
+description = "range with the boundary 2147483647 as argument 1."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["2147483647"],
+]
+query = "SELECT RANGE ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_2"
+description = "range with the boundary -2147483648 as argument 1."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-2147483648"],
+]
+query = "SELECT RANGE ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t007_wrong_kind"
+description = "range with a STRING value where the page documents INT."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT RANGE ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

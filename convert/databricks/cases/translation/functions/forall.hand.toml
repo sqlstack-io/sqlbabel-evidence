@@ -1,0 +1,49 @@
+category = "translation"
+construct = "db.functions.forall"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_int"
+description = "forall over an INT array, with a NULL element. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array(1, 2, 3)"],
+  ["array(3, NULL, -1)"],
+]
+query = "SELECT forall(x1, x -> x > 0) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_string"
+description = "forall over a STRING array. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<STRING>" }]
+rows = [
+  ["array('b', 'a', 'c')"],
+  ["array('', NULL)"],
+]
+query = "SELECT forall(x1, x -> x <> '') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t003_null_array"
+description = "forall over a NULL array. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT forall(x1, x -> x > 0) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "t004_empty_array"
+description = "forall over an empty array. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array()"],
+]
+query = "SELECT forall(x1, x -> x > 0) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]

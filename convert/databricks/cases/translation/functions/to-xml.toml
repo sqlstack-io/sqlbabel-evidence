@@ -1,0 +1,52 @@
+category = "translation"
+construct = "db.functions.to-xml"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "to-xml with arguments of type STRUCT<a:INT,b:STRING>."
+columns = [{ name = "x1", type = "STRUCT<a:INT,b:STRING>" }]
+rows = [
+  ["named_struct('a', 1, 'b', 'x')"],
+  ["named_struct('a', -2, 'b', '')"],
+  ["named_struct('a', 0, 'b', 'y')"],
+]
+query = "SELECT TO_XML ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "to-xml with arguments of type VARIANT."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('{\"a\":1}')"],
+  ["parse_json('[1,2]')"],
+  ["parse_json('\"s\"')"],
+]
+query = "SELECT TO_XML ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null_1"
+description = "to-xml with NULL as argument 1."
+columns = [{ name = "x1", type = "STRUCT<a:INT,b:STRING>" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT TO_XML ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_wrong_kind"
+description = "to-xml with a STRING value where the page documents STRUCT<a:INT,b:STRING>."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT TO_XML ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

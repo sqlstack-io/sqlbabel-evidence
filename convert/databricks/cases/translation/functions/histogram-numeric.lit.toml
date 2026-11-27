@@ -1,0 +1,143 @@
+category = "translation"
+construct = "db.functions.histogram-numeric"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1_lit"
+description = "histogram-numeric with arguments of type INT, INT. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT HISTOGRAM_NUMERIC ( x1 , CAST(-7 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t002_types_2_lit"
+description = "histogram-numeric with arguments of type DATE, INT. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE'2016-07-30'"],
+  ["DATE'2024-02-29'"],
+  ["DATE'1999-12-31'"],
+]
+query = "SELECT HISTOGRAM_NUMERIC ( x1 , CAST(-7 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t003_types_3_lit"
+description = "histogram-numeric with arguments of type TIMESTAMP, INT. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["TIMESTAMP'2016-07-30 12:34:56'"],
+  ["TIMESTAMP'2024-02-29 00:00:00'"],
+  ["TIMESTAMP'1999-12-31 23:59:59.999999'"],
+]
+query = "SELECT HISTOGRAM_NUMERIC ( x1 , CAST(-7 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t004_types_4_lit"
+description = "histogram-numeric with arguments of type INTERVAL DAY, INT. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INTERVAL DAY" }]
+rows = [
+  ["INTERVAL '3' DAY"],
+  ["INTERVAL '-1' DAY"],
+  ["INTERVAL '0' DAY"],
+]
+query = "SELECT HISTOGRAM_NUMERIC ( x1 , CAST(-7 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t005_null_1_lit"
+description = "histogram-numeric with NULL as argument 1. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT HISTOGRAM_NUMERIC ( x1 , CAST(-7 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["null", "constant-arguments"]
+
+[[case]]
+id = "t006_null_2_lit"
+description = "histogram-numeric with NULL as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+]
+query = "SELECT HISTOGRAM_NUMERIC ( x1 , CAST(NULL AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["null", "constant-arguments"]
+
+[[case]]
+id = "t007_boundary_1_lit"
+description = "histogram-numeric with the boundary 2147483647 as argument 1. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["2147483647"],
+]
+query = "SELECT HISTOGRAM_NUMERIC ( x1 , CAST(-7 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t008_boundary_2_lit"
+description = "histogram-numeric with the boundary -2147483648 as argument 1. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-2147483648"],
+]
+query = "SELECT HISTOGRAM_NUMERIC ( x1 , CAST(-7 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t009_boundary_3_lit"
+description = "histogram-numeric with the boundary 2147483647 as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+]
+query = "SELECT HISTOGRAM_NUMERIC ( x1 , CAST(2147483647 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t010_boundary_4_lit"
+description = "histogram-numeric with the boundary -2147483648 as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+]
+query = "SELECT HISTOGRAM_NUMERIC ( x1 , CAST(-2147483648 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t011_wrong_kind_lit"
+description = "histogram-numeric with a STRING value where the page documents INT. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT HISTOGRAM_NUMERIC ( x1 , CAST(-7 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["error-parity", "constant-arguments"]

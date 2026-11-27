@@ -1,0 +1,113 @@
+category = "translation"
+construct = "db.functions.variant-get"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1_lit"
+description = "variant-get with arguments of type VARIANT, STRING, STRING. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('{\"a\":1}')"],
+  ["parse_json('[1,2]')"],
+  ["parse_json('\"s\"')"],
+]
+query = "SELECT VARIANT_GET ( x1 , CAST('Spark SQL' AS STRING) , CAST('Spark SQL' AS STRING) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t002_null_1_lit"
+description = "variant-get with NULL as argument 1. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT VARIANT_GET ( x1 , CAST('Spark SQL' AS STRING) , CAST('Spark SQL' AS STRING) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null", "constant-arguments"]
+
+[[case]]
+id = "t003_null_2_lit"
+description = "variant-get with NULL as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('{\"a\":1}')"],
+]
+query = "SELECT VARIANT_GET ( x1 , CAST(NULL AS STRING) , CAST('Spark SQL' AS STRING) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null", "constant-arguments"]
+
+[[case]]
+id = "t004_null_3_lit"
+description = "variant-get with NULL as argument 3. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('{\"a\":1}')"],
+]
+query = "SELECT VARIANT_GET ( x1 , CAST('Spark SQL' AS STRING) , CAST(NULL AS STRING) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null", "constant-arguments"]
+
+[[case]]
+id = "t005_boundary_1_lit"
+description = "variant-get with the boundary parse_json('null') as argument 1. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('null')"],
+]
+query = "SELECT VARIANT_GET ( x1 , CAST('Spark SQL' AS STRING) , CAST('Spark SQL' AS STRING) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t006_boundary_2_lit"
+description = "variant-get with the boundary '' as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('{\"a\":1}')"],
+]
+query = "SELECT VARIANT_GET ( x1 , CAST('' AS STRING) , CAST('Spark SQL' AS STRING) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t007_boundary_3_lit"
+description = "variant-get with the boundary 'é😀 ü' as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('{\"a\":1}')"],
+]
+query = "SELECT VARIANT_GET ( x1 , CAST('é😀 ü' AS STRING) , CAST('Spark SQL' AS STRING) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t008_boundary_4_lit"
+description = "variant-get with the boundary '' as argument 3. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('{\"a\":1}')"],
+]
+query = "SELECT VARIANT_GET ( x1 , CAST('Spark SQL' AS STRING) , CAST('' AS STRING) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t009_wrong_kind_lit"
+description = "variant-get with a STRING value where the page documents VARIANT. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT VARIANT_GET ( x1 , CAST('Spark SQL' AS STRING) , CAST('Spark SQL' AS STRING) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "constant-arguments"]

@@ -1,0 +1,143 @@
+category = "translation"
+construct = "db.functions.percentile-disc"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "percentile-disc with arguments of type INT, INT."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["-7", "-7"],
+  ["0", "0"],
+  ["12", "12"],
+]
+query = "SELECT PERCENTILE_DISC ( x1 ) WITHIN GROUP ( ORDER BY x2 ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "percentile-disc with arguments of type ARRAY<INT>, INT."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "INT" }]
+rows = [
+  ["array(1, 2, 3)", "-7"],
+  ["array(3, 1, 2)", "0"],
+  ["array(-1)", "12"],
+]
+query = "SELECT PERCENTILE_DISC ( x1 ) WITHIN GROUP ( ORDER BY x2 ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types_3"
+description = "percentile-disc with arguments of type DECIMAL(10,2), INT."
+columns = [{ name = "x1", type = "DECIMAL(10,2)" }, { name = "x2", type = "INT" }]
+rows = [
+  ["-2.50", "-7"],
+  ["0.01", "0"],
+  ["3.25", "12"],
+]
+query = "SELECT PERCENTILE_DISC ( x1 ) WITHIN GROUP ( ORDER BY x2 ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_types_4"
+description = "percentile-disc with arguments of type ARRAY<STRING>, INT."
+columns = [{ name = "x1", type = "ARRAY<STRING>" }, { name = "x2", type = "INT" }]
+rows = [
+  ["array('a', 'b')", "-7"],
+  ["array('b', 'a', 'c')", "0"],
+  ["array('')", "12"],
+]
+query = "SELECT PERCENTILE_DISC ( x1 ) WITHIN GROUP ( ORDER BY x2 ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null_1"
+description = "percentile-disc with NULL as argument 1."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["NULL", "-7"],
+]
+query = "SELECT PERCENTILE_DISC ( x1 ) WITHIN GROUP ( ORDER BY x2 ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["null"]
+
+[[case]]
+id = "t006_null_2"
+description = "percentile-disc with NULL as argument 2."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["-7", "NULL"],
+]
+query = "SELECT PERCENTILE_DISC ( x1 ) WITHIN GROUP ( ORDER BY x2 ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary_1"
+description = "percentile-disc with the boundary 2147483647 as argument 1."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["2147483647", "-7"],
+]
+query = "SELECT PERCENTILE_DISC ( x1 ) WITHIN GROUP ( ORDER BY x2 ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary_2"
+description = "percentile-disc with the boundary -2147483648 as argument 1."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["-2147483648", "-7"],
+]
+query = "SELECT PERCENTILE_DISC ( x1 ) WITHIN GROUP ( ORDER BY x2 ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t009_boundary_3"
+description = "percentile-disc with the boundary 2147483647 as argument 2."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["-7", "2147483647"],
+]
+query = "SELECT PERCENTILE_DISC ( x1 ) WITHIN GROUP ( ORDER BY x2 ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t010_boundary_4"
+description = "percentile-disc with the boundary -2147483648 as argument 2."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["-7", "-2147483648"],
+]
+query = "SELECT PERCENTILE_DISC ( x1 ) WITHIN GROUP ( ORDER BY x2 ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t011_wrong_kind"
+description = "percentile-disc with a STRING value where the page documents INT."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'x'", "-7"],
+]
+query = "SELECT PERCENTILE_DISC ( x1 ) WITHIN GROUP ( ORDER BY x2 ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["error-parity"]

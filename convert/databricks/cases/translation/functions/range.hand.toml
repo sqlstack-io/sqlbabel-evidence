@@ -1,0 +1,25 @@
+category = "translation"
+construct = "db.functions.range"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_range"
+description = "range as a table function. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT id FROM range(1, 7, 2) ORDER BY id"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_empty"
+description = "range with no rows. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT id FROM range(5, 1)"
+order = "bag"
+tags = ["boundary", "hand-written"]

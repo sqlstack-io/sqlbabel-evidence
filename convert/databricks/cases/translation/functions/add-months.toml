@@ -1,0 +1,120 @@
+category = "translation"
+construct = "db.functions.add-months"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "add-months with arguments of type DATE, INT."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT" }]
+rows = [
+  ["DATE'2016-07-30'", "-7"],
+  ["DATE'2024-02-29'", "0"],
+  ["DATE'1999-12-31'", "12"],
+]
+query = "SELECT ADD_MONTHS ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "add-months with arguments of type DATE, BIGINT."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["DATE'2016-07-30'", "-7"],
+  ["DATE'2024-02-29'", "0"],
+  ["DATE'1999-12-31'", "12"],
+]
+query = "SELECT ADD_MONTHS ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types_3"
+description = "add-months with arguments of type DATE, SMALLINT."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "SMALLINT" }]
+rows = [
+  ["DATE'2016-07-30'", "-7"],
+  ["DATE'2024-02-29'", "0"],
+  ["DATE'1999-12-31'", "12"],
+]
+query = "SELECT ADD_MONTHS ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null_1"
+description = "add-months with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT" }]
+rows = [
+  ["NULL", "-7"],
+]
+query = "SELECT ADD_MONTHS ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_null_2"
+description = "add-months with NULL as argument 2."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT" }]
+rows = [
+  ["DATE'2016-07-30'", "NULL"],
+]
+query = "SELECT ADD_MONTHS ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_boundary_1"
+description = "add-months with the boundary DATE'0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT" }]
+rows = [
+  ["DATE'0001-01-01'", "-7"],
+]
+query = "SELECT ADD_MONTHS ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_2"
+description = "add-months with the boundary DATE'9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT" }]
+rows = [
+  ["DATE'9999-12-31'", "-7"],
+]
+query = "SELECT ADD_MONTHS ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary_3"
+description = "add-months with the boundary 2147483647 as argument 2."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT" }]
+rows = [
+  ["DATE'2016-07-30'", "2147483647"],
+]
+query = "SELECT ADD_MONTHS ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t009_boundary_4"
+description = "add-months with the boundary -2147483648 as argument 2."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT" }]
+rows = [
+  ["DATE'2016-07-30'", "-2147483648"],
+]
+query = "SELECT ADD_MONTHS ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t010_wrong_kind"
+description = "add-months with a STRING value where the page documents DATE."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'x'", "-7"],
+]
+query = "SELECT ADD_MONTHS ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

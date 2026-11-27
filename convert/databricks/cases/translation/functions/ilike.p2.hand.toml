@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.ilike.ilike"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "ilike of accented letters and escaped wildcards. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'ÉCLAIR'", "'é%'"],
+  ["'Straße'", "'STRASSE'"],
+  ["'a_b'", "'A\\\\_B'"],
+  ["'axb'", "'A\\\\_B'"],
+]
+query = "SELECT x1 ILIKE ( x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

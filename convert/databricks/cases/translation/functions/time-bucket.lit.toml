@@ -1,0 +1,105 @@
+category = "translation"
+construct = "db.functions.time-bucket"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1_lit"
+description = "time-bucket with arguments of type INTERVAL DAY, TIMESTAMP. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INTERVAL DAY" }]
+rows = [
+  ["INTERVAL '3' DAY"],
+  ["INTERVAL '-1' DAY"],
+  ["INTERVAL '0' DAY"],
+]
+query = "SELECT TIME_BUCKET ( x1 , CAST(TIMESTAMP'2016-07-30 12:34:56' AS TIMESTAMP) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t002_types_2_lit"
+description = "time-bucket with arguments of type INTERVAL YEAR TO MONTH, TIMESTAMP. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INTERVAL YEAR TO MONTH" }]
+rows = [
+  ["INTERVAL '1-2' YEAR TO MONTH"],
+  ["INTERVAL '-0-3' YEAR TO MONTH"],
+  ["INTERVAL '0-0' YEAR TO MONTH"],
+]
+query = "SELECT TIME_BUCKET ( x1 , CAST(TIMESTAMP'2016-07-30 12:34:56' AS TIMESTAMP) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t003_types_3_lit"
+description = "time-bucket with arguments of type INTERVAL DAY, TIMESTAMP_NTZ. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INTERVAL DAY" }]
+rows = [
+  ["INTERVAL '3' DAY"],
+  ["INTERVAL '-1' DAY"],
+  ["INTERVAL '0' DAY"],
+]
+query = "SELECT TIME_BUCKET ( x1 , CAST(TIMESTAMP_NTZ'2016-07-30 12:34:56' AS TIMESTAMP_NTZ) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t004_null_1_lit"
+description = "time-bucket with NULL as argument 1. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INTERVAL DAY" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT TIME_BUCKET ( x1 , CAST(TIMESTAMP'2016-07-30 12:34:56' AS TIMESTAMP) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null", "constant-arguments"]
+
+[[case]]
+id = "t005_null_2_lit"
+description = "time-bucket with NULL as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INTERVAL DAY" }]
+rows = [
+  ["INTERVAL '3' DAY"],
+]
+query = "SELECT TIME_BUCKET ( x1 , CAST(NULL AS TIMESTAMP) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null", "constant-arguments"]
+
+[[case]]
+id = "t006_boundary_1_lit"
+description = "time-bucket with the boundary TIMESTAMP'1970-01-01 00:00:00' as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INTERVAL DAY" }]
+rows = [
+  ["INTERVAL '3' DAY"],
+]
+query = "SELECT TIME_BUCKET ( x1 , CAST(TIMESTAMP'1970-01-01 00:00:00' AS TIMESTAMP) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t007_boundary_2_lit"
+description = "time-bucket with the boundary TIMESTAMP'9999-12-31 23:59:59.999999' as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INTERVAL DAY" }]
+rows = [
+  ["INTERVAL '3' DAY"],
+]
+query = "SELECT TIME_BUCKET ( x1 , CAST(TIMESTAMP'9999-12-31 23:59:59.999999' AS TIMESTAMP) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t008_wrong_kind_lit"
+description = "time-bucket with a STRING value where the page documents INTERVAL DAY. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT TIME_BUCKET ( x1 , CAST(TIMESTAMP'2016-07-30 12:34:56' AS TIMESTAMP) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "constant-arguments"]

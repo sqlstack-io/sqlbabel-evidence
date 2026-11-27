@@ -1,0 +1,94 @@
+category = "translation"
+construct = "db.functions.trunc"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "trunc with arguments of type DATE, STRING."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["DATE'2016-07-30'", "'Spark SQL'"],
+  ["DATE'2024-02-29'", "'a,b,c'"],
+  ["DATE'1999-12-31'", "'2016-07-30'"],
+]
+query = "SELECT TRUNC ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "trunc with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["NULL", "'Spark SQL'"],
+]
+query = "SELECT TRUNC ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "trunc with NULL as argument 2."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["DATE'2016-07-30'", "NULL"],
+]
+query = "SELECT TRUNC ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "trunc with the boundary DATE'0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["DATE'0001-01-01'", "'Spark SQL'"],
+]
+query = "SELECT TRUNC ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "trunc with the boundary DATE'9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["DATE'9999-12-31'", "'Spark SQL'"],
+]
+query = "SELECT TRUNC ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_3"
+description = "trunc with the boundary '' as argument 2."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["DATE'2016-07-30'", "''"],
+]
+query = "SELECT TRUNC ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_4"
+description = "trunc with the boundary 'é😀 ü' as argument 2."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["DATE'2016-07-30'", "'é😀 ü'"],
+]
+query = "SELECT TRUNC ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_wrong_kind"
+description = "trunc with a STRING value where the page documents DATE."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'x'", "'Spark SQL'"],
+]
+query = "SELECT TRUNC ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

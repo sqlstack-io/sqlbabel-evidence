@@ -1,0 +1,27 @@
+category = "translation"
+construct = "db.functions.like.subscript"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_escape"
+description = "LIKE with ESCAPE. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'a_c'"],
+  ["'abc'"],
+]
+query = "SELECT x1 LIKE 'a/_c' ESCAPE '/' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_not"
+description = "NOT LIKE. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'abc'"],
+  ["NULL"],
+]
+query = "SELECT x1 NOT LIKE 'a%' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]

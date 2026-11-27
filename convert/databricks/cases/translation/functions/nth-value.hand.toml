@@ -1,0 +1,29 @@
+category = "translation"
+construct = "db.functions.nth-value"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_window"
+description = "nth_value(x1, 2) over an ordered window. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["3"],
+  ["1"],
+  ["2"],
+]
+query = "SELECT x1, nth_value(x1, 2) OVER (ORDER BY x1) FROM input ORDER BY x1"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_ignore_nulls"
+description = "nth_value IGNORE NULLS. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["NULL"],
+  ["1"],
+  ["2"],
+]
+query = "SELECT x1, nth_value(x1, 1) IGNORE NULLS OVER (ORDER BY x1 NULLS FIRST) FROM input ORDER BY x1 NULLS FIRST"
+order = "ordered"
+tags = ["null", "hand-written"]

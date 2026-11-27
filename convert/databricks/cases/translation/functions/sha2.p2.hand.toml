@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.sha2"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "sha2 of the lengths DuckDB computes. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'Spark'", "256"],
+  ["'Spark'", "0"],
+  ["'Spark'", "1"],
+]
+query = "SELECT SHA2 ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,143 @@
+category = "translation"
+construct = "db.functions.lag"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "lag with arguments of type INT, INT."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["-7", "-7"],
+  ["0", "0"],
+  ["12", "12"],
+]
+query = "SELECT LAG ( x1 ) OVER x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "lag with arguments of type STRING, INT."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'Spark SQL'", "-7"],
+  ["'a,b,c'", "0"],
+  ["'2016-07-30'", "12"],
+]
+query = "SELECT LAG ( x1 ) OVER x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types_3"
+description = "lag with arguments of type INT, BIGINT."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["-7", "-7"],
+  ["0", "0"],
+  ["12", "12"],
+]
+query = "SELECT LAG ( x1 ) OVER x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_types_4"
+description = "lag with arguments of type INT, SMALLINT."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "SMALLINT" }]
+rows = [
+  ["-7", "-7"],
+  ["0", "0"],
+  ["12", "12"],
+]
+query = "SELECT LAG ( x1 ) OVER x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null_1"
+description = "lag with NULL as argument 1."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["NULL", "-7"],
+]
+query = "SELECT LAG ( x1 ) OVER x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null"]
+
+[[case]]
+id = "t006_null_2"
+description = "lag with NULL as argument 2."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["-7", "NULL"],
+]
+query = "SELECT LAG ( x1 ) OVER x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary_1"
+description = "lag with the boundary 2147483647 as argument 1."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["2147483647", "-7"],
+]
+query = "SELECT LAG ( x1 ) OVER x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary_2"
+description = "lag with the boundary -2147483648 as argument 1."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["-2147483648", "-7"],
+]
+query = "SELECT LAG ( x1 ) OVER x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t009_boundary_3"
+description = "lag with the boundary 2147483647 as argument 2."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["-7", "2147483647"],
+]
+query = "SELECT LAG ( x1 ) OVER x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t010_boundary_4"
+description = "lag with the boundary -2147483648 as argument 2."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["-7", "-2147483648"],
+]
+query = "SELECT LAG ( x1 ) OVER x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t011_wrong_kind"
+description = "lag with a STRING value where the page documents INT."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'x'", "-7"],
+]
+query = "SELECT LAG ( x1 ) OVER x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

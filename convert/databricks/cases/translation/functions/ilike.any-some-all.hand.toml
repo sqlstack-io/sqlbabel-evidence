@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.ilike.any-some-all"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_any"
+description = "ILIKE ANY of patterns. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'ABC'"],
+  ["'xyz'"],
+  ["NULL"],
+]
+query = "SELECT x1 ILIKE ANY ('a%', '%Z') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

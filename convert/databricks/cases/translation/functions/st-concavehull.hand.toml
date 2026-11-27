@@ -1,0 +1,25 @@
+category = "translation"
+construct = "db.functions.st-concavehull"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_points"
+description = "st_concavehull of a multipoint. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'MULTIPOINT((0 0),(1 0),(1 1),(0 1),(0.5 0.5))'"],
+]
+query = "SELECT st_astext(st_concavehull(st_geomfromtext(x1), 0.5)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_null"
+description = "st_concavehull of NULL. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT st_concavehull(st_geomfromtext(x1), 0.5) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]

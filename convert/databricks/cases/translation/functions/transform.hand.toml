@@ -1,0 +1,60 @@
+category = "translation"
+construct = "db.functions.transform"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_int"
+description = "transform over an INT array, with a NULL element. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array(1, 2, 3)"],
+  ["array(3, NULL, -1)"],
+]
+query = "SELECT transform(x1, x -> x + 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_string"
+description = "transform over a STRING array. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<STRING>" }]
+rows = [
+  ["array('b', 'a', 'c')"],
+  ["array('', NULL)"],
+]
+query = "SELECT transform(x1, x -> upper(x)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t003_null_array"
+description = "transform over a NULL array. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT transform(x1, x -> x + 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "t004_empty_array"
+description = "transform over an empty array. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array()"],
+]
+query = "SELECT transform(x1, x -> x + 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "t005_index"
+description = "transform with the element index. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array(5, 6, 7)"],
+]
+query = "SELECT transform(x1, (x, i) -> x * i) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

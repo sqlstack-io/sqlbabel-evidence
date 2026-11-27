@@ -1,0 +1,167 @@
+category = "translation"
+construct = "db.functions.count-min-sketch"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1_lit"
+description = "count-min-sketch with arguments of type INT, DOUBLE, DOUBLE, INT. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT COUNT_MIN_SKETCH ( x1 , CAST(-2.5 AS DOUBLE) , CAST(-2.5 AS DOUBLE) , CAST(-7 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t002_types_2_lit"
+description = "count-min-sketch with arguments of type STRING, DOUBLE, DOUBLE, INT. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'Spark SQL'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT COUNT_MIN_SKETCH ( x1 , CAST(-2.5 AS DOUBLE) , CAST(-2.5 AS DOUBLE) , CAST(-7 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t003_types_3_lit"
+description = "count-min-sketch with arguments of type BINARY, DOUBLE, DOUBLE, INT. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "BINARY" }]
+rows = [
+  ["X'0102'"],
+  ["X'FF00'"],
+  ["X'537061726B'"],
+]
+query = "SELECT COUNT_MIN_SKETCH ( x1 , CAST(-2.5 AS DOUBLE) , CAST(-2.5 AS DOUBLE) , CAST(-7 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t004_types_4_lit"
+description = "count-min-sketch with arguments of type BIGINT, DOUBLE, DOUBLE, INT. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT COUNT_MIN_SKETCH ( x1 , CAST(-2.5 AS DOUBLE) , CAST(-2.5 AS DOUBLE) , CAST(-7 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t005_null_1_lit"
+description = "count-min-sketch with NULL as argument 1. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT COUNT_MIN_SKETCH ( x1 , CAST(-2.5 AS DOUBLE) , CAST(-2.5 AS DOUBLE) , CAST(-7 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["null", "constant-arguments"]
+
+[[case]]
+id = "t006_null_2_lit"
+description = "count-min-sketch with NULL as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+]
+query = "SELECT COUNT_MIN_SKETCH ( x1 , CAST(NULL AS DOUBLE) , CAST(-2.5 AS DOUBLE) , CAST(-7 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["null", "constant-arguments"]
+
+[[case]]
+id = "t007_null_3_lit"
+description = "count-min-sketch with NULL as argument 3. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+]
+query = "SELECT COUNT_MIN_SKETCH ( x1 , CAST(-2.5 AS DOUBLE) , CAST(NULL AS DOUBLE) , CAST(-7 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["null", "constant-arguments"]
+
+[[case]]
+id = "t008_null_4_lit"
+description = "count-min-sketch with NULL as argument 4. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+]
+query = "SELECT COUNT_MIN_SKETCH ( x1 , CAST(-2.5 AS DOUBLE) , CAST(-2.5 AS DOUBLE) , CAST(NULL AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["null", "constant-arguments"]
+
+[[case]]
+id = "t009_boundary_1_lit"
+description = "count-min-sketch with the boundary 2147483647 as argument 1. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["2147483647"],
+]
+query = "SELECT COUNT_MIN_SKETCH ( x1 , CAST(-2.5 AS DOUBLE) , CAST(-2.5 AS DOUBLE) , CAST(-7 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t010_boundary_2_lit"
+description = "count-min-sketch with the boundary -2147483648 as argument 1. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-2147483648"],
+]
+query = "SELECT COUNT_MIN_SKETCH ( x1 , CAST(-2.5 AS DOUBLE) , CAST(-2.5 AS DOUBLE) , CAST(-7 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t011_boundary_3_lit"
+description = "count-min-sketch with the boundary 'NaN' as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+]
+query = "SELECT COUNT_MIN_SKETCH ( x1 , CAST('NaN' AS DOUBLE) , CAST(-2.5 AS DOUBLE) , CAST(-7 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t012_boundary_4_lit"
+description = "count-min-sketch with the boundary 'Infinity' as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+]
+query = "SELECT COUNT_MIN_SKETCH ( x1 , CAST('Infinity' AS DOUBLE) , CAST(-2.5 AS DOUBLE) , CAST(-7 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t013_wrong_kind_lit"
+description = "count-min-sketch with a STRING value where the page documents INT. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT COUNT_MIN_SKETCH ( x1 , CAST(-2.5 AS DOUBLE) , CAST(-2.5 AS DOUBLE) , CAST(-7 AS INT) ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["error-parity", "constant-arguments"]

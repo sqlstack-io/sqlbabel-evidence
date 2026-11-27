@@ -1,0 +1,143 @@
+category = "translation"
+construct = "db.functions.stack"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1_lit"
+description = "stack with arguments of type INT, INT. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT STACK ( x1 , CAST(-7 AS INT) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t002_types_2_lit"
+description = "stack with arguments of type BIGINT, INT. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT STACK ( x1 , CAST(-7 AS INT) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t003_types_3_lit"
+description = "stack with arguments of type SMALLINT, INT. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "SMALLINT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT STACK ( x1 , CAST(-7 AS INT) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t004_types_4_lit"
+description = "stack with arguments of type INT, STRING. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT STACK ( x1 , CAST('Spark SQL' AS STRING) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination", "constant-arguments"]
+
+[[case]]
+id = "t005_null_1_lit"
+description = "stack with NULL as argument 1. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT STACK ( x1 , CAST(-7 AS INT) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null", "constant-arguments"]
+
+[[case]]
+id = "t006_null_2_lit"
+description = "stack with NULL as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+]
+query = "SELECT STACK ( x1 , CAST(NULL AS INT) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null", "constant-arguments"]
+
+[[case]]
+id = "t007_boundary_1_lit"
+description = "stack with the boundary 2147483647 as argument 1. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["2147483647"],
+]
+query = "SELECT STACK ( x1 , CAST(-7 AS INT) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t008_boundary_2_lit"
+description = "stack with the boundary -2147483648 as argument 1. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-2147483648"],
+]
+query = "SELECT STACK ( x1 , CAST(-7 AS INT) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t009_boundary_3_lit"
+description = "stack with the boundary 2147483647 as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+]
+query = "SELECT STACK ( x1 , CAST(2147483647 AS INT) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t010_boundary_4_lit"
+description = "stack with the boundary -2147483648 as argument 2. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+]
+query = "SELECT STACK ( x1 , CAST(-2147483648 AS INT) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary", "constant-arguments"]
+
+[[case]]
+id = "t011_wrong_kind_lit"
+description = "stack with a STRING value where the page documents INT. Arguments 2 onward inlined as constants."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT STACK ( x1 , CAST(-7 AS INT) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "constant-arguments"]

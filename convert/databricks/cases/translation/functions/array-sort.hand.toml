@@ -1,0 +1,71 @@
+category = "translation"
+construct = "db.functions.array-sort"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_int"
+description = "array_sort over an INT array, with a NULL element. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array(1, 2, 3)"],
+  ["array(3, NULL, -1)"],
+]
+query = "SELECT array_sort(x1, (l, r) -> r - l) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_string"
+description = "array_sort over a STRING array. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<STRING>" }]
+rows = [
+  ["array('b', 'a', 'c')"],
+  ["array('', NULL)"],
+]
+query = "SELECT array_sort(x1, (l, r) -> CASE WHEN l < r THEN 1 WHEN l > r THEN -1 ELSE 0 END) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t003_null_array"
+description = "array_sort over a NULL array. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT array_sort(x1, (l, r) -> r - l) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "t004_empty_array"
+description = "array_sort over an empty array. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array()"],
+]
+query = "SELECT array_sort(x1, (l, r) -> r - l) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "t005_default"
+description = "array_sort without a comparator puts NULLs last. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array(3, NULL, -1)"],
+]
+query = "SELECT array_sort(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t006_no_null"
+description = "array_sort with a comparator over an array without NULLs. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array(3, 1, 2)"],
+]
+query = "SELECT array_sort(x1, (l, r) -> r - l) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

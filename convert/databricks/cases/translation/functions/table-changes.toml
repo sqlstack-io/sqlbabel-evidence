@@ -1,0 +1,143 @@
+category = "translation"
+construct = "db.functions.table-changes"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "table-changes with arguments of type STRING, INT."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'Spark SQL'", "-7"],
+  ["'a,b,c'", "0"],
+  ["'2016-07-30'", "12"],
+]
+query = "SELECT TABLE_CHANGES ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "table-changes with arguments of type STRING, TIMESTAMP."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "TIMESTAMP" }]
+rows = [
+  ["'Spark SQL'", "TIMESTAMP'2016-07-30 12:34:56'"],
+  ["'a,b,c'", "TIMESTAMP'2024-02-29 00:00:00'"],
+  ["'2016-07-30'", "TIMESTAMP'1999-12-31 23:59:59.999999'"],
+]
+query = "SELECT TABLE_CHANGES ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types_3"
+description = "table-changes with arguments of type STRING, BIGINT."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["'Spark SQL'", "-7"],
+  ["'a,b,c'", "0"],
+  ["'2016-07-30'", "12"],
+]
+query = "SELECT TABLE_CHANGES ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_types_4"
+description = "table-changes with arguments of type STRING, TIMESTAMP_NTZ."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "TIMESTAMP_NTZ" }]
+rows = [
+  ["'Spark SQL'", "TIMESTAMP_NTZ'2016-07-30 12:34:56'"],
+  ["'a,b,c'", "TIMESTAMP_NTZ'2024-02-29 00:00:00'"],
+  ["'2016-07-30'", "TIMESTAMP_NTZ'1999-12-31 23:59:59.999999'"],
+]
+query = "SELECT TABLE_CHANGES ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null_1"
+description = "table-changes with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["NULL", "-7"],
+]
+query = "SELECT TABLE_CHANGES ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null"]
+
+[[case]]
+id = "t006_null_2"
+description = "table-changes with NULL as argument 2."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'Spark SQL'", "NULL"],
+]
+query = "SELECT TABLE_CHANGES ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary_1"
+description = "table-changes with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["''", "-7"],
+]
+query = "SELECT TABLE_CHANGES ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary_2"
+description = "table-changes with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'é😀 ü'", "-7"],
+]
+query = "SELECT TABLE_CHANGES ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t009_boundary_3"
+description = "table-changes with the boundary 2147483647 as argument 2."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'Spark SQL'", "2147483647"],
+]
+query = "SELECT TABLE_CHANGES ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t010_boundary_4"
+description = "table-changes with the boundary -2147483648 as argument 2."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'Spark SQL'", "-2147483648"],
+]
+query = "SELECT TABLE_CHANGES ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t011_wrong_kind"
+description = "table-changes with a ARRAY<INT> value where the page documents STRING."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "INT" }]
+rows = [
+  ["array(1)", "-7"],
+]
+query = "SELECT TABLE_CHANGES ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

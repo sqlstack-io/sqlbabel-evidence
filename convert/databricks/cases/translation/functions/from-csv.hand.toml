@@ -1,0 +1,26 @@
+category = "translation"
+construct = "db.functions.from-csv"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_struct"
+description = "from_csv with a DDL schema. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'1,x'"],
+  ["'2,'"],
+]
+query = "SELECT from_csv(x1, 'a INT, b STRING') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_null"
+description = "from_csv of NULL. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT from_csv(x1, 'a INT') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
