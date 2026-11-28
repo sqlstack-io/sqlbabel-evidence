@@ -1,0 +1,26 @@
+category = "translation"
+construct = "pg.expressions.sql-syntax-lexical.quoted-identifier"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "quoted identifiers keep their case and spaces Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["-7"],
+  ["12"],
+]
+query = "SELECT \"x1\" AS \"Mixed Case\", \"x1\" * 2 AS \"select\" FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "a quoted identifier over NULL Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT \"x1\" AS \"A\"\"B\" FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]

@@ -1,0 +1,50 @@
+category = "translation"
+construct = "pg.functions.bitstring.position-in"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "position with arguments of type bit, bit."
+columns = [{ name = "x1", type = "bit(3)" }, { name = "x2", type = "bit(3)" }]
+rows = [
+  ["B'101'", "B'101'"],
+  ["B'011'", "B'011'"],
+  ["B'000'", "B'000'"],
+]
+query = "SELECT position ( x1 IN x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "position with NULL as argument 1."
+columns = [{ name = "x1", type = "bit(3)" }, { name = "x2", type = "bit(3)" }]
+rows = [
+  ["NULL", "B'101'"],
+]
+query = "SELECT position ( x1 IN x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "position with NULL as argument 2."
+columns = [{ name = "x1", type = "bit(3)" }, { name = "x2", type = "bit(3)" }]
+rows = [
+  ["B'101'", "NULL"],
+]
+query = "SELECT position ( x1 IN x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_wrong_kind"
+description = "position with a text value where the page documents bit."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "bit(3)" }]
+rows = [
+  ["'x'", "B'101'"],
+]
+query = "SELECT position ( x1 IN x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

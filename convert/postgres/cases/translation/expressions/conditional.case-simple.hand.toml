@@ -1,0 +1,51 @@
+category = "translation"
+construct = "pg.expressions.conditional.case-simple"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "a simple CASE over an integer Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT CASE x1 WHEN 1 THEN 'one' WHEN 2 THEN 'two' ELSE 'other' END AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "a simple CASE over a bigint compared with integer and numeric values Hand-written."
+columns = [{ name = "x1", type = "bigint" }]
+rows = [
+  ["5"],
+  ["7"],
+]
+query = "SELECT CASE x1 WHEN 5 THEN 1.5 WHEN 7.0 THEN 2 END AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "a simple CASE over NULL, which matches no WHEN Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CASE x1 WHEN 1 THEN 'one' ELSE 'other' END AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "a simple CASE comparing an integer with text Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["1", "'a'"],
+]
+query = "SELECT CASE x1 WHEN x2 THEN 1 END AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]

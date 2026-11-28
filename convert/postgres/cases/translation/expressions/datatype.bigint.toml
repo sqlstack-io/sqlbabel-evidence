@@ -1,0 +1,60 @@
+category = "translation"
+construct = "pg.expressions.datatype.bigint"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_cast_text"
+description = "Text cast to bigint."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'-7'"],
+  ["'0'"],
+  ["'12'"],
+]
+query = "SELECT CAST(x1 AS bigint) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_boundary_1"
+description = "The boundary 9223372036854775807 cast to bigint."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'9223372036854775807'"],
+]
+query = "SELECT CAST(x1 AS bigint) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t003_boundary_2"
+description = "The boundary -9223372036854775808 cast to bigint."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'-9223372036854775808'"],
+]
+query = "SELECT CAST(x1 AS bigint) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_null_1"
+description = "NULL cast to bigint."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS bigint) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_invalid_text"
+description = "Text bigint does not read."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'1e3'"],
+]
+query = "SELECT CAST(x1 AS bigint) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity"]

@@ -1,0 +1,61 @@
+category = "translation"
+construct = "pg.functions.math.erfc"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "erfc with arguments of type double precision."
+columns = [{ name = "x1", type = "double precision" }]
+rows = [
+  ["-2.5"],
+  ["0"],
+  ["1e-300"],
+]
+query = "SELECT erfc ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "erfc with NULL as argument 1."
+columns = [{ name = "x1", type = "double precision" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT erfc ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary_1"
+description = "erfc with the boundary 'NaN' as argument 1."
+columns = [{ name = "x1", type = "double precision" }]
+rows = [
+  ["'NaN'"],
+]
+query = "SELECT erfc ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary_2"
+description = "erfc with the boundary 'Infinity' as argument 1."
+columns = [{ name = "x1", type = "double precision" }]
+rows = [
+  ["'Infinity'"],
+]
+query = "SELECT erfc ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_wrong_kind"
+description = "erfc with a text value where the page documents double precision."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT erfc ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

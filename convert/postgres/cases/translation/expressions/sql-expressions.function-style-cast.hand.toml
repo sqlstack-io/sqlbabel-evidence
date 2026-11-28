@@ -1,0 +1,50 @@
+category = "translation"
+construct = "pg.expressions.sql-expressions.function-style-cast"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "function-style casts of an integer Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT int8(x1) AS r, float8(x1) AS s, text(x1) AS t FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "function-style casts of text Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'12'"],
+  ["'-3'"],
+]
+query = "SELECT int4(x1) AS r, int2(x1) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "a function-style cast of NULL Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT int8(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "a function-style cast of text that is no integer Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'1.5'"],
+]
+query = "SELECT int4(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

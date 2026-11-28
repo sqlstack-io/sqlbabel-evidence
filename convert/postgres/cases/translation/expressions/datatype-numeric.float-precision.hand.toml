@@ -1,0 +1,39 @@
+category = "translation"
+construct = "pg.expressions.datatype-numeric.float-precision"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "float(24), float(53) and float(1) casts of an integer and a double precision Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["16777217", "0.1"],
+  ["-7", "1e300"],
+  ["0", "-2.5"],
+]
+query = "SELECT CAST(x1 AS float(24)) AS r, CAST(x2 AS float(53)) AS s, CAST(x1 AS float(1)) AS t FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "float(24) of an integer Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["16777217"],
+  ["-7"],
+]
+query = "SELECT CAST(x1 AS float(24)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "float(53) of NULL Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS float(53)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]

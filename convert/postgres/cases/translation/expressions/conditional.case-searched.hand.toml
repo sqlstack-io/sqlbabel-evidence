@@ -1,0 +1,51 @@
+category = "translation"
+construct = "pg.expressions.conditional.case-searched"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "a searched CASE over an integer, text results Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT CASE WHEN x1 > 0 THEN 'positive' WHEN x1 < 0 THEN 'negative' ELSE 'zero' END AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "a searched CASE whose integer and numeric results resolve to numeric Hand-written."
+columns = [{ name = "x1", type = "boolean" }, { name = "x2", type = "integer" }, { name = "x3", type = "numeric" }]
+rows = [
+  ["true", "3", "2.50"],
+  ["false", "3", "2.50"],
+]
+query = "SELECT CASE WHEN x1 THEN x2 ELSE x3 END AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "a searched CASE without ELSE on a NULL condition Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CASE WHEN x1 > 0 THEN 1 END AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "a searched CASE whose integer and text results PostgreSQL cannot match Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["1", "'a'"],
+]
+query = "SELECT CASE WHEN x1 > 0 THEN x1 ELSE x2 END AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]

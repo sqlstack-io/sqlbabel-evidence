@@ -1,0 +1,36 @@
+category = "translation"
+construct = "pg.functions.info.pg-typeof"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "pg_typeof of integer, numeric and double precision columns Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "numeric(5,2)" }, { name = "x3", type = "double precision" }]
+rows = [
+  ["1", "2.50", "0.5"],
+]
+query = "SELECT pg_typeof(x1) AS r, pg_typeof(x2) AS s, pg_typeof(x3) AS t FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "pg_typeof of literals and expressions Hand-written."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT pg_typeof(1) AS r, pg_typeof(2147483648) AS s, pg_typeof(1.5) AS t, pg_typeof('a') AS u, pg_typeof(1::smallint + 1::smallint) AS v FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "pg_typeof of NULL Hand-written."
+columns = [{ name = "x1", type = "bigint" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT pg_typeof(x1) AS r, pg_typeof(NULL) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]

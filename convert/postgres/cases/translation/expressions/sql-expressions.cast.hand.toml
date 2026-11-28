@@ -1,0 +1,74 @@
+category = "translation"
+construct = "pg.expressions.sql-expressions.cast"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "CAST of an integer to bigint, numeric and double precision Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["2147483647"],
+]
+query = "SELECT CAST(x1 AS bigint) AS r, CAST(x1 AS numeric(12,2)) AS s, CAST(x1 AS double precision) AS t FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "CAST of a numeric to integer, rounding half away from zero Hand-written."
+columns = [{ name = "x1", type = "numeric" }]
+rows = [
+  ["2.5"],
+  ["-2.5"],
+  ["0.49"],
+]
+query = "SELECT CAST(x1 AS integer) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "CAST of text to integer Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["' 42 '"],
+  ["'-7'"],
+]
+query = "SELECT CAST(x1 AS integer) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "CAST of NULL Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS bigint) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "CAST of text that is no integer Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'abc'"],
+]
+query = "SELECT CAST(x1 AS integer) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h006"
+description = "CAST of a bigint beyond integer Hand-written."
+columns = [{ name = "x1", type = "bigint" }]
+rows = [
+  ["2147483648"],
+]
+query = "SELECT CAST(x1 AS integer) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

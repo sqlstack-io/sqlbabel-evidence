@@ -1,0 +1,38 @@
+category = "translation"
+construct = "pg.expressions.datatype.boolean"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_cast_text"
+description = "Text cast to boolean."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'true'"],
+  ["'false'"],
+  ["'true'"],
+]
+query = "SELECT CAST(x1 AS boolean) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "NULL cast to boolean."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS boolean) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_invalid_text"
+description = "Text boolean does not read."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'maybe'"],
+]
+query = "SELECT CAST(x1 AS boolean) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity"]

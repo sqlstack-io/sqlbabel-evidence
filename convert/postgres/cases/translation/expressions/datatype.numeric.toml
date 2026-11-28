@@ -1,0 +1,60 @@
+category = "translation"
+construct = "pg.expressions.datatype.numeric"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_cast_text"
+description = "Text cast to numeric."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'-2.50'"],
+  ["'0.01'"],
+  ["'3.25'"],
+]
+query = "SELECT CAST(x1 AS numeric) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_boundary_1"
+description = "The boundary 'NaN' cast to numeric."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'NaN'"],
+]
+query = "SELECT CAST(x1 AS numeric) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t003_boundary_2"
+description = "The boundary 123456789012345678901234567890.123456789 cast to numeric."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'123456789012345678901234567890.123456789'"],
+]
+query = "SELECT CAST(x1 AS numeric) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_null_1"
+description = "NULL cast to numeric."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS numeric) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_invalid_text"
+description = "Text numeric does not read."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'1,5'"],
+]
+query = "SELECT CAST(x1 AS numeric) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity"]

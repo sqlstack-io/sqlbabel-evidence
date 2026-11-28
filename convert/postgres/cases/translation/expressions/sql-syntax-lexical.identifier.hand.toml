@@ -1,0 +1,26 @@
+category = "translation"
+construct = "pg.expressions.sql-syntax-lexical.identifier"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "unquoted identifiers, folded to lower case Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["-7"],
+  ["12"],
+]
+query = "SELECT X1 + 1 AS Total, x1 AS lower_name FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "an unquoted identifier over NULL Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT X1 AS Value FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]

@@ -1,0 +1,74 @@
+category = "translation"
+construct = "pg.functions.conditional.nullif"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "NULLIF of integers Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["1", "1"],
+  ["1", "2"],
+  ["0", "-7"],
+]
+query = "SELECT NULLIF(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "NULLIF of numeric and integer Hand-written."
+columns = [{ name = "x1", type = "numeric" }, { name = "x2", type = "integer" }]
+rows = [
+  ["2.00", "2"],
+  ["2.50", "2"],
+]
+query = "SELECT NULLIF(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "NULLIF of text Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'a'", "'a'"],
+  ["'a'", "'b'"],
+]
+query = "SELECT NULLIF(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "NULLIF with a NULL first argument Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["NULL", "1"],
+]
+query = "SELECT NULLIF(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "NULLIF with a NULL second argument Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["1", "NULL"],
+]
+query = "SELECT NULLIF(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h006"
+description = "NULLIF of an integer and text Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["1", "'1'"],
+]
+query = "SELECT NULLIF(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]

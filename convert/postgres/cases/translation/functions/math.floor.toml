@@ -1,0 +1,74 @@
+category = "translation"
+construct = "pg.functions.math.floor"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "floor with arguments of type numeric."
+columns = [{ name = "x1", type = "numeric" }]
+rows = [
+  ["-2.50"],
+  ["0.01"],
+  ["3.25"],
+]
+query = "SELECT floor ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "floor with arguments of type double precision."
+columns = [{ name = "x1", type = "double precision" }]
+rows = [
+  ["-2.5"],
+  ["0"],
+  ["1e-300"],
+]
+query = "SELECT floor ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null_1"
+description = "floor with NULL as argument 1."
+columns = [{ name = "x1", type = "numeric" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT floor ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "floor with the boundary 'NaN' as argument 1."
+columns = [{ name = "x1", type = "numeric" }]
+rows = [
+  ["'NaN'"],
+]
+query = "SELECT floor ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "floor with the boundary 123456789012345678901234567890.123456789 as argument 1."
+columns = [{ name = "x1", type = "numeric" }]
+rows = [
+  ["123456789012345678901234567890.123456789"],
+]
+query = "SELECT floor ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_wrong_kind"
+description = "floor with a text value where the page documents numeric."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT floor ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

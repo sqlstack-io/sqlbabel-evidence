@@ -1,0 +1,94 @@
+category = "translation"
+construct = "pg.functions.math.div"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "div with arguments of type numeric, numeric."
+columns = [{ name = "x1", type = "numeric" }, { name = "x2", type = "numeric" }]
+rows = [
+  ["-2.50", "-2.50"],
+  ["0.01", "0.01"],
+  ["3.25", "3.25"],
+]
+query = "SELECT div ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "div with NULL as argument 1."
+columns = [{ name = "x1", type = "numeric" }, { name = "x2", type = "numeric" }]
+rows = [
+  ["NULL", "-2.50"],
+]
+query = "SELECT div ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "div with NULL as argument 2."
+columns = [{ name = "x1", type = "numeric" }, { name = "x2", type = "numeric" }]
+rows = [
+  ["-2.50", "NULL"],
+]
+query = "SELECT div ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "div with the boundary 'NaN' as argument 1."
+columns = [{ name = "x1", type = "numeric" }, { name = "x2", type = "numeric" }]
+rows = [
+  ["'NaN'", "-2.50"],
+]
+query = "SELECT div ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "div with the boundary 123456789012345678901234567890.123456789 as argument 1."
+columns = [{ name = "x1", type = "numeric" }, { name = "x2", type = "numeric" }]
+rows = [
+  ["123456789012345678901234567890.123456789", "-2.50"],
+]
+query = "SELECT div ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_3"
+description = "div with the boundary 'NaN' as argument 2."
+columns = [{ name = "x1", type = "numeric" }, { name = "x2", type = "numeric" }]
+rows = [
+  ["-2.50", "'NaN'"],
+]
+query = "SELECT div ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_4"
+description = "div with the boundary 123456789012345678901234567890.123456789 as argument 2."
+columns = [{ name = "x1", type = "numeric" }, { name = "x2", type = "numeric" }]
+rows = [
+  ["-2.50", "123456789012345678901234567890.123456789"],
+]
+query = "SELECT div ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_wrong_kind"
+description = "div with a text value where the page documents numeric."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "numeric" }]
+rows = [
+  ["'x'", "-2.50"],
+]
+query = "SELECT div ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

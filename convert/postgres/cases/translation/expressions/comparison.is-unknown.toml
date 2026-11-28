@@ -1,0 +1,39 @@
+category = "translation"
+construct = "pg.expressions.comparison.is-unknown"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "is-unknown with arguments of type boolean."
+columns = [{ name = "x1", type = "boolean" }]
+rows = [
+  ["true"],
+  ["false"],
+  ["true"],
+]
+query = "SELECT x1 IS UNKNOWN AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "is-unknown with NULL as argument 1."
+columns = [{ name = "x1", type = "boolean" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT x1 IS UNKNOWN AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_wrong_kind"
+description = "is-unknown with a date value where the page documents boolean."
+columns = [{ name = "x1", type = "date" }]
+rows = [
+  ["'2016-07-30'"],
+]
+query = "SELECT x1 IS UNKNOWN AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

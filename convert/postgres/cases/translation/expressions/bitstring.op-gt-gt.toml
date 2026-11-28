@@ -1,0 +1,72 @@
+category = "translation"
+construct = "pg.expressions.bitstring.op-gt-gt"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "op-gt-gt with arguments of type bit, integer."
+columns = [{ name = "x1", type = "bit(3)" }, { name = "x2", type = "integer" }]
+rows = [
+  ["B'101'", "-7"],
+  ["B'011'", "0"],
+  ["B'000'", "12"],
+]
+query = "SELECT x1 >> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "op-gt-gt with NULL as argument 1."
+columns = [{ name = "x1", type = "bit(3)" }, { name = "x2", type = "integer" }]
+rows = [
+  ["NULL", "-7"],
+]
+query = "SELECT x1 >> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "op-gt-gt with NULL as argument 2."
+columns = [{ name = "x1", type = "bit(3)" }, { name = "x2", type = "integer" }]
+rows = [
+  ["B'101'", "NULL"],
+]
+query = "SELECT x1 >> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "op-gt-gt with the boundary 2147483647 as argument 2."
+columns = [{ name = "x1", type = "bit(3)" }, { name = "x2", type = "integer" }]
+rows = [
+  ["B'101'", "2147483647"],
+]
+query = "SELECT x1 >> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "op-gt-gt with the boundary -2147483648 as argument 2."
+columns = [{ name = "x1", type = "bit(3)" }, { name = "x2", type = "integer" }]
+rows = [
+  ["B'101'", "-2147483648"],
+]
+query = "SELECT x1 >> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_wrong_kind"
+description = "op-gt-gt with a text value where the page documents bit."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'x'", "-7"],
+]
+query = "SELECT x1 >> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

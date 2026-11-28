@@ -1,0 +1,39 @@
+category = "translation"
+construct = "pg.functions.uuid.uuid-extract-version"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "uuid_extract_version with arguments of type uuid."
+columns = [{ name = "x1", type = "uuid" }]
+rows = [
+  ["'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11'"],
+  ["'00000000-0000-0000-0000-000000000000'"],
+  ["'ffffffff-ffff-ffff-ffff-ffffffffffff'"],
+]
+query = "SELECT uuid_extract_version ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "uuid_extract_version with NULL as argument 1."
+columns = [{ name = "x1", type = "uuid" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT uuid_extract_version ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_wrong_kind"
+description = "uuid_extract_version with a text value where the page documents uuid."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT uuid_extract_version ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]
