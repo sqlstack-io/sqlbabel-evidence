@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.date-format"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "date_format with a month name, an unpadded day and a 12-hour clock. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["TIMESTAMP'2016-07-30 00:04:05'"],
+  ["TIMESTAMP'2024-02-29 12:30:00'"],
+  ["TIMESTAMP'0001-01-01 13:00:00'"],
+]
+query = "SELECT DATE_FORMAT ( x1 , 'MMM d, yyyy h:mm a' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

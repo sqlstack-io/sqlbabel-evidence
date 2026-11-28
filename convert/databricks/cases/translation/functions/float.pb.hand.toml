@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.functions.float"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "float of a DOUBLE just past FLOAT's range. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["3.4028236e38"],
+]
+query = "SELECT FLOAT ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

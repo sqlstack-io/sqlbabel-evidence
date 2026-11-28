@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.functions.base64"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "base64 of more than 57 bytes. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij'"],
+]
+query = "SELECT BASE64 ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

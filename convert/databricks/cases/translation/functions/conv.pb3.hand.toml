@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.conv"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "conv of INT values to binary, negatives as unsigned 64 bits. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT CONV ( x1 , 10 , 2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

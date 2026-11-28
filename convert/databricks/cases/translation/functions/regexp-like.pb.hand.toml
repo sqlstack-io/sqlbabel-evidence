@@ -1,0 +1,19 @@
+category = "translation"
+construct = "db.functions.regexp-like"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "regexp_like with a final $, which also matches before one final line terminator. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'ab'"],
+  ["'ab\\n'"],
+  ["'ab\\r'"],
+  ["'ab\\u2028'"],
+  ["'ab\\n\\n'"],
+  ["'abc'"],
+]
+query = "SELECT REGEXP_LIKE ( x1 , 'b$' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

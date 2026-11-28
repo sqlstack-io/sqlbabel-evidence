@@ -1,0 +1,25 @@
+category = "translation"
+construct = "db.functions.regexp-extract"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "regexp_extract with the default group 1 of a pattern without groups, with and without a match. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'xyz'"],
+]
+query = "SELECT REGEXP_EXTRACT ( x1 , 'a+' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "regexp_extract with the default group 1 of a pattern without groups, with and without a match. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'baa'"],
+]
+query = "SELECT REGEXP_EXTRACT ( x1 , 'a+' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

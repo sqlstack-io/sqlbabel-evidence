@@ -1,0 +1,26 @@
+category = "translation"
+construct = "db.functions.boolean"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "boolean of padded and upper-case text, and of '2'. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["' true '"],
+  ["'TRUE'"],
+]
+query = "SELECT BOOLEAN ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "boolean of padded and upper-case text, and of '2'. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'2'"],
+]
+query = "SELECT BOOLEAN ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

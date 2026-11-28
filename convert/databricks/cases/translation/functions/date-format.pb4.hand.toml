@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.functions.date-format"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "date_format with quoted text, a percent sign and unpadded fields. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "TIMESTAMP_NTZ" }]
+rows = [
+  ["TIMESTAMP_NTZ'2016-07-03 04:05:06'"],
+]
+query = "SELECT DATE_FORMAT ( x1 , 'yyyy\\'T\\'HH\\'h\\' % yy/M/d H:m:s E' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

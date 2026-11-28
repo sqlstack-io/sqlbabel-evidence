@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.date-format"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "date_format with a padded year and milliseconds. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "TIMESTAMP_NTZ" }]
+rows = [
+  ["TIMESTAMP_NTZ'2016-07-30 00:04:05.123456'"],
+  ["TIMESTAMP_NTZ'0099-03-04 12:00:00'"],
+  ["TIMESTAMP_NTZ'9999-12-31 23:59:59.999999'"],
+  ["NULL"],
+]
+query = "SELECT DATE_FORMAT ( x1 , 'yyyy-MM-dd HH:mm:ss.SSS' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

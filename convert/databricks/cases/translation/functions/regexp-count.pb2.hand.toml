@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.regexp-count"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "regexp_count of a bounded repeat. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'abcabc😀'"],
+  ["'a'"],
+  ["NULL"],
+]
+query = "SELECT REGEXP_COUNT ( x1 , '[a-c]{2}' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

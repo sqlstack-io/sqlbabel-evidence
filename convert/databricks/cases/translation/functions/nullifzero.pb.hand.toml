@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.nullifzero"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "nullifzero of text. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'0'"],
+  ["'5'"],
+]
+query = "SELECT NULLIFZERO ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

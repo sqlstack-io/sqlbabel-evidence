@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.functions.try-mod"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "try_mod of numeric text. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'5'", "2"],
+]
+query = "SELECT TRY_MOD ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

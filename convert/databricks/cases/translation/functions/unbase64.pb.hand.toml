@@ -1,0 +1,36 @@
+category = "translation"
+construct = "db.functions.unbase64"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "unbase64 without padding, of one character, and with padding inside. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'YQ'"],
+]
+query = "SELECT UNBASE64 ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "unbase64 without padding, of one character, and with padding inside. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'Y'"],
+]
+query = "SELECT UNBASE64 ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p003"
+description = "unbase64 without padding, of one character, and with padding inside. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'a=b'"],
+]
+query = "SELECT UNBASE64 ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

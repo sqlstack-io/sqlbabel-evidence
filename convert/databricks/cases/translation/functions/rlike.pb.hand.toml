@@ -1,0 +1,19 @@
+category = "translation"
+construct = "db.functions.rlike"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "rlike with ^ and a dot over line terminators and a character above U+FFFF. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'a\\nc'"],
+  ["'a\\u0085c'"],
+  ["'a\\u2029c'"],
+  ["'abc'"],
+  ["'a😀c'"],
+  ["'xabc'"],
+]
+query = "SELECT RLIKE ( x1 , '^a.c' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

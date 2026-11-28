@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.regexp-replace"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "regexp_replace of \\s, which holds the vertical tab and no non-ASCII space. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'a b\\tc'"],
+  ["'a\\u000Bb'"],
+  ["'a\\u00A0b'"],
+  ["'a\\u001Cb'"],
+]
+query = "SELECT REGEXP_REPLACE ( x1 , '[\\\\s]+' , '_' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

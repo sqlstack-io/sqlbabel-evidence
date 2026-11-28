@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.regexp-extract"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "regexp_extract of the second group, '' without a match. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'10-20 3-4'"],
+  ["'none'"],
+  ["NULL"],
+]
+query = "SELECT REGEXP_EXTRACT ( x1 , '(\\\\d+)-(\\\\d+)' , 2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

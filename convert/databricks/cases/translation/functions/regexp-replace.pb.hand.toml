@@ -1,0 +1,19 @@
+category = "translation"
+construct = "db.functions.regexp-replace"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "regexp_replace with a dot, which skips line terminators, and a $1 group reference. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'axb'"],
+  ["'a\\nb'"],
+  ["'a\\rb'"],
+  ["'a😀b'"],
+  ["'zz'"],
+  ["NULL"],
+]
+query = "SELECT REGEXP_REPLACE ( x1 , 'a.(b)' , '[$1]' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

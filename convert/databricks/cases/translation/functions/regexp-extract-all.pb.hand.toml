@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.regexp-extract-all"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "regexp_extract_all of a group that takes no part in some matches. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'bab'"],
+  ["''"],
+  ["NULL"],
+]
+query = "SELECT REGEXP_EXTRACT_ALL ( x1 , '(a)|b' , 1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

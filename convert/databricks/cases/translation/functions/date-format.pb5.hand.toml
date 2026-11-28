@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.date-format"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "date_format of text read as a timestamp. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'2016-07-30 12:34:56'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT DATE_FORMAT ( x1 , 'yyyy/MM/dd HH' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

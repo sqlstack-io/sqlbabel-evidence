@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.functions.conv"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "conv of a number past unsigned 64 bits. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'18446744073709551616'"],
+]
+query = "SELECT CONV ( x1 , 10 , 16 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

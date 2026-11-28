@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.regexp-replace"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "regexp_replace swapping two digit groups; \\d is ASCII. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'10-20 3-4'"],
+  ["'x-1'"],
+  ["'٣-٤'"],
+]
+query = "SELECT REGEXP_REPLACE ( x1 , '(\\\\d+)-(\\\\d+)' , '$2-$1' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

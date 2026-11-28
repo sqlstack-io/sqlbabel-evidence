@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.regexp-instr"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "regexp_instr after a character above U+FFFF. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'a😀b12'"],
+  ["'abc'"],
+  ["'12'"],
+  ["NULL"],
+]
+query = "SELECT REGEXP_INSTR ( x1 , '[0-9]+' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.nullif"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "nullif of an INT and text. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["5", "'5'"],
+  ["5", "'6'"],
+]
+query = "SELECT NULLIF ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

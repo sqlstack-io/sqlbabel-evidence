@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.functions.array-distinct"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "array_distinct keeping one NULL. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array(1, NULL, 1, NULL)"],
+]
+query = "SELECT ARRAY_DISTINCT ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
