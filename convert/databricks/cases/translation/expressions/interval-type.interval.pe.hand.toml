@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.expressions.interval-type.interval"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "a year-month interval literal added to dates. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE'2016-07-30'"],
+  ["DATE'2024-01-31'"],
+  ["NULL"],
+]
+query = "SELECT x1 + INTERVAL '1-2' YEAR TO MONTH AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

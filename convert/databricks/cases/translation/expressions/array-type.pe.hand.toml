@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.expressions.array-type"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "an ARRAY<INT> cast to ARRAY<BIGINT>. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array(1, 2, 3)"],
+  ["array()"],
+  ["array(NULL, 4)"],
+  ["NULL"],
+]
+query = "SELECT CAST ( x1 AS ARRAY<BIGINT> ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

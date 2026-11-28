@@ -1,0 +1,83 @@
+category = "translation"
+construct = "db.functions.map-contains-key"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "map-contains-key with arguments of type MAP<STRING,INT>, STRING."
+columns = [{ name = "x1", type = "MAP<STRING,INT>" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["map('a', 1, 'b', 2)", "'Spark SQL'"],
+  ["map('c', 3)", "'a,b,c'"],
+  ["map('a', -1)", "'2016-07-30'"],
+]
+query = "SELECT MAP_CONTAINS_KEY ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "map-contains-key with NULL as argument 1."
+columns = [{ name = "x1", type = "MAP<STRING,INT>" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["NULL", "'Spark SQL'"],
+]
+query = "SELECT MAP_CONTAINS_KEY ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "map-contains-key with NULL as argument 2."
+columns = [{ name = "x1", type = "MAP<STRING,INT>" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["map('a', 1, 'b', 2)", "NULL"],
+]
+query = "SELECT MAP_CONTAINS_KEY ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "map-contains-key with the boundary map() as argument 1."
+columns = [{ name = "x1", type = "MAP<STRING,INT>" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["map()", "'Spark SQL'"],
+]
+query = "SELECT MAP_CONTAINS_KEY ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "map-contains-key with the boundary '' as argument 2."
+columns = [{ name = "x1", type = "MAP<STRING,INT>" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["map('a', 1, 'b', 2)", "''"],
+]
+query = "SELECT MAP_CONTAINS_KEY ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_3"
+description = "map-contains-key with the boundary 'é😀 ü' as argument 2."
+columns = [{ name = "x1", type = "MAP<STRING,INT>" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["map('a', 1, 'b', 2)", "'é😀 ü'"],
+]
+query = "SELECT MAP_CONTAINS_KEY ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_wrong_kind"
+description = "map-contains-key with a STRING value where the page documents MAP<STRING,INT>."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'x'", "'Spark SQL'"],
+]
+query = "SELECT MAP_CONTAINS_KEY ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

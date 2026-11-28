@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.expressions.bigint-type"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "INT values cast to BIGINT. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+  ["NULL"],
+]
+query = "SELECT CAST ( x1 AS BIGINT ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,39 @@
+category = "translation"
+construct = "db.functions.time-to-millis"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "time-to-millis with arguments of type TIME."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["TIME'12:34:56'"],
+  ["TIME'00:00:00'"],
+  ["TIME'23:59:59.999999'"],
+]
+query = "SELECT TIME_TO_MILLIS ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "time-to-millis with NULL as argument 1."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT TIME_TO_MILLIS ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_wrong_kind"
+description = "time-to-millis with a STRING value where the page documents TIME."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT TIME_TO_MILLIS ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

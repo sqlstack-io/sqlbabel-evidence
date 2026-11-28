@@ -1,0 +1,50 @@
+category = "translation"
+construct = "db.functions.st-contains"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "st-contains with arguments of type GEOMETRY(0), GEOMETRY(0)."
+columns = [{ name = "x1", type = "GEOMETRY(0)" }, { name = "x2", type = "GEOMETRY(0)" }]
+rows = [
+  ["st_geomfromtext('POINT(1 2)')", "st_geomfromtext('POINT(1 2)')"],
+  ["st_geomfromtext('LINESTRING(0 0, 1 1)')", "st_geomfromtext('LINESTRING(0 0, 1 1)')"],
+  ["st_geomfromtext('POLYGON((0 0, 1 0, 1 1, 0 0))')", "st_geomfromtext('POLYGON((0 0, 1 0, 1 1, 0 0))')"],
+]
+query = "SELECT ST_CONTAINS ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "st-contains with NULL as argument 1."
+columns = [{ name = "x1", type = "GEOMETRY(0)" }, { name = "x2", type = "GEOMETRY(0)" }]
+rows = [
+  ["NULL", "st_geomfromtext('POINT(1 2)')"],
+]
+query = "SELECT ST_CONTAINS ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "st-contains with NULL as argument 2."
+columns = [{ name = "x1", type = "GEOMETRY(0)" }, { name = "x2", type = "GEOMETRY(0)" }]
+rows = [
+  ["st_geomfromtext('POINT(1 2)')", "NULL"],
+]
+query = "SELECT ST_CONTAINS ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_wrong_kind"
+description = "st-contains with a STRING value where the page documents GEOMETRY(0)."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "GEOMETRY(0)" }]
+rows = [
+  ["'x'", "st_geomfromtext('POINT(1 2)')"],
+]
+query = "SELECT ST_CONTAINS ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

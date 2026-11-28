@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.expressions.interval-type.interval.literals"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "a day-time interval literal added to dates. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE'2016-07-30'"],
+  ["DATE'2024-02-27'"],
+  ["NULL"],
+]
+query = "SELECT x1 + INTERVAL '3' DAY AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

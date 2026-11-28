@@ -1,0 +1,39 @@
+category = "translation"
+construct = "db.functions.st-centroid"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "st-centroid with arguments of type GEOMETRY(0)."
+columns = [{ name = "x1", type = "GEOMETRY(0)" }]
+rows = [
+  ["st_geomfromtext('POINT(1 2)')"],
+  ["st_geomfromtext('LINESTRING(0 0, 1 1)')"],
+  ["st_geomfromtext('POLYGON((0 0, 1 0, 1 1, 0 0))')"],
+]
+query = "SELECT ST_CENTROID ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "st-centroid with NULL as argument 1."
+columns = [{ name = "x1", type = "GEOMETRY(0)" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT ST_CENTROID ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_wrong_kind"
+description = "st-centroid with a STRING value where the page documents GEOMETRY(0)."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT ST_CENTROID ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

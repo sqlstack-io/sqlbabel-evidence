@@ -1,0 +1,77 @@
+category = "translation"
+construct = "db.functions.time-trunc"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "time-trunc with arguments of type STRING, TIME."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "TIME" }]
+rows = [
+  ["'Spark SQL'", "TIME'12:34:56'"],
+  ["'a,b,c'", "TIME'00:00:00'"],
+  ["'2016-07-30'", "TIME'23:59:59.999999'"],
+]
+query = "SELECT TIME_TRUNC ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "time-trunc with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "TIME" }]
+rows = [
+  ["NULL", "TIME'12:34:56'"],
+]
+query = "SELECT TIME_TRUNC ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "time-trunc with NULL as argument 2."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "TIME" }]
+rows = [
+  ["'Spark SQL'", "NULL"],
+]
+query = "SELECT TIME_TRUNC ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "time-trunc with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "TIME" }]
+rows = [
+  ["''", "TIME'12:34:56'"],
+]
+query = "SELECT TIME_TRUNC ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "time-trunc with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "TIME" }]
+rows = [
+  ["'é😀 ü'", "TIME'12:34:56'"],
+]
+query = "SELECT TIME_TRUNC ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t006_wrong_kind"
+description = "time-trunc with a ARRAY<INT> value where the page documents STRING."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "TIME" }]
+rows = [
+  ["array(1)", "TIME'12:34:56'"],
+]
+query = "SELECT TIME_TRUNC ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]
