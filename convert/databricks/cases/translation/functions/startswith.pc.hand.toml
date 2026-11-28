@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.startswith"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "startswith of bytes and text. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "BINARY" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["X'6162'", "'a'"],
+  ["X'6162'", "'b'"],
+]
+query = "SELECT STARTSWITH ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

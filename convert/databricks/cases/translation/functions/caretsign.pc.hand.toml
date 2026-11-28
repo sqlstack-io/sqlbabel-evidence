@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.functions.caretsign"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "^ of numeric text and a BIGINT. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["'12'", "10"],
+]
+query = "SELECT x1 ^ x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

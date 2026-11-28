@@ -1,0 +1,19 @@
+category = "translation"
+construct = "db.functions.luhn-check"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "luhn_check of valid and invalid numbers, a padded one and zeros. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'79927398713'"],
+  ["'79927398710'"],
+  ["'4111111111111111'"],
+  ["'00'"],
+  ["' 1'"],
+  ["'1234567812345670'"],
+]
+query = "SELECT LUHN_CHECK ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

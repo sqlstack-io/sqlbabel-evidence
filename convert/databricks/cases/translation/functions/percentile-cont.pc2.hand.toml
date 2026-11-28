@@ -1,0 +1,19 @@
+category = "translation"
+construct = "db.functions.percentile-cont"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "percentile_cont in descending order per group, over INT's extremes. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["1", "1"],
+  ["2", "1"],
+  ["3", "1"],
+  ["4", "1"],
+  ["-2147483648", "2"],
+  ["2147483647", "2"],
+]
+query = "SELECT x2, percentile_cont(0.25) WITHIN GROUP (ORDER BY x1 DESC) AS r FROM input GROUP BY x2 ORDER BY x2"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.encode"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "encode in UTF-8. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀'"],
+  ["''"],
+]
+query = "SELECT ENCODE ( x1 , 'UTF-8' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

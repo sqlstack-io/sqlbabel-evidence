@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.pipepipesign"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "|| of text and an INT. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'a'", "-7"],
+  ["NULL", "1"],
+]
+query = "SELECT x1 || x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

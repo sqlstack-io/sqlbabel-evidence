@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.functions.istrue"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "IS TRUE of text that is no boolean. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'2'"],
+]
+query = "SELECT x1 IS TRUE AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.isfalse"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "IS NOT FALSE of text Databricks reads as a boolean. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'no'"],
+  ["'TRUE'"],
+  ["NULL"],
+]
+query = "SELECT x1 IS NOT FALSE AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

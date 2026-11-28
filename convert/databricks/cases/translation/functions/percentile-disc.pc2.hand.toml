@@ -1,0 +1,18 @@
+category = "translation"
+construct = "db.functions.percentile-disc"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "percentile_disc in descending order, ignoring a NULL. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+  ["4"],
+  ["NULL"],
+]
+query = "SELECT percentile_disc(0.125) WITHIN GROUP (ORDER BY x1 DESC) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

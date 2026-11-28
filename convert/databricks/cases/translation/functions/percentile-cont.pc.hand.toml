@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.percentile-cont"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "percentile_cont between two values. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+  ["4"],
+]
+query = "SELECT percentile_cont(0.25) WITHIN GROUP (ORDER BY x1) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

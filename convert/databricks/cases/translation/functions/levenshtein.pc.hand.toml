@@ -1,0 +1,18 @@
+category = "translation"
+construct = "db.functions.levenshtein"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "levenshtein counting characters, not bytes. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'kitten'", "'sitting'"],
+  ["'é'", "'e'"],
+  ["'😀😀a'", "'a😀'"],
+  ["''", "''"],
+  ["'flaw'", "'lawn'"],
+]
+query = "SELECT LEVENSHTEIN ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.try-to-timestamp"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "try_to_timestamp of an invalid day, digitless text and a plain timestamp. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'2016-02-30'"],
+  ["'abc'"],
+  ["'2016-07-30 23:59:59'"],
+]
+query = "SELECT TRY_TO_TIMESTAMP ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

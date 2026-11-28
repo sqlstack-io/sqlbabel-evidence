@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.mask"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "mask with every mask given, other characters included. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'AbCd-123 é'"],
+  ["''"],
+  ["NULL"],
+]
+query = "SELECT MASK ( x1 , 'U' , 'l' , 'D' , '*' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

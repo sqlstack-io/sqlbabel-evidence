@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.endswith"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "endswith of byte strings. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "BINARY" }, { name = "x2", type = "BINARY" }]
+rows = [
+  ["X'0102'", "X'02'"],
+  ["X'0102'", "X'01'"],
+]
+query = "SELECT ENDSWITH ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

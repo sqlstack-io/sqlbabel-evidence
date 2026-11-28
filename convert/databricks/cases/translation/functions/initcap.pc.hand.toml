@@ -1,0 +1,20 @@
+category = "translation"
+construct = "db.functions.initcap"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "initcap breaking words at spaces only, over tabs, newlines, hyphens, digits and accents. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'hELLO wORLD'"],
+  ["'a\\tb c'"],
+  ["'a\\nb'"],
+  ["'one-two three'"],
+  ["'1abc def'"],
+  ["'  x  y '"],
+  ["'ÉCOLE été'"],
+]
+query = "SELECT INITCAP ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

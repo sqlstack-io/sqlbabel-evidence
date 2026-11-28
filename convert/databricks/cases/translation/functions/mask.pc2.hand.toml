@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.mask"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "mask whose upper-case mask is a lower-case letter, which is not masked again. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'aB'"],
+  ["'Ab1'"],
+]
+query = "SELECT MASK ( x1 , 'b' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

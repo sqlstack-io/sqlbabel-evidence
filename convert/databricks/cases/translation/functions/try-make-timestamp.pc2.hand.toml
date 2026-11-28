@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.functions.try-make-timestamp"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "try_make_timestamp of a year read from text. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'2024'"],
+]
+query = "SELECT TRY_MAKE_TIMESTAMP ( x1 , 2 , 29 , 1 , 2 , 3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

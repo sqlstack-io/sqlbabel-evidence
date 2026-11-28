@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.to-timestamp-ntz"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "to_timestamp_ntz of plain timestamp and date text. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'2016-07-30 12:34:56'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT TO_TIMESTAMP_NTZ ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
