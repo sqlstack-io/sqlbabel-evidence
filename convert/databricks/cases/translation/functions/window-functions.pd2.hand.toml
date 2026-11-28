@@ -1,0 +1,20 @@
+category = "translation"
+construct = "db.expressions.window-functions"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "min, max and count_if over sliding frames, one of them a single earlier row. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["NULL"],
+  ["10"],
+  ["NULL"],
+  ["30"],
+  ["40"],
+  ["NULL"],
+  ["-2"],
+]
+query = "SELECT MIN(x1) OVER (ORDER BY ordinal ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS a, MAX(x1) OVER (ORDER BY ordinal ROWS BETWEEN CURRENT ROW AND 1 FOLLOWING) AS b, COUNT_IF(x1 > 0) OVER (ORDER BY ordinal ROWS BETWEEN 1 PRECEDING AND 1 PRECEDING) AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

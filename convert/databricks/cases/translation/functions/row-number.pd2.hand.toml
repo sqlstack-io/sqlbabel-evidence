@@ -1,0 +1,18 @@
+category = "translation"
+construct = "db.functions.row-number"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "row_number unaliased, named as Databricks names it, NULLs first. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["NULL"],
+  ["10"],
+  ["30"],
+  ["40"],
+  ["-2"],
+]
+query = "SELECT x1, row_number() OVER (ORDER BY x1) FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

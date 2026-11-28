@@ -1,0 +1,20 @@
+category = "translation"
+construct = "db.functions.lead"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "lead per partition with a default, past the end, and a negative offset. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["1", "10"],
+  ["1", "NULL"],
+  ["1", "30"],
+  ["2", "5"],
+  ["2", "-5"],
+  ["NULL", "7"],
+  ["NULL", "8"],
+]
+query = "SELECT LEAD(x2, 1, 0) OVER (PARTITION BY x1 ORDER BY x2 DESC) AS a, LEAD(x2, 3) OVER (ORDER BY ordinal) AS b, LEAD(x2, -2, NULL) OVER (ORDER BY ordinal) AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

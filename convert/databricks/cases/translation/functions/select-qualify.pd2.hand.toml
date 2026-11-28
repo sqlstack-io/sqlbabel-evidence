@@ -1,0 +1,20 @@
+category = "translation"
+construct = "db.query.select-qualify"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "QUALIFY over a window function it holds itself, with ties. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["3", "1"],
+  ["1", "2"],
+  ["3", "1"],
+  ["NULL", "4"],
+  ["2", "5"],
+  ["1", "2"],
+  ["NULL", "4"],
+]
+query = "SELECT x1 FROM input QUALIFY RANK() OVER (ORDER BY x1 DESC) <= 2 AND x1 IS NOT NULL ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

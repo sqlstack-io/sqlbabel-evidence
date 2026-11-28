@@ -1,0 +1,20 @@
+category = "translation"
+construct = "db.expressions.window-functions"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "DISTINCT over a windowed count. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["3", "1"],
+  ["1", "2"],
+  ["3", "1"],
+  ["NULL", "4"],
+  ["2", "5"],
+  ["1", "2"],
+  ["NULL", "4"],
+]
+query = "SELECT DISTINCT x1, COUNT(*) OVER (PARTITION BY x1) AS n FROM input ORDER BY x1"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

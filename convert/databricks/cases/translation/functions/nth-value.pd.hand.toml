@@ -1,0 +1,20 @@
+category = "translation"
+construct = "db.functions.nth-value"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "nth_value over the whole partition, and ignoring NULLs over the default frame. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["NULL"],
+  ["10"],
+  ["NULL"],
+  ["30"],
+  ["40"],
+  ["NULL"],
+  ["-2"],
+]
+query = "SELECT NTH_VALUE(x1, 2) OVER (ORDER BY ordinal ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS a, NTH_VALUE(x1, 3) IGNORE NULLS OVER (ORDER BY ordinal) AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

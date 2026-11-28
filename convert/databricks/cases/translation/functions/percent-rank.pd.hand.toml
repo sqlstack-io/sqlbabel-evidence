@@ -1,0 +1,20 @@
+category = "translation"
+construct = "db.functions.percent-rank"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "percent_rank per partition, a one-row partition included. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["3", "1"],
+  ["1", "2"],
+  ["3", "1"],
+  ["NULL", "4"],
+  ["2", "5"],
+  ["1", "2"],
+  ["NULL", "4"],
+]
+query = "SELECT PERCENT_RANK() OVER (PARTITION BY x2 ORDER BY x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

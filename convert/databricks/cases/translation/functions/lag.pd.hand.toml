@@ -1,0 +1,20 @@
+category = "translation"
+construct = "db.functions.lag"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "lag by the default, two with a default, a negative offset and zero. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["NULL"],
+  ["10"],
+  ["NULL"],
+  ["30"],
+  ["40"],
+  ["NULL"],
+  ["-2"],
+]
+query = "SELECT LAG(x1) OVER (ORDER BY ordinal) AS a, LAG(x1, 2, -1) OVER (ORDER BY ordinal) AS b, LAG(x1, -1) OVER (ORDER BY ordinal) AS c, LAG(x1, 0) OVER (ORDER BY ordinal) AS d FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

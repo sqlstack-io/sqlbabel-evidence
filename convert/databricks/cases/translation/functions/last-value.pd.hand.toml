@@ -1,0 +1,20 @@
+category = "translation"
+construct = "db.functions.last-value"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "last_value over the default frame, which reaches the last peer, and to the end. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["3", "1"],
+  ["1", "2"],
+  ["3", "1"],
+  ["NULL", "4"],
+  ["2", "5"],
+  ["1", "2"],
+  ["NULL", "4"],
+]
+query = "SELECT LAST_VALUE(x2) OVER (ORDER BY x1) AS a, LAST_VALUE(x2) OVER (ORDER BY x1 RANGE BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING) AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

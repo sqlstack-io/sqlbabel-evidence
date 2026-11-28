@@ -1,0 +1,20 @@
+category = "translation"
+construct = "db.functions.last-value"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "last_value over a sliding frame, and ignoring NULLs over a running one. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["NULL"],
+  ["10"],
+  ["NULL"],
+  ["30"],
+  ["40"],
+  ["NULL"],
+  ["-2"],
+]
+query = "SELECT LAST_VALUE(x1) OVER (ORDER BY ordinal ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING) AS a, LAST_VALUE(x1, true) OVER (ORDER BY ordinal ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

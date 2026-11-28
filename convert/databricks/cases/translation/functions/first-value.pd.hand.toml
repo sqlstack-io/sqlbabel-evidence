@@ -1,0 +1,20 @@
+category = "translation"
+construct = "db.functions.first-value"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "first_value over the default frame, ignoring NULLs by flag and by clause, over a frame ahead. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["NULL"],
+  ["10"],
+  ["NULL"],
+  ["30"],
+  ["40"],
+  ["NULL"],
+  ["-2"],
+]
+query = "SELECT FIRST_VALUE(x1) OVER (ORDER BY ordinal) AS a, FIRST_VALUE(x1, true) OVER (ORDER BY ordinal) AS b, FIRST_VALUE(x1) IGNORE NULLS OVER (ORDER BY ordinal ROWS BETWEEN 1 FOLLOWING AND UNBOUNDED FOLLOWING) AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,20 @@
+category = "translation"
+construct = "db.expressions.window-functions"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "sum per partition, and counts over the default frame, which takes peers. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["1", "10"],
+  ["1", "NULL"],
+  ["1", "30"],
+  ["2", "5"],
+  ["2", "-5"],
+  ["NULL", "7"],
+  ["NULL", "8"],
+]
+query = "SELECT SUM(x2) OVER (PARTITION BY x1) AS a, COUNT(*) OVER (ORDER BY x1) AS b, COUNT(x2) OVER (PARTITION BY x1 ORDER BY x2) AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

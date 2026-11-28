@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.expressions.window-functions"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "sum of INT past INT's range over the default frame, and of a decimal per partition. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }, { name = "x3", type = "DECIMAL(5,2)" }]
+rows = [
+  ["2147483647", "1", "999.99"],
+  ["2147483647", "1", "999.99"],
+  ["1", "2", "-0.01"],
+  ["NULL", "2", "NULL"],
+]
+query = "SELECT SUM(x1) OVER (ORDER BY x2) AS a, SUM(x3) OVER (PARTITION BY x2) AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
