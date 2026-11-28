@@ -1,0 +1,75 @@
+category = "translation"
+construct = "db.functions.median"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "median of two DOUBLE values, where lo + 0.5 * (hi - lo) and 0.5 * lo + 0.5 * hi round apart or overflow. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["0.1"],
+  ["0.7"],
+]
+query = "SELECT MEDIAN ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "median of two DOUBLE values, where lo + 0.5 * (hi - lo) and 0.5 * lo + 0.5 * hi round apart or overflow. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["-4.898619485211566"],
+  ["5.275492379532281"],
+]
+query = "SELECT MEDIAN ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p003"
+description = "median of two DOUBLE values, where lo + 0.5 * (hi - lo) and 0.5 * lo + 0.5 * hi round apart or overflow. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["0.1"],
+  ["0.2"],
+]
+query = "SELECT MEDIAN ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p004"
+description = "median of two DOUBLE values, where lo + 0.5 * (hi - lo) and 0.5 * lo + 0.5 * hi round apart or overflow. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["1e308"],
+  ["1.7e308"],
+]
+query = "SELECT MEDIAN ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p005"
+description = "median of two DOUBLE values, where lo + 0.5 * (hi - lo) and 0.5 * lo + 0.5 * hi round apart or overflow. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["-1e308"],
+  ["1.7e308"],
+]
+query = "SELECT MEDIAN ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p006"
+description = "median of two DOUBLE values, where lo + 0.5 * (hi - lo) and 0.5 * lo + 0.5 * hi round apart or overflow. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["1.0"],
+  ["2.0"],
+]
+query = "SELECT MEDIAN ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
