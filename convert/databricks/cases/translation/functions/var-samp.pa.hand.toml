@@ -1,0 +1,42 @@
+category = "translation"
+construct = "db.functions.var-samp"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "var_samp of the same three INT values in three row orders, whose streaming update may round apart. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-1"],
+  ["5"],
+  ["27"],
+]
+query = "SELECT VAR_SAMP ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "var_samp of the same three INT values in three row orders, whose streaming update may round apart. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["5"],
+  ["27"],
+  ["-1"],
+]
+query = "SELECT VAR_SAMP ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p003"
+description = "var_samp of the same three INT values in three row orders, whose streaming update may round apart. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["27"],
+  ["5"],
+  ["-1"],
+]
+query = "SELECT VAR_SAMP ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
