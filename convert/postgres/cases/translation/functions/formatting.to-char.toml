@@ -1,0 +1,139 @@
+category = "translation"
+construct = "pg.functions.formatting.to-char"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "to_char with arguments of type integer, text."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["-7", "'PostgreSQL'"],
+  ["0", "'a,b,c'"],
+  ["12", "'2016-07-30'"],
+]
+query = "SELECT to_char ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "to_char with arguments of type numeric, text."
+columns = [{ name = "x1", type = "numeric" }, { name = "x2", type = "text" }]
+rows = [
+  ["-2.50", "'PostgreSQL'"],
+  ["0.01", "'a,b,c'"],
+  ["3.25", "'2016-07-30'"],
+]
+query = "SELECT to_char ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types_3"
+description = "to_char with arguments of type double precision, text."
+columns = [{ name = "x1", type = "double precision" }, { name = "x2", type = "text" }]
+rows = [
+  ["-2.5", "'PostgreSQL'"],
+  ["0", "'a,b,c'"],
+  ["1e-300", "'2016-07-30'"],
+]
+query = "SELECT to_char ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_types_4"
+description = "to_char with arguments of type bigint, text."
+columns = [{ name = "x1", type = "bigint" }, { name = "x2", type = "text" }]
+rows = [
+  ["-7", "'PostgreSQL'"],
+  ["0", "'a,b,c'"],
+  ["12", "'2016-07-30'"],
+]
+query = "SELECT to_char ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null_1"
+description = "to_char with NULL as argument 1."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["NULL", "'PostgreSQL'"],
+]
+query = "SELECT to_char ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_null_2"
+description = "to_char with NULL as argument 2."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["-7", "NULL"],
+]
+query = "SELECT to_char ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary_1"
+description = "to_char with the boundary 2147483647 as argument 1."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["2147483647", "'PostgreSQL'"],
+]
+query = "SELECT to_char ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary_2"
+description = "to_char with the boundary -2147483648 as argument 1."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["-2147483648", "'PostgreSQL'"],
+]
+query = "SELECT to_char ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t009_boundary_3"
+description = "to_char with the boundary '' as argument 2."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["-7", "''"],
+]
+query = "SELECT to_char ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t010_boundary_4"
+description = "to_char with the boundary 'é😀 ü' as argument 2."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["-7", "'é😀 ü'"],
+]
+query = "SELECT to_char ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t011_wrong_kind"
+description = "to_char with a text value where the page documents integer."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'x'", "'PostgreSQL'"],
+]
+query = "SELECT to_char ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

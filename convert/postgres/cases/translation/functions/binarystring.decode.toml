@@ -1,0 +1,72 @@
+category = "translation"
+construct = "pg.functions.binarystring.decode"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "decode with arguments of type text, @format."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'PostgreSQL'", "'hex'"],
+  ["'a,b,c'", "'base64'"],
+  ["'2016-07-30'", "'escape'"],
+]
+query = "SELECT decode ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "decode with NULL as argument 1."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["NULL", "'hex'"],
+]
+query = "SELECT decode ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "decode with NULL as argument 2."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'PostgreSQL'", "NULL"],
+]
+query = "SELECT decode ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "decode with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["''", "'hex'"],
+]
+query = "SELECT decode ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "decode with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'é😀 ü'", "'hex'"],
+]
+query = "SELECT decode ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_wrong_kind"
+description = "decode with a integer[] value where the page documents text."
+columns = [{ name = "x1", type = "integer[]" }, { name = "x2", type = "text" }]
+rows = [
+  ["'{1}'", "'hex'"],
+]
+query = "SELECT decode ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

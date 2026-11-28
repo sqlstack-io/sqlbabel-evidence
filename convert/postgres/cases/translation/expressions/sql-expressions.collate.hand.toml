@@ -1,0 +1,51 @@
+category = "translation"
+construct = "pg.expressions.sql-expressions.collate"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "text under the C collation Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'PostgreSQL'"],
+  ["'é😀 ü'"],
+]
+query = "SELECT x1 COLLATE \"C\" AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "text compared under the C collation, bytewise Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'a'", "'B'"],
+  ["'é'", "'z'"],
+  ["'a'", "'ab'"],
+]
+query = "SELECT x1 < x2 COLLATE \"C\" AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "NULL under the C collation Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT x1 COLLATE \"C\" AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "an integer, which takes no collation Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT x1 COLLATE \"C\" AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]

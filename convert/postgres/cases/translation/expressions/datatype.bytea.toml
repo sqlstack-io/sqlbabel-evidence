@@ -1,0 +1,38 @@
+category = "translation"
+construct = "pg.expressions.datatype.bytea"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_cast_text"
+description = "Text cast to bytea."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'\\x0102'"],
+  ["'\\xff00'"],
+  ["'\\x506f737467726553514c'"],
+]
+query = "SELECT CAST(x1 AS bytea) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_boundary_1"
+description = "The boundary '\\x' cast to bytea."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'\\x'"],
+]
+query = "SELECT CAST(x1 AS bytea) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t003_null_1"
+description = "NULL cast to bytea."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS bytea) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

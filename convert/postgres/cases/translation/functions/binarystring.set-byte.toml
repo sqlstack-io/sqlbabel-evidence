@@ -1,0 +1,94 @@
+category = "translation"
+construct = "pg.functions.binarystring.set-byte"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "set_byte with arguments of type bytea, @n, integer."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["'\\x0102'", "2", "-7"],
+  ["'\\xff00'", "1", "0"],
+  ["'\\x506f737467726553514c'", "3", "12"],
+]
+query = "SELECT set_byte ( x1, x2, x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "set_byte with NULL as argument 1."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["NULL", "2", "-7"],
+]
+query = "SELECT set_byte ( x1, x2, x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "set_byte with NULL as argument 2."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["'\\x0102'", "NULL", "-7"],
+]
+query = "SELECT set_byte ( x1, x2, x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_null_3"
+description = "set_byte with NULL as argument 3."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["'\\x0102'", "2", "NULL"],
+]
+query = "SELECT set_byte ( x1, x2, x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary_1"
+description = "set_byte with the boundary '\\x' as argument 1."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["'\\x'", "2", "-7"],
+]
+query = "SELECT set_byte ( x1, x2, x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_2"
+description = "set_byte with the boundary 2147483647 as argument 3."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["'\\x0102'", "2", "2147483647"],
+]
+query = "SELECT set_byte ( x1, x2, x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_3"
+description = "set_byte with the boundary -2147483648 as argument 3."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["'\\x0102'", "2", "-2147483648"],
+]
+query = "SELECT set_byte ( x1, x2, x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_wrong_kind"
+description = "set_byte with a text value where the page documents bytea."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["'x'", "2", "-7"],
+]
+query = "SELECT set_byte ( x1, x2, x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

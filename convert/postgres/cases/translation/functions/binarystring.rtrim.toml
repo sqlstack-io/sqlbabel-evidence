@@ -1,0 +1,72 @@
+category = "translation"
+construct = "pg.functions.binarystring.rtrim"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "rtrim with arguments of type bytea, bytea."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "bytea" }]
+rows = [
+  ["'\\x0102'", "'\\x0102'"],
+  ["'\\xff00'", "'\\xff00'"],
+  ["'\\x506f737467726553514c'", "'\\x506f737467726553514c'"],
+]
+query = "SELECT rtrim ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "rtrim with NULL as argument 1."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "bytea" }]
+rows = [
+  ["NULL", "'\\x0102'"],
+]
+query = "SELECT rtrim ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "rtrim with NULL as argument 2."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "bytea" }]
+rows = [
+  ["'\\x0102'", "NULL"],
+]
+query = "SELECT rtrim ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "rtrim with the boundary '\\x' as argument 1."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "bytea" }]
+rows = [
+  ["'\\x'", "'\\x0102'"],
+]
+query = "SELECT rtrim ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "rtrim with the boundary '\\x' as argument 2."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "bytea" }]
+rows = [
+  ["'\\x0102'", "'\\x'"],
+]
+query = "SELECT rtrim ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_wrong_kind"
+description = "rtrim with a text value where the page documents bytea."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "bytea" }]
+rows = [
+  ["'x'", "'\\x0102'"],
+]
+query = "SELECT rtrim ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

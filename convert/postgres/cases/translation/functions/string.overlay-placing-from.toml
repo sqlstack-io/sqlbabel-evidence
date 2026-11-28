@@ -1,0 +1,105 @@
+category = "translation"
+construct = "pg.functions.string.overlay-placing-from"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "overlay with arguments of type text, text, integer."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }, { name = "x3", type = "integer" }]
+rows = [
+  ["'PostgreSQL'", "'PostgreSQL'", "-7"],
+  ["'a,b,c'", "'a,b,c'", "0"],
+  ["'2016-07-30'", "'2016-07-30'", "12"],
+]
+query = "SELECT overlay ( x1 PLACING x2 FROM x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "overlay with NULL as argument 1."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }, { name = "x3", type = "integer" }]
+rows = [
+  ["NULL", "'PostgreSQL'", "-7"],
+]
+query = "SELECT overlay ( x1 PLACING x2 FROM x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "overlay with NULL as argument 2."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }, { name = "x3", type = "integer" }]
+rows = [
+  ["'PostgreSQL'", "NULL", "-7"],
+]
+query = "SELECT overlay ( x1 PLACING x2 FROM x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_null_3"
+description = "overlay with NULL as argument 3."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }, { name = "x3", type = "integer" }]
+rows = [
+  ["'PostgreSQL'", "'PostgreSQL'", "NULL"],
+]
+query = "SELECT overlay ( x1 PLACING x2 FROM x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary_1"
+description = "overlay with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }, { name = "x3", type = "integer" }]
+rows = [
+  ["''", "'PostgreSQL'", "-7"],
+]
+query = "SELECT overlay ( x1 PLACING x2 FROM x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_2"
+description = "overlay with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }, { name = "x3", type = "integer" }]
+rows = [
+  ["'é😀 ü'", "'PostgreSQL'", "-7"],
+]
+query = "SELECT overlay ( x1 PLACING x2 FROM x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_3"
+description = "overlay with the boundary '' as argument 2."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }, { name = "x3", type = "integer" }]
+rows = [
+  ["'PostgreSQL'", "''", "-7"],
+]
+query = "SELECT overlay ( x1 PLACING x2 FROM x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary_4"
+description = "overlay with the boundary 'é😀 ü' as argument 2."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }, { name = "x3", type = "integer" }]
+rows = [
+  ["'PostgreSQL'", "'é😀 ü'", "-7"],
+]
+query = "SELECT overlay ( x1 PLACING x2 FROM x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t009_wrong_kind"
+description = "overlay with a integer[] value where the page documents text."
+columns = [{ name = "x1", type = "integer[]" }, { name = "x2", type = "text" }, { name = "x3", type = "integer" }]
+rows = [
+  ["'{1}'", "'PostgreSQL'", "-7"],
+]
+query = "SELECT overlay ( x1 PLACING x2 FROM x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

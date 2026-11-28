@@ -1,0 +1,72 @@
+category = "translation"
+construct = "pg.functions.string.left"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "left with arguments of type text, @n."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'PostgreSQL'", "2"],
+  ["'a,b,c'", "1"],
+  ["'2016-07-30'", "3"],
+]
+query = "SELECT left ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "left with NULL as argument 1."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["NULL", "2"],
+]
+query = "SELECT left ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "left with NULL as argument 2."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'PostgreSQL'", "NULL"],
+]
+query = "SELECT left ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "left with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["''", "2"],
+]
+query = "SELECT left ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "left with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'é😀 ü'", "2"],
+]
+query = "SELECT left ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_wrong_kind"
+description = "left with a integer[] value where the page documents text."
+columns = [{ name = "x1", type = "integer[]" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'{1}'", "2"],
+]
+query = "SELECT left ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

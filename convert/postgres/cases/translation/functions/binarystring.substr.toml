@@ -1,0 +1,82 @@
+category = "translation"
+construct = "pg.functions.binarystring.substr"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "substr with arguments of type bytea, integer."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'\\x0102'", "-7"],
+  ["'\\xff00'", "0"],
+  ["'\\x506f737467726553514c'", "12"],
+]
+query = "SELECT substr ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "substr with NULL as argument 1."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "integer" }]
+rows = [
+  ["NULL", "-7"],
+]
+query = "SELECT substr ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "substr with NULL as argument 2."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'\\x0102'", "NULL"],
+]
+query = "SELECT substr ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "substr with the boundary '\\x' as argument 1."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'\\x'", "-7"],
+]
+query = "SELECT substr ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "substr with the boundary 2147483647 as argument 2."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'\\x0102'", "2147483647"],
+]
+query = "SELECT substr ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_3"
+description = "substr with the boundary -2147483648 as argument 2."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'\\x0102'", "-2147483648"],
+]
+query = "SELECT substr ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_wrong_kind"
+description = "substr with a text value where the page documents bytea."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'x'", "-7"],
+]
+query = "SELECT substr ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity"]

@@ -1,0 +1,61 @@
+category = "translation"
+construct = "pg.functions.binarystring.convert-from"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "convert_from with arguments of type bytea, @src_encoding."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "name" }]
+rows = [
+  ["'\\x0102'", "'UTF8'"],
+  ["'\\xff00'", "'LATIN1'"],
+  ["'\\x506f737467726553514c'", "'UTF8'"],
+]
+query = "SELECT convert_from ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "convert_from with NULL as argument 1."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "name" }]
+rows = [
+  ["NULL", "'UTF8'"],
+]
+query = "SELECT convert_from ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "convert_from with NULL as argument 2."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "name" }]
+rows = [
+  ["'\\x0102'", "NULL"],
+]
+query = "SELECT convert_from ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "convert_from with the boundary '\\x' as argument 1."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "name" }]
+rows = [
+  ["'\\x'", "'UTF8'"],
+]
+query = "SELECT convert_from ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_wrong_kind"
+description = "convert_from with a text value where the page documents bytea."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "name" }]
+rows = [
+  ["'x'", "'UTF8'"],
+]
+query = "SELECT convert_from ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

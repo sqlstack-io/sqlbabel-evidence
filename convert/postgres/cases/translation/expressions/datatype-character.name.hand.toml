@@ -1,0 +1,72 @@
+category = "translation"
+construct = "pg.expressions.datatype-character.name"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "text cast to name Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'PostgreSQL'"],
+  ["'a,b,c'"],
+  ["'é😀 ü'"],
+]
+query = "SELECT CAST(x1 AS name) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "an integer cast to name Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["-7"],
+  ["2147483647"],
+]
+query = "SELECT CAST(x1 AS name) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "NULL cast to name Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS name) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "text beyond 63 bytes, which name cuts to 63 Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'"],
+]
+query = "SELECT CAST(x1 AS name) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "a two-byte character across the 63rd byte, which name drops whole Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaé'"],
+]
+query = "SELECT CAST(x1 AS name) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h006"
+description = "a literal beyond 63 bytes cast to name Hand-written."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT CAST('xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' AS name) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]

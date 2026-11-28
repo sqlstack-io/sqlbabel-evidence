@@ -1,0 +1,74 @@
+category = "translation"
+construct = "pg.functions.string.to-bin"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "to_bin with arguments of type integer."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT to_bin ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "to_bin with arguments of type bigint."
+columns = [{ name = "x1", type = "bigint" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT to_bin ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null_1"
+description = "to_bin with NULL as argument 1."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT to_bin ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "to_bin with the boundary 2147483647 as argument 1."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["2147483647"],
+]
+query = "SELECT to_bin ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "to_bin with the boundary -2147483648 as argument 1."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["-2147483648"],
+]
+query = "SELECT to_bin ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_wrong_kind"
+description = "to_bin with a text value where the page documents integer."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT to_bin ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

@@ -1,0 +1,50 @@
+category = "translation"
+construct = "pg.functions.binarystring.sha224"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "sha224 with arguments of type bytea."
+columns = [{ name = "x1", type = "bytea" }]
+rows = [
+  ["'\\x0102'"],
+  ["'\\xff00'"],
+  ["'\\x506f737467726553514c'"],
+]
+query = "SELECT sha224 ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "sha224 with NULL as argument 1."
+columns = [{ name = "x1", type = "bytea" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT sha224 ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary_1"
+description = "sha224 with the boundary '\\x' as argument 1."
+columns = [{ name = "x1", type = "bytea" }]
+rows = [
+  ["'\\x'"],
+]
+query = "SELECT sha224 ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_wrong_kind"
+description = "sha224 with a text value where the page documents bytea."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT sha224 ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

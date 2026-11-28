@@ -1,0 +1,61 @@
+category = "translation"
+construct = "pg.functions.binarystring.encode"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "encode with arguments of type bytea, @format."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "text" }]
+rows = [
+  ["'\\x0102'", "'hex'"],
+  ["'\\xff00'", "'base64'"],
+  ["'\\x506f737467726553514c'", "'escape'"],
+]
+query = "SELECT encode ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "encode with NULL as argument 1."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "text" }]
+rows = [
+  ["NULL", "'hex'"],
+]
+query = "SELECT encode ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "encode with NULL as argument 2."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "text" }]
+rows = [
+  ["'\\x0102'", "NULL"],
+]
+query = "SELECT encode ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "encode with the boundary '\\x' as argument 1."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "text" }]
+rows = [
+  ["'\\x'", "'hex'"],
+]
+query = "SELECT encode ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_wrong_kind"
+description = "encode with a text value where the page documents bytea."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'x'", "'hex'"],
+]
+query = "SELECT encode ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]
