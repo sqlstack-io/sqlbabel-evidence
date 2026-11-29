@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.transaction_session.start-transaction"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "START TRANSACTION then COMMIT keeps the update."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["START TRANSACTION", "UPDATE t SET b = 's' WHERE a = 1", "COMMIT"]
+state = [{ table = "t" }]

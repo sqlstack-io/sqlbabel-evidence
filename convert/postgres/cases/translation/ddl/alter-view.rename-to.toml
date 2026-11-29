@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-view.rename-to"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER VIEW renames a view."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "CREATE VIEW v AS SELECT a FROM t"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER VIEW v RENAME TO w"]
+state = [{ catalogue = "tables" }]

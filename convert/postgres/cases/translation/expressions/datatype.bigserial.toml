@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.expressions.datatype.bigserial"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "a bigserial column numbers inserted rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (a bigint, b text)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE u (id bigserial, b text)", "INSERT INTO u (b) VALUES ('p'), ('q')", "INSERT INTO log SELECT * FROM u"]
+state = [{ table = "log" }]

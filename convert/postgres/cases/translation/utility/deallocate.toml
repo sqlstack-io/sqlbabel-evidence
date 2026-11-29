@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.utility.deallocate"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "DEALLOCATE drops a prepared statement after its use."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["PREPARE p AS INSERT INTO t VALUES ($1, 'd')", "EXECUTE p(4)", "DEALLOCATE p"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "DEALLOCATE PREPARE."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["PREPARE p AS DELETE FROM t", "EXECUTE p", "DEALLOCATE PREPARE p"]
+state = [{ table = "t" }]

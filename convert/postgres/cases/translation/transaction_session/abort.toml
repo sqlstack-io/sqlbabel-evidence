@@ -1,0 +1,16 @@
+category = "effect"
+construct = "pg.transaction_session.abort"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "ABORT drops a transaction's changes."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["BEGIN", "UPDATE t SET a = 0", "ABORT"]
+unchanged = true
+state = [{ table = "t" }]

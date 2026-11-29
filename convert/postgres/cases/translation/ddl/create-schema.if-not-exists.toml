@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.ddl.create-schema.if-not-exists"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE SCHEMA IF NOT EXISTS creates a schema."
+columns = []
+rows = []
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE SCHEMA IF NOT EXISTS k"]
+state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "e002"
+description = "CREATE SCHEMA IF NOT EXISTS leaves an existing schema."
+columns = []
+rows = []
+setup = ["CREATE SCHEMA k"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE SCHEMA IF NOT EXISTS k"]
+unchanged = true
+state = [{ catalogue = "tables" }]

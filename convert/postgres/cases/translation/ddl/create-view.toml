@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.ddl.create-view"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE VIEW over a filter, read through an insert."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a integer, b text)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE VIEW v AS SELECT a, b FROM t WHERE a > 1", "INSERT INTO log SELECT * FROM v"]
+state = [{ catalogue = "tables" }, { table = "log" }]
+
+[[case]]
+id = "e002"
+description = "CREATE OR REPLACE VIEW replaces a view's query."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE VIEW v AS SELECT a FROM t"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE OR REPLACE VIEW v AS SELECT a + 10 AS a FROM t"]
+state = [{ table = "v" }]

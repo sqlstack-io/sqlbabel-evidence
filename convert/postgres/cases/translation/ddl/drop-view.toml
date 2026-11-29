@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.drop-view"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP VIEW drops a view."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "CREATE VIEW v AS SELECT a FROM t"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP VIEW v"]
+state = [{ catalogue = "tables" }]

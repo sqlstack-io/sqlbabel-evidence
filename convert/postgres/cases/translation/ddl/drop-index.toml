@@ -1,0 +1,28 @@
+category = "effect"
+construct = "pg.ddl.drop-index"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP INDEX drops an index."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "CREATE INDEX i ON t (a)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP INDEX i"]
+state = [{ catalogue = "indexes", table = "t", names = ["i"] }]
+
+[[case]]
+id = "e002"
+description = "DROP INDEX IF EXISTS of no index changes nothing."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "CREATE INDEX i ON t (a)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP INDEX IF EXISTS j"]
+unchanged = true
+state = [{ catalogue = "indexes", table = "t", names = ["i"] }]

@@ -1,0 +1,28 @@
+category = "effect"
+construct = "pg.ddl.create-table.table-name"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE with a default and NOT NULL."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (a integer, b text)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE u (a integer NOT NULL, b text DEFAULT 'd')", "INSERT INTO u (a) VALUES (1), (2)", "INSERT INTO log SELECT * FROM u"]
+state = [{ catalogue = "tables" }, { table = "log" }]
+
+[[case]]
+id = "e002"
+description = "CREATE TABLE IF NOT EXISTS leaves an existing table."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE IF NOT EXISTS t (z boolean)"]
+unchanged = true
+state = [{ catalogue = "tables" }, { table = "t" }]

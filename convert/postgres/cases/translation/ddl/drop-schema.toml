@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.ddl.drop-schema"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP SCHEMA drops an empty schema."
+columns = []
+rows = []
+setup = ["CREATE SCHEMA k"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP SCHEMA k"]
+state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "e002"
+description = "DROP SCHEMA CASCADE drops its tables."
+columns = []
+rows = []
+setup = ["CREATE SCHEMA k", "CREATE TABLE k.u (a integer)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP SCHEMA k CASCADE"]
+state = [{ catalogue = "tables" }]

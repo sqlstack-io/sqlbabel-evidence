@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.query.select-into"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "SELECT INTO creates a table from the selected rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a integer, b text)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SELECT a, b INTO u FROM t WHERE a < 3", "INSERT INTO log SELECT * FROM u"]
+state = [{ catalogue = "tables" }, { table = "log" }]

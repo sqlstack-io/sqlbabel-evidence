@@ -1,0 +1,16 @@
+category = "effect"
+construct = "pg.transaction_session.rollback"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "ROLLBACK drops a transaction's changes."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["BEGIN", "DELETE FROM t", "INSERT INTO t VALUES (8, 'r')", "ROLLBACK"]
+unchanged = true
+state = [{ table = "t" }]

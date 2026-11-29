@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.ddl.alter-table.drop"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP COLUMN removes a column and its values."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t DROP COLUMN b"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "DROP without COLUMN removes a column."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t DROP a"]
+state = [{ table = "t" }]

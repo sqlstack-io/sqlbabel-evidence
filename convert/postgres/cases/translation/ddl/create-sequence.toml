@@ -1,0 +1,26 @@
+category = "effect"
+construct = "pg.ddl.create-sequence"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE SEQUENCE creates a sequence not yet read."
+columns = []
+rows = []
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE SEQUENCE s"]
+state = [{ catalogue = "sequences", names = ["s"] }]
+
+[[case]]
+id = "e002"
+description = "CREATE SEQUENCE with START and INCREMENT draws from its start."
+columns = []
+rows = []
+setup = ["CREATE TABLE u (v bigint)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE SEQUENCE s START 5 INCREMENT 3", "INSERT INTO u VALUES (nextval('s')), (nextval('s'))"]
+state = [{ catalogue = "sequences", names = ["s"] }, { table = "u" }]

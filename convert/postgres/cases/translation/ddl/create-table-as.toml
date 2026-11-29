@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.create-table-as"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE AS copies the selected rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a integer, b text)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE u AS SELECT a, b FROM t WHERE a > 1", "INSERT INTO log SELECT * FROM u"]
+state = [{ catalogue = "tables" }, { table = "log" }]

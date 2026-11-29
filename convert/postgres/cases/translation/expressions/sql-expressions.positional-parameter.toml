@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.expressions.sql-expressions.positional-parameter"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "a prepared statement's positional parameters."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["PREPARE p AS INSERT INTO t VALUES ($1, $2)", "EXECUTE p(8, 'e')"]
+state = [{ table = "t" }]

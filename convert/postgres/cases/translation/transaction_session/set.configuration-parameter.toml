@@ -1,0 +1,25 @@
+category = "effect"
+construct = "pg.transaction_session.set.configuration-parameter"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "SET TimeZone with =."
+columns = []
+rows = []
+tags = ["effect"]
+
+[case.effect]
+statements = ["SET TimeZone = 'Europe/Paris'"]
+state = [{ catalogue = "session", names = ["timezone"] }]
+
+[[case]]
+id = "e002"
+description = "SET TimeZone with TO."
+columns = []
+rows = []
+tags = ["effect"]
+
+[case.effect]
+statements = ["SET TimeZone TO 'America/New_York'"]
+state = [{ catalogue = "session", names = ["timezone"] }]

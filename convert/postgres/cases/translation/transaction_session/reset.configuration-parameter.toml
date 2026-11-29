@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.transaction_session.reset.configuration-parameter"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "RESET TimeZone returns to the session default."
+columns = []
+rows = []
+setup = ["SET TimeZone = 'Europe/Paris'"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["RESET TimeZone"]
+state = [{ catalogue = "session", names = ["timezone"] }]

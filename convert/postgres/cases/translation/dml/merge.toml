@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.dml.merge"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "MERGE updates matched rows and inserts the rest."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a integer, b text)", "INSERT INTO log VALUES (2, 'm'), (7, 'n')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["MERGE INTO t USING log AS s ON t.a = s.a WHEN MATCHED THEN UPDATE SET b = s.b WHEN NOT MATCHED THEN INSERT VALUES (s.a, s.b)"]
+state = [{ table = "t" }]

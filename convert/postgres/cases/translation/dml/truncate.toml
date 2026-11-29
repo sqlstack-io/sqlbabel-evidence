@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.dml.truncate"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "TRUNCATE removes every row."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["TRUNCATE t"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "TRUNCATE TABLE of two tables."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a integer, b text)", "INSERT INTO log VALUES (1, 'l')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["TRUNCATE TABLE t, log"]
+state = [{ table = "t" }, { table = "log" }]

@@ -1,0 +1,39 @@
+category = "effect"
+construct = "pg.dml.update"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "UPDATE with WHERE changes the matching rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["UPDATE t SET b = 'q' WHERE a >= 2"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "UPDATE reads the row before it."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["UPDATE t SET a = a * 10, b = b || '!'"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "UPDATE to DEFAULT."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text DEFAULT 'd')", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["UPDATE t SET b = DEFAULT WHERE a = 1"]
+state = [{ table = "t" }]

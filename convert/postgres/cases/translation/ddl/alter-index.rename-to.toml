@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-index.rename-to"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER INDEX renames an index."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE INDEX i ON t (a)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER INDEX i RENAME TO j"]
+state = [{ catalogue = "indexes", table = "t", names = ["i", "j"] }]

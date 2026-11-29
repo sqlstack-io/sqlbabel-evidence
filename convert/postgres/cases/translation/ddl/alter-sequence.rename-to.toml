@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-sequence.rename-to"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER SEQUENCE renames a sequence."
+columns = []
+rows = []
+setup = ["CREATE SEQUENCE s"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER SEQUENCE s RENAME TO r"]
+state = [{ catalogue = "sequences", names = ["s", "r"] }]

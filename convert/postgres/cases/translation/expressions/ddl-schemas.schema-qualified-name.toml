@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.expressions.ddl-schemas.schema-qualified-name"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "a table in a created schema, named with its schema."
+columns = []
+rows = []
+setup = ["CREATE SCHEMA k", "CREATE TABLE k.u (a integer, b text)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO k.u VALUES (1, 's')", "UPDATE k.u SET b = 't' WHERE a = 1"]
+state = [{ table = "k.u" }]

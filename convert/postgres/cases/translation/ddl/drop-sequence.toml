@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.drop-sequence"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP SEQUENCE drops a sequence."
+columns = []
+rows = []
+setup = ["CREATE SEQUENCE s"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP SEQUENCE s"]
+state = [{ catalogue = "sequences", names = ["s"] }]

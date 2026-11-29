@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.transaction_session.commit"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "COMMIT keeps a transaction's delete."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["BEGIN", "DELETE FROM t WHERE a = 2", "COMMIT"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "COMMIT WORK keeps a transaction's insert."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["BEGIN WORK", "INSERT INTO t VALUES (6, 'c')", "COMMIT WORK"]
+state = [{ table = "t" }]

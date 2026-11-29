@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.utility.prepare"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "PREPARE with parameter types, then EXECUTE."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["PREPARE p (integer, text) AS INSERT INTO t VALUES ($1, $2)", "EXECUTE p(4, 'p')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "PREPARE of an update."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["PREPARE p AS UPDATE t SET b = $1", "EXECUTE p('u')"]
+state = [{ table = "t" }]

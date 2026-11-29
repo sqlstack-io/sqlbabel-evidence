@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.utility.execute"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "EXECUTE runs a prepared insert twice."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["PREPARE p AS INSERT INTO t VALUES ($1, 'e')", "EXECUTE p(4)", "EXECUTE p(5)"]
+state = [{ table = "t" }]

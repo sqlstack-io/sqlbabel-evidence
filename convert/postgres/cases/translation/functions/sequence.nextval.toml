@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.functions.sequence.nextval"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "nextval advances a sequence."
+columns = []
+rows = []
+setup = ["CREATE SEQUENCE s", "CREATE TABLE u (v bigint)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO u VALUES (nextval('s')), (nextval('s'))"]
+state = [{ catalogue = "sequences", names = ["s"] }, { table = "u" }]

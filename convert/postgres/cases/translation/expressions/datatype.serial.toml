@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.expressions.datatype.serial"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "a serial column numbers inserted rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (a integer, b text)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE u (id serial, b text)", "INSERT INTO u (b) VALUES ('p'), ('q')", "INSERT INTO log SELECT * FROM u"]
+state = [{ table = "log" }]

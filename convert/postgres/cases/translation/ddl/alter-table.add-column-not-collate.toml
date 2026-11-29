@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.ddl.alter-table.add-column-not-collate"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "ADD COLUMN with a constant default fills the existing rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD COLUMN c integer DEFAULT 7"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "ADD COLUMN without a default fills the existing rows with NULL."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD c text"]
+state = [{ table = "t" }]

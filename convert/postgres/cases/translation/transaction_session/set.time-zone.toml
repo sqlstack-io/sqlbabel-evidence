@@ -1,0 +1,14 @@
+category = "effect"
+construct = "pg.transaction_session.set.time-zone"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "SET TIME ZONE to a zone name."
+columns = []
+rows = []
+tags = ["effect"]
+
+[case.effect]
+statements = ["SET TIME ZONE 'Asia/Tokyo'"]
+state = [{ catalogue = "session", names = ["timezone"] }]

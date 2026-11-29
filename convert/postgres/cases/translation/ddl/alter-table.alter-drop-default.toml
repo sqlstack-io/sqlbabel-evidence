@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-table.alter-drop-default"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP DEFAULT leaves later inserts NULL."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text DEFAULT 'd')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ALTER COLUMN b DROP DEFAULT", "INSERT INTO t (a) VALUES (1)"]
+state = [{ table = "t" }]

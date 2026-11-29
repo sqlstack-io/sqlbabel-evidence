@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.ddl.create-index"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE INDEX on a column."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE INDEX i ON t (a)"]
+state = [{ catalogue = "indexes", table = "t", names = ["i"] }]
+
+[[case]]
+id = "e002"
+description = "CREATE UNIQUE INDEX on two columns."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE UNIQUE INDEX i ON t (b, a)"]
+state = [{ catalogue = "indexes", table = "t", names = ["i"] }]

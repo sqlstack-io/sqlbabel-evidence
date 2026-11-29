@@ -1,0 +1,51 @@
+category = "effect"
+construct = "pg.dml.insert"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "INSERT VALUES of several rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (4, 'z'), (5, NULL)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "INSERT with a column list and DEFAULT."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t (b, a) VALUES ('p', DEFAULT)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "INSERT DEFAULT VALUES."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer DEFAULT 3, b text)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t DEFAULT VALUES"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e004"
+description = "INSERT from a query."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t SELECT a + 10, b FROM t WHERE b IS NOT NULL"]
+state = [{ table = "t" }]

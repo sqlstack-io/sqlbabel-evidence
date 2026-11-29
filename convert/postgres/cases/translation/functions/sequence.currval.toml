@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.functions.sequence.currval"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "currval reads the session's last value."
+columns = []
+rows = []
+setup = ["CREATE SEQUENCE s START 4", "CREATE TABLE u (v bigint)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO u VALUES (nextval('s'))", "INSERT INTO u VALUES (currval('s'))"]
+state = [{ table = "u" }]

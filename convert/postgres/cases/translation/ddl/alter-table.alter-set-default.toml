@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-table.alter-set-default"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "e001"
+description = "SET DEFAULT fills later inserts."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ALTER COLUMN b SET DEFAULT 'q'", "INSERT INTO t (a) VALUES (4)"]
+state = [{ table = "t" }]
