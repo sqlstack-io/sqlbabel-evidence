@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.functions.format-string"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "format_string with more arguments than specifiers. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'a'", "'b'"],
+]
+query = "SELECT FORMAT_STRING ( '%s and %s' , x1 , x2 , x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

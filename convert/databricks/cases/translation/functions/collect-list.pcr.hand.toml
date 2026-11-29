@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.collect-list"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "collect_list of one repeated value and a NULL. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["5"],
+  ["NULL"],
+  ["5"],
+]
+query = "SELECT COLLECT_LIST ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

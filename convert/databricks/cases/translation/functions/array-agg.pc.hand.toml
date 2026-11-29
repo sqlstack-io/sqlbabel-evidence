@@ -1,0 +1,18 @@
+category = "translation"
+construct = "db.functions.array-agg"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "array_agg of several distinct values read by ARRAY_MAX, ARRAY_MIN and ARRAY_SORT. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["3"],
+  ["1"],
+  ["NULL"],
+  ["1"],
+  ["2"],
+]
+query = "SELECT ARRAY_MAX ( ARRAY_AGG ( x1 ) ) AS r , ARRAY_MIN ( ARRAY_AGG ( x1 ) ) AS s , ARRAY_SORT ( ARRAY_AGG ( x1 ) ) AS t FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

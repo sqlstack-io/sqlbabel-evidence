@@ -1,0 +1,30 @@
+category = "translation"
+construct = "db.functions.jaro-winkler-similarity"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "jaro_winkler_similarity with transpositions, prefixes up to and past 4, unequal lengths, no matches, empty sides and characters above U+FFFF. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'abcdef'", "'bcadef'"],
+  ["'abcdefgh'", "'abcdefgz'"],
+  ["'abcd'", "'abcx'"],
+  ["'abcdefgh'", "'abcdzfgh'"],
+  ["'ea'", "'eAacbB1aBAa'"],
+  ["'abc'", "'xyz'"],
+  ["''", "'abc'"],
+  ["'abc'", "''"],
+  ["''", "''"],
+  ["'😀😁'", "'😁😀'"],
+  ["'MARTHA'", "'MARHTA'"],
+  ["'DWAYNE'", "'DUANE'"],
+  ["'DIXON'", "'DICKSONX'"],
+  ["'é'", "'e'"],
+  ["'crate'", "'trace'"],
+  ["'abcde'", "'abdce'"],
+  ["'aaaa'", "'aaab'"],
+]
+query = "SELECT JARO_WINKLER_SIMILARITY ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

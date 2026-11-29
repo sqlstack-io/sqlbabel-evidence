@@ -1,0 +1,27 @@
+category = "translation"
+construct = "db.functions.to-binary"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "to_binary with the utf-8 and base64 formats. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'aé'", "'utf-8'"],
+]
+query = "SELECT TO_BINARY ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "to_binary with the utf-8 and base64 formats. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'YWJj'", "'base64'"],
+]
+query = "SELECT TO_BINARY ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination", "hand-written"]

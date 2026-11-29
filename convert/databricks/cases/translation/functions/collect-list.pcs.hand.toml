@@ -1,0 +1,18 @@
+category = "translation"
+construct = "db.functions.collect-list"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "collect_list of strings with a NULL and an empty string, read by SIZE and SORT_ARRAY. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'b'"],
+  ["'a'"],
+  ["'b'"],
+  ["NULL"],
+  ["''"],
+]
+query = "SELECT SIZE ( COLLECT_LIST ( x1 ) ) AS r , SORT_ARRAY ( COLLECT_LIST ( x1 ) , false ) AS s FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

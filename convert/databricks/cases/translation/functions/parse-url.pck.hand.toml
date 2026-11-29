@@ -1,0 +1,21 @@
+category = "translation"
+construct = "db.functions.parse-url"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "parse_url of a query key: first, middle, missing, suffix-matching, empty and in a fragment. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'https://user:pw@www.example.com:8080/a/b%20c/file.html?k=v&x=1&k=2#frag'", "'k'"],
+  ["'https://user:pw@www.example.com:8080/a/b%20c/file.html?k=v&x=1&k=2#frag'", "'x'"],
+  ["'https://user:pw@www.example.com:8080/a/b%20c/file.html?k=v&x=1&k=2#frag'", "'missing'"],
+  ["'http://e.com/?a=1&ba=2'", "'a'"],
+  ["'http://e.com/?a=1&ba=2'", "'ba'"],
+  ["'http://e.com/?k='", "'k'"],
+  ["'http://e.com/'", "'k'"],
+  ["'http://e.com/?k=v#k=w'", "'k'"],
+]
+query = "SELECT PARSE_URL ( x1 , 'QUERY' , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

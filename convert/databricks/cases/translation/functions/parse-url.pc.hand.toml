@@ -1,0 +1,132 @@
+category = "translation"
+construct = "db.functions.parse-url"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "parse_url of valid URLs for every part, a lowercase and an unknown part, the empty URL, and URLs holding a space, a malformed escape, two fragments and a brace. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'https://user:pw@www.example.com:8080/a/b%20c/file.html?k=v&x=1&k=2#frag'", "'HOST'"],
+  ["'https://user:pw@www.example.com:8080/a/b%20c/file.html?k=v&x=1&k=2#frag'", "'PATH'"],
+  ["'https://user:pw@www.example.com:8080/a/b%20c/file.html?k=v&x=1&k=2#frag'", "'QUERY'"],
+  ["'https://user:pw@www.example.com:8080/a/b%20c/file.html?k=v&x=1&k=2#frag'", "'REF'"],
+  ["'https://user:pw@www.example.com:8080/a/b%20c/file.html?k=v&x=1&k=2#frag'", "'PROTOCOL'"],
+  ["'https://user:pw@www.example.com:8080/a/b%20c/file.html?k=v&x=1&k=2#frag'", "'FILE'"],
+  ["'https://user:pw@www.example.com:8080/a/b%20c/file.html?k=v&x=1&k=2#frag'", "'AUTHORITY'"],
+  ["'https://user:pw@www.example.com:8080/a/b%20c/file.html?k=v&x=1&k=2#frag'", "'USERINFO'"],
+  ["'https://user:pw@www.example.com:8080/a/b%20c/file.html?k=v&x=1&k=2#frag'", "'host'"],
+  ["'https://user:pw@www.example.com:8080/a/b%20c/file.html?k=v&x=1&k=2#frag'", "'OTHER'"],
+  ["'http://example.com'", "'HOST'"],
+  ["'http://example.com'", "'PATH'"],
+  ["'http://example.com'", "'QUERY'"],
+  ["'http://example.com'", "'REF'"],
+  ["'http://example.com'", "'PROTOCOL'"],
+  ["'http://example.com'", "'FILE'"],
+  ["'http://example.com'", "'AUTHORITY'"],
+  ["'http://example.com'", "'USERINFO'"],
+  ["'http://example.com'", "'host'"],
+  ["'http://example.com'", "'OTHER'"],
+  ["'http://192.168.0.1/x?'", "'HOST'"],
+  ["'http://192.168.0.1/x?'", "'PATH'"],
+  ["'http://192.168.0.1/x?'", "'QUERY'"],
+  ["'http://192.168.0.1/x?'", "'REF'"],
+  ["'http://192.168.0.1/x?'", "'PROTOCOL'"],
+  ["'http://192.168.0.1/x?'", "'FILE'"],
+  ["'http://192.168.0.1/x?'", "'AUTHORITY'"],
+  ["'http://192.168.0.1/x?'", "'USERINFO'"],
+  ["'http://192.168.0.1/x?'", "'host'"],
+  ["'http://192.168.0.1/x?'", "'OTHER'"],
+  ["'ftp://a.b-c.org/%7Euser/'", "'HOST'"],
+  ["'ftp://a.b-c.org/%7Euser/'", "'PATH'"],
+  ["'ftp://a.b-c.org/%7Euser/'", "'QUERY'"],
+  ["'ftp://a.b-c.org/%7Euser/'", "'REF'"],
+  ["'ftp://a.b-c.org/%7Euser/'", "'PROTOCOL'"],
+  ["'ftp://a.b-c.org/%7Euser/'", "'FILE'"],
+  ["'ftp://a.b-c.org/%7Euser/'", "'AUTHORITY'"],
+  ["'ftp://a.b-c.org/%7Euser/'", "'USERINFO'"],
+  ["'ftp://a.b-c.org/%7Euser/'", "'host'"],
+  ["'ftp://a.b-c.org/%7Euser/'", "'OTHER'"],
+  ["'http://example.com/path#'", "'HOST'"],
+  ["'http://example.com/path#'", "'PATH'"],
+  ["'http://example.com/path#'", "'QUERY'"],
+  ["'http://example.com/path#'", "'REF'"],
+  ["'http://example.com/path#'", "'PROTOCOL'"],
+  ["'http://example.com/path#'", "'FILE'"],
+  ["'http://example.com/path#'", "'AUTHORITY'"],
+  ["'http://example.com/path#'", "'USERINFO'"],
+  ["'http://example.com/path#'", "'host'"],
+  ["'http://example.com/path#'", "'OTHER'"],
+  ["'HTTP://Example.COM/A'", "'HOST'"],
+  ["'HTTP://Example.COM/A'", "'PATH'"],
+  ["'HTTP://Example.COM/A'", "'QUERY'"],
+  ["'HTTP://Example.COM/A'", "'REF'"],
+  ["'HTTP://Example.COM/A'", "'PROTOCOL'"],
+  ["'HTTP://Example.COM/A'", "'FILE'"],
+  ["'HTTP://Example.COM/A'", "'AUTHORITY'"],
+  ["'HTTP://Example.COM/A'", "'USERINFO'"],
+  ["'HTTP://Example.COM/A'", "'host'"],
+  ["'HTTP://Example.COM/A'", "'OTHER'"],
+]
+query = "SELECT PARSE_URL ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "parse_url of valid URLs for every part, a lowercase and an unknown part, the empty URL, and URLs holding a space, a malformed escape, two fragments and a brace. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["''", "'HOST'"],
+  ["''", "'PATH'"],
+  ["''", "'QUERY'"],
+  ["''", "'FILE'"],
+  ["''", "'PROTOCOL'"],
+]
+query = "SELECT PARSE_URL ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p003"
+description = "parse_url of valid URLs for every part, a lowercase and an unknown part, the empty URL, and URLs holding a space, a malformed escape, two fragments and a brace. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'http://e.com/a b'", "'HOST'"],
+]
+query = "SELECT PARSE_URL ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p004"
+description = "parse_url of valid URLs for every part, a lowercase and an unknown part, the empty URL, and URLs holding a space, a malformed escape, two fragments and a brace. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'http://e.com/%zz'", "'HOST'"],
+]
+query = "SELECT PARSE_URL ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p005"
+description = "parse_url of valid URLs for every part, a lowercase and an unknown part, the empty URL, and URLs holding a space, a malformed escape, two fragments and a brace. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'http://e.com/a#b#c'", "'HOST'"],
+]
+query = "SELECT PARSE_URL ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p006"
+description = "parse_url of valid URLs for every part, a lowercase and an unknown part, the empty URL, and URLs holding a space, a malformed escape, two fragments and a brace. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'http://e.com/{x}'", "'HOST'"],
+]
+query = "SELECT PARSE_URL ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

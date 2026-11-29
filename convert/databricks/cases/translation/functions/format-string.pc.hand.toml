@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.format-string"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "format_string of the BIGINT limits with %d. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["-9223372036854775808"],
+  ["9223372036854775807"],
+]
+query = "SELECT FORMAT_STRING ( '%d' , x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

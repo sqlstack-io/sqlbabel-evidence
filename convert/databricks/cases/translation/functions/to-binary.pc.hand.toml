@@ -1,0 +1,48 @@
+category = "translation"
+construct = "db.functions.to-binary"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "to_binary of a non-ASCII character after an invalid one, a lone non-ASCII character and odd-length hex. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'ab é'"],
+]
+query = "SELECT TO_BINARY ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "to_binary of a non-ASCII character after an invalid one, a lone non-ASCII character and odd-length hex. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é'"],
+]
+query = "SELECT TO_BINARY ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p003"
+description = "to_binary of a non-ASCII character after an invalid one, a lone non-ASCII character and odd-length hex. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'abc'"],
+]
+query = "SELECT TO_BINARY ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "to_binary_odd_hex"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p004"
+description = "to_binary of a non-ASCII character after an invalid one, a lone non-ASCII character and odd-length hex. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'ABCDEF'"],
+]
+query = "SELECT TO_BINARY ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.parse-url"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "parse_url with a key for a part other than QUERY. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'https://user:pw@www.example.com:8080/a/b%20c/file.html?k=v&x=1&k=2#frag'", "'HOST'"],
+  ["'https://user:pw@www.example.com:8080/a/b%20c/file.html?k=v&x=1&k=2#frag'", "'QUERY'"],
+]
+query = "SELECT PARSE_URL ( x1 , x2 , 'k' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

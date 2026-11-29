@@ -1,0 +1,18 @@
+category = "translation"
+construct = "db.functions.collect-list"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "collect_list of several distinct values, repeats and a NULL, sorted so its order cannot show. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["3"],
+  ["1"],
+  ["NULL"],
+  ["1"],
+  ["2"],
+]
+query = "SELECT ARRAY_SORT ( COLLECT_LIST ( x1 ) ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
