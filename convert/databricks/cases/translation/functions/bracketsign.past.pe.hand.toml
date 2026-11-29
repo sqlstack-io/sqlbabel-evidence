@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.functions.bracketsign"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "an array subscript past the end. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array(5, 10)"],
+]
+query = "SELECT x1[2] AS f FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

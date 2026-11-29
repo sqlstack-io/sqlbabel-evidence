@@ -1,0 +1,31 @@
+category = "translation"
+construct = "db.query.select-join"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "a join USING a key with NULLs. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }, { name = "x3", type = "INT" }]
+rows = [
+  ["5", "'a'", "10"],
+  ["-3", "'b'", "20"],
+  ["NULL", "'a'", "30"],
+  ["5", "NULL", "NULL"],
+  ["0", "'c'", "10"],
+]
+query = "SELECT x2, a.ordinal AS l, b.ordinal AS r FROM input AS a JOIN input AS b USING (x2) ORDER BY l, r"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "a join USING a key with NULLs. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }, { name = "x3", type = "INT" }]
+rows = [
+  ["1", "'x'", "1"],
+  ["1", "'x'", "1"],
+  ["NULL", "NULL", "NULL"],
+]
+query = "SELECT x2, a.ordinal AS l, b.ordinal AS r FROM input AS a JOIN input AS b USING (x2) ORDER BY l, r"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

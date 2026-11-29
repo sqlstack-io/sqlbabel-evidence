@@ -1,0 +1,18 @@
+category = "translation"
+construct = "db.query.select-orderby"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "ORDER BY DESC NULLS LAST then a tie-break. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }, { name = "x3", type = "INT" }]
+rows = [
+  ["5", "'a'", "10"],
+  ["-3", "'b'", "20"],
+  ["NULL", "'a'", "30"],
+  ["5", "NULL", "NULL"],
+  ["0", "'c'", "10"],
+]
+query = "SELECT ordinal FROM input ORDER BY x1 DESC NULLS LAST, ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

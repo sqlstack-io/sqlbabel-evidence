@@ -1,0 +1,18 @@
+category = "translation"
+construct = "db.query.select-groupby.hive-grouping-sets"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "Hive-style grouping sets of one key and the total. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }, { name = "x3", type = "INT" }]
+rows = [
+  ["5", "'a'", "10"],
+  ["-3", "'b'", "20"],
+  ["NULL", "'a'", "30"],
+  ["5", "NULL", "NULL"],
+  ["0", "'c'", "10"],
+]
+query = "SELECT x2, sum(x1) AS t FROM input GROUP BY x2 GROUPING SETS (x2, ()) ORDER BY x2, t"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

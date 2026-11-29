@@ -1,0 +1,31 @@
+category = "translation"
+construct = "db.query.select-distributeby"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "DISTRIBUTE BY. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }, { name = "x3", type = "INT" }]
+rows = [
+  ["5", "'a'", "10"],
+  ["-3", "'b'", "20"],
+  ["NULL", "'a'", "30"],
+  ["5", "NULL", "NULL"],
+  ["0", "'c'", "10"],
+]
+query = "SELECT ordinal, x2 FROM input DISTRIBUTE BY x2"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "DISTRIBUTE BY. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }, { name = "x3", type = "INT" }]
+rows = [
+  ["1", "'x'", "1"],
+  ["1", "'x'", "1"],
+  ["NULL", "NULL", "NULL"],
+]
+query = "SELECT ordinal, x2 FROM input DISTRIBUTE BY x2"
+order = "bag"
+tags = ["type-combination", "hand-written"]

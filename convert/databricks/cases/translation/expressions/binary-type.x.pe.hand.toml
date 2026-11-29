@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.expressions.binary-type.x"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "BINARY literals. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT X'' AS a , X'ff00' AS b , X'0A' AS c FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,31 @@
+category = "translation"
+construct = "db.query.select-setops"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "EXCEPT ALL keeping duplicates. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }, { name = "x3", type = "INT" }]
+rows = [
+  ["5", "'a'", "10"],
+  ["-3", "'b'", "20"],
+  ["NULL", "'a'", "30"],
+  ["5", "NULL", "NULL"],
+  ["0", "'c'", "10"],
+]
+query = "SELECT x1 FROM input EXCEPT ALL SELECT x1 FROM input WHERE x3 = 10 ORDER BY x1"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "EXCEPT ALL keeping duplicates. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }, { name = "x3", type = "INT" }]
+rows = [
+  ["1", "'x'", "1"],
+  ["1", "'x'", "1"],
+  ["NULL", "NULL", "NULL"],
+]
+query = "SELECT x1 FROM input EXCEPT ALL SELECT x1 FROM input WHERE x3 = 10 ORDER BY x1"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

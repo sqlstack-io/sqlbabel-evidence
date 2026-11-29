@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.bracketsign"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "array subscripts from 0 and map subscripts, one of a missing key. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "MAP<STRING, INT>" }]
+rows = [
+  ["array(5, 10)", "map('a', 5, 'b', 10)"],
+  ["array(NULL, 20)", "map('a', CAST(NULL AS INT))"],
+  ["NULL", "NULL"],
+]
+query = "SELECT x1[0] AS f, x1[1] AS s, x2['a'] AS v, x2['z'] AS w FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

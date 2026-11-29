@@ -1,0 +1,18 @@
+category = "translation"
+construct = "db.query.select-setops"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "MINUS. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }, { name = "x3", type = "INT" }]
+rows = [
+  ["5", "'a'", "10"],
+  ["-3", "'b'", "20"],
+  ["NULL", "'a'", "30"],
+  ["5", "NULL", "NULL"],
+  ["0", "'c'", "10"],
+]
+query = "SELECT x1 FROM input MINUS SELECT x1 FROM input WHERE x2 = 'b' ORDER BY x1"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

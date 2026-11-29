@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.expressions.decimal-type.bd"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "DECIMAL literals. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT 12.345BD AS a , -0.5BD AS b , 100BD AS c FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

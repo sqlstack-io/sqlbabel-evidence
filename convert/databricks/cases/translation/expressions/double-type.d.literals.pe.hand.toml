@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.expressions.double-type.d.literals"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "DOUBLE literals with exponents. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT 1e-3D AS a , 12E2 AS b , -2.5E1D AS c FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

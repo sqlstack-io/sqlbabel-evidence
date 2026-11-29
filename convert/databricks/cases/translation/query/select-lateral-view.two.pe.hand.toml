@@ -1,0 +1,18 @@
+category = "translation"
+construct = "db.query.select-lateral-view"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "two LATERAL VIEWs, the second reading the first. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }, { name = "x3", type = "INT" }]
+rows = [
+  ["5", "'a'", "10"],
+  ["-3", "'b'", "20"],
+  ["NULL", "'a'", "30"],
+  ["5", "NULL", "NULL"],
+  ["0", "'c'", "10"],
+]
+query = "SELECT ordinal, v, w FROM input LATERAL VIEW explode(array(1, 2)) t AS v LATERAL VIEW explode(array(v, x3)) u AS w ORDER BY ordinal, v, w"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
