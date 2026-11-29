@@ -1,0 +1,17 @@
+category = "translation"
+construct = "sl.expressions.comment-syntax.line"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "a line comment ending a line."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["-7"],
+  ["42"],
+  ["NULL"],
+]
+query = "SELECT x1 + 1 AS r -- a note\nFROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

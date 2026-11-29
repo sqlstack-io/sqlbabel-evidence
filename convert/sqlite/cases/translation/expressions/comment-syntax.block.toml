@@ -1,0 +1,31 @@
+category = "translation"
+construct = "sl.expressions.comment-syntax.block"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "a block comment inside an expression."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["-7"],
+  ["42"],
+  ["NULL"],
+]
+query = "SELECT x1 /* a note */ + 1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002"
+description = "a block comment spanning lines."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["-7"],
+  ["42"],
+  ["NULL"],
+]
+query = "SELECT x1 /* first\n second */ AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

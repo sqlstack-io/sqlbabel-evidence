@@ -1,0 +1,17 @@
+category = "translation"
+construct = "sl.expressions.datatype3.built-in-collations"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "BINARY, NOCASE and RTRIM."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'abc'", "'abc'"],
+  ["'Hello World'", "'Hello World'"],
+  ["'12'", "'12'"],
+  ["NULL", "NULL"],
+]
+query = "SELECT (x1 < x2 COLLATE BINARY) + 2 * (x1 < x2 COLLATE NOCASE) + 4 * (x1 = x2 COLLATE RTRIM) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

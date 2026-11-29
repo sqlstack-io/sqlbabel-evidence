@@ -1,0 +1,93 @@
+category = "translation"
+construct = "sl.functions.math.ln"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001_types_integer"
+description = "ln with integer arguments."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT LN ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_real"
+description = "ln with real arguments."
+columns = [{ name = "x1", type = "real" }]
+rows = [
+  ["2.5"],
+  ["-0.125"],
+  ["1e10"],
+]
+query = "SELECT LN ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types_text"
+description = "ln with text arguments."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'abc'"],
+  ["'Hello World'"],
+  ["'12'"],
+]
+query = "SELECT LN ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null"
+description = "ln with NULL arguments."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT LN ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary_integer"
+description = "ln at integer boundaries."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["9223372036854775807"],
+  ["-9223372036854775808"],
+  ["9223372036854775806"],
+  ["0"],
+]
+query = "SELECT LN ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_real"
+description = "ln at real boundaries."
+columns = [{ name = "x1", type = "real" }]
+rows = [
+  ["0.0"],
+  ["-0.0"],
+  ["1.7976931348623157e308"],
+]
+query = "SELECT LN ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_text"
+description = "ln at text boundaries."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["''"],
+  ["' padded '"],
+  ["'ünïcödé'"],
+]
+query = "SELECT LN ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

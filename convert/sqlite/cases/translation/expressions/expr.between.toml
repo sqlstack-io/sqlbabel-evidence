@@ -1,0 +1,31 @@
+category = "translation"
+construct = "sl.expressions.expr.between"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "BETWEEN on integers."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["1", "1", "1"],
+  ["-7", "-7", "-7"],
+  ["42", "42", "42"],
+  ["NULL", "NULL", "NULL"],
+]
+query = "SELECT x1 BETWEEN x2 AND x3 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002"
+description = "NOT BETWEEN on text."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }, { name = "x3", type = "text" }]
+rows = [
+  ["'abc'", "'abc'", "'abc'"],
+  ["'Hello World'", "'Hello World'", "'Hello World'"],
+  ["'12'", "'12'", "'12'"],
+  ["NULL", "NULL", "NULL"],
+]
+query = "SELECT x1 NOT BETWEEN x2 AND x3 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

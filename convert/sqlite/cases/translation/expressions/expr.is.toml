@@ -1,0 +1,31 @@
+category = "translation"
+construct = "sl.expressions.expr.is"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "IS."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["1", "1"],
+  ["-7", "-7"],
+  ["42", "42"],
+  ["NULL", "NULL"],
+]
+query = "SELECT x1 IS x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002"
+description = "IS NOT DISTINCT FROM."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["1", "1"],
+  ["-7", "-7"],
+  ["42", "42"],
+  ["NULL", "NULL"],
+]
+query = "SELECT x1 IS NOT DISTINCT FROM x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

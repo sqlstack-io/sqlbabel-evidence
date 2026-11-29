@@ -1,0 +1,29 @@
+category = "translation"
+construct = "sl.query.simple-select-stmt"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "LIMIT with OFFSET."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT x1 AS r FROM input ORDER BY ordinal LIMIT 2 OFFSET 1"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002"
+description = "LIMIT with a comma offset."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT x1 AS r FROM input ORDER BY ordinal LIMIT 1, 2"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,17 @@
+category = "translation"
+construct = "sl.expressions.type-name"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "type names."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'abc'"],
+  ["'Hello World'"],
+  ["'12'"],
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS VARCHAR(10)), CAST(x1 AS DECIMAL(10, 5)) FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

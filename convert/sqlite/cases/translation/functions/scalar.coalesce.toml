@@ -1,0 +1,93 @@
+category = "translation"
+construct = "sl.functions.scalar.coalesce"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001_types_integer"
+description = "coalesce with integer arguments."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["1", "1"],
+  ["-7", "-7"],
+  ["42", "42"],
+]
+query = "SELECT COALESCE ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_real"
+description = "coalesce with real arguments."
+columns = [{ name = "x1", type = "real" }, { name = "x2", type = "real" }]
+rows = [
+  ["2.5", "2.5"],
+  ["-0.125", "-0.125"],
+  ["1e10", "1e10"],
+]
+query = "SELECT COALESCE ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types_text"
+description = "coalesce with text arguments."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'abc'", "'abc'"],
+  ["'Hello World'", "'Hello World'"],
+  ["'12'", "'12'"],
+]
+query = "SELECT COALESCE ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null"
+description = "coalesce with NULL arguments."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["NULL", "NULL"],
+]
+query = "SELECT COALESCE ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary_integer"
+description = "coalesce at integer boundaries."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["9223372036854775807", "9223372036854775807"],
+  ["-9223372036854775808", "-9223372036854775808"],
+  ["9223372036854775806", "9223372036854775806"],
+  ["0", "0"],
+]
+query = "SELECT COALESCE ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_real"
+description = "coalesce at real boundaries."
+columns = [{ name = "x1", type = "real" }, { name = "x2", type = "real" }]
+rows = [
+  ["0.0", "0.0"],
+  ["-0.0", "-0.0"],
+  ["1.7976931348623157e308", "1.7976931348623157e308"],
+]
+query = "SELECT COALESCE ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_text"
+description = "coalesce at text boundaries."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["''", "''"],
+  ["' padded '", "' padded '"],
+  ["'ünïcödé'", "'ünïcödé'"],
+]
+query = "SELECT COALESCE ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

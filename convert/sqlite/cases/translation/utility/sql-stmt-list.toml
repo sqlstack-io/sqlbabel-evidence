@@ -1,0 +1,16 @@
+category = "translation"
+construct = "sl.utility.sql-stmt-list"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "a statement ending in a semicolon."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT x1 AS r FROM input ORDER BY ordinal;"
+order = "ordered"
+tags = ["type-combination"]

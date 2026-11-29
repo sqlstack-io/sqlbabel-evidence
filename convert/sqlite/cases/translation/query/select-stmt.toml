@@ -1,0 +1,16 @@
+category = "translation"
+construct = "sl.query.select-stmt"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "ORDER BY descending with LIMIT."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT x1 AS r FROM input ORDER BY x1 DESC LIMIT 2"
+order = "ordered"
+tags = ["type-combination"]

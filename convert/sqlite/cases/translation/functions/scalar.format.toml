@@ -1,0 +1,27 @@
+category = "translation"
+construct = "sl.functions.scalar.format"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001_types_fixed"
+description = "format with fixed arguments."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'%d items'"],
+  ["'%5.2f'"],
+  ["'%s|%q'"],
+]
+query = "SELECT FORMAT ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "format with NULL arguments."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT FORMAT ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

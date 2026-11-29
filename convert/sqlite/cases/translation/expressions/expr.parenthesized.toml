@@ -1,0 +1,17 @@
+category = "translation"
+construct = "sl.expressions.expr.parenthesized"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "parentheses."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["1", "1"],
+  ["-7", "-7"],
+  ["42", "42"],
+  ["NULL", "NULL"],
+]
+query = "SELECT (x1 + x2) * 2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,17 @@
+category = "translation"
+construct = "sl.expressions.datatype3.numeric-affinity"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "NUMERIC affinity."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'abc'"],
+  ["'Hello World'"],
+  ["'12'"],
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS NUMERIC) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

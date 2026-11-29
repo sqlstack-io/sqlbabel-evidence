@@ -1,0 +1,27 @@
+category = "translation"
+construct = "sl.functions.scalar.char"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001_types_fixed"
+description = "char with fixed arguments."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["65", "66"],
+  ["97", "98"],
+  ["8364", "955"],
+]
+query = "SELECT CHAR ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "char with NULL arguments."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["NULL", "NULL"],
+]
+query = "SELECT CHAR ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

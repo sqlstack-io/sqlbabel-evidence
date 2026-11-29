@@ -1,0 +1,17 @@
+category = "translation"
+construct = "sl.expressions.simple-function-invocation"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "simple call."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'abc'"],
+  ["'Hello World'"],
+  ["'12'"],
+  ["NULL"],
+]
+query = "SELECT upper(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

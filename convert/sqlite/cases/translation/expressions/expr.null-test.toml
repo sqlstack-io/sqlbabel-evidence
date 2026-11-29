@@ -1,0 +1,17 @@
+category = "translation"
+construct = "sl.expressions.expr.null-test"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "ISNULL / NOTNULL / NOT NULL."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["-7"],
+  ["42"],
+  ["NULL"],
+]
+query = "SELECT (x1 ISNULL) + 2 * (x1 NOTNULL) + 4 * (x1 NOT NULL) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
