@@ -1,0 +1,32 @@
+category = "translation"
+construct = "pg.expressions.sql-expressions.window-star-definition"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "count(*) over a partition Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["3", "10", "1"],
+  ["1", "NULL", "1"],
+  ["2", "20", "2"],
+  ["NULL", "5", "2"],
+  ["4", "7", "1"],
+]
+query = "SELECT count(*) OVER (PARTITION BY x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "count(*) with FILTER over a running frame Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["1", "10", "1"],
+  ["1", "20", "1"],
+  ["2", "5", "2"],
+  ["NULL", "7", "2"],
+]
+query = "SELECT count(*) FILTER (WHERE x2 > 6) OVER (ORDER BY x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

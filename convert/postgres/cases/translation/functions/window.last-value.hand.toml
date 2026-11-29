@@ -1,0 +1,33 @@
+category = "translation"
+construct = "pg.functions.window.last-value"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "last_value over the default frame, the current row Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["3", "10", "1"],
+  ["1", "NULL", "1"],
+  ["2", "20", "2"],
+  ["NULL", "5", "2"],
+  ["4", "7", "1"],
+]
+query = "SELECT last_value(x2) OVER (ORDER BY x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "last_value over the whole partition Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["3", "10", "1"],
+  ["1", "NULL", "1"],
+  ["2", "20", "2"],
+  ["NULL", "5", "2"],
+  ["4", "7", "1"],
+]
+query = "SELECT last_value(x2) OVER (PARTITION BY x3 ORDER BY x1 ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

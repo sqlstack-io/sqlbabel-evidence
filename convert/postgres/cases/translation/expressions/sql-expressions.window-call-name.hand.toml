@@ -1,0 +1,32 @@
+category = "translation"
+construct = "pg.expressions.sql-expressions.window-call-name"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "sum over a named window Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["3", "10", "1"],
+  ["1", "NULL", "1"],
+  ["2", "20", "2"],
+  ["NULL", "5", "2"],
+  ["4", "7", "1"],
+]
+query = "SELECT sum(x2) OVER w AS r FROM input WINDOW w AS (PARTITION BY x3 ORDER BY x2) ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "rank over a named window Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["1", "10", "1"],
+  ["1", "20", "1"],
+  ["2", "5", "2"],
+  ["NULL", "7", "2"],
+]
+query = "SELECT rank() OVER w AS r FROM input WINDOW w AS (ORDER BY x1) ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

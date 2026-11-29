@@ -1,0 +1,79 @@
+category = "translation"
+construct = "pg.expressions.sql-expressions.aggregate"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "sum with FILTER Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["3", "10", "1"],
+  ["1", "NULL", "1"],
+  ["2", "20", "2"],
+  ["NULL", "5", "2"],
+  ["4", "7", "1"],
+]
+query = "SELECT sum(x2) FILTER (WHERE x3 = 1) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "count per group Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["3", "10", "1"],
+  ["1", "NULL", "1"],
+  ["2", "20", "2"],
+  ["NULL", "5", "2"],
+  ["4", "7", "1"],
+]
+query = "SELECT x3, count(x1) AS r FROM input GROUP BY x3 ORDER BY x3"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "max per group with HAVING Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["3", "10", "1"],
+  ["1", "NULL", "1"],
+  ["2", "20", "2"],
+  ["NULL", "5", "2"],
+  ["4", "7", "1"],
+]
+query = "SELECT x3, max(x2) AS r FROM input GROUP BY x3 HAVING count(*) > 2 ORDER BY x3"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "an aggregate over no rows Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["3", "10", "1"],
+  ["1", "NULL", "1"],
+  ["2", "20", "2"],
+  ["NULL", "5", "2"],
+  ["4", "7", "1"],
+]
+query = "SELECT max(x1) FILTER (WHERE x1 > 9) AS r FROM input"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "an ungrouped column beside an aggregate, which PostgreSQL rejects Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["3", "10", "1"],
+  ["1", "NULL", "1"],
+  ["2", "20", "2"],
+  ["NULL", "5", "2"],
+  ["4", "7", "1"],
+]
+query = "SELECT x1, count(*) AS r FROM input"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]

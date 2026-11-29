@@ -1,0 +1,28 @@
+category = "translation"
+construct = "pg.functions.datetime.date-bin"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "date_bin into strides of minutes, days and microseconds, before and after the origin Hand-written."
+columns = [{ name = "x1", type = "interval" }, { name = "x2", type = "timestamp without time zone" }, { name = "x3", type = "timestamp without time zone" }]
+rows = [
+  ["'15 minutes'", "'2020-02-11 15:44:17'", "'2001-01-01 00:00:00'"],
+  ["'15 minutes'", "'2000-12-31 23:59:59'", "'2001-01-01 00:00:00'"],
+  ["'1 day 02:00:00'", "'2020-02-11 15:44:17'", "'2020-02-01 00:00:00'"],
+  ["'00:00:00.000007'", "'2020-02-11 15:44:17.123456'", "'1970-01-01 00:00:00'"],
+]
+query = "SELECT date_bin(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "date_bin with an infinite origin Hand-written."
+columns = [{ name = "x1", type = "interval" }, { name = "x2", type = "timestamp without time zone" }, { name = "x3", type = "timestamp without time zone" }]
+rows = [
+  ["'1 day'", "'2020-02-11 15:44:17'", "'infinity'"],
+]
+query = "SELECT date_bin(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

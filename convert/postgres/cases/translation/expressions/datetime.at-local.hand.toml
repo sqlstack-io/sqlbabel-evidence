@@ -1,0 +1,15 @@
+category = "translation"
+construct = "pg.expressions.datetime.at-local"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "a zoned timestamp at the session's zone Hand-written."
+columns = [{ name = "x1", type = "timestamp with time zone" }]
+rows = [
+  ["'2016-07-30 12:34:56+00'"],
+  ["'-infinity'"],
+]
+query = "SELECT x1 AT LOCAL AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

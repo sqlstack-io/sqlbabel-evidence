@@ -1,0 +1,15 @@
+category = "translation"
+construct = "pg.functions.window.cume-dist"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_literal"
+description = "cume_dist with no arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT cume_dist () AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]

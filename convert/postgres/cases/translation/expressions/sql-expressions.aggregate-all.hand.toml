@@ -1,0 +1,33 @@
+category = "translation"
+construct = "pg.expressions.sql-expressions.aggregate-all"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "sum(ALL) Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["3", "10", "1"],
+  ["1", "NULL", "1"],
+  ["2", "20", "2"],
+  ["NULL", "5", "2"],
+  ["4", "7", "1"],
+]
+query = "SELECT sum(ALL x2) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "count(ALL) with FILTER Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["3", "10", "1"],
+  ["1", "NULL", "1"],
+  ["2", "20", "2"],
+  ["NULL", "5", "2"],
+  ["4", "7", "1"],
+]
+query = "SELECT count(ALL x1) FILTER (WHERE x3 = 2) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

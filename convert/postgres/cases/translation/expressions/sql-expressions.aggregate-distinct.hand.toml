@@ -1,0 +1,48 @@
+category = "translation"
+construct = "pg.expressions.sql-expressions.aggregate-distinct"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "count(DISTINCT) Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["3", "10", "1"],
+  ["1", "NULL", "1"],
+  ["2", "20", "2"],
+  ["NULL", "5", "2"],
+  ["4", "7", "1"],
+  ["3", "1", "1"],
+]
+query = "SELECT count(DISTINCT x1) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "sum(DISTINCT) per group Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["1", "10", "1"],
+  ["1", "20", "1"],
+  ["2", "5", "2"],
+  ["NULL", "7", "2"],
+  ["2", "5", "2"],
+]
+query = "SELECT x3, sum(DISTINCT x2) AS r FROM input GROUP BY x3 ORDER BY x3"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "string_agg(DISTINCT) ordered by its value Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'b'"],
+  ["'a'"],
+  ["'b'"],
+  ["NULL"],
+]
+query = "SELECT string_agg(DISTINCT x1, ',' ORDER BY x1) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

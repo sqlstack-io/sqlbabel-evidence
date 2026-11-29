@@ -1,0 +1,16 @@
+category = "translation"
+construct = "pg.functions.datetime.make-timestamptz"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "make_timestamptz of valid instants in the UTC session Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }, { name = "x4", type = "integer" }, { name = "x5", type = "integer" }, { name = "x6", type = "double precision" }]
+rows = [
+  ["2016", "7", "30", "12", "34", "56.5"],
+  ["1970", "1", "1", "0", "0", "0"],
+  ["-44", "3", "15", "12", "0", "0"],
+]
+query = "SELECT make_timestamptz(x1, x2, x3, x4, x5, x6) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

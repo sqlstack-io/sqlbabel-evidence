@@ -1,0 +1,15 @@
+category = "translation"
+construct = "pg.functions.window.row-number"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_literal"
+description = "row_number with no arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT row_number () AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]

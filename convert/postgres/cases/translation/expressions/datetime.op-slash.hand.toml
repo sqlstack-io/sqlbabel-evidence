@@ -1,0 +1,28 @@
+category = "translation"
+construct = "pg.expressions.datetime.op-slash"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "interval / float8 spreading month and day fractions Hand-written."
+columns = [{ name = "x1", type = "interval" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["'1 year 1 mon 1 day 00:00:01'", "7"],
+  ["'-35 days 03:00:00'", "3"],
+  ["'1 mon'", "0.3"],
+  ["'1 day'", "1e-6"],
+]
+query = "SELECT x1 / x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "interval / float8 beyond the interval's months Hand-written."
+columns = [{ name = "x1", type = "interval" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["'1000000 years'", "1e-3"],
+]
+query = "SELECT x1 / x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

@@ -1,0 +1,15 @@
+category = "translation"
+construct = "pg.functions.datetime.date-subtract"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "date_subtract clamping to the month's end Hand-written."
+columns = [{ name = "x1", type = "timestamp with time zone" }, { name = "x2", type = "interval" }]
+rows = [
+  ["'2024-03-31 10:00:00+00'", "'1 mon'"],
+  ["'2024-03-01 00:00:00+00'", "'1 day 00:00:01'"],
+]
+query = "SELECT date_subtract(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

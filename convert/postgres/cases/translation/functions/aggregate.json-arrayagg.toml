@@ -1,0 +1,15 @@
+category = "translation"
+construct = "pg.functions.aggregate.json-arrayagg"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_literal"
+description = "json_arrayagg with no arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT json_arrayagg ( ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]

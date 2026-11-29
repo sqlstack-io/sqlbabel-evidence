@@ -1,0 +1,52 @@
+category = "translation"
+construct = "pg.expressions.datetime.at-time-zone"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "a timestamp read in zones with summer time, either side of the change Hand-written."
+columns = [{ name = "x1", type = "timestamp without time zone" }, { name = "x2", type = "text" }]
+rows = [
+  ["'2024-03-31 00:30:00'", "'Europe/London'"],
+  ["'2024-03-31 02:30:00'", "'Europe/London'"],
+  ["'2024-11-03 01:30:00'", "'America/New_York'"],
+  ["'1999-12-31 23:59:59'", "'Asia/Kolkata'"],
+]
+query = "SELECT x1 AT TIME ZONE x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "a zoned timestamp as a zone's local time Hand-written."
+columns = [{ name = "x1", type = "timestamp with time zone" }, { name = "x2", type = "text" }]
+rows = [
+  ["'2024-07-01 12:00:00+00'", "'America/New_York'"],
+  ["'2024-01-01 00:00:00+00'", "'Australia/Sydney'"],
+  ["'infinity'", "'UTC'"],
+]
+query = "SELECT x1 AT TIME ZONE x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "a literal zone Hand-written."
+columns = [{ name = "x1", type = "timestamp without time zone" }]
+rows = [
+  ["'2016-07-30 12:34:56'"],
+]
+query = "SELECT x1 AT TIME ZONE 'America/New_York' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "a zone PostgreSQL does not know Hand-written."
+columns = [{ name = "x1", type = "timestamp without time zone" }, { name = "x2", type = "text" }]
+rows = [
+  ["'2016-07-30 12:34:56'", "'Mars/Phobos'"],
+]
+query = "SELECT x1 AT TIME ZONE x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

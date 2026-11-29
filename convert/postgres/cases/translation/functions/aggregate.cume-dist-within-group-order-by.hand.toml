@@ -1,0 +1,58 @@
+category = "translation"
+construct = "pg.functions.aggregate.cume-dist-within-group-order-by"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "cume_dist of a value among keys with ties and a NULL, ascending Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["3"],
+  ["3"],
+  ["NULL"],
+  ["5"],
+]
+query = "SELECT cume_dist(3) WITHIN GROUP (ORDER BY x1) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "cume_dist descending, where NULLs sort first Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["3"],
+  ["3"],
+  ["NULL"],
+  ["5"],
+]
+query = "SELECT cume_dist(3) WITHIN GROUP (ORDER BY x1 DESC) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "cume_dist of NULL with NULLs first, and of text Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["1", "'b'"],
+  ["NULL", "'a'"],
+  ["2", "NULL"],
+]
+query = "SELECT cume_dist(NULL) WITHIN GROUP (ORDER BY x1 NULLS FIRST) AS r1, cume_dist('b') WITHIN GROUP (ORDER BY x2) AS r2 FROM input"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "cume_dist over no rows Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["2"],
+]
+query = "SELECT cume_dist(1) WITHIN GROUP (ORDER BY x1) AS r FROM input WHERE x1 > 5"
+order = "ordered"
+tags = ["boundary", "hand-written"]

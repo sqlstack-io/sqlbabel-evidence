@@ -1,0 +1,46 @@
+category = "translation"
+construct = "pg.functions.window.lag"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "lag by one Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["3", "10", "1"],
+  ["1", "NULL", "1"],
+  ["2", "20", "2"],
+  ["NULL", "5", "2"],
+  ["4", "7", "1"],
+]
+query = "SELECT lag(x2) OVER (ORDER BY x1 NULLS FIRST) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "lag by two with a default Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["3", "10", "1"],
+  ["1", "NULL", "1"],
+  ["2", "20", "2"],
+  ["NULL", "5", "2"],
+  ["4", "7", "1"],
+]
+query = "SELECT lag(x2, 2, -1) OVER (ORDER BY x1 NULLS FIRST) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "lag of text per partition Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'a'", "1"],
+  ["'b'", "2"],
+  ["NULL", "3"],
+]
+query = "SELECT lag(x1) OVER (ORDER BY x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]

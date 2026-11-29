@@ -1,0 +1,60 @@
+category = "translation"
+construct = "pg.expressions.datatype.timestamp-with-time-zone"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_cast_text"
+description = "Text cast to timestamp without time zone."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'2016-07-30 12:34:56'"],
+  ["'2024-02-29 00:00:00'"],
+  ["'1999-12-31 23:59:59.999999'"],
+]
+query = "SELECT CAST(x1 AS timestamp without time zone) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_boundary_1"
+description = "The boundary '1970-01-01 00:00:00' cast to timestamp without time zone."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'1970-01-01 00:00:00'"],
+]
+query = "SELECT CAST(x1 AS timestamp without time zone) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t003_boundary_2"
+description = "The boundary 'infinity' cast to timestamp without time zone."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'infinity'"],
+]
+query = "SELECT CAST(x1 AS timestamp without time zone) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_null_1"
+description = "NULL cast to timestamp without time zone."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS timestamp without time zone) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_invalid_text"
+description = "Text timestamp without time zone does not read."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'2024-13-01 00:00'"],
+]
+query = "SELECT CAST(x1 AS timestamp without time zone) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity"]

@@ -1,0 +1,40 @@
+category = "translation"
+construct = "pg.expressions.datatype.interval"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "text cast to interval: PostgreSQL's own output text, with signs mixed, plural and zero Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'1 year 2 mons 3 days 04:05:06.789'"],
+  ["'-1 years +2 mons -3 days +04:05:06'"],
+  ["'0'"],
+  ["'-00:00:00.000001'"],
+  ["'100:00:00'"],
+]
+query = "SELECT CAST(x1 AS interval) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "text PostgreSQL rejects as an interval: an unknown last word, and no number or word Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'1 fortnight'"],
+]
+query = "SELECT CAST(x1 AS interval) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "text with no letter or digit, which PostgreSQL rejects Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["' , '"],
+]
+query = "SELECT CAST(x1 AS interval) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

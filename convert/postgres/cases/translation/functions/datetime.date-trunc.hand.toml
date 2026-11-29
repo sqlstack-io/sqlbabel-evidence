@@ -1,0 +1,88 @@
+category = "translation"
+construct = "pg.functions.datetime.date-trunc"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "date_trunc of a timestamp by each unit Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "timestamp without time zone" }]
+rows = [
+  ["'microseconds'", "'2016-07-30 12:34:56.789012'"],
+  ["'milliseconds'", "'2016-07-30 12:34:56.789012'"],
+  ["'second'", "'2016-07-30 12:34:56.789012'"],
+  ["'minute'", "'2016-07-30 12:34:56.789012'"],
+  ["'hour'", "'2016-07-30 12:34:56.789012'"],
+  ["'day'", "'2016-07-30 12:34:56.789012'"],
+  ["'week'", "'2016-07-30 12:34:56.789012'"],
+  ["'month'", "'2016-07-30 12:34:56.789012'"],
+  ["'quarter'", "'2016-07-30 12:34:56.789012'"],
+  ["'year'", "'2016-07-30 12:34:56.789012'"],
+  ["'decade'", "'2016-07-30 12:34:56.789012'"],
+  ["'century'", "'2016-07-30 12:34:56.789012'"],
+  ["'millennium'", "'2016-07-30 12:34:56.789012'"],
+]
+query = "SELECT date_trunc(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "date_trunc before Christ Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'decade'", "-15"],
+  ["'century'", "-150"],
+  ["'millennium'", "-1001"],
+  ["'decade'", "-1"],
+  ["'century'", "100"],
+  ["'millennium'", "2000"],
+]
+query = "SELECT date_trunc(x1, make_timestamp(x2, 6, 1, 0, 0, 0)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "date_trunc of the infinities Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "timestamp without time zone" }]
+rows = [
+  ["'year'", "'infinity'"],
+  ["'week'", "'-infinity'"],
+  ["'century'", "'infinity'"],
+]
+query = "SELECT date_trunc(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "date_trunc of an interval by each unit Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "interval" }]
+rows = [
+  ["'microseconds'", "'-1234 years -5 mons -6 days -07:08:09.123456'"],
+  ["'milliseconds'", "'-1234 years -5 mons -6 days -07:08:09.123456'"],
+  ["'second'", "'-1234 years -5 mons -6 days -07:08:09.123456'"],
+  ["'minute'", "'-1234 years -5 mons -6 days -07:08:09.123456'"],
+  ["'hour'", "'-1234 years -5 mons -6 days -07:08:09.123456'"],
+  ["'day'", "'-1234 years -5 mons -6 days -07:08:09.123456'"],
+  ["'month'", "'-1234 years -5 mons -6 days -07:08:09.123456'"],
+  ["'quarter'", "'-1234 years -5 mons -6 days -07:08:09.123456'"],
+  ["'year'", "'-1234 years -5 mons -6 days -07:08:09.123456'"],
+  ["'decade'", "'-1234 years -5 mons -6 days -07:08:09.123456'"],
+  ["'century'", "'-1234 years -5 mons -6 days -07:08:09.123456'"],
+  ["'millennium'", "'-1234 years -5 mons -6 days -07:08:09.123456'"],
+]
+query = "SELECT date_trunc(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "date_trunc by a unit only extract reads Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "timestamp without time zone" }]
+rows = [
+  ["'epoch'", "'2016-07-30 00:00:00'"],
+]
+query = "SELECT date_trunc(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

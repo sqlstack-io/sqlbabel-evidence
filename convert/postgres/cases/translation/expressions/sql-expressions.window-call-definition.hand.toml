@@ -1,0 +1,90 @@
+category = "translation"
+construct = "pg.expressions.sql-expressions.window-call-definition"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "sum over a running RANGE frame with ties Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["1", "10", "1"],
+  ["1", "20", "1"],
+  ["2", "5", "2"],
+  ["NULL", "7", "2"],
+]
+query = "SELECT sum(x2) OVER (ORDER BY x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "sum over GROUPS one preceding Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["1", "10", "1"],
+  ["1", "20", "1"],
+  ["2", "5", "2"],
+  ["NULL", "7", "2"],
+]
+query = "SELECT sum(x2) OVER (ORDER BY x1 GROUPS BETWEEN 1 PRECEDING AND CURRENT ROW) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "max excluding the current row's group Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["1", "10", "1"],
+  ["1", "20", "1"],
+  ["2", "5", "2"],
+  ["NULL", "7", "2"],
+]
+query = "SELECT max(x2) OVER (ORDER BY x1 RANGE BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING EXCLUDE GROUP) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "sum over a ROWS frame on unique keys Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["3", "10", "1"],
+  ["1", "NULL", "1"],
+  ["2", "20", "2"],
+  ["NULL", "5", "2"],
+  ["4", "7", "1"],
+]
+query = "SELECT sum(x2) OVER (ORDER BY x2 ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "count with FILTER per partition Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["3", "10", "1"],
+  ["1", "NULL", "1"],
+  ["2", "20", "2"],
+  ["NULL", "5", "2"],
+  ["4", "7", "1"],
+]
+query = "SELECT count(x2) FILTER (WHERE x2 > 6) OVER (PARTITION BY x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h006"
+description = "min over a frame of no rows Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["3", "10", "1"],
+  ["1", "NULL", "1"],
+  ["2", "20", "2"],
+  ["NULL", "5", "2"],
+  ["4", "7", "1"],
+]
+query = "SELECT min(x1) OVER (ORDER BY x2 ROWS BETWEEN 2 FOLLOWING AND 1 FOLLOWING) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]

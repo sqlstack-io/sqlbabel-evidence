@@ -1,0 +1,18 @@
+category = "translation"
+construct = "pg.functions.datetime.justify-hours"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "justify_hours carrying 24 hours into a day, with mixed signs Hand-written."
+columns = [{ name = "x1", type = "interval" }]
+rows = [
+  ["'27:00:00'"],
+  ["'-27:00:00'"],
+  ["'1 day -27:00:00'"],
+  ["'-1 day 27:00:00'"],
+  ["'1 day -03:00:00'"],
+]
+query = "SELECT justify_hours(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

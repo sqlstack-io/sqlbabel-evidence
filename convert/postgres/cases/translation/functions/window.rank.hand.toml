@@ -1,0 +1,47 @@
+category = "translation"
+construct = "pg.functions.window.rank"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "rank over ORDER BY with ties and a NULL key Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["1", "10", "1"],
+  ["1", "20", "1"],
+  ["2", "5", "2"],
+  ["NULL", "7", "2"],
+]
+query = "SELECT rank() OVER (ORDER BY x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "rank per partition, descending with NULLs first Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["3", "10", "1"],
+  ["1", "NULL", "1"],
+  ["2", "20", "2"],
+  ["NULL", "5", "2"],
+  ["4", "7", "1"],
+]
+query = "SELECT rank() OVER (PARTITION BY x3 ORDER BY x1 DESC) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "rank over a window without ORDER BY, every row a peer Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["3", "10", "1"],
+  ["1", "NULL", "1"],
+  ["2", "20", "2"],
+  ["NULL", "5", "2"],
+  ["4", "7", "1"],
+]
+query = "SELECT rank() OVER () AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]

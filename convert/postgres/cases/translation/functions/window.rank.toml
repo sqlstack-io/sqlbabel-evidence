@@ -1,0 +1,15 @@
+category = "translation"
+construct = "pg.functions.window.rank"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_literal"
+description = "rank with no arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT rank () AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]

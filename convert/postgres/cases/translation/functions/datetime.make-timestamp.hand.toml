@@ -1,0 +1,60 @@
+category = "translation"
+construct = "pg.functions.datetime.make-timestamp"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "make_timestamp of valid timestamps: a fraction, hour 24 before Christ, a leap second Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }, { name = "x4", type = "integer" }, { name = "x5", type = "integer" }, { name = "x6", type = "double precision" }]
+rows = [
+  ["2016", "7", "30", "12", "34", "56.5"],
+  ["-44", "3", "15", "24", "0", "0"],
+  ["2016", "12", "31", "23", "59", "60"],
+]
+query = "SELECT make_timestamp(x1, x2, x3, x4, x5, x6) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "make_timestamp of February 29 in a common year Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }, { name = "x4", type = "integer" }, { name = "x5", type = "integer" }, { name = "x6", type = "double precision" }]
+rows = [
+  ["2023", "2", "29", "0", "0", "0"],
+]
+query = "SELECT make_timestamp(x1, x2, x3, x4, x5, x6) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "make_timestamp of hour 25 Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }, { name = "x4", type = "integer" }, { name = "x5", type = "integer" }, { name = "x6", type = "double precision" }]
+rows = [
+  ["2016", "7", "30", "25", "0", "0"],
+]
+query = "SELECT make_timestamp(x1, x2, x3, x4, x5, x6) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "make_timestamp before PostgreSQL's first timestamp Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }, { name = "x4", type = "integer" }, { name = "x5", type = "integer" }, { name = "x6", type = "double precision" }]
+rows = [
+  ["-4714", "11", "23", "23", "59", "59"],
+]
+query = "SELECT make_timestamp(x1, x2, x3, x4, x5, x6) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "make_timestamp of PostgreSQL's first timestamp Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }, { name = "x4", type = "integer" }, { name = "x5", type = "integer" }, { name = "x6", type = "double precision" }]
+rows = [
+  ["-4714", "11", "24", "0", "0", "0"],
+]
+query = "SELECT make_timestamp(x1, x2, x3, x4, x5, x6) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]

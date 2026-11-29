@@ -1,0 +1,16 @@
+category = "translation"
+construct = "pg.functions.datetime.date-add"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "date_add clamping to the month's end and across a leap day Hand-written."
+columns = [{ name = "x1", type = "timestamp with time zone" }, { name = "x2", type = "interval" }]
+rows = [
+  ["'2024-01-31 10:00:00+00'", "'1 mon'"],
+  ["'2023-02-28 00:00:00+00'", "'1 year 1 day'"],
+  ["'2024-02-29 12:00:00+00'", "'-1 year -36:00:00'"],
+]
+query = "SELECT date_add(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

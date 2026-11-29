@@ -1,0 +1,84 @@
+category = "translation"
+construct = "pg.functions.aggregate.percentile-cont-within-group-order-by"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "percentile_cont with arguments of type @fraction, double precision."
+columns = [{ name = "x1", type = "double precision" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["0.5", "-2.5"],
+  ["0.25", "0"],
+  ["0.9", "1e-300"],
+]
+query = "SELECT percentile_cont ( 0.5 ) WITHIN GROUP ( ORDER BY x2 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "percentile_cont with arguments of type @fraction, interval."
+columns = [{ name = "x1", type = "double precision" }, { name = "x2", type = "interval" }]
+rows = [
+  ["0.5", "'3 days'"],
+  ["0.25", "'-1 day'"],
+  ["0.9", "'1 year 2 mons 3 days 04:05:06'"],
+]
+query = "SELECT percentile_cont ( 0.5 ) WITHIN GROUP ( ORDER BY x2 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null_1"
+description = "percentile_cont with NULL as argument 1."
+columns = [{ name = "x1", type = "double precision" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["NULL", "-2.5"],
+]
+query = "SELECT percentile_cont ( 0.5 ) WITHIN GROUP ( ORDER BY x2 ) AS r FROM input"
+order = "bag"
+tags = ["null"]
+
+[[case]]
+id = "t004_null_2"
+description = "percentile_cont with NULL as argument 2."
+columns = [{ name = "x1", type = "double precision" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["0.5", "NULL"],
+]
+query = "SELECT percentile_cont ( 0.5 ) WITHIN GROUP ( ORDER BY x2 ) AS r FROM input"
+order = "bag"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary_1"
+description = "percentile_cont with the boundary 'NaN' as argument 2."
+columns = [{ name = "x1", type = "double precision" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["0.5", "'NaN'"],
+]
+query = "SELECT percentile_cont ( 0.5 ) WITHIN GROUP ( ORDER BY x2 ) AS r FROM input"
+order = "bag"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_2"
+description = "percentile_cont with the boundary 'Infinity' as argument 2."
+columns = [{ name = "x1", type = "double precision" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["0.5", "'Infinity'"],
+]
+query = "SELECT percentile_cont ( 0.5 ) WITHIN GROUP ( ORDER BY x2 ) AS r FROM input"
+order = "bag"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_wrong_kind"
+description = "percentile_cont with a text value where the page documents @fraction."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["'x'", "-2.5"],
+]
+query = "SELECT percentile_cont ( 0.5 ) WITHIN GROUP ( ORDER BY x2 ) AS r FROM input"
+order = "bag"
+tags = ["error-parity"]

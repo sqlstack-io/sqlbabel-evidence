@@ -1,0 +1,94 @@
+category = "translation"
+construct = "pg.functions.aggregate.regr-avgy"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "regr_avgy with arguments of type double precision, double precision."
+columns = [{ name = "x1", type = "double precision" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["-2.5", "-2.5"],
+  ["0", "0"],
+  ["1e-300", "1e-300"],
+]
+query = "SELECT regr_avgy ( x1, x2 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "regr_avgy with NULL as argument 1."
+columns = [{ name = "x1", type = "double precision" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["NULL", "-2.5"],
+]
+query = "SELECT regr_avgy ( x1, x2 ) AS r FROM input"
+order = "bag"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "regr_avgy with NULL as argument 2."
+columns = [{ name = "x1", type = "double precision" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["-2.5", "NULL"],
+]
+query = "SELECT regr_avgy ( x1, x2 ) AS r FROM input"
+order = "bag"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "regr_avgy with the boundary 'NaN' as argument 1."
+columns = [{ name = "x1", type = "double precision" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["'NaN'", "-2.5"],
+]
+query = "SELECT regr_avgy ( x1, x2 ) AS r FROM input"
+order = "bag"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "regr_avgy with the boundary 'Infinity' as argument 1."
+columns = [{ name = "x1", type = "double precision" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["'Infinity'", "-2.5"],
+]
+query = "SELECT regr_avgy ( x1, x2 ) AS r FROM input"
+order = "bag"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_3"
+description = "regr_avgy with the boundary 'NaN' as argument 2."
+columns = [{ name = "x1", type = "double precision" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["-2.5", "'NaN'"],
+]
+query = "SELECT regr_avgy ( x1, x2 ) AS r FROM input"
+order = "bag"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_4"
+description = "regr_avgy with the boundary 'Infinity' as argument 2."
+columns = [{ name = "x1", type = "double precision" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["-2.5", "'Infinity'"],
+]
+query = "SELECT regr_avgy ( x1, x2 ) AS r FROM input"
+order = "bag"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_wrong_kind"
+description = "regr_avgy with a text value where the page documents double precision."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["'x'", "-2.5"],
+]
+query = "SELECT regr_avgy ( x1, x2 ) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["error-parity"]

@@ -1,0 +1,111 @@
+category = "translation"
+construct = "pg.functions.datetime.date-part"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "date_part of a timestamp by each unit, a column unit Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "timestamp without time zone" }]
+rows = [
+  ["'year'", "'2016-07-30 12:34:56.789012'"],
+  ["'MONTH'", "'2016-07-30 12:34:56.789012'"],
+  ["'day'", "'2016-07-30 12:34:56.789012'"],
+  ["'hour'", "'2016-07-30 12:34:56.789012'"],
+  ["'minute'", "'2016-07-30 12:34:56.789012'"],
+  ["'second'", "'2016-07-30 12:34:56.789012'"],
+  ["'milliseconds'", "'2016-07-30 12:34:56.789012'"],
+  ["'microseconds'", "'2016-07-30 12:34:56.789012'"],
+  ["'quarter'", "'2016-07-30 12:34:56.789012'"],
+  ["'week'", "'2016-07-30 12:34:56.789012'"],
+  ["'dow'", "'2016-07-30 12:34:56.789012'"],
+  ["'isodow'", "'2016-07-30 12:34:56.789012'"],
+  ["'doy'", "'2016-07-30 12:34:56.789012'"],
+  ["'decade'", "'2016-07-30 12:34:56.789012'"],
+  ["'century'", "'2016-07-30 12:34:56.789012'"],
+  ["'millennium'", "'2016-07-30 12:34:56.789012'"],
+  ["'isoyear'", "'2016-07-30 12:34:56.789012'"],
+  ["'epoch'", "'2016-07-30 12:34:56.789012'"],
+  ["'mm'", "'2016-07-30 12:34:56.789012'"],
+  ["'yrs'", "'2016-07-30 12:34:56.789012'"],
+]
+query = "SELECT date_part(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "date_part before Christ and at the turn of years Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }, { name = "x4", type = "integer" }]
+rows = [
+  ["'year'", "-1", "12", "31"],
+  ["'decade'", "-11", "6", "1"],
+  ["'century'", "-100", "1", "1"],
+  ["'millennium'", "2001", "1", "1"],
+  ["'isoyear'", "-1", "1", "2"],
+  ["'week'", "2021", "1", "3"],
+  ["'isoyear'", "2021", "1", "3"],
+  ["'decade'", "-1", "1", "1"],
+]
+query = "SELECT date_part(x1, make_timestamp(x2, x3, x4, 0, 0, 0)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "date_part of the infinities: rising units infinite, the others NULL Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "timestamp without time zone" }]
+rows = [
+  ["'year'", "'infinity'"],
+  ["'epoch'", "'-infinity'"],
+  ["'month'", "'infinity'"],
+]
+query = "SELECT date_part(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "date_part of an interval by each unit, negative parts Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "interval" }]
+rows = [
+  ["'year'", "'-1 years -2 mons -3 days -04:05:06.5'"],
+  ["'month'", "'-1 years -2 mons -3 days -04:05:06.5'"],
+  ["'day'", "'-1 years -2 mons -3 days -04:05:06.5'"],
+  ["'hour'", "'-1 years -2 mons -3 days -04:05:06.5'"],
+  ["'minute'", "'-1 years -2 mons -3 days -04:05:06.5'"],
+  ["'second'", "'-1 years -2 mons -3 days -04:05:06.5'"],
+  ["'milliseconds'", "'-1 years -2 mons -3 days -04:05:06.5'"],
+  ["'microseconds'", "'-1 years -2 mons -3 days -04:05:06.5'"],
+  ["'quarter'", "'-1 years -2 mons -3 days -04:05:06.5'"],
+  ["'week'", "'-1 years -2 mons -3 days -04:05:06.5'"],
+  ["'decade'", "'-1 years -2 mons -3 days -04:05:06.5'"],
+  ["'century'", "'-1 years -2 mons -3 days -04:05:06.5'"],
+  ["'millennium'", "'-1 years -2 mons -3 days -04:05:06.5'"],
+  ["'epoch'", "'-1 years -2 mons -3 days -04:05:06.5'"],
+]
+query = "SELECT date_part(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "date_part with a literal unit, of a date and a zoned timestamp Hand-written."
+columns = [{ name = "x1", type = "date" }, { name = "x2", type = "timestamp with time zone" }]
+rows = [
+  ["'2016-07-30'", "'2016-07-30 23:00:00+00'"],
+  ["'0044-03-15'", "'1970-01-01 00:00:00.5+00'"],
+]
+query = "SELECT date_part('dow', x1) + date_part('epoch', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h006"
+description = "date_part of a unit PostgreSQL does not recognize Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "timestamp without time zone" }]
+rows = [
+  ["'fortnight'", "'2016-07-30 00:00:00'"],
+]
+query = "SELECT date_part(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

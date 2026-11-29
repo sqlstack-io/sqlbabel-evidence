@@ -1,0 +1,28 @@
+category = "translation"
+construct = "pg.functions.window.percent-rank"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "percent_rank with ties Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["1", "10", "1"],
+  ["1", "20", "1"],
+  ["2", "5", "2"],
+  ["NULL", "7", "2"],
+]
+query = "SELECT percent_rank() OVER (ORDER BY x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "percent_rank of a one-row partition Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["5"],
+]
+query = "SELECT percent_rank() OVER (ORDER BY x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]

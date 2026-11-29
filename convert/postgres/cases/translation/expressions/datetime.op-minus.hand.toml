@@ -1,0 +1,20 @@
+category = "translation"
+construct = "pg.expressions.datetime.op-minus"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "negated intervals written with mixed signs, singular units and fractions Hand-written."
+columns = [{ name = "x1", type = "interval" }]
+rows = [
+  ["'1 day -02:00:00'"],
+  ["'-1 year 2 mons'"],
+  ["'1 mon -3 days 00:00:00.5'"],
+  ["'-100:00:00.000001'"],
+  ["'1 year 1 mon 1 day 00:00:01'"],
+  ["'-1 mon 1 day'"],
+  ["'2 weeks'"],
+]
+query = "SELECT - x1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

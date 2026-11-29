@@ -1,0 +1,63 @@
+category = "translation"
+construct = "pg.expressions.datetime.op-plus"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "integer + date Hand-written."
+columns = [{ name = "x1", type = "date" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'2016-07-30'", "1"],
+  ["'2024-02-28'", "1"],
+  ["'infinity'", "1"],
+]
+query = "SELECT x2 + x1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "date - integer, into the years before Christ Hand-written."
+columns = [{ name = "x1", type = "date" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'2016-07-30'", "7"],
+  ["'0001-01-01'", "1"],
+  ["'-infinity'", "-1"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "date + integer to PostgreSQL's last and first dates Hand-written."
+columns = [{ name = "x1", type = "date" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'2016-07-30'", "2145025893"],
+  ["'0001-01-01'", "-1721426"],
+]
+query = "SELECT x1 + x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "date + integer past PostgreSQL's last date Hand-written."
+columns = [{ name = "x1", type = "date" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'2016-07-30'", "2145025894"],
+]
+query = "SELECT x1 + x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "date + integer before PostgreSQL's first date Hand-written."
+columns = [{ name = "x1", type = "date" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'0001-01-01'", "-1721427"],
+]
+query = "SELECT x1 + x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

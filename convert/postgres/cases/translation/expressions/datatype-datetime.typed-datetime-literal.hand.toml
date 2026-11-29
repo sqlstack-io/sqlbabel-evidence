@@ -1,0 +1,14 @@
+category = "translation"
+construct = "pg.expressions.datatype-datetime.typed-datetime-literal"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "typed date, time, timestamp, zoned timestamp and interval literals Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT DATE '2016-07-30' AS d, TIME '23:59:59.5' AS t, TIMESTAMP '2016-07-30 12:34:56' AS ts, TIMESTAMPTZ '2016-07-30 12:34:56+00' AS tz, INTERVAL '1 year -2 mons 3 days' AS i FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

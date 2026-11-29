@@ -1,0 +1,39 @@
+category = "translation"
+construct = "pg.functions.datetime.make-interval"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "make_interval from columns, seconds rounded half to even Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }, { name = "x4", type = "integer" }, { name = "x5", type = "integer" }, { name = "x6", type = "integer" }, { name = "x7", type = "double precision" }]
+rows = [
+  ["1", "2", "3", "4", "5", "6", "7.5000005"],
+  ["-1", "0", "0", "-1", "0", "-1", "-0.0000015"],
+  ["0", "13", "0", "0", "25", "0", "0"],
+]
+query = "SELECT make_interval(x1, x2, x3, x4, x5, x6, x7) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "make_interval with fewer arguments Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["2", "3"],
+  ["NULL", "1"],
+]
+query = "SELECT make_interval(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "make_interval beyond the interval's months Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["178956971"],
+]
+query = "SELECT make_interval(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

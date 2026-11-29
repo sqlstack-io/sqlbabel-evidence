@@ -1,0 +1,16 @@
+category = "translation"
+construct = "pg.expressions.datatype.date"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "text cast to date: the infinities, a leap day Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'-infinity'"],
+  ["'infinity'"],
+  ["'2000-02-29'"],
+]
+query = "SELECT CAST(x1 AS date) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

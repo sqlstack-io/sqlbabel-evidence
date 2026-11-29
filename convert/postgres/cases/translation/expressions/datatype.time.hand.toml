@@ -1,0 +1,17 @@
+category = "translation"
+construct = "pg.expressions.datatype.time"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "text cast to time: minutes only, microseconds, the end of the day Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'12:34'"],
+  ["'23:59:59.999999'"],
+  ["'24:00'"],
+  ["'00:00:00.5'"],
+]
+query = "SELECT CAST(x1 AS time) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

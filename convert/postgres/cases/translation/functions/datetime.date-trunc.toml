@@ -1,0 +1,107 @@
+category = "translation"
+construct = "pg.functions.datetime.date-trunc"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "date_trunc with arguments of type text, interval."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "interval" }]
+rows = [
+  ["'PostgreSQL'", "'3 days'"],
+  ["'a,b,c'", "'-1 day'"],
+  ["'2016-07-30'", "'1 year 2 mons 3 days 04:05:06'"],
+]
+query = "SELECT date_trunc ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "date_trunc with arguments of type text, timestamp without time zone."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "timestamp without time zone" }]
+rows = [
+  ["'PostgreSQL'", "'2016-07-30 12:34:56'"],
+  ["'a,b,c'", "'2024-02-29 00:00:00'"],
+  ["'2016-07-30'", "'1999-12-31 23:59:59.999999'"],
+]
+query = "SELECT date_trunc ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null_1"
+description = "date_trunc with NULL as argument 1."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "interval" }]
+rows = [
+  ["NULL", "'3 days'"],
+]
+query = "SELECT date_trunc ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_null_2"
+description = "date_trunc with NULL as argument 2."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "interval" }]
+rows = [
+  ["'PostgreSQL'", "NULL"],
+]
+query = "SELECT date_trunc ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary_1"
+description = "date_trunc with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "interval" }]
+rows = [
+  ["''", "'3 days'"],
+]
+query = "SELECT date_trunc ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_2"
+description = "date_trunc with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "interval" }]
+rows = [
+  ["'é😀 ü'", "'3 days'"],
+]
+query = "SELECT date_trunc ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_3"
+description = "date_trunc with the boundary '0' as argument 2."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "interval" }]
+rows = [
+  ["'PostgreSQL'", "'0'"],
+]
+query = "SELECT date_trunc ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary_4"
+description = "date_trunc with the boundary '-178000000 years' as argument 2."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "interval" }]
+rows = [
+  ["'PostgreSQL'", "'-178000000 years'"],
+]
+query = "SELECT date_trunc ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t009_wrong_kind"
+description = "date_trunc with a integer[] value where the page documents text."
+columns = [{ name = "x1", type = "integer[]" }, { name = "x2", type = "interval" }]
+rows = [
+  ["'{1}'", "'3 days'"],
+]
+query = "SELECT date_trunc ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

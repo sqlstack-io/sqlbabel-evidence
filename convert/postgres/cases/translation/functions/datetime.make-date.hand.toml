@@ -1,0 +1,85 @@
+category = "translation"
+construct = "pg.functions.datetime.make-date"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "make_date of valid dates: a leap day, a negative year before Christ, the leap year 1 BC Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["2016", "7", "30"],
+  ["2024", "2", "29"],
+  ["-44", "3", "15"],
+  ["-1", "2", "29"],
+  ["1", "1", "1"],
+]
+query = "SELECT make_date(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "make_date of PostgreSQL's first and last dates Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["-4714", "11", "24"],
+  ["5874897", "12", "31"],
+]
+query = "SELECT make_date(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "make_date of February 29 in a common year Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["2023", "2", "29"],
+]
+query = "SELECT make_date(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "make_date of the year 0 Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["0", "1", "1"],
+]
+query = "SELECT make_date(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "make_date of the day before PostgreSQL's first Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["-4714", "11", "23"],
+]
+query = "SELECT make_date(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h006"
+description = "make_date of the day after PostgreSQL's last Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["5874898", "1", "1"],
+]
+query = "SELECT make_date(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h007"
+description = "make_date with literal arguments Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT make_date(2024, 2, 29) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

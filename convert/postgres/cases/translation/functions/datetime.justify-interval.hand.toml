@@ -1,0 +1,19 @@
+category = "translation"
+construct = "pg.functions.datetime.justify-interval"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "justify_interval with mixed signs across months, days and hours Hand-written."
+columns = [{ name = "x1", type = "interval" }]
+rows = [
+  ["'1 mon -1 hour'"],
+  ["'-1 mon 1 hour'"],
+  ["'35 days 27:00:00'"],
+  ["'-35 days -27:00:00'"],
+  ["'1 mon -31 days 25:00:00'"],
+  ["'-1 mon 29 days -00:00:01'"],
+]
+query = "SELECT justify_interval(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
