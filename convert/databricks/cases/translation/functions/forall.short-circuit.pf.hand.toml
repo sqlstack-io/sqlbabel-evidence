@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.forall"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "FORALL decided by its first element, before a later element would raise. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["0"],
+  ["5"],
+]
+query = "SELECT FORALL ( array ( 1 , x1 ) , x -> 10 / x < 5 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

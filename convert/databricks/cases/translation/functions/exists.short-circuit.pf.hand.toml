@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.exists"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "EXISTS decided by its first element, before a later element would raise. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["0"],
+  ["5"],
+]
+query = "SELECT EXISTS ( array ( 1 , x1 ) , x -> 10 / x > 5 ) AS r , EXISTS ( array ( 2 , x1 ) , x -> element_at ( array ( 1 , 2 , 3 ) , x ) > 1 ) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
