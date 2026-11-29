@@ -1,0 +1,51 @@
+category = "effect"
+construct = "sl.dml.insert-stmt.values"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "INSERT VALUES of several rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (4, 'w'), (5, NULL)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "INSERT text that reads as an integer into an INTEGER column."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES ('7', 'w')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "INSERT an integer into a TEXT column."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (8, 9)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e004"
+description = "REPLACE INTO a table without keys inserts."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["REPLACE INTO t VALUES (6, 'r')"]
+state = [{ table = "t" }]

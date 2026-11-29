@@ -1,0 +1,27 @@
+category = "effect"
+construct = "sl.ddl.column-constraint.generated"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "a VIRTUAL generated column computes from its row."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b INTEGER GENERATED ALWAYS AS (a * 2) VIRTUAL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t (a) VALUES (2), (5)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "a STORED generated column computes from its row."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b INTEGER AS (a + 1) STORED)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t (a) VALUES (2), (5)"]
+state = [{ table = "t" }]

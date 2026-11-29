@@ -1,0 +1,27 @@
+category = "effect"
+construct = "sl.ddl.create-view-stmt"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE VIEW reads its query."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a INTEGER, b TEXT)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE VIEW v AS SELECT a FROM t WHERE a > 1", "INSERT INTO log (a) SELECT a FROM v"]
+state = [{ catalogue = "tables" }, { table = "log" }]
+
+[[case]]
+id = "e002"
+description = "CREATE VIEW with column names."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a INTEGER, b TEXT)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE VIEW v (x, y) AS SELECT a, b FROM t", "INSERT INTO log SELECT x, y FROM v"]
+state = [{ catalogue = "tables" }, { table = "log" }]

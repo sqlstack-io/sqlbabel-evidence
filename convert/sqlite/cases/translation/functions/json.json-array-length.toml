@@ -1,0 +1,27 @@
+category = "translation"
+construct = "sl.functions.json.json-array-length"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001_types_fixed"
+description = "json_array_length with fixed arguments."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'{\"a\":1,\"b\":[1,2,3],\"c\":\"x\"}'"],
+  ["'[1,2,{\"d\":null}]'"],
+  ["'{\"a\":{\"b\":2}}'"],
+]
+query = "SELECT JSON_ARRAY_LENGTH ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "json_array_length with NULL arguments."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT JSON_ARRAY_LENGTH ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

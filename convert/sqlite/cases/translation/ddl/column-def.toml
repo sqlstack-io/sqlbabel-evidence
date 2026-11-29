@@ -1,0 +1,39 @@
+category = "effect"
+construct = "sl.ddl.column-def"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "typed columns keep each value's class."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT, c REAL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (4, 'w', 2.5)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "an INT column stores text that reads as an integer as an integer."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b VARCHAR(10))"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES ('7', 8)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "a REAL column stores an integer and number text as reals."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT, c REAL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (4, 'w', 3), (5, 'v', '2.5')"]
+state = [{ table = "t" }]

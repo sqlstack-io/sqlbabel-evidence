@@ -1,0 +1,27 @@
+category = "effect"
+construct = "sl.ddl.column-constraint.default"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "a column DEFAULT fills an insert that leaves it out."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT DEFAULT 'd')", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t (a) VALUES (4)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "a negative number DEFAULT."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER DEFAULT -5, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t (b) VALUES ('n')"]
+state = [{ table = "t" }]

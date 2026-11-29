@@ -1,0 +1,27 @@
+category = "translation"
+construct = "sl.functions.json.jsonb-extract"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001_types_fixed"
+description = "jsonb_extract with fixed arguments."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'{\"a\":1,\"b\":[1,2,3],\"c\":\"x\"}'", "'$.a'"],
+  ["'[1,2,{\"d\":null}]'", "'$[1]'"],
+  ["'{\"a\":{\"b\":2}}'", "'$.b'"],
+]
+query = "SELECT JSONB_EXTRACT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "jsonb_extract with NULL arguments."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["NULL", "NULL"],
+]
+query = "SELECT JSONB_EXTRACT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

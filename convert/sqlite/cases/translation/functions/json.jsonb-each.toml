@@ -1,0 +1,27 @@
+category = "translation"
+construct = "sl.functions.json.jsonb-each"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001_types_fixed"
+description = "jsonb_each with fixed arguments."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'{\"a\":1,\"b\":[1,2,3],\"c\":\"x\"}'"],
+  ["'[1,2,{\"d\":null}]'"],
+  ["'{\"a\":{\"b\":2}}'"],
+]
+query = "SELECT j.key, j.value, j.type FROM input, JSONB_EACH ( x1 ) AS j ORDER BY input.ordinal, j.id"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "jsonb_each with NULL arguments."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT j.key, j.value, j.type FROM input, JSONB_EACH ( x1 ) AS j ORDER BY input.ordinal, j.id"
+order = "ordered"
+tags = ["null"]

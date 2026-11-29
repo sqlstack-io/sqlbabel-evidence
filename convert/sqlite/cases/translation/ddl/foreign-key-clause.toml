@@ -1,0 +1,15 @@
+category = "effect"
+construct = "sl.ddl.foreign-key-clause"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "a table FOREIGN KEY is not enforced by default."
+columns = []
+rows = []
+setup = ["CREATE TABLE u (a INTEGER PRIMARY KEY, c TEXT)", "INSERT INTO u VALUES (1, 'p'), (2, 'q')", "CREATE TABLE t (a INTEGER, b TEXT, FOREIGN KEY (a) REFERENCES u (a) ON DELETE CASCADE)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (9, 'x')"]
+state = [{ table = "t" }]

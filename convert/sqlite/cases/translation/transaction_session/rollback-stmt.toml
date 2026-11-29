@@ -1,0 +1,42 @@
+category = "effect"
+construct = "sl.transaction_session.rollback-stmt"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "ROLLBACK undoes the change."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["BEGIN", "DELETE FROM t", "ROLLBACK"]
+unchanged = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "ROLLBACK TRANSACTION undoes it too."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["BEGIN", "INSERT INTO t VALUES (4, 'w')", "ROLLBACK TRANSACTION"]
+unchanged = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "ROLLBACK undoes a CREATE TABLE."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["BEGIN", "CREATE TABLE s (x INTEGER)", "ROLLBACK"]
+unchanged = true
+state = [{ catalogue = "tables" }]

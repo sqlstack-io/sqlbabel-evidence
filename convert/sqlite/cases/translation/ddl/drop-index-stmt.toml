@@ -1,0 +1,28 @@
+category = "effect"
+construct = "sl.ddl.drop-index-stmt"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP INDEX removes it."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE INDEX i ON t (a)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP INDEX i"]
+state = [{ catalogue = "indexes", table = "t", names = ["i"] }]
+
+[[case]]
+id = "e002"
+description = "DROP INDEX IF EXISTS of a missing index."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE INDEX i ON t (a)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP INDEX IF EXISTS j"]
+unchanged = true
+state = [{ catalogue = "indexes", table = "t", names = ["i"] }]

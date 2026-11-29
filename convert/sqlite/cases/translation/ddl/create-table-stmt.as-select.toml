@@ -1,0 +1,27 @@
+category = "effect"
+construct = "sl.ddl.create-table-stmt.as-select"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE AS keeps the selected rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a INTEGER, b TEXT)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE s AS SELECT a, b FROM t WHERE a > 1", "INSERT INTO log SELECT * FROM s"]
+state = [{ catalogue = "tables" }, { table = "log" }]
+
+[[case]]
+id = "e002"
+description = "CREATE TABLE AS declares a REAL column from a REAL column."
+columns = []
+rows = []
+setup = ["CREATE TABLE r (a INTEGER, c REAL)", "INSERT INTO r VALUES (1, 2.5), (2, 3)", "CREATE TABLE w (a INTEGER, c REAL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE s AS SELECT a, c FROM r", "INSERT INTO w SELECT * FROM s"]
+state = [{ catalogue = "tables" }, { table = "w" }]

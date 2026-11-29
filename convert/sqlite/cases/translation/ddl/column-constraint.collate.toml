@@ -1,0 +1,15 @@
+category = "effect"
+construct = "sl.ddl.column-constraint.collate"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "a NOCASE column matches text in any case."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT COLLATE NOCASE)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DELETE FROM t WHERE b = 'X'"]
+state = [{ table = "t" }]

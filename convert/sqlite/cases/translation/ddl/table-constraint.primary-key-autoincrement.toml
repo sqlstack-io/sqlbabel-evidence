@@ -1,0 +1,15 @@
+category = "effect"
+construct = "sl.ddl.table-constraint.primary-key-autoincrement"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "a table PRIMARY KEY admits new keys."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT, PRIMARY KEY (a))", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (4, 'w')"]
+state = [{ table = "t" }]

@@ -1,0 +1,15 @@
+category = "effect"
+construct = "sl.ddl.alter-table-stmt.rename-table"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "RENAME TO renames the table and keeps its rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a INTEGER, b TEXT)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t RENAME TO s", "INSERT INTO log SELECT * FROM s"]
+state = [{ catalogue = "tables" }, { table = "log" }]

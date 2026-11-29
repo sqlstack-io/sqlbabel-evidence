@@ -1,0 +1,41 @@
+category = "effect"
+construct = "sl.ddl.column-constraint.unique"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "a multi-row insert whose second row repeats a value leaves no row of it."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT UNIQUE)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (4, 'v'), (5, 'v')"]
+unchanged = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "a UNIQUE column admits new values."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT UNIQUE)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (4, 'w')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "a UNIQUE column refuses a repeated value."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT UNIQUE)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (4, 'x')"]
+unchanged = true
+state = [{ table = "t" }]

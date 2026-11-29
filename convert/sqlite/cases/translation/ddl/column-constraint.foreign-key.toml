@@ -1,0 +1,15 @@
+category = "effect"
+construct = "sl.ddl.column-constraint.foreign-key"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "REFERENCES is not enforced by default, so a row without a parent is kept."
+columns = []
+rows = []
+setup = ["CREATE TABLE u (a INTEGER PRIMARY KEY, c TEXT)", "INSERT INTO u VALUES (1, 'p'), (2, 'q')", "CREATE TABLE t (a INTEGER REFERENCES u (a), b TEXT)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (9, 'z')"]
+state = [{ table = "t" }]

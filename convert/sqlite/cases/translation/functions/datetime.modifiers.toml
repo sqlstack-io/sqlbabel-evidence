@@ -1,0 +1,55 @@
+category = "translation"
+construct = "sl.functions.datetime.modifiers"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "h001_units"
+description = "datetime with day, hour, minute, second, month and year modifiers; a month past the 31st runs into the next month."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'2024-01-31 12:34:56'"],
+  ["'2000-02-29'"],
+  ["'1999-12-31 23:59:59.5'"],
+]
+query = "SELECT DATETIME ( x1 , '+1 month' , '-2 days' , '+90 minutes' , '+1.5 seconds' , '+1 year' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "h002_start_end_weekday"
+description = "date with start of, end of and weekday modifiers."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'2024-03-05 12:34:56'"],
+  ["'2000-02-29'"],
+  ["'1999-12-31 23:59:59.5'"],
+]
+query = "SELECT DATE ( x1 , 'start of month' , '+1 month' , '-1 day' ) AS r1 , DATETIME ( x1 , 'end of year' , 'subsec' ) AS r2 , DATE ( x1 , 'weekday 0' ) AS r3 , DATE ( x1 , 'start of year' , 'weekday -3' ) AS r4 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "h003_unixepoch_auto"
+description = "datetime of numbers read as Unix seconds and by auto."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1700000000"],
+  ["1000000000"],
+  ["-86400"],
+]
+query = "SELECT DATETIME ( x1 , 'unixepoch' ) AS r1 , UNIXEPOCH ( x1 , 'auto' ) AS r2 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "h004_null_and_unknown"
+description = "modifiers over NULL, a modifier SQLite applies to no time, and text SQLite reads as no time."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'2024-03-05 12:34:56'"],
+  ["'abc'"],
+  ["NULL"],
+]
+query = "SELECT DATETIME ( x1 , '+1 day' ) AS r1 , DATETIME ( x1 , 'bogus' ) AS r2 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

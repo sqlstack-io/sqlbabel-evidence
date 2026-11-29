@@ -1,0 +1,27 @@
+category = "effect"
+construct = "sl.dml.qualified-table-name"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "UPDATE through an alias."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["UPDATE t AS x SET b = 'q' WHERE x.a = 1"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "DELETE from main.t."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DELETE FROM main.t WHERE a = 2"]
+state = [{ table = "t" }]

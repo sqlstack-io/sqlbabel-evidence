@@ -1,0 +1,28 @@
+category = "effect"
+construct = "sl.ddl.column-constraint.primary-key"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "an INTEGER PRIMARY KEY admits new keys."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER PRIMARY KEY, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (4, 'w')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "an INTEGER PRIMARY KEY refuses a repeated key."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER PRIMARY KEY, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (1, 'w')"]
+unchanged = true
+state = [{ table = "t" }]

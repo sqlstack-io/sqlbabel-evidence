@@ -1,0 +1,28 @@
+category = "effect"
+construct = "sl.ddl.column-constraint.check"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "a column CHECK admits rows that satisfy it."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER CHECK (a > 0), b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (4, 'w')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "a column CHECK refuses a row that breaks it."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER CHECK (a > 0), b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (0, 'z')"]
+unchanged = true
+state = [{ table = "t" }]

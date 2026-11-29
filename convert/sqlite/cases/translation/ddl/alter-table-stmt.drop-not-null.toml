@@ -1,0 +1,15 @@
+category = "effect"
+construct = "sl.ddl.alter-table-stmt.drop-not-null"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP NOT NULL lets a NULL in."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT NOT NULL)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ALTER COLUMN b DROP NOT NULL", "INSERT INTO t (a) VALUES (4)"]
+state = [{ table = "t" }]

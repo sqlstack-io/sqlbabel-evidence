@@ -1,0 +1,29 @@
+category = "effect"
+construct = "sl.ddl.alter-table-stmt.set-not-null"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "SET NOT NULL keeps rows without NULLs."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ALTER COLUMN a SET NOT NULL"]
+unchanged = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "SET NOT NULL refuses a later NULL."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ALTER COLUMN a SET NOT NULL", "INSERT INTO t (b) VALUES ('n')"]
+unchanged = true
+state = [{ table = "t" }]

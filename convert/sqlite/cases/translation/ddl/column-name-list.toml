@@ -1,0 +1,15 @@
+category = "effect"
+construct = "sl.ddl.column-name-list"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "a column list in another order."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t (b, a) VALUES ('w', 4)"]
+state = [{ table = "t" }]

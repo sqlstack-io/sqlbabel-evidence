@@ -1,0 +1,28 @@
+category = "effect"
+construct = "sl.ddl.table-constraint.primary-key-or-unique"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "a two-column UNIQUE admits a new pair."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT, UNIQUE (a, b))", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (4, 'x')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "a two-column UNIQUE refuses a repeated pair."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT, UNIQUE (a, b))", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (1, 'x')"]
+unchanged = true
+state = [{ table = "t" }]

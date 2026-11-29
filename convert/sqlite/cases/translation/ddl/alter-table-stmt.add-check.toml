@@ -1,0 +1,29 @@
+category = "effect"
+construct = "sl.ddl.alter-table-stmt.add-check"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "ADD CHECK keeps existing rows that satisfy it."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD CHECK (a > 0)"]
+unchanged = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "ADD CHECK refuses a later row that breaks it."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD CHECK (a > 0)", "INSERT INTO t VALUES (0, 'z')"]
+unchanged = true
+state = [{ table = "t" }]

@@ -1,0 +1,40 @@
+category = "effect"
+construct = "sl.ddl.create-index-stmt"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE INDEX on a column."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE INDEX i ON t (a)"]
+state = [{ catalogue = "indexes", table = "t", names = ["i"] }]
+
+[[case]]
+id = "e002"
+description = "CREATE UNIQUE INDEX IF NOT EXISTS."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE UNIQUE INDEX IF NOT EXISTS i ON t (a)"]
+state = [{ catalogue = "indexes", table = "t", names = ["i"] }]
+
+[[case]]
+id = "e003"
+description = "CREATE UNIQUE INDEX refuses rows that repeat a key."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "INSERT INTO t VALUES (4, 'x')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE UNIQUE INDEX i ON t (b)"]
+unchanged = true
+state = [{ catalogue = "indexes", table = "t", names = ["i"] }]

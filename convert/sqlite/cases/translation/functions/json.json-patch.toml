@@ -1,0 +1,27 @@
+category = "translation"
+construct = "sl.functions.json.json-patch"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001_types_fixed"
+description = "json_patch with fixed arguments."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'{\"a\":1,\"b\":2}'", "'{\"b\":null,\"c\":3}'"],
+  ["'{\"a\":[1]}'", "'{\"a\":2}'"],
+  ["'{}'", "'{\"z\":1}'"],
+]
+query = "SELECT JSON_PATCH ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "json_patch with NULL arguments."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["NULL", "NULL"],
+]
+query = "SELECT JSON_PATCH ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

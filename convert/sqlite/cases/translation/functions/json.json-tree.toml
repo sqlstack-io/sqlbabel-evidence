@@ -1,0 +1,27 @@
+category = "translation"
+construct = "sl.functions.json.json-tree"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "h001_nested_arrays"
+description = "json_tree of nested arrays: every element, the root without a key."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'[[1,2],[3]]'"],
+  ["'[4]'"],
+  ["NULL"],
+]
+query = "SELECT input.ordinal, j.key, j.type, j.atom, j.fullkey, j.path FROM input, JSON_TREE ( x1 ) AS j ORDER BY input.ordinal, j.fullkey"
+order = "ordered"
+tags = ["type-combination", "hand"]
+
+[[case]]
+id = "h002_nested_objects"
+description = "json_tree of nested objects of strings: containers' values as their JSON text."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'{\"a\":{\"b\":\"x\"},\"c\":\"y\"}'"],
+]
+query = "SELECT j.key, j.value, j.type, j.atom, j.fullkey FROM input, JSON_TREE ( x1 ) AS j ORDER BY input.ordinal, j.fullkey"
+order = "ordered"
+tags = ["hand"]
