@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.date-format"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "date_format of TIME values with a literal pattern. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["TIME'12:34:56'"],
+  ["TIME'23:59:59.999999'"],
+  ["NULL"],
+]
+query = "SELECT DATE_FORMAT ( x1 , 'HH:mm:ss.SSS' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

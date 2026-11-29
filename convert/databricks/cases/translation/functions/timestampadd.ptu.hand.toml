@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.timestampadd"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "timestampadd of days, hours, seconds and microseconds. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT" }]
+rows = [
+  ["TIMESTAMP'2016-07-30 12:34:56'", "-3"],
+  ["TIMESTAMP'2024-02-28 23:00:00'", "2"],
+]
+query = "SELECT TIMESTAMPADD ( DAY , x2 , x1 ) AS a , TIMESTAMPADD ( HOUR , x2 , x1 ) AS b , TIMESTAMPADD ( SECOND , x2 , x1 ) AS c , TIMESTAMPADD ( MICROSECOND , x2 , x1 ) AS d FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

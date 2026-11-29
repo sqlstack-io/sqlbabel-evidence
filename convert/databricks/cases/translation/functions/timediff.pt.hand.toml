@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.timediff"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "timediff in hours and months. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "TIMESTAMP" }]
+rows = [
+  ["TIMESTAMP'2016-07-30 12:34:56'", "TIMESTAMP'2016-07-28 13:00:00.5'"],
+  ["TIMESTAMP'2016-07-30 00:00:00'", "TIMESTAMP'2016-08-02 23:59:59.999999'"],
+  ["TIMESTAMP'2024-03-31 10:00:00'", "TIMESTAMP'2024-04-30 09:00:00'"],
+]
+query = "SELECT TIMEDIFF ( HOUR , x1 , x2 ) AS n_hour , TIMEDIFF ( MONTH , x1 , x2 ) AS n_month FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.unix-nanos"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "unix_nanos of microsecond timestamps, which Databricks rejects: it takes TIMESTAMP(7) to TIMESTAMP(9). Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["TIMESTAMP'2016-07-30 12:34:56.123456'"],
+  ["TIMESTAMP'1969-12-31 23:59:59.999999'"],
+  ["NULL"],
+]
+query = "SELECT UNIX_NANOS ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination", "hand-written"]

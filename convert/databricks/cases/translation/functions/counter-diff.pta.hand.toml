@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.counter-diff"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "counter_diff without OVER, which Databricks rejects as a window function. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["10"],
+  ["15"],
+  ["3"],
+]
+query = "SELECT COUNTER_DIFF ( x1 ) AS r FROM input"
+order = "ordered"
+compile_error = true
+tags = ["type-combination", "hand-written"]

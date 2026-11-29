@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.timestampadd"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "timestampadd of years, quarters and weeks to dates. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT" }]
+rows = [
+  ["DATE'2024-02-29'", "1"],
+  ["DATE'2016-07-30'", "-2"],
+]
+query = "SELECT TIMESTAMPADD ( YEAR , x2 , x1 ) AS a , TIMESTAMPADD ( QUARTER , x2 , x1 ) AS b , TIMESTAMPADD ( WEEK , x2 , x1 ) AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

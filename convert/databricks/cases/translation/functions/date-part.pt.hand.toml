@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.date-part"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "date_part of TIME values. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["TIME'12:34:56.5'"],
+  ["TIME'00:00:00'"],
+  ["NULL"],
+]
+query = "SELECT concat_ws ( ',' , DATE_PART ( 'HOUR' , x1 ) , DATE_PART ( 'MINUTE' , x1 ) , DATE_PART ( 'SECOND' , x1 ) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

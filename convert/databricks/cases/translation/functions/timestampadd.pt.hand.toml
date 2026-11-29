@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.timestampadd"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "timestampadd of months from month ends and a leap day. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT" }]
+rows = [
+  ["TIMESTAMP'2024-01-31 10:00:00'", "1"],
+  ["TIMESTAMP'2024-02-29 00:00:00'", "12"],
+  ["TIMESTAMP'2023-03-31 00:00:00'", "-1"],
+  ["NULL", "1"],
+]
+query = "SELECT TIMESTAMPADD ( MONTH , x2 , x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

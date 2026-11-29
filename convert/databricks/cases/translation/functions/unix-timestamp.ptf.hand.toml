@@ -1,0 +1,26 @@
+category = "translation"
+construct = "db.functions.unix-timestamp"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "unix_timestamp of text with a pattern, and text it does not fit. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'2016-07-30'"],
+  ["NULL"],
+]
+query = "SELECT UNIX_TIMESTAMP ( x1 , 'yyyy-MM-dd' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "unix_timestamp of text with a pattern, and text it does not fit. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'bad'"],
+]
+query = "SELECT UNIX_TIMESTAMP ( x1 , 'yyyy-MM-dd' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

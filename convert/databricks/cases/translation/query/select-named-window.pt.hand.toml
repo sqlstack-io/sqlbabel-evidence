@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.query.select-named-window"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "two window functions over one named window. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["10"],
+  ["NULL"],
+  ["30"],
+  ["-5"],
+]
+query = "SELECT SUM ( x1 ) OVER w AS r , COUNT ( x1 ) OVER w AS c FROM input WINDOW w AS ( ORDER BY ordinal ) ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

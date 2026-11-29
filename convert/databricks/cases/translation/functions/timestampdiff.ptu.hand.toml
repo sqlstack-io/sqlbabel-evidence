@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.timestampdiff"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "timestampdiff in every unit below a month, with partial units. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "TIMESTAMP" }]
+rows = [
+  ["TIMESTAMP'2016-07-30 12:34:56'", "TIMESTAMP'2016-07-28 13:00:00.5'"],
+  ["TIMESTAMP'2016-07-30 00:00:00'", "TIMESTAMP'2016-08-02 23:59:59.999999'"],
+  ["TIMESTAMP'2024-03-31 10:00:00'", "TIMESTAMP'2024-04-30 09:00:00'"],
+]
+query = "SELECT TIMESTAMPDIFF ( MICROSECOND , x1 , x2 ) AS n_microsecond , TIMESTAMPDIFF ( SECOND , x1 , x2 ) AS n_second , TIMESTAMPDIFF ( MINUTE , x1 , x2 ) AS n_minute , TIMESTAMPDIFF ( HOUR , x1 , x2 ) AS n_hour , TIMESTAMPDIFF ( DAY , x1 , x2 ) AS n_day , TIMESTAMPDIFF ( WEEK , x1 , x2 ) AS n_week , TIMESTAMPDIFF ( QUARTER , x1 , x2 ) AS n_quarter FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.dateadd"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "dateadd of months to month ends and a leap day. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT" }]
+rows = [
+  ["DATE'2024-01-31'", "1"],
+  ["DATE'2024-02-29'", "12"],
+  ["NULL", "1"],
+]
+query = "SELECT DATEADD ( MONTH , x2 , x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

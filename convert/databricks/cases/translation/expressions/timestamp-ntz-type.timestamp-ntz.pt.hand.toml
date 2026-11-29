@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.expressions.timestamp-ntz-type.timestamp-ntz"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "strings cast to TIMESTAMP_NTZ, with microseconds and the first year. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'2016-07-30 12:34:56'"],
+  ["'2024-02-29 00:00:00.123456'"],
+  ["'0001-01-01 00:00:00'"],
+  ["NULL"],
+]
+query = "SELECT CAST ( x1 AS TIMESTAMP_NTZ ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

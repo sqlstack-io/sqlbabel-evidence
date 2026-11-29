@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.time"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "time of strings. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'12:34:56'"],
+  ["'00:00:00.5'"],
+  ["NULL"],
+]
+query = "SELECT TIME ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

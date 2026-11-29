@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.expressions.window-functions-frame"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "ROWS frames: one row back, and from the start. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["10"],
+  ["NULL"],
+  ["30"],
+  ["-5"],
+]
+query = "SELECT SUM ( x1 ) OVER ( ORDER BY ordinal ROWS BETWEEN 1 PRECEDING AND CURRENT ROW ) AS a , MAX ( x1 ) OVER ( ORDER BY ordinal ROWS UNBOUNDED PRECEDING ) AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
