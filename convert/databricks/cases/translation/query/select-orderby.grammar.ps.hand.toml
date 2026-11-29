@@ -1,0 +1,149 @@
+category = "translation"
+construct = "db.query.select-orderby"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "ORDER BY with no direction: ascending, NULL first. Hand-written for the select-grammar recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["5"],
+  ["-3"],
+  ["NULL"],
+  ["0"],
+  ["7"],
+]
+query = "SELECT ordinal , x1 FROM input ORDER BY x1"
+order = "ordered"
+tags = ["grammar:orderby.default", "type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "ORDER BY DESC: NULL last. Hand-written for the select-grammar recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["5"],
+  ["-3"],
+  ["NULL"],
+  ["0"],
+  ["7"],
+]
+query = "SELECT ordinal , x1 FROM input ORDER BY x1 DESC"
+order = "ordered"
+tags = ["grammar:orderby.desc", "type-combination", "hand-written"]
+
+[[case]]
+id = "p003"
+description = "ORDER BY ASC NULLS LAST. Hand-written for the select-grammar recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["5"],
+  ["-3"],
+  ["NULL"],
+  ["0"],
+  ["7"],
+]
+query = "SELECT ordinal , x1 FROM input ORDER BY x1 ASC NULLS LAST"
+order = "ordered"
+tags = ["grammar:orderby.asc-nulls-last", "type-combination", "hand-written"]
+
+[[case]]
+id = "p004"
+description = "ORDER BY DESC NULLS FIRST. Hand-written for the select-grammar recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["5"],
+  ["-3"],
+  ["NULL"],
+  ["0"],
+  ["7"],
+]
+query = "SELECT ordinal , x1 FROM input ORDER BY x1 DESC NULLS FIRST"
+order = "ordered"
+tags = ["grammar:orderby.desc-nulls-first", "type-combination", "hand-written"]
+
+[[case]]
+id = "p005"
+description = "two keys of opposite directions, the second ordering the first's ties. Hand-written for the select-grammar recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'a'", "5"],
+  ["'b'", "-3"],
+  ["'a'", "NULL"],
+  ["NULL", "0"],
+  ["'b'", "7"],
+]
+query = "SELECT ordinal , x1 , x2 FROM input ORDER BY x1 ASC , x2 DESC"
+order = "ordered"
+tags = ["grammar:orderby.keys", "type-combination", "hand-written"]
+
+[[case]]
+id = "p006"
+description = "ORDER BY ALL over a STRING and an INT column. Hand-written for the select-grammar recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'a'", "5"],
+  ["'b'", "-3"],
+  ["'a'", "NULL"],
+  ["NULL", "0"],
+  ["'b'", "7"],
+]
+query = "SELECT x1 , x2 FROM input ORDER BY ALL"
+order = "ordered"
+tags = ["grammar:orderby.all", "type-combination", "hand-written"]
+
+[[case]]
+id = "p007"
+description = "ORDER BY ALL DESC NULLS FIRST. Hand-written for the select-grammar recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'a'", "5"],
+  ["'b'", "-3"],
+  ["'a'", "NULL"],
+  ["NULL", "0"],
+  ["'b'", "7"],
+]
+query = "SELECT x1 , x2 FROM input ORDER BY ALL DESC NULLS FIRST"
+order = "ordered"
+tags = ["grammar:orderby.all-desc-nulls", "type-combination", "hand-written"]
+
+[[case]]
+id = "p008"
+description = "ORDER BY 2, the second SELECT-list column. Hand-written for the select-grammar recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'a'", "5"],
+  ["'b'", "-3"],
+  ["'a'", "NULL"],
+  ["NULL", "0"],
+  ["'b'", "7"],
+]
+query = "SELECT x1 , x2 FROM input ORDER BY 2"
+order = "ordered"
+tags = ["grammar:orderby.position", "type-combination", "hand-written"]
+
+[[case]]
+id = "p009"
+description = "ORDER BY a position past the SELECT list. Hand-written for the select-grammar recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+]
+query = "SELECT x1 FROM input ORDER BY 2"
+order = "ordered"
+compile_error = true
+tags = ["grammar:orderby.position-out-of-range", "type-combination", "hand-written"]
+
+[[case]]
+id = "p010"
+description = "ORDER BY a MAP column. Hand-written for the select-grammar recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+]
+query = "SELECT map ( 'a' , x1 ) AS m FROM input ORDER BY 1"
+order = "ordered"
+compile_error = true
+tags = ["grammar:orderby.unorderable", "type-combination", "hand-written"]
