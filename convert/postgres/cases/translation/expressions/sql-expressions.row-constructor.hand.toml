@@ -1,0 +1,31 @@
+category = "translation"
+construct = "pg.expressions.sql-expressions.row-constructor"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ROW and a parenthesized row compared for equality Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["3", "10"],
+  ["1", "NULL"],
+  ["2", "20"],
+  ["NULL", "5"],
+]
+query = "SELECT ROW(x1, x2) = ROW(3, 10) AS r1, (x1, x2) = (x1, 10) AS r2 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "a row of a NULL compared Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["3", "10"],
+  ["1", "NULL"],
+  ["2", "20"],
+  ["NULL", "5"],
+]
+query = "SELECT (x1, x2) <> (1, NULL) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]

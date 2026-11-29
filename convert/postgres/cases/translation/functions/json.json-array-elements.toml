@@ -1,0 +1,50 @@
+category = "translation"
+construct = "pg.functions.json.json-array-elements"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "json_array_elements with arguments of type json."
+columns = [{ name = "x1", type = "json" }]
+rows = [
+  ["'{\"a\":1}'"],
+  ["'[1,2]'"],
+  ["'\"s\"'"],
+]
+query = "SELECT json_array_elements ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "json_array_elements with NULL as argument 1."
+columns = [{ name = "x1", type = "json" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT json_array_elements ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary_1"
+description = "json_array_elements with the boundary 'null' as argument 1."
+columns = [{ name = "x1", type = "json" }]
+rows = [
+  ["'null'"],
+]
+query = "SELECT json_array_elements ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_wrong_kind"
+description = "json_array_elements with a integer value where the page documents json."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT json_array_elements ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

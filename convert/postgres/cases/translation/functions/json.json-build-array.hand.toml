@@ -1,0 +1,16 @@
+category = "translation"
+construct = "pg.functions.json.json-build-array"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "json_build_array of an array's elements: NULLs, empty and NULL arrays Hand-written."
+columns = [{ name = "x1", type = "integer[]" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["'{1,NULL}'", "'{a,\"b\\\"c\",NULL}'"],
+  ["'{}'", "'{}'"],
+  ["NULL", "NULL"],
+]
+query = "SELECT json_build_array(VARIADIC x1) AS r1, json_build_array(VARIADIC x2) AS r2 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "hand-written"]

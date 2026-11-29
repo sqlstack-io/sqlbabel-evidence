@@ -1,0 +1,27 @@
+category = "translation"
+construct = "pg.functions.json.json"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "JSON() of text keeps it as written, and of NULL Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'{\"a\": 1, \"a\": 2}'"],
+  ["' [1] '"],
+  ["NULL"],
+]
+query = "SELECT JSON(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "JSON() of text PostgreSQL rejects Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'[1,]'"],
+]
+query = "SELECT JSON(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

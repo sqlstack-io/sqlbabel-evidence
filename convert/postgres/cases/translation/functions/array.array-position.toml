@@ -1,0 +1,94 @@
+category = "translation"
+construct = "pg.functions.array.array-position"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "array_position with arguments of type integer[], integer."
+columns = [{ name = "x1", type = "integer[]" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'{1,2,3}'", "-7"],
+  ["'{3,1,2}'", "0"],
+  ["'{-1}'", "12"],
+]
+query = "SELECT array_position ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "array_position with NULL as argument 1."
+columns = [{ name = "x1", type = "integer[]" }, { name = "x2", type = "integer" }]
+rows = [
+  ["NULL", "-7"],
+]
+query = "SELECT array_position ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "array_position with NULL as argument 2."
+columns = [{ name = "x1", type = "integer[]" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'{1,2,3}'", "NULL"],
+]
+query = "SELECT array_position ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "array_position with the boundary '{}' as argument 1."
+columns = [{ name = "x1", type = "integer[]" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'{}'", "-7"],
+]
+query = "SELECT array_position ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "array_position with the boundary '{NULL}' as argument 1."
+columns = [{ name = "x1", type = "integer[]" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'{NULL}'", "-7"],
+]
+query = "SELECT array_position ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_3"
+description = "array_position with the boundary 2147483647 as argument 2."
+columns = [{ name = "x1", type = "integer[]" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'{1,2,3}'", "2147483647"],
+]
+query = "SELECT array_position ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_4"
+description = "array_position with the boundary -2147483648 as argument 2."
+columns = [{ name = "x1", type = "integer[]" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'{1,2,3}'", "-2147483648"],
+]
+query = "SELECT array_position ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_wrong_kind"
+description = "array_position with a text value where the page documents integer[]."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'x'", "-7"],
+]
+query = "SELECT array_position ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

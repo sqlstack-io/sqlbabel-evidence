@@ -1,0 +1,33 @@
+category = "translation"
+construct = "pg.expressions.json.op-hash-gt"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "#> paths of keys and indexes, read as strtol reads them: a sign, leading space, a trailing space, a word in an array, an empty path Hand-written."
+columns = [{ name = "x1", type = "jsonb" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["'{\"a\":[5,6]}'", "'{a,0}'"],
+  ["'{\"a\":[5,6]}'", "'{a,-1}'"],
+  ["'{\"a\":[5,6]}'", "'{a,\" +1\"}'"],
+  ["'{\"a\":[5,6]}'", "'{a,\"1 \"}'"],
+  ["'{\"a\":[5,6]}'", "'{a,x}'"],
+  ["'{\"a\":[5,6]}'", "'{}'"],
+  ["'{\"a\":[5,6]}'", "'{a,NULL}'"],
+  ["'{\"a\":[5,6]}'", "NULL"],
+  ["'[{\"b\":1}]'", "'{b}'"],
+]
+query = "SELECT x1 #> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "#> literal paths on json Hand-written."
+columns = [{ name = "x1", type = "json" }]
+rows = [
+  ["'{\"a\":{\"b c\":[1,{\"d\":2}]}}'"],
+]
+query = "SELECT x1 #> '{a,b c,1,d}' AS r1, x1 #> '{a}' AS r2, x1 #> '{}' AS r3 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

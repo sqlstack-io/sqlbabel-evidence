@@ -1,0 +1,16 @@
+category = "translation"
+construct = "pg.functions.json.jsonb-array-elements-text"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "jsonb_array_elements_text of strings, numbers, nulls and containers Hand-written."
+columns = [{ name = "x1", type = "jsonb" }]
+rows = [
+  ["'[1,\"a\\\"b\",null,[1, 2],{\"b\":1}]'"],
+  ["'[]'"],
+  ["'[\"z\"]'"],
+]
+query = "SELECT jsonb_array_elements_text(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

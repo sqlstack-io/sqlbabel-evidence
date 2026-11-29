@@ -1,0 +1,72 @@
+category = "translation"
+construct = "pg.expressions.json.op-qmark-amp"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "op-qmark-amp with arguments of type jsonb, text[]."
+columns = [{ name = "x1", type = "jsonb" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["'{\"a\":1}'", "'{a,b}'"],
+  ["'[1,2]'", "'{b,a,c}'"],
+  ["'\"s\"'", "'{\"\"}'"],
+]
+query = "SELECT x1 ?& x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "op-qmark-amp with NULL as argument 1."
+columns = [{ name = "x1", type = "jsonb" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["NULL", "'{a,b}'"],
+]
+query = "SELECT x1 ?& x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "op-qmark-amp with NULL as argument 2."
+columns = [{ name = "x1", type = "jsonb" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["'{\"a\":1}'", "NULL"],
+]
+query = "SELECT x1 ?& x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "op-qmark-amp with the boundary 'null' as argument 1."
+columns = [{ name = "x1", type = "jsonb" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["'null'", "'{a,b}'"],
+]
+query = "SELECT x1 ?& x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "op-qmark-amp with the boundary '{}' as argument 2."
+columns = [{ name = "x1", type = "jsonb" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["'{\"a\":1}'", "'{}'"],
+]
+query = "SELECT x1 ?& x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_wrong_kind"
+description = "op-qmark-amp with a integer value where the page documents jsonb."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["1", "'{a,b}'"],
+]
+query = "SELECT x1 ?& x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

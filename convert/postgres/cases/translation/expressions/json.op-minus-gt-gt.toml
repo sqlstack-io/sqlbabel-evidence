@@ -1,0 +1,83 @@
+category = "translation"
+construct = "pg.expressions.json.op-minus-gt-gt"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "op-minus-gt-gt with arguments of type json, integer."
+columns = [{ name = "x1", type = "json" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'{\"a\":1}'", "-7"],
+  ["'[1,2]'", "0"],
+  ["'\"s\"'", "12"],
+]
+query = "SELECT x1 ->> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "op-minus-gt-gt with NULL as argument 1."
+columns = [{ name = "x1", type = "json" }, { name = "x2", type = "integer" }]
+rows = [
+  ["NULL", "-7"],
+]
+query = "SELECT x1 ->> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "op-minus-gt-gt with NULL as argument 2."
+columns = [{ name = "x1", type = "json" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'{\"a\":1}'", "NULL"],
+]
+query = "SELECT x1 ->> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "op-minus-gt-gt with the boundary 'null' as argument 1."
+columns = [{ name = "x1", type = "json" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'null'", "-7"],
+]
+query = "SELECT x1 ->> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "op-minus-gt-gt with the boundary 2147483647 as argument 2."
+columns = [{ name = "x1", type = "json" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'{\"a\":1}'", "2147483647"],
+]
+query = "SELECT x1 ->> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_3"
+description = "op-minus-gt-gt with the boundary -2147483648 as argument 2."
+columns = [{ name = "x1", type = "json" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'{\"a\":1}'", "-2147483648"],
+]
+query = "SELECT x1 ->> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_wrong_kind"
+description = "op-minus-gt-gt with a integer value where the page documents json."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["1", "-7"],
+]
+query = "SELECT x1 ->> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

@@ -1,0 +1,14 @@
+category = "translation"
+construct = "pg.functions.json.json-object"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "json_object of an odd count of elements, which PostgreSQL rejects Hand-written."
+columns = [{ name = "x1", type = "text[]" }]
+rows = [
+  ["'{a,1,b}'"],
+]
+query = "SELECT json_object(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "error-parity", "hand-written"]

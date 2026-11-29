@@ -1,0 +1,59 @@
+category = "translation"
+construct = "pg.expressions.comparisons.row-comparison"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "rows ordered by their first unequal pair Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["3", "10"],
+  ["1", "NULL"],
+  ["2", "20"],
+  ["NULL", "5"],
+]
+query = "SELECT (x1, x2) < (2, 20) AS r1, (x1, x2) <= (3, 10) AS r2, (x1, x2) > (1, 5) AS r3, (x1, x2) >= (3, 10) AS r4 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "row = and <> with NULLs, unknown only where no pair decides Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["3", "10"],
+  ["1", "NULL"],
+  ["2", "20"],
+  ["NULL", "5"],
+]
+query = "SELECT (x1, x2) = (3, 10) AS r1, (x1, x2) <> (3, 10) AS r2 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "three-element rows ordered where a NULL follows the deciding pair Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["1", "NULL", "3"],
+  ["1", "2", "NULL"],
+  ["2", "NULL", "NULL"],
+]
+query = "SELECT (x1, x2, x3) < (1, 2, 4) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "rows of different lengths, which PostgreSQL rejects Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["3", "10"],
+  ["1", "NULL"],
+  ["2", "20"],
+  ["NULL", "5"],
+]
+query = "SELECT (x1, x2) < (1, 2, 3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]

@@ -1,0 +1,32 @@
+category = "translation"
+construct = "pg.expressions.json.op-bar-bar"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "jsonb || merges objects, the right's value kept and keys reordered, and joins arrays and scalars Hand-written."
+columns = [{ name = "x1", type = "jsonb" }, { name = "x2", type = "jsonb" }]
+rows = [
+  ["'{\"b\":1,\"aa\":2}'", "'{\"aa\":3,\"c\":4}'"],
+  ["'[1]'", "'2'"],
+  ["'1'", "'[2,3]'"],
+  ["'{\"a\":1}'", "'[2]'"],
+  ["'[1]'", "'{\"a\":1}'"],
+  ["'\"s\"'", "'null'"],
+  ["'{\"a\":1}'", "NULL"],
+]
+query = "SELECT x1 || x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "jsonb || a literal Hand-written."
+columns = [{ name = "x1", type = "jsonb" }]
+rows = [
+  ["'{\"z\":1}'"],
+  ["'[]'"],
+]
+query = "SELECT x1 || '{\"a\": [1, 2]}' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

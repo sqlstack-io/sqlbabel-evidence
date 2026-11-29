@@ -1,0 +1,47 @@
+category = "translation"
+construct = "pg.expressions.json.op-minus-gt"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "-> a key of a jsonb column, an empty key and one with a space, on objects, arrays and scalars Hand-written."
+columns = [{ name = "x1", type = "jsonb" }, { name = "x2", type = "text" }]
+rows = [
+  ["'{\"a\":{\"b\":[1,2]},\"c\":\"x\"}'", "'a'"],
+  ["'{\"a\":1}'", "'zz'"],
+  ["'[1,2]'", "'a'"],
+  ["'\"s\"'", "'a'"],
+  ["'{\"\":5,\"a b\":6}'", "''"],
+  ["'{\"\":5,\"a b\":6}'", "'a b'"],
+  ["NULL", "'a'"],
+]
+query = "SELECT x1 -> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "-> an index, from the end when negative, outside the array, and on an object Hand-written."
+columns = [{ name = "x1", type = "jsonb" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'[10,20,30]'", "-1"],
+  ["'[10,20,30]'", "5"],
+  ["'{\"a\":1}'", "0"],
+  ["'[10,20,30]'", "-4"],
+  ["'[10,20,30]'", "NULL"],
+]
+query = "SELECT x1 -> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "-> literal keys and indexes on json, chained Hand-written."
+columns = [{ name = "x1", type = "json" }]
+rows = [
+  ["'{\"a\":{\"b\":[7,{\"c\":8}]}}'"],
+  ["'[1]'"],
+]
+query = "SELECT x1 -> 'a' -> 'b' -> 1 -> 'c' AS r1, x1 -> 0 AS r2, x1 -> -1 AS r3 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

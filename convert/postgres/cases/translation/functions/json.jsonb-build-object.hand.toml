@@ -1,0 +1,25 @@
+category = "translation"
+construct = "pg.functions.json.jsonb-build-object"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "jsonb_build_object keeps a repeated key's last value and orders keys by length then bytes Hand-written."
+columns = [{ name = "x1", type = "text[]" }, { name = "x2", type = "integer[]" }]
+rows = [
+  ["'{b,1,a,2,b,3,é,4,ab,5,B,6}'", "'{2,20,1,10}'"],
+]
+query = "SELECT jsonb_build_object(VARIADIC x1) AS r1, jsonb_build_object(VARIADIC x2) AS r2 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "jsonb_build_object of an odd count of elements, which PostgreSQL rejects Hand-written."
+columns = [{ name = "x1", type = "text[]" }]
+rows = [
+  ["'{a,1,b}'"],
+]
+query = "SELECT jsonb_build_object(VARIADIC x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

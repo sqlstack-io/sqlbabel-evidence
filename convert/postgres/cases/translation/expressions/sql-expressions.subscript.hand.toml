@@ -1,0 +1,70 @@
+category = "translation"
+construct = "pg.expressions.sql-expressions.subscript"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "an integer array's second element, past the end and of an empty or NULL array Hand-written."
+columns = [{ name = "x1", type = "integer[]" }]
+rows = [
+  ["'{1,2,3}'"],
+  ["'{7}'"],
+  ["'{}'"],
+  ["NULL"],
+  ["'{NULL,5}'"],
+]
+query = "SELECT x1[2] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "a text array's first element Hand-written."
+columns = [{ name = "x1", type = "text[]" }]
+rows = [
+  ["'{a,\"b c\",\"\"}'"],
+  ["'{NULL,\"null\",\"x\\\"y\"}'"],
+  ["'{}'"],
+  ["NULL"],
+]
+query = "SELECT x1[1] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "subscripts of 1, 0, -1, past the end and NULL Hand-written."
+columns = [{ name = "x1", type = "integer[]" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'{1,2,3}'", "1"],
+  ["'{1,2,3}'", "0"],
+  ["'{1,2,3}'", "-1"],
+  ["'{1,2,3}'", "4"],
+  ["'{1,2,3}'", "NULL"],
+]
+query = "SELECT x1[x2] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "a subscript of NULL Hand-written."
+columns = [{ name = "x1", type = "integer[]" }]
+rows = [
+  ["'{1,2,3}'"],
+]
+query = "SELECT x1[NULL] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "a subscript of text, which PostgreSQL rejects Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'abc'"],
+]
+query = "SELECT x1[1] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]

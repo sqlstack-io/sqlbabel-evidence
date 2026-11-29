@@ -1,0 +1,34 @@
+category = "translation"
+construct = "pg.expressions.json.is-not-json-value-scalar-array"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "IS JSON of text: spaces allowed, a trailing comma, NaN and empty text not Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["' {\"a\": 1} '"],
+  ["'[1,]'"],
+  ["'NaN'"],
+  ["''"],
+  ["'\"\\u00e9\"'"],
+  ["'{\"a\":1,\"a\":2}'"],
+  ["NULL"],
+]
+query = "SELECT x1 IS JSON AS r1, x1 IS NOT JSON AS r2, x1 IS JSON VALUE AS r3 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "IS JSON SCALAR, ARRAY and OBJECT of text and of jsonb Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "jsonb" }]
+rows = [
+  ["'1'", "'1'"],
+  ["'[1]'", "'[1]'"],
+  ["'{}'", "'{}'"],
+  ["'\"x\"'", "'null'"],
+]
+query = "SELECT x1 IS JSON SCALAR AS r1, x1 IS JSON ARRAY AS r2, x1 IS NOT JSON OBJECT AS r3, x2 IS JSON OBJECT AS r4, x2 IS JSON SCALAR AS r5 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

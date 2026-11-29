@@ -1,0 +1,51 @@
+category = "translation"
+construct = "pg.expressions.datatype.jsonb"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "jsonb literals: keys reordered by length then bytes, a repeated key's last value kept, spaces dropped, escapes rewritten Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT '{\"bb\": 1, \"a\": [1, {\"c\": \"x,y: z\"}], \"a\": 2}'::jsonb AS r1, '\"a\\\"b\\\\c\\u00e9\\n\\/\\u0001\"'::jsonb AS r2, ' [true, false, null, -12, \"\", {}] '::jsonb AS r3, '{\"é\": 1, \"B\": 2, \"b\": 3, \"ab\": 4}'::jsonb AS r4 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "text read as jsonb at run time Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'[1,\"a\",null,true]'"],
+  ["'{\"k\":[1,2]}'"],
+  ["'\"x\"'"],
+  ["NULL"],
+  ["'{}'"],
+]
+query = "SELECT x1::jsonb AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "text with a comma before a closing bracket, which DuckDB reads and PostgreSQL rejects Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'[1,]'"],
+]
+query = "SELECT x1::jsonb AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "empty text, which no JSON reads Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["''"],
+]
+query = "SELECT CAST(x1 AS jsonb) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

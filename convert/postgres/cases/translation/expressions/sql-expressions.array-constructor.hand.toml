@@ -1,0 +1,65 @@
+category = "translation"
+construct = "pg.expressions.sql-expressions.array-constructor"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ARRAY of two integer columns, one NULL Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["1", "2"],
+  ["NULL", "3"],
+  ["NULL", "NULL"],
+]
+query = "SELECT ARRAY[x1, x2] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "ARRAY of text with a string literal and NULL Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'a'"],
+  ["''"],
+  ["NULL"],
+  ["'b,c'"],
+]
+query = "SELECT ARRAY[x1, 'z', NULL] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "ARRAY of one column Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["-2147483648"],
+  ["2147483647"],
+]
+query = "SELECT ARRAY[x1] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "a two-dimensional ARRAY of ARRAYs Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["1", "2"],
+]
+query = "SELECT ARRAY[ARRAY[x1, x2], ARRAY[x2, x1]] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "ARRAY of an integer and a boolean, which PostgreSQL rejects Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "boolean" }]
+rows = [
+  ["1", "true"],
+]
+query = "SELECT ARRAY[x1, x2] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]

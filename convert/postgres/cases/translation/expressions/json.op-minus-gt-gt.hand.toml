@@ -1,0 +1,26 @@
+category = "translation"
+construct = "pg.expressions.json.op-minus-gt-gt"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "->> decodes strings, gives NULL for JSON null, and writes containers and numbers as text Hand-written."
+columns = [{ name = "x1", type = "jsonb" }]
+rows = [
+  ["'{\"a\":\"x\\ny\",\"b\":null,\"c\":{\"d\":[1,\"e,f: g\"]},\"n\":-12,\"t\":true}'"],
+]
+query = "SELECT x1 ->> 'a' AS r1, x1 ->> 'b' AS r2, x1 ->> 'c' AS r3, x1 ->> 'n' AS r4, x1 ->> 't' AS r5, x1 ->> 'zz' AS r6 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "->> of json keeps a container as written Hand-written."
+columns = [{ name = "x1", type = "json" }]
+rows = [
+  ["'{\"c\":{\"d\":[1,2]},\"s\":\"é\"}'"],
+  ["'[\"a\",{\"b\":null}]'"],
+]
+query = "SELECT x1 ->> 'c' AS r1, x1 ->> 1 AS r2, x1 ->> 0 AS r3 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]

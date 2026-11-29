@@ -1,0 +1,90 @@
+category = "translation"
+construct = "pg.expressions.sql-expressions.slice"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "elements 2 to 3 of integer arrays, past the end and of an empty or NULL array Hand-written."
+columns = [{ name = "x1", type = "integer[]" }]
+rows = [
+  ["'{1,2,3}'"],
+  ["'{7}'"],
+  ["'{}'"],
+  ["NULL"],
+  ["'{NULL,5}'"],
+]
+query = "SELECT x1[2:3] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "a slice with its lower bound left out, and with its upper bound left out Hand-written."
+columns = [{ name = "x1", type = "integer[]" }]
+rows = [
+  ["'{1,2,3}'"],
+  ["'{7}'"],
+  ["'{}'"],
+  ["NULL"],
+  ["'{NULL,5}'"],
+]
+query = "SELECT x1[:2] AS r1, x1[2:] AS r2 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "a text array's slice Hand-written."
+columns = [{ name = "x1", type = "text[]" }]
+rows = [
+  ["'{a,\"b c\",\"\"}'"],
+  ["'{NULL,\"null\",\"x\\\"y\"}'"],
+  ["'{}'"],
+  ["NULL"],
+]
+query = "SELECT x1[1:2] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "bounds below 1, past the end, reversed and NULL Hand-written."
+columns = [{ name = "x1", type = "integer[]" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["'{1,2,3}'", "0", "5"],
+  ["'{1,2,3}'", "-1", "2"],
+  ["'{1,2,3}'", "3", "2"],
+  ["'{1,2,3}'", "NULL", "2"],
+  ["'{1,2,3}'", "2", "NULL"],
+  ["'{1,2,3}'", "1", "-1"],
+]
+query = "SELECT x1[x2:x3] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "literal bounds below 1 and past the end Hand-written."
+columns = [{ name = "x1", type = "integer[]" }]
+rows = [
+  ["'{1,2,3}'"],
+  ["'{7}'"],
+  ["'{}'"],
+  ["NULL"],
+  ["'{NULL,5}'"],
+]
+query = "SELECT x1[-1:9] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h006"
+description = "a slice of text, which PostgreSQL rejects Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'abc'"],
+]
+query = "SELECT x1[1:2] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]

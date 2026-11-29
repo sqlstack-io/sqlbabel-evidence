@@ -1,0 +1,17 @@
+category = "translation"
+construct = "pg.expressions.json.op-hash-gt-gt"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "#>> gives text: a decoded string, a container, NULL for JSON null Hand-written."
+columns = [{ name = "x1", type = "jsonb" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["'{\"a\":{\"b\":\"x\\\"y\"}}'", "'{a,b}'"],
+  ["'{\"a\":{\"b\":[1, 2]}}'", "'{a}'"],
+  ["'{\"a\":null}'", "'{a}'"],
+  ["'\"s\"'", "'{}'"],
+]
+query = "SELECT x1 #>> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

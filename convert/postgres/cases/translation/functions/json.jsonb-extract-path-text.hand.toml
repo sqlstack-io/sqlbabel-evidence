@@ -1,0 +1,15 @@
+category = "translation"
+construct = "pg.functions.json.jsonb-extract-path-text"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "jsonb_extract_path_text with keys listed and a VARIADIC path with NULL Hand-written."
+columns = [{ name = "x1", type = "jsonb" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["'{\"a\":{\"b\":\"x\"}}'", "'{a,b}'"],
+  ["'{\"a\":{\"b\":\"x\"}}'", "'{a,NULL}'"],
+]
+query = "SELECT jsonb_extract_path_text(x1, 'a', 'b') AS r1, jsonb_extract_path_text(x1, VARIADIC x2) AS r2 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

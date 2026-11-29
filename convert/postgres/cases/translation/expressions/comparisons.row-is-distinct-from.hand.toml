@@ -1,0 +1,31 @@
+category = "translation"
+construct = "pg.expressions.comparisons.row-is-distinct-from"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "rows IS DISTINCT FROM, NULLs comparing equal Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["3", "10"],
+  ["1", "NULL"],
+  ["2", "20"],
+  ["NULL", "5"],
+]
+query = "SELECT (x1, x2) IS DISTINCT FROM (3, 10) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "ROW IS DISTINCT FROM a row of NULLs Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["3", "10"],
+  ["1", "NULL"],
+  ["2", "20"],
+  ["NULL", "5"],
+]
+query = "SELECT ROW(x1, x2) IS DISTINCT FROM ROW(NULL, NULL) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]

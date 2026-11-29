@@ -1,0 +1,20 @@
+category = "translation"
+construct = "pg.expressions.json.op-qmark"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "? a key of an object, a string of an array, a string scalar; numbers are no strings Hand-written."
+columns = [{ name = "x1", type = "jsonb" }, { name = "x2", type = "text" }]
+rows = [
+  ["'{\"a\":1,\"b\":null}'", "'b'"],
+  ["'[\"a\",1]'", "'1'"],
+  ["'[\"a\",1]'", "'a'"],
+  ["'\"s\"'", "'s'"],
+  ["'1'", "'1'"],
+  ["'{\"a\":{\"c\":1}}'", "'c'"],
+  ["'{\"a\":1}'", "NULL"],
+]
+query = "SELECT x1 ? x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

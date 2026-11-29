@@ -1,0 +1,18 @@
+category = "translation"
+construct = "pg.expressions.json.op-qmark-amp"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "?& all of the keys, NULLs among them ignored, an empty list Hand-written."
+columns = [{ name = "x1", type = "jsonb" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["'{\"a\":1,\"b\":2}'", "'{NULL,a,b}'"],
+  ["'{\"a\":1}'", "'{}'"],
+  ["'[\"x\",\"y\"]'", "'{x,z}'"],
+  ["'\"a\"'", "'{a,b}'"],
+  ["'{\"a\":1}'", "'{NULL}'"],
+]
+query = "SELECT x1 ?& x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

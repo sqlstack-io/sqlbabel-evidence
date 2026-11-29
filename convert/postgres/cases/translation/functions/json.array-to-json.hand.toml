@@ -1,0 +1,16 @@
+category = "translation"
+construct = "pg.functions.json.array-to-json"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "array_to_json of integer and text arrays with NULLs and empty Hand-written."
+columns = [{ name = "x1", type = "integer[]" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["'{1,NULL,3}'", "'{\"a\\\"b\",NULL}'"],
+  ["'{}'", "'{}'"],
+  ["NULL", "NULL"],
+]
+query = "SELECT array_to_json(x1) AS r1, array_to_json(x2) AS r2 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "hand-written"]

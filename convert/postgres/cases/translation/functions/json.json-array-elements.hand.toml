@@ -1,0 +1,27 @@
+category = "translation"
+construct = "pg.functions.json.json-array-elements"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "json_array_elements keeps each element as written Hand-written."
+columns = [{ name = "x1", type = "json" }]
+rows = [
+  ["'[1,\"a\",null,[1,2],{\"b\":1}]'"],
+  ["'[]'"],
+  ["'[true]'"],
+]
+query = "SELECT json_array_elements(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "json_array_elements of an object, which PostgreSQL rejects Hand-written."
+columns = [{ name = "x1", type = "json" }]
+rows = [
+  ["'{\"a\":1}'"],
+]
+query = "SELECT json_array_elements(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

@@ -1,0 +1,15 @@
+category = "translation"
+construct = "pg.functions.json.to-jsonb"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "to_jsonb of text with quotes, a backslash, a newline, a control and other scripts, of a boolean and of arrays Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "boolean" }, { name = "x3", type = "text[]" }, { name = "x4", type = "integer[]" }]
+rows = [
+  ["'a\"b\\c\n\u0001é😀'", "true", "'{a,NULL,\"b c\"}'", "'{1,NULL}'"],
+  ["NULL", "NULL", "'{}'", "NULL"],
+]
+query = "SELECT to_jsonb(x1) AS r1, to_jsonb(x2) AS r2, to_jsonb(x3) AS r3, to_jsonb(x4) AS r4 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

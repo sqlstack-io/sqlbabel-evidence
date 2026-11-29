@@ -1,0 +1,15 @@
+category = "translation"
+construct = "pg.functions.json.to-json"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "to_json of a bigint, text and arrays, written without spaces Hand-written."
+columns = [{ name = "x1", type = "bigint" }, { name = "x2", type = "text" }, { name = "x3", type = "text[]" }]
+rows = [
+  ["-9223372036854775808", "'x\ty'", "'{a,NULL}'"],
+  ["7", "''", "'{}'"],
+]
+query = "SELECT to_json(x1) AS r1, to_json(x2) AS r2, to_json(x3) AS r3 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

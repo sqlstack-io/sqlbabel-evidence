@@ -1,0 +1,21 @@
+category = "translation"
+construct = "pg.functions.json.jsonb-typeof"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "jsonb_typeof of every kind and of NULL Hand-written."
+columns = [{ name = "x1", type = "jsonb" }]
+rows = [
+  ["'{}'"],
+  ["'[]'"],
+  ["'\"s\"'"],
+  ["'-12'"],
+  ["'123456789012345678'"],
+  ["'true'"],
+  ["'null'"],
+  ["NULL"],
+]
+query = "SELECT jsonb_typeof(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

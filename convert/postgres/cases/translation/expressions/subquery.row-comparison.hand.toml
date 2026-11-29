@@ -1,0 +1,45 @@
+category = "translation"
+construct = "pg.expressions.subquery.row-comparison"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "a row compared with a subquery's one row Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["3", "10"],
+  ["1", "NULL"],
+  ["2", "20"],
+  ["NULL", "5"],
+]
+query = "SELECT (x1, x2) = (SELECT 3, 10) AS r1, (x1, x2) < (SELECT max(x1), max(x2) FROM input) AS r2 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "a row compared with a subquery of no rows Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["3", "10"],
+  ["1", "NULL"],
+  ["2", "20"],
+  ["NULL", "5"],
+]
+query = "SELECT (x1, x2) = (SELECT x1, x2 FROM input WHERE false) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "a row compared with a subquery of more than one row, which PostgreSQL rejects Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["3", "10"],
+  ["1", "NULL"],
+  ["2", "20"],
+  ["NULL", "5"],
+]
+query = "SELECT (x1, x2) = (SELECT x1, x2 FROM input) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

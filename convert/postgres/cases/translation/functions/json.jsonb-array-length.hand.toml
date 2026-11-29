@@ -1,0 +1,27 @@
+category = "translation"
+construct = "pg.functions.json.jsonb-array-length"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "jsonb_array_length of empty, nested and NULL arrays Hand-written."
+columns = [{ name = "x1", type = "jsonb" }]
+rows = [
+  ["'[]'"],
+  ["'[[1,2],{\"a\":[3]},null]'"],
+  ["NULL"],
+]
+query = "SELECT jsonb_array_length(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "jsonb_array_length of an object, which PostgreSQL rejects Hand-written."
+columns = [{ name = "x1", type = "jsonb" }]
+rows = [
+  ["'{\"a\":1}'"],
+]
+query = "SELECT jsonb_array_length(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

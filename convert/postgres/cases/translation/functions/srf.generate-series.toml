@@ -1,0 +1,98 @@
+category = "translation"
+construct = "pg.functions.srf.generate-series"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "generate_series with arguments of type integer, integer."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["-7", "-7"],
+  ["0", "0"],
+  ["12", "12"],
+]
+query = "SELECT generate_series ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "generate_series with arguments of type numeric, numeric."
+columns = [{ name = "x1", type = "numeric" }, { name = "x2", type = "numeric" }]
+rows = [
+  ["-2.50", "-2.50"],
+  ["0.01", "0.01"],
+  ["3.25", "3.25"],
+]
+query = "SELECT generate_series ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types_3"
+description = "generate_series with arguments of type bigint, bigint."
+columns = [{ name = "x1", type = "bigint" }, { name = "x2", type = "bigint" }]
+rows = [
+  ["-7", "-7"],
+  ["0", "0"],
+  ["12", "12"],
+]
+query = "SELECT generate_series ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null_1"
+description = "generate_series with NULL as argument 1."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["NULL", "-7"],
+]
+query = "SELECT generate_series ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_null_2"
+description = "generate_series with NULL as argument 2."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["-7", "NULL"],
+]
+query = "SELECT generate_series ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_boundary_1"
+description = "generate_series with the boundary 2147483647 as every argument of that type."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["2147483647", "2147483647"],
+]
+query = "SELECT generate_series ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_2"
+description = "generate_series with the boundary -2147483648 as every argument of that type."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["-2147483648", "-2147483648"],
+]
+query = "SELECT generate_series ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_wrong_kind"
+description = "generate_series with a text value where the page documents integer."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'x'", "-7"],
+]
+query = "SELECT generate_series ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

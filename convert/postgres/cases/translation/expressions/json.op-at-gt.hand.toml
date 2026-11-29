@@ -1,0 +1,23 @@
+category = "translation"
+construct = "pg.expressions.json.op-at-gt"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "jsonb @> of objects by members, arrays by elements, an array holding a scalar, and scalars Hand-written."
+columns = [{ name = "x1", type = "jsonb" }, { name = "x2", type = "jsonb" }]
+rows = [
+  ["'{\"a\":1,\"b\":null}'", "'{\"b\":null}'"],
+  ["'{\"a\":1}'", "'{\"a\":2}'"],
+  ["'[1,2]'", "'[2,2,1]'"],
+  ["'[1,\"1\"]'", "'1'"],
+  ["'1'", "'[1]'"],
+  ["'[null]'", "'null'"],
+  ["'{\"a\":1}'", "'{}'"],
+  ["'{}'", "'[]'"],
+  ["'\"s\"'", "'\"s\"'"],
+  ["'[1]'", "NULL"],
+]
+query = "SELECT x1 @> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,61 @@
+category = "translation"
+construct = "pg.functions.json.jsonb-path-query-tz"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "jsonb_path_query_tz with arguments of type jsonb, jsonpath."
+columns = [{ name = "x1", type = "jsonb" }, { name = "x2", type = "jsonpath" }]
+rows = [
+  ["'{\"a\":1}'", "'$.a'"],
+  ["'[1,2]'", "'$[*]'"],
+  ["'\"s\"'", "'$'"],
+]
+query = "SELECT jsonb_path_query_tz ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "jsonb_path_query_tz with NULL as argument 1."
+columns = [{ name = "x1", type = "jsonb" }, { name = "x2", type = "jsonpath" }]
+rows = [
+  ["NULL", "'$.a'"],
+]
+query = "SELECT jsonb_path_query_tz ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "jsonb_path_query_tz with NULL as argument 2."
+columns = [{ name = "x1", type = "jsonb" }, { name = "x2", type = "jsonpath" }]
+rows = [
+  ["'{\"a\":1}'", "NULL"],
+]
+query = "SELECT jsonb_path_query_tz ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "jsonb_path_query_tz with the boundary 'null' as argument 1."
+columns = [{ name = "x1", type = "jsonb" }, { name = "x2", type = "jsonpath" }]
+rows = [
+  ["'null'", "'$.a'"],
+]
+query = "SELECT jsonb_path_query_tz ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_wrong_kind"
+description = "jsonb_path_query_tz with a integer value where the page documents jsonb."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "jsonpath" }]
+rows = [
+  ["1", "'$.a'"],
+]
+query = "SELECT jsonb_path_query_tz ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

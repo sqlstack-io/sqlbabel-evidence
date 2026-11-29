@@ -1,0 +1,15 @@
+category = "translation"
+construct = "pg.functions.json.jsonb-build-array"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "jsonb_build_array of an array's elements Hand-written."
+columns = [{ name = "x1", type = "integer[]" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["'{1,NULL}'", "'{a,NULL}'"],
+  ["'{}'", "'{}'"],
+]
+query = "SELECT jsonb_build_array(VARIADIC x1) AS r1, jsonb_build_array(VARIADIC x2) AS r2 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

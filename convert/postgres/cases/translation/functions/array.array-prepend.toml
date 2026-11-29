@@ -1,0 +1,94 @@
+category = "translation"
+construct = "pg.functions.array.array-prepend"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "array_prepend with arguments of type integer, integer[]."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer[]" }]
+rows = [
+  ["-7", "'{1,2,3}'"],
+  ["0", "'{3,1,2}'"],
+  ["12", "'{-1}'"],
+]
+query = "SELECT array_prepend ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "array_prepend with NULL as argument 1."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer[]" }]
+rows = [
+  ["NULL", "'{1,2,3}'"],
+]
+query = "SELECT array_prepend ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "array_prepend with NULL as argument 2."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer[]" }]
+rows = [
+  ["-7", "NULL"],
+]
+query = "SELECT array_prepend ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "array_prepend with the boundary 2147483647 as argument 1."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer[]" }]
+rows = [
+  ["2147483647", "'{1,2,3}'"],
+]
+query = "SELECT array_prepend ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "array_prepend with the boundary -2147483648 as argument 1."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer[]" }]
+rows = [
+  ["-2147483648", "'{1,2,3}'"],
+]
+query = "SELECT array_prepend ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_3"
+description = "array_prepend with the boundary '{}' as argument 2."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer[]" }]
+rows = [
+  ["-7", "'{}'"],
+]
+query = "SELECT array_prepend ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_4"
+description = "array_prepend with the boundary '{NULL}' as argument 2."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer[]" }]
+rows = [
+  ["-7", "'{NULL}'"],
+]
+query = "SELECT array_prepend ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_wrong_kind"
+description = "array_prepend with a text value where the page documents integer."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer[]" }]
+rows = [
+  ["'x'", "'{1,2,3}'"],
+]
+query = "SELECT array_prepend ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

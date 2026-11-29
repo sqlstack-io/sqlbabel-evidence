@@ -1,0 +1,89 @@
+category = "translation"
+construct = "pg.functions.json.jsonb-populate-record-valid"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "jsonb_populate_record_valid with arguments of type integer, json."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "json" }]
+rows = [
+  ["-7", "'{\"a\":1}'"],
+  ["0", "'[1,2]'"],
+  ["12", "'\"s\"'"],
+]
+query = "SELECT jsonb_populate_record_valid ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "jsonb_populate_record_valid with NULL as argument 1."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "json" }]
+rows = [
+  ["NULL", "'{\"a\":1}'"],
+]
+query = "SELECT jsonb_populate_record_valid ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "jsonb_populate_record_valid with NULL as argument 2."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "json" }]
+rows = [
+  ["-7", "NULL"],
+]
+query = "SELECT jsonb_populate_record_valid ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "jsonb_populate_record_valid with the boundary 2147483647 as argument 1."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "json" }]
+rows = [
+  ["2147483647", "'{\"a\":1}'"],
+]
+query = "SELECT jsonb_populate_record_valid ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "jsonb_populate_record_valid with the boundary -2147483648 as argument 1."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "json" }]
+rows = [
+  ["-2147483648", "'{\"a\":1}'"],
+]
+query = "SELECT jsonb_populate_record_valid ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_3"
+description = "jsonb_populate_record_valid with the boundary 'null' as argument 2."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "json" }]
+rows = [
+  ["-7", "'null'"],
+]
+query = "SELECT jsonb_populate_record_valid ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["boundary"]
+
+[[case]]
+id = "t007_wrong_kind"
+description = "jsonb_populate_record_valid with a text value where the page documents integer."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "json" }]
+rows = [
+  ["'x'", "'{\"a\":1}'"],
+]
+query = "SELECT jsonb_populate_record_valid ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

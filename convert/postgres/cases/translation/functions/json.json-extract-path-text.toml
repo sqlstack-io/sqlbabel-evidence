@@ -1,0 +1,72 @@
+category = "translation"
+construct = "pg.functions.json.json-extract-path-text"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "json_extract_path_text with arguments of type json, text[]."
+columns = [{ name = "x1", type = "json" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["'{\"a\":1}'", "'{a,b}'"],
+  ["'[1,2]'", "'{b,a,c}'"],
+  ["'\"s\"'", "'{\"\"}'"],
+]
+query = "SELECT json_extract_path_text ( x1, VARIADIC x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "json_extract_path_text with NULL as argument 1."
+columns = [{ name = "x1", type = "json" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["NULL", "'{a,b}'"],
+]
+query = "SELECT json_extract_path_text ( x1, VARIADIC x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "json_extract_path_text with NULL as argument 2."
+columns = [{ name = "x1", type = "json" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["'{\"a\":1}'", "NULL"],
+]
+query = "SELECT json_extract_path_text ( x1, VARIADIC x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "json_extract_path_text with the boundary 'null' as argument 1."
+columns = [{ name = "x1", type = "json" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["'null'", "'{a,b}'"],
+]
+query = "SELECT json_extract_path_text ( x1, VARIADIC x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "json_extract_path_text with the boundary '{}' as argument 2."
+columns = [{ name = "x1", type = "json" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["'{\"a\":1}'", "'{}'"],
+]
+query = "SELECT json_extract_path_text ( x1, VARIADIC x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_wrong_kind"
+description = "json_extract_path_text with a integer value where the page documents json."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["1", "'{a,b}'"],
+]
+query = "SELECT json_extract_path_text ( x1, VARIADIC x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

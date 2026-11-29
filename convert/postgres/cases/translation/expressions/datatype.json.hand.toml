@@ -1,0 +1,52 @@
+category = "translation"
+construct = "pg.expressions.datatype.json"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "json literals kept as written: spaces, repeated keys and escapes Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT '{\"b\": 1, \"a\": 2, \"a\": 3}'::json AS r1, '  [1 ,2]  '::json AS r2, '\"\\u00e9\\/\"'::json AS r3 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "text read as json at run time, kept as written Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'{\"b\": 1, \"a\": 2, \"a\": 3}'"],
+  ["' [1, 2] '"],
+  ["'\"\\u00e9\"'"],
+  ["'-0'"],
+  ["'1.50e+3'"],
+  ["NULL"],
+]
+query = "SELECT x1::json AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "NaN, which DuckDB reads and PostgreSQL rejects Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'NaN'"],
+]
+query = "SELECT x1::json AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "an object with a comma before its closing brace Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'{\"a\":1,}'"],
+]
+query = "SELECT CAST(x1 AS json) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

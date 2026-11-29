@@ -1,0 +1,15 @@
+category = "translation"
+construct = "pg.functions.json.json-extract-path"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "json_extract_path with keys listed one by one Hand-written."
+columns = [{ name = "x1", type = "json" }]
+rows = [
+  ["'{\"a\":{\"b\":[7,8]}}'"],
+  ["'[1]'"],
+]
+query = "SELECT json_extract_path(x1, 'a', 'b', '1') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
