@@ -1,0 +1,31 @@
+category = "translation"
+construct = "db.expressions.function-invocation"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "scalar, variadic and window function calls. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }, { name = "x3", type = "INT" }]
+rows = [
+  ["5", "'a'", "10"],
+  ["-3", "'b'", "20"],
+  ["NULL", "'a'", "30"],
+  ["5", "NULL", "NULL"],
+  ["0", "'c'", "10"],
+]
+query = "SELECT abs(x1) AS a, concat(x2, '!') AS b, coalesce(x1, x3, 0) AS c, count(*) OVER () AS n FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "scalar, variadic and window function calls. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }, { name = "x3", type = "INT" }]
+rows = [
+  ["1", "'x'", "1"],
+  ["1", "'x'", "1"],
+  ["NULL", "NULL", "NULL"],
+]
+query = "SELECT abs(x1) AS a, concat(x2, '!') AS b, coalesce(x1, x3, 0) AS c, count(*) OVER () AS n FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
