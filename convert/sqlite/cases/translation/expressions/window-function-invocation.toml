@@ -1,0 +1,17 @@
+category = "translation"
+construct = "sl.expressions.window-function-invocation"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "window call."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["-7"],
+  ["42"],
+  ["NULL"],
+]
+query = "SELECT sum(x1) OVER (ORDER BY ordinal) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

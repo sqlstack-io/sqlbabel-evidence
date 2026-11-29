@@ -1,0 +1,107 @@
+category = "translation"
+construct = "sl.functions.aggregate.sum"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001_types_integer"
+description = "sum with integer arguments."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT SUM ( x1 ) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_real"
+description = "sum with real arguments."
+columns = [{ name = "x1", type = "real" }]
+rows = [
+  ["2.5"],
+  ["-0.125"],
+  ["1e10"],
+]
+query = "SELECT SUM ( x1 ) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types_text"
+description = "sum with text arguments."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'abc'"],
+  ["'Hello World'"],
+  ["'12'"],
+]
+query = "SELECT SUM ( x1 ) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null"
+description = "sum with NULL arguments."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT SUM ( x1 ) AS r FROM input"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary_integer"
+description = "sum at integer boundaries."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["9223372036854775807"],
+  ["-9223372036854775808"],
+  ["9223372036854775806"],
+  ["0"],
+]
+query = "SELECT SUM ( x1 ) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_real"
+description = "sum at real boundaries."
+columns = [{ name = "x1", type = "real" }]
+rows = [
+  ["0.0"],
+  ["-0.0"],
+  ["1.7976931348623157e308"],
+]
+query = "SELECT SUM ( x1 ) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_text"
+description = "sum at text boundaries."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["''"],
+  ["' padded '"],
+  ["'ünïcödé'"],
+]
+query = "SELECT SUM ( x1 ) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_hand"
+description = "sum of distinct values and of the rows a FILTER keeps."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["1"],
+  ["-4"],
+  ["NULL"],
+]
+query = "SELECT sum(DISTINCT x1) AS a, sum(x1) FILTER (WHERE x1 > 0) AS b FROM input"
+order = "ordered"
+tags = ["hand"]

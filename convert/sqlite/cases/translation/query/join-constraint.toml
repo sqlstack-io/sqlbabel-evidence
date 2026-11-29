@@ -1,0 +1,29 @@
+category = "translation"
+construct = "sl.query.join-constraint"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "a join ON a condition."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["1", "'abc'"],
+  ["-7", "'Hello World'"],
+  ["42", "'12'"],
+]
+query = "SELECT a.x2 AS l, b.x2 AS r FROM input AS a JOIN input AS b ON a.x1 <= b.x1 ORDER BY a.ordinal, b.ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002"
+description = "a join USING a column."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["1", "'abc'"],
+  ["-7", "'Hello World'"],
+  ["42", "'12'"],
+]
+query = "SELECT ordinal, a.x2 AS l, b.x1 AS r FROM input AS a JOIN input AS b USING (ordinal) ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

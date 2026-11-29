@@ -1,0 +1,16 @@
+category = "translation"
+construct = "sl.query.with-clause"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "two CTEs, the second reading the first."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["1", "'abc'"],
+  ["-7", "'Hello World'"],
+  ["42", "'12'"],
+]
+query = "SELECT y FROM (WITH t AS (SELECT x1, ordinal FROM input WHERE x1 IS NOT NULL), u AS (SELECT x1 + 1 AS y, ordinal FROM t) SELECT y, ordinal FROM u) ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,16 @@
+category = "translation"
+construct = "sl.query.common-table-expression"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "a CTE with column names, materialized."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["1", "'abc'"],
+  ["-7", "'Hello World'"],
+  ["42", "'12'"],
+]
+query = "SELECT d FROM (WITH t(d, o) AS MATERIALIZED (SELECT x1 * 3, ordinal FROM input) SELECT d, o FROM t) ORDER BY o"
+order = "ordered"
+tags = ["type-combination"]

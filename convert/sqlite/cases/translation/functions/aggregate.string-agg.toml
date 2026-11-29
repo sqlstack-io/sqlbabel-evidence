@@ -1,0 +1,108 @@
+category = "translation"
+construct = "sl.functions.aggregate.string-agg"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001_types_integer"
+description = "string_agg with integer arguments."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT STRING_AGG ( x1 , ', ' ) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_real"
+description = "string_agg with real arguments."
+columns = [{ name = "x1", type = "real" }]
+rows = [
+  ["2.5"],
+  ["-0.125"],
+  ["1e10"],
+]
+query = "SELECT STRING_AGG ( x1 , ', ' ) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types_text"
+description = "string_agg with text arguments."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'abc'"],
+  ["'Hello World'"],
+  ["'12'"],
+]
+query = "SELECT STRING_AGG ( x1 , ', ' ) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null"
+description = "string_agg with NULL arguments."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT STRING_AGG ( x1 , ', ' ) AS r FROM input"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary_integer"
+description = "string_agg at integer boundaries."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["9223372036854775807"],
+  ["-9223372036854775808"],
+  ["9223372036854775806"],
+  ["0"],
+]
+query = "SELECT STRING_AGG ( x1 , ', ' ) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_real"
+description = "string_agg at real boundaries."
+columns = [{ name = "x1", type = "real" }]
+rows = [
+  ["0.0"],
+  ["-0.0"],
+  ["1.7976931348623157e308"],
+]
+query = "SELECT STRING_AGG ( x1 , ', ' ) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_text"
+description = "string_agg at text boundaries."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["''"],
+  ["' padded '"],
+  ["'ünïcödé'"],
+]
+query = "SELECT STRING_AGG ( x1 , ', ' ) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_hand"
+description = "string_agg in a stated order with NULLs."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["3", "'b'"],
+  ["-1", "'a'"],
+  ["3", "'c'"],
+  ["NULL", "'d'"],
+  ["8", "'a'"],
+]
+query = "SELECT string_agg(x2, ' | ' ORDER BY x1 NULLS LAST, x2) AS r FROM input"
+order = "ordered"
+tags = ["hand"]

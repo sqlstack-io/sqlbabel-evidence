@@ -1,0 +1,16 @@
+category = "translation"
+construct = "sl.query.table-or-subquery.nested"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "joins in parentheses."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["1", "'abc'"],
+  ["-7", "'Hello World'"],
+  ["42", "'12'"],
+]
+query = "SELECT l.ordinal AS a, r.ordinal AS b FROM (input AS l JOIN input AS r ON l.x1 >= r.x1) ORDER BY l.ordinal, r.ordinal"
+order = "ordered"
+tags = ["type-combination"]

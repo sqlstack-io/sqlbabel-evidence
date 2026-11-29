@@ -1,0 +1,55 @@
+category = "translation"
+construct = "sl.query.compound-operator"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "UNION."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["1", "'abc'"],
+  ["-7", "'Hello World'"],
+  ["42", "'12'"],
+]
+query = "SELECT x1 FROM input UNION SELECT x1 + 1 FROM input ORDER BY x1"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002"
+description = "UNION ALL."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["1", "'abc'"],
+  ["-7", "'Hello World'"],
+  ["42", "'12'"],
+]
+query = "SELECT x2 FROM input UNION ALL SELECT x2 FROM input WHERE x1 > 0 ORDER BY x2"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003"
+description = "INTERSECT."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["1", "'abc'"],
+  ["-7", "'Hello World'"],
+  ["42", "'12'"],
+]
+query = "SELECT x1 FROM input INTERSECT SELECT x1 FROM input WHERE x1 > 0 ORDER BY x1"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004"
+description = "EXCEPT."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["1", "'abc'"],
+  ["-7", "'Hello World'"],
+  ["42", "'12'"],
+]
+query = "SELECT x1 FROM input EXCEPT SELECT x1 FROM input WHERE x1 > 0 ORDER BY x1"
+order = "ordered"
+tags = ["type-combination"]

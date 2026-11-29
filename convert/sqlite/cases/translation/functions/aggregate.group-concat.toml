@@ -1,0 +1,122 @@
+category = "translation"
+construct = "sl.functions.aggregate.group-concat"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001_types_integer"
+description = "group_concat with integer arguments."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT GROUP_CONCAT ( x1 ) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_real"
+description = "group_concat with real arguments."
+columns = [{ name = "x1", type = "real" }]
+rows = [
+  ["2.5"],
+  ["-0.125"],
+  ["1e10"],
+]
+query = "SELECT GROUP_CONCAT ( x1 ) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types_text"
+description = "group_concat with text arguments."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'abc'"],
+  ["'Hello World'"],
+  ["'12'"],
+]
+query = "SELECT GROUP_CONCAT ( x1 ) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null"
+description = "group_concat with NULL arguments."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT GROUP_CONCAT ( x1 ) AS r FROM input"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary_integer"
+description = "group_concat at integer boundaries."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["9223372036854775807"],
+  ["-9223372036854775808"],
+  ["9223372036854775806"],
+  ["0"],
+]
+query = "SELECT GROUP_CONCAT ( x1 ) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_real"
+description = "group_concat at real boundaries."
+columns = [{ name = "x1", type = "real" }]
+rows = [
+  ["0.0"],
+  ["-0.0"],
+  ["1.7976931348623157e308"],
+]
+query = "SELECT GROUP_CONCAT ( x1 ) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_text"
+description = "group_concat at text boundaries."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["''"],
+  ["' padded '"],
+  ["'ünïcödé'"],
+]
+query = "SELECT GROUP_CONCAT ( x1 ) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_hand"
+description = "group_concat with a separator, in a stated order."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["3", "'b'"],
+  ["-1", "'a'"],
+  ["3", "'c'"],
+  ["NULL", "'d'"],
+  ["8", "'a'"],
+]
+query = "SELECT group_concat(x2, '-' ORDER BY x2 DESC, x1) AS r FROM input"
+order = "ordered"
+tags = ["hand"]
+
+[[case]]
+id = "t009_hand"
+description = "group_concat of distinct values in a stated order."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'a'"],
+  ["'b'"],
+  ["NULL"],
+  ["'a'"],
+]
+query = "SELECT group_concat(DISTINCT x1 ORDER BY x1 DESC) AS r FROM input"
+order = "ordered"
+tags = ["hand"]

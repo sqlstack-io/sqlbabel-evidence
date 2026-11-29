@@ -1,0 +1,29 @@
+category = "translation"
+construct = "sl.query.recursive-cte"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "a recursive CTE counting."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["1", "'abc'"],
+  ["-7", "'Hello World'"],
+  ["42", "'12'"],
+]
+query = "SELECT n FROM (WITH RECURSIVE t(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM t WHERE n < 6) SELECT n FROM t) ORDER BY n"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002"
+description = "a recursive CTE over the input."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["1", "'abc'"],
+  ["-7", "'Hello World'"],
+  ["42", "'12'"],
+]
+query = "SELECT o, k FROM (WITH RECURSIVE t(o, k) AS (SELECT ordinal, 0 FROM input UNION ALL SELECT o, k + 1 FROM t WHERE k < o) SELECT o, k FROM t) ORDER BY o, k"
+order = "ordered"
+tags = ["type-combination"]

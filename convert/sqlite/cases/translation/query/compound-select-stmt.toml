@@ -1,0 +1,16 @@
+category = "translation"
+construct = "sl.query.compound-select-stmt"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "three selects combined left to right."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["1", "'abc'"],
+  ["-7", "'Hello World'"],
+  ["42", "'12'"],
+]
+query = "SELECT x2 AS v FROM input UNION ALL SELECT 'z' INTERSECT SELECT x2 FROM input ORDER BY v DESC"
+order = "ordered"
+tags = ["type-combination"]

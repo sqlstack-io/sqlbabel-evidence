@@ -1,0 +1,106 @@
+category = "translation"
+construct = "sl.functions.aggregate.avg"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001_types_integer"
+description = "avg with integer arguments."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT AVG ( x1 ) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_real"
+description = "avg with real arguments."
+columns = [{ name = "x1", type = "real" }]
+rows = [
+  ["2.5"],
+  ["-0.125"],
+  ["1e10"],
+]
+query = "SELECT AVG ( x1 ) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types_text"
+description = "avg with text arguments."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'abc'"],
+  ["'Hello World'"],
+  ["'12'"],
+]
+query = "SELECT AVG ( x1 ) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null"
+description = "avg with NULL arguments."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT AVG ( x1 ) AS r FROM input"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary_integer"
+description = "avg at integer boundaries."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["9223372036854775807"],
+  ["-9223372036854775808"],
+  ["9223372036854775806"],
+  ["0"],
+]
+query = "SELECT AVG ( x1 ) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_real"
+description = "avg at real boundaries."
+columns = [{ name = "x1", type = "real" }]
+rows = [
+  ["0.0"],
+  ["-0.0"],
+  ["1.7976931348623157e308"],
+]
+query = "SELECT AVG ( x1 ) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_text"
+description = "avg at text boundaries."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["''"],
+  ["' padded '"],
+  ["'ünïcödé'"],
+]
+query = "SELECT AVG ( x1 ) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_hand"
+description = "avg of the rows a FILTER keeps."
+columns = [{ name = "x1", type = "real" }]
+rows = [
+  ["2.5"],
+  ["-1.5"],
+  ["4.0"],
+]
+query = "SELECT avg(x1) FILTER (WHERE x1 > 0) AS r FROM input"
+order = "ordered"
+tags = ["hand"]

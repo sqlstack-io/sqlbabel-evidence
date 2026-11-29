@@ -1,0 +1,46 @@
+category = "translation"
+construct = "sl.functions.window.ntile"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001_types_fixed"
+description = "ntile with fixed arguments."
+columns = []
+rows = [
+  [],
+  [],
+  [],
+]
+query = "SELECT NTILE ( 2 ) OVER (ORDER BY ordinal) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_hand"
+description = "ntile into more groups than rows."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["3", "'b'"],
+  ["-1", "'a'"],
+  ["3", "'c'"],
+  ["NULL", "'d'"],
+  ["8", "'a'"],
+]
+query = "SELECT x2, ntile(7) OVER (ORDER BY ordinal) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["hand"]
+
+[[case]]
+id = "t003_hand"
+description = "ntile within partitions."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["3", "'b'"],
+  ["-1", "'a'"],
+  ["3", "'c'"],
+  ["NULL", "'d'"],
+  ["8", "'a'"],
+]
+query = "SELECT ntile(2) OVER (PARTITION BY x2 ORDER BY ordinal) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["hand"]

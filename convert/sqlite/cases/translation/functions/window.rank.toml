@@ -1,0 +1,31 @@
+category = "translation"
+construct = "sl.functions.window.rank"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001_types_fixed"
+description = "rank with fixed arguments."
+columns = []
+rows = [
+  [],
+  [],
+  [],
+]
+query = "SELECT RANK ( ) OVER (ORDER BY ordinal) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_hand"
+description = "rank over tied keys."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["3", "'b'"],
+  ["-1", "'a'"],
+  ["3", "'c'"],
+  ["NULL", "'d'"],
+  ["8", "'a'"],
+]
+query = "SELECT rank() OVER (ORDER BY x1 DESC) AS a, dense_rank() OVER (ORDER BY x1) AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["hand"]

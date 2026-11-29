@@ -1,0 +1,16 @@
+category = "translation"
+construct = "sl.query.cte-table-name"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "a CTE named with its columns."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["1", "'abc'"],
+  ["-7", "'Hello World'"],
+  ["42", "'12'"],
+]
+query = "SELECT e FROM (WITH t(e) AS (SELECT x2 FROM input WHERE x1 > 0) SELECT e FROM t) ORDER BY e"
+order = "ordered"
+tags = ["type-combination"]

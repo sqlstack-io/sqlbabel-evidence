@@ -1,0 +1,29 @@
+category = "translation"
+construct = "sl.query.select-core.values"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "VALUES as a subquery."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["1", "'abc'"],
+  ["-7", "'Hello World'"],
+  ["42", "'12'"],
+]
+query = "SELECT column1, column2 FROM (VALUES (1, 'a'), (2, NULL), (3, 'c')) ORDER BY column1"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002"
+description = "VALUES in a compound select."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["1", "'abc'"],
+  ["-7", "'Hello World'"],
+  ["42", "'12'"],
+]
+query = "SELECT a FROM (SELECT x1 AS a FROM input UNION ALL VALUES (100)) ORDER BY a"
+order = "ordered"
+tags = ["type-combination"]

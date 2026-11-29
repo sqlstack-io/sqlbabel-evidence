@@ -1,0 +1,17 @@
+category = "translation"
+construct = "sl.expressions.expr.exists"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "EXISTS of a subquery."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["-7"],
+  ["42"],
+  ["NULL"],
+]
+query = "SELECT x1, EXISTS (SELECT 1 FROM input WHERE x1 > 2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

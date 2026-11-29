@@ -1,0 +1,16 @@
+category = "translation"
+construct = "sl.query.factored-select-stmt"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "WITH before a compound select."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["1", "'abc'"],
+  ["-7", "'Hello World'"],
+  ["42", "'12'"],
+]
+query = "SELECT x1 FROM (WITH t AS (SELECT x1 FROM input) SELECT x1 FROM t UNION SELECT 0) ORDER BY x1"
+order = "ordered"
+tags = ["type-combination"]
