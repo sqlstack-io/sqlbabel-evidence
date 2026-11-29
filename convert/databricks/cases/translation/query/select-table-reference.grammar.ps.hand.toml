@@ -1,0 +1,103 @@
+category = "translation"
+construct = "db.query.select-table-reference"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "a CTE named without an alias. Hand-written for the select-grammar recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["5"],
+  ["-3"],
+  ["NULL"],
+  ["0"],
+  ["7"],
+]
+query = "SELECT ordinal , x1 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["grammar:table-reference.cte-name", "type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "a CTE with a table alias. Hand-written for the select-grammar recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["5"],
+  ["-3"],
+  ["NULL"],
+  ["0"],
+  ["7"],
+]
+query = "SELECT i.ordinal , i.x1 FROM input AS i ORDER BY i.ordinal"
+order = "ordered"
+tags = ["grammar:table-reference.cte-alias", "type-combination", "hand-written"]
+
+[[case]]
+id = "p003"
+description = "a subquery with an alias. Hand-written for the select-grammar recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["5"],
+  ["-3"],
+  ["NULL"],
+  ["0"],
+  ["7"],
+]
+query = "SELECT y FROM ( SELECT ordinal , x1 + 1 AS y FROM input ) AS q ORDER BY ordinal"
+order = "ordered"
+tags = ["grammar:table-reference.subquery", "type-combination", "hand-written"]
+
+[[case]]
+id = "p004"
+description = "a subquery without an alias. Hand-written for the select-grammar recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["5"],
+  ["-3"],
+  ["NULL"],
+  ["0"],
+  ["7"],
+]
+query = "SELECT y FROM ( SELECT ordinal , x1 + 1 AS y FROM input ) ORDER BY ordinal"
+order = "ordered"
+tags = ["grammar:table-reference.subquery", "type-combination", "hand-written"]
+
+[[case]]
+id = "p005"
+description = "a LATERAL subquery reading the preceding reference's column, one row per outer row. Hand-written for the select-grammar recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["5"],
+  ["-3"],
+  ["NULL"],
+  ["0"],
+  ["7"],
+]
+query = "SELECT a.ordinal , l.y FROM input AS a , LATERAL ( SELECT a.x1 * 10 AS y ) AS l ORDER BY a.ordinal"
+order = "ordered"
+tags = ["grammar:table-reference.lateral-subquery", "type-combination", "hand-written"]
+
+[[case]]
+id = "p006"
+description = "LATERAL explode of an array built from the preceding reference's column. Hand-written for the select-grammar recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["5"],
+  ["-3"],
+  ["0"],
+]
+query = "SELECT a.ordinal , e.v FROM input AS a , LATERAL explode ( array ( a.x1 , a.x1 + 1 ) ) AS e ( v ) ORDER BY a.ordinal , e.v"
+order = "ordered"
+tags = ["grammar:table-reference.lateral-function", "type-combination", "hand-written"]
+
+[[case]]
+id = "p007"
+description = "a name no table, view or CTE defines. Hand-written for the select-grammar recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT * FROM no_such_relation"
+order = "bag"
+compile_error = true
+tags = ["grammar:table-reference.not-found", "type-combination", "hand-written"]

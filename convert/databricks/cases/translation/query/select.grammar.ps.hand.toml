@@ -1,0 +1,40 @@
+category = "translation"
+construct = "db.query.select"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "one table reference: every row returned. Hand-written for the select-grammar recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["5", "'a'"],
+  ["NULL", "'b'"],
+  ["0", "NULL"],
+]
+query = "SELECT x1 , x2 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["grammar:select.one-reference", "type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "the page's comma list of two single-row VALUES references. Hand-written for the select-grammar recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT * FROM VALUES ( 1 , 2 ) AS t1 ( c1 , c2 ) , VALUES ( 3 , 4 ) AS t2 ( c3 , c4 )"
+order = "bag"
+tags = ["grammar:select.reference-list", "type-combination", "hand-written"]
+
+[[case]]
+id = "p003"
+description = "an aggregate beside a non-aggregated column without GROUP BY. Hand-written for the select-grammar recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["1", "'a'"],
+  ["2", "'b'"],
+]
+query = "SELECT x2 , sum ( x1 ) AS s FROM input"
+order = "bag"
+compile_error = true
+tags = ["grammar:select.missing-aggregation", "type-combination", "hand-written"]
