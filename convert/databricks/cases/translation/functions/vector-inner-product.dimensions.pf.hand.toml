@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.functions.vector-inner-product"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "an inner product of vectors of unequal dimensions, one holding a NULL element. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "ARRAY<FLOAT>" }, { name = "x2", type = "ARRAY<FLOAT>" }]
+rows = [
+  ["array(CAST(1 AS FLOAT), CAST(NULL AS FLOAT))", "array(CAST(1 AS FLOAT))"],
+]
+query = "SELECT VECTOR_INNER_PRODUCT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
