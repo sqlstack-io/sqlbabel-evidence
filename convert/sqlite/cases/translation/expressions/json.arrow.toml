@@ -1,0 +1,31 @@
+category = "translation"
+construct = "sl.expressions.json.arrow"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "h001_paths"
+description = "-> with a JSON path: the value's JSON text, NULL where the path finds nothing."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'{\"a\":1,\"b\":[1,2]}'", "'$.a'"],
+  ["'{\"a\":{\"b\":\"x\"}}'", "'$.a'"],
+  ["'[5,{\"a\":3}]'", "'$[1]'"],
+  ["'{\"a\":1}'", "'$.z'"],
+  ["NULL", "'$.a'"],
+]
+query = "SELECT x1 -> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand"]
+
+[[case]]
+id = "h002_label_and_index"
+description = "-> with a member label and with an array index."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'{\"a\":[1,2],\"b\":\"x\"}'"],
+  ["'[true,null]'"],
+  ["NULL"],
+]
+query = "SELECT x1 -> 'a' AS r, x1 -> 0 AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["hand"]

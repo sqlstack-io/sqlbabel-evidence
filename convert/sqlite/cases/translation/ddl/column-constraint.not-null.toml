@@ -1,0 +1,28 @@
+category = "effect"
+construct = "sl.ddl.column-constraint.not-null"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "a NOT NULL column admits a value."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER NOT NULL, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (4, 'w')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "a NOT NULL column refuses a NULL."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER NOT NULL, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t (b) VALUES ('n')"]
+unchanged = true
+state = [{ table = "t" }]

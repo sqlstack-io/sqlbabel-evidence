@@ -1,0 +1,27 @@
+category = "effect"
+construct = "sl.dml.insert-stmt.select"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "INSERT ... SELECT from the same table."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t SELECT a + 10, b FROM t"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "INSERT ... SELECT with a column list."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t (a) SELECT a + 20 FROM t WHERE a < 3"]
+state = [{ table = "t" }]

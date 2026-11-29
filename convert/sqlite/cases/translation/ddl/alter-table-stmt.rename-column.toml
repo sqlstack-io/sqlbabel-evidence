@@ -1,0 +1,27 @@
+category = "effect"
+construct = "sl.ddl.alter-table-stmt.rename-column"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "RENAME COLUMN keeps the values under the new name."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t RENAME COLUMN b TO c"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "RENAME without COLUMN renames it too."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t RENAME b TO c", "UPDATE t SET c = 'n' WHERE a = 3"]
+state = [{ table = "t" }]

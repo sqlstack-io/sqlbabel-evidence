@@ -1,0 +1,40 @@
+category = "effect"
+construct = "sl.ddl.create-table-stmt.columns"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE with columns, then rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a INTEGER, b TEXT)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE s (x INTEGER, y TEXT)", "INSERT INTO s VALUES (1, 'q')", "INSERT INTO log SELECT * FROM s"]
+state = [{ catalogue = "tables" }, { table = "log" }]
+
+[[case]]
+id = "e002"
+description = "CREATE TABLE IF NOT EXISTS leaves an existing table."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE IF NOT EXISTS t (z REAL)"]
+unchanged = true
+state = [{ catalogue = "tables" }, { table = "t" }]
+
+[[case]]
+id = "e003"
+description = "CREATE TEMP TABLE."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a INTEGER, b TEXT)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TEMP TABLE s (x INTEGER)", "INSERT INTO s VALUES (5)", "INSERT INTO log (a) SELECT x FROM s"]
+state = [{ catalogue = "tables" }, { table = "log" }]

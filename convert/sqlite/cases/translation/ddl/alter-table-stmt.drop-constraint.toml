@@ -1,0 +1,15 @@
+category = "effect"
+construct = "sl.ddl.alter-table-stmt.drop-constraint"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP CONSTRAINT then lets a row the check refused in."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT, CONSTRAINT k CHECK (a > 0))", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t DROP CONSTRAINT k", "INSERT INTO t VALUES (0, 'z')"]
+state = [{ table = "t" }]

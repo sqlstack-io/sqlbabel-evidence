@@ -1,0 +1,39 @@
+category = "effect"
+construct = "sl.ddl.alter-table-stmt.add-column"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "ADD COLUMN with a constant default fills the existing rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD COLUMN c INTEGER DEFAULT 7"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "ADD without COLUMN and no default fills the existing rows with NULL."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD c TEXT"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "ADD COLUMN REAL with an integer default stores a real."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD COLUMN c REAL DEFAULT 1"]
+state = [{ table = "t" }]

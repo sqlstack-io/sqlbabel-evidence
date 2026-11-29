@@ -1,0 +1,16 @@
+category = "translation"
+construct = "sl.functions.datetime.timediff"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "h001_apart"
+description = "timediff of times apart, both ways, with fractional seconds."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'2024-03-05 12:34:56'", "'2023-01-01 00:00:00'"],
+  ["'2000-02-28 06:00'", "'1999-02-03 07:30:15.25'"],
+  ["'2010-05-20'", "'2009-04-02 23:59:59.999'"],
+]
+query = "SELECT TIMEDIFF ( x1 , x2 ) AS r1 , TIMEDIFF ( x2 , x1 ) AS r2 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

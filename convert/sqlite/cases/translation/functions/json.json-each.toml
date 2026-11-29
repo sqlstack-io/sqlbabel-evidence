@@ -1,0 +1,41 @@
+category = "translation"
+construct = "sl.functions.json.json-each"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "h001_arrays"
+description = "json_each of arrays of integers beside the documents' rows; a NULL document gives no rows."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'[1,2,3]'"],
+  ["'[7]'"],
+  ["NULL"],
+]
+query = "SELECT input.ordinal, j.key, j.value, j.type, j.atom FROM input, JSON_EACH ( x1 ) AS j ORDER BY input.ordinal, j.fullkey"
+order = "ordered"
+tags = ["type-combination", "hand"]
+
+[[case]]
+id = "h002_objects"
+description = "json_each of objects of strings: keys, values, full keys and paths."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'{\"a\":\"x\",\"b\":\"y z\"}'"],
+  ["'{\"c\":\"\"}'"],
+]
+query = "SELECT j.key, j.value, j.type, j.fullkey, j.path FROM input, JSON_EACH ( x1 ) AS j ORDER BY input.ordinal, j.fullkey"
+order = "ordered"
+tags = ["hand"]
+
+[[case]]
+id = "h003_path"
+description = "json_each of the array a path names; a scalar gives one row without a key."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'{\"b\":[true,false]}'"],
+  ["'{\"b\":5}'"],
+  ["'{\"c\":1}'"],
+]
+query = "SELECT j.key IS NULL AS k, j.value, j.type, j.fullkey FROM input, JSON_EACH ( x1, '$.b' ) AS j ORDER BY input.ordinal, j.fullkey"
+order = "ordered"
+tags = ["hand"]

@@ -1,0 +1,57 @@
+category = "translation"
+construct = "sl.expressions.json.double-arrow"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "h001_integers"
+description = "->> of integers and booleans: SQL integers, JSON null and a missing member NULL."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'{\"a\":1}'"],
+  ["'{\"a\":-9223372036854775808}'"],
+  ["'{\"a\":true}'"],
+  ["'{\"a\":null}'"],
+  ["'{\"b\":2}'"],
+  ["NULL"],
+]
+query = "SELECT x1 ->> '$.a' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand"]
+
+[[case]]
+id = "h002_text"
+description = "->> of strings: SQL text, decoded."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'{\"a\":\"x y\"}'"],
+  ["'{\"a\":\"\\\"q\\\"\"}'"],
+  ["'{\"a\":\"\"}'"],
+]
+query = "SELECT x1 ->> 'a' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["hand"]
+
+[[case]]
+id = "h003_reals"
+description = "->> of reals: SQL reals."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'[2.5]'"],
+  ["'[-0.125]'"],
+  ["'[100.0]'"],
+]
+query = "SELECT x1 ->> 0 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["hand"]
+
+[[case]]
+id = "h004_containers"
+description = "->> of objects and arrays: their JSON text."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'{\"a\":[1, 2]}'"],
+  ["'{\"a\":{\"b\" : null}}'"],
+]
+query = "SELECT x1 ->> '$.a' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["hand"]

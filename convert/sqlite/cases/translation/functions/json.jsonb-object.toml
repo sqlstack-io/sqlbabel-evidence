@@ -1,0 +1,93 @@
+category = "translation"
+construct = "sl.functions.json.jsonb-object"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001_types_integer"
+description = "jsonb_object with integer arguments."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'k'", "1"],
+  ["'l'", "-7"],
+  ["'m'", "42"],
+]
+query = "SELECT JSONB_OBJECT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_real"
+description = "jsonb_object with real arguments."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "real" }]
+rows = [
+  ["'k'", "2.5"],
+  ["'l'", "-0.125"],
+  ["'m'", "1e10"],
+]
+query = "SELECT JSONB_OBJECT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types_text"
+description = "jsonb_object with text arguments."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'k'", "'abc'"],
+  ["'l'", "'Hello World'"],
+  ["'m'", "'12'"],
+]
+query = "SELECT JSONB_OBJECT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null"
+description = "jsonb_object with NULL arguments."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["NULL", "NULL"],
+]
+query = "SELECT JSONB_OBJECT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary_integer"
+description = "jsonb_object at integer boundaries."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'k'", "9223372036854775807"],
+  ["'l'", "-9223372036854775808"],
+  ["'m'", "9223372036854775806"],
+  ["'k'", "0"],
+]
+query = "SELECT JSONB_OBJECT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_real"
+description = "jsonb_object at real boundaries."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "real" }]
+rows = [
+  ["'k'", "0.0"],
+  ["'l'", "-0.0"],
+  ["'m'", "1.7976931348623157e308"],
+]
+query = "SELECT JSONB_OBJECT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_text"
+description = "jsonb_object at text boundaries."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'k'", "''"],
+  ["'l'", "' padded '"],
+  ["'m'", "'ünïcödé'"],
+]
+query = "SELECT JSONB_OBJECT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

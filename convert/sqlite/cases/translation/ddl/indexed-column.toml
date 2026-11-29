@@ -1,0 +1,15 @@
+category = "effect"
+construct = "sl.ddl.indexed-column"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "an index column with a sort order."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE INDEX i ON t (a DESC, b)"]
+state = [{ catalogue = "indexes", table = "t", names = ["i"] }]

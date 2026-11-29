@@ -1,0 +1,15 @@
+category = "effect"
+construct = "sl.dml.insert-stmt.default-values"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "INSERT DEFAULT VALUES fills every default."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER DEFAULT 4, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t DEFAULT VALUES"]
+state = [{ table = "t" }]

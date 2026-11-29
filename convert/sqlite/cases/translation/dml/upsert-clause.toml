@@ -1,0 +1,53 @@
+category = "effect"
+construct = "sl.dml.upsert-clause"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "ON CONFLICT DO UPDATE with excluded."
+columns = []
+rows = []
+setup = ["CREATE TABLE u (a INTEGER PRIMARY KEY, c TEXT)", "INSERT INTO u VALUES (1, 'p'), (2, 'q')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO u VALUES (1, 'z') ON CONFLICT (a) DO UPDATE SET c = excluded.c"]
+state = [{ table = "u" }]
+
+[[case]]
+id = "e002"
+description = "ON CONFLICT DO UPDATE with a WHERE that holds."
+columns = []
+rows = []
+setup = ["CREATE TABLE u (a INTEGER PRIMARY KEY, c TEXT)", "INSERT INTO u VALUES (1, 'p'), (2, 'q')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO u VALUES (1, 'z') ON CONFLICT (a) DO UPDATE SET c = excluded.c WHERE excluded.c <> u.c"]
+state = [{ table = "u" }]
+
+[[case]]
+id = "e003"
+description = "ON CONFLICT DO UPDATE with a WHERE that fails leaves the row."
+columns = []
+rows = []
+setup = ["CREATE TABLE u (a INTEGER PRIMARY KEY, c TEXT)", "INSERT INTO u VALUES (1, 'p'), (2, 'q')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO u VALUES (1, 'z') ON CONFLICT (a) DO UPDATE SET c = excluded.c WHERE u.c = 'none'"]
+unchanged = true
+state = [{ table = "u" }]
+
+[[case]]
+id = "e004"
+description = "ON CONFLICT DO NOTHING."
+columns = []
+rows = []
+setup = ["CREATE TABLE u (a INTEGER PRIMARY KEY, c TEXT)", "INSERT INTO u VALUES (1, 'p'), (2, 'q')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO u VALUES (2, 'z') ON CONFLICT DO NOTHING"]
+unchanged = true
+state = [{ table = "u" }]

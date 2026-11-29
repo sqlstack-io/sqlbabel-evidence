@@ -25,3 +25,27 @@ rows = [
 query = "SELECT FORMAT ( x1 ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["null"]
+
+[[case]]
+id = "h001_arguments"
+description = "format of integer and text columns, NULLs written as SQLite writes them."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["7", "'it''s'"],
+  ["-3", "'b'"],
+  ["NULL", "NULL"],
+]
+query = "SELECT FORMAT ( '%d: %s|%q|%Q' , x1 , x2 , x2 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "h002_constants"
+description = "format of constant arguments with widths, flags, precision and too few arguments."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT FORMAT ( '%5d|%-5s|%05d|%,d|%x|%.3s|%5.2f|%d' , 42 , 'ab' , -7 , 1234567 , 255 , 'abcdef' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,28 @@
+category = "effect"
+construct = "sl.ddl.conflict-clause"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "UNIQUE ON CONFLICT IGNORE skips a repeated row."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER UNIQUE ON CONFLICT IGNORE, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (1, 'z')"]
+unchanged = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "UNIQUE ON CONFLICT IGNORE keeps the first of two rows repeating a key."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER UNIQUE ON CONFLICT IGNORE, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (4, 'v'), (4, 'w')"]
+state = [{ table = "t" }]

@@ -1,0 +1,26 @@
+category = "translation"
+construct = "sl.query.table-or-subquery.table-function"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "h001_lateral"
+description = "A table function in FROM reading a column of the relation before it."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'[10,20]'"],
+  ["'[30]'"],
+]
+query = "SELECT input.ordinal, e.value FROM input, json_each(input.x1) AS e ORDER BY input.ordinal, e.fullkey"
+order = "ordered"
+tags = ["type-combination", "hand"]
+
+[[case]]
+id = "h002_literal_unaliased"
+description = "A table function of a literal in FROM, without an alias, its columns read by name."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT key, value FROM json_each('{\"a\":\"p\",\"b\":\"q\"}') ORDER BY key"
+order = "ordered"
+tags = ["hand"]

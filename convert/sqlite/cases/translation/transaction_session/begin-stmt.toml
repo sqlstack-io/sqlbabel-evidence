@@ -1,0 +1,39 @@
+category = "effect"
+construct = "sl.transaction_session.begin-stmt"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "BEGIN and COMMIT keep the change."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["BEGIN", "INSERT INTO t VALUES (4, 'w')", "COMMIT"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "BEGIN IMMEDIATE TRANSACTION."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["BEGIN IMMEDIATE TRANSACTION", "DELETE FROM t WHERE a = 1", "COMMIT"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "BEGIN DEFERRED."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["BEGIN DEFERRED", "UPDATE t SET b = 'd'", "COMMIT"]
+state = [{ table = "t" }]
