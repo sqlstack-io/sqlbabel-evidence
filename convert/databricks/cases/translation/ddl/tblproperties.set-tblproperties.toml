@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.ddl.tblproperties.set-tblproperties"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "SET TBLPROPERTIES of the user's own key leaves the rows alone."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t SET TBLPROPERTIES ('sqb.note' = 'x')", "INSERT INTO t VALUES (4, 'z')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "SET TBLPROPERTIES turns column defaults on, and a default then fills an omitted column."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t SET TBLPROPERTIES ('delta.feature.allowColumnDefaults' = 'supported')", "ALTER TABLE t ALTER COLUMN b SET DEFAULT 'd'", "INSERT INTO t (a) VALUES (4)"]
+state = [{ table = "t" }]

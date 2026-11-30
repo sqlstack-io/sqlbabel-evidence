@@ -1,0 +1,15 @@
+category = "effect"
+construct = "db.ddl.partition"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "PARTITIONED BY the last column, then rows in two partitions."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE u (b STRING, a INT) PARTITIONED BY (a)", "INSERT INTO u VALUES ('p', 1), ('q', 2), ('r', 1)", "INSERT INTO log SELECT a, b FROM u"]
+state = [{ catalogue = "tables" }, { table = "log" }]

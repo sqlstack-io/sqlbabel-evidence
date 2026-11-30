@@ -1,0 +1,15 @@
+category = "effect"
+construct = "db.transaction_session.timezone"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "SET TIMEZONE = a zone name, written without quotes as Databricks reads it."
+columns = []
+rows = []
+setup = []
+tags = ["effect"]
+
+[case.effect]
+statements = ["SET TIMEZONE = Asia/Tokyo"]
+state = [{ catalogue = "session", names = ["timezone"] }]

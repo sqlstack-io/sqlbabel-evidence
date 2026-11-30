@@ -1,0 +1,52 @@
+category = "effect"
+construct = "db.ddl.create-table-using"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE with columns, then rows inserted into it."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE u (a INT, b STRING)", "INSERT INTO u VALUES (1, 'p'), (2, NULL)", "INSERT INTO log SELECT * FROM u"]
+state = [{ catalogue = "tables" }, { table = "log" }]
+
+[[case]]
+id = "e002"
+description = "CREATE OR REPLACE TABLE AS a query replaces a table's columns and rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE OR REPLACE TABLE t AS SELECT a * 10 AS a FROM t WHERE a > 1"]
+state = [{ catalogue = "tables" }, { table = "t" }]
+
+[[case]]
+id = "e003"
+description = "CREATE TABLE IF NOT EXISTS leaves an existing table alone."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE IF NOT EXISTS t (z INT)"]
+unchanged = true
+state = [{ catalogue = "tables" }, { table = "t" }]
+
+[[case]]
+id = "e004"
+description = "CREATE TABLE USING DELTA, then rows inserted into it."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE u (a INT, b STRING) USING DELTA", "INSERT INTO u VALUES (3, 'q')", "INSERT INTO log SELECT * FROM u"]
+state = [{ catalogue = "tables" }, { table = "log" }]

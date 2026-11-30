@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.query.select-table-reference"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "A base table read with and without an alias."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a INT, b STRING)"]
+tags = ["effect", "grammar:table-reference.table-name"]
+
+[case.effect]
+statements = ["INSERT INTO log SELECT a, b FROM t", "INSERT INTO log SELECT o.a, o.b FROM t AS o WHERE o.a = 1"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e002"
+description = "A view read with and without an alias."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a INT, b STRING)", "CREATE VIEW v AS SELECT a, b FROM t WHERE a > 1"]
+tags = ["effect", "grammar:table-reference.view-name"]
+
+[case.effect]
+statements = ["INSERT INTO log SELECT * FROM v", "INSERT INTO log SELECT w.a, w.b FROM v w WHERE w.a = 2"]
+state = [{ table = "log" }]

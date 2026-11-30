@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.transaction_session.set-variable.set-default"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "SET VAR from an expression, then SET VARIABLE = DEFAULT."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DECLARE VARIABLE x INT DEFAULT 1", "SET VAR x = x + 10", "INSERT INTO t VALUES (x, 's')", "SET VARIABLE x = DEFAULT", "INSERT INTO t VALUES (x, 'd')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "SET VAR of two variables at once."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DECLARE x INT", "DECLARE y STRING", "SET VAR x = 7, y = 'q'", "INSERT INTO t VALUES (x, y)"]
+state = [{ table = "t" }]

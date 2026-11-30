@@ -1,0 +1,16 @@
+category = "effect"
+construct = "db.ddl.tblproperties.unset-tblproperties"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "UNSET TBLPROPERTIES IF EXISTS of a set key and an absent one leaves the rows alone."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING) TBLPROPERTIES ('sqb.note' = 'x')", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t UNSET TBLPROPERTIES IF EXISTS ('sqb.note')", "ALTER TABLE t UNSET TBLPROPERTIES IF EXISTS ('sqb.absent')"]
+unchanged = true
+state = [{ table = "t" }]

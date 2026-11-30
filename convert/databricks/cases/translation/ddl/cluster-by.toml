@@ -1,0 +1,15 @@
+category = "effect"
+construct = "db.ddl.cluster-by"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "CLUSTER BY a column, then rows inserted."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE u (a INT, b STRING) CLUSTER BY (a)", "INSERT INTO u VALUES (2, 'p'), (1, 'q')", "INSERT INTO log SELECT * FROM u"]
+state = [{ catalogue = "tables" }, { table = "log" }]

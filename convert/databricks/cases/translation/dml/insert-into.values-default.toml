@@ -1,0 +1,39 @@
+category = "effect"
+construct = "db.dml.insert-into.values-default"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "DEFAULT in VALUES stores the column's default."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING DEFAULT 'd') TBLPROPERTIES ('delta.feature.allowColumnDefaults' = 'supported')", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (4, DEFAULT), (5, 'v')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "DEFAULT for a column without a default stores NULL."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING) TBLPROPERTIES ('delta.feature.allowColumnDefaults' = 'supported')", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (4, DEFAULT)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "DEFAULT on a table without the column defaults feature."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (4, DEFAULT)"]
+state = [{ table = "t" }]

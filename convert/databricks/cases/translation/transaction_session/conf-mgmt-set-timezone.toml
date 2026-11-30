@@ -1,0 +1,39 @@
+category = "effect"
+construct = "db.transaction_session.conf-mgmt-set-timezone"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "SET TIME ZONE to a zone name."
+columns = []
+rows = []
+setup = []
+tags = ["effect"]
+
+[case.effect]
+statements = ["SET TIME ZONE 'America/New_York'"]
+state = [{ catalogue = "session", names = ["timezone"] }]
+
+[[case]]
+id = "e002"
+description = "SET TIME ZONE to another zone name."
+columns = []
+rows = []
+setup = []
+tags = ["effect"]
+
+[case.effect]
+statements = ["SET TIME ZONE 'Europe/Paris'"]
+state = [{ catalogue = "session", names = ["timezone"] }]
+
+[[case]]
+id = "e003"
+description = "SET TIME ZONE 'UTC' after another zone."
+columns = []
+rows = []
+setup = ["SET TIME ZONE 'Europe/Paris'"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SET TIME ZONE 'UTC'"]
+state = [{ catalogue = "session", names = ["timezone"] }]

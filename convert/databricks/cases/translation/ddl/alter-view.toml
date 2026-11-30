@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.ddl.alter-view"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER VIEW RENAME TO renames the view."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a INT, b STRING)", "CREATE VIEW v AS SELECT a, b FROM t WHERE a > 1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER VIEW v RENAME TO w", "INSERT INTO log SELECT a, b FROM w"]
+state = [{ catalogue = "tables" }, { table = "log" }]
+
+[[case]]
+id = "e002"
+description = "ALTER VIEW AS replaces the view's query."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE VIEW v AS SELECT a, b FROM t WHERE a > 1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER VIEW v AS SELECT a, b FROM t WHERE a < 3"]
+state = [{ table = "v" }]

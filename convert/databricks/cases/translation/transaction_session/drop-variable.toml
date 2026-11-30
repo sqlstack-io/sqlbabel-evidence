@@ -1,0 +1,28 @@
+category = "effect"
+construct = "db.transaction_session.drop-variable"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP TEMPORARY VARIABLE, then the name declared again."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DECLARE VARIABLE x INT DEFAULT 3", "INSERT INTO t VALUES (x, 'd')", "DROP TEMPORARY VARIABLE x", "DECLARE VARIABLE x INT DEFAULT 4", "INSERT INTO t VALUES (x, 'e')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "DROP TEMPORARY VARIABLE IF EXISTS of an absent variable changes nothing."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP TEMPORARY VARIABLE IF EXISTS absent"]
+unchanged = true
+state = [{ table = "t" }]

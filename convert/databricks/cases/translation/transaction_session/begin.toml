@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.transaction_session.begin"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "BEGIN TRANSACTION then COMMIT keeps the insert."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING) TBLPROPERTIES ('delta.feature.catalogManaged' = 'supported')", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["BEGIN TRANSACTION", "INSERT INTO t VALUES (9, 'b')", "COMMIT"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "BEGIN WORK then COMMIT keeps the update."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING) TBLPROPERTIES ('delta.feature.catalogManaged' = 'supported')", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["BEGIN WORK", "UPDATE t SET b = 'w' WHERE a = 1", "COMMIT"]
+state = [{ table = "t" }]

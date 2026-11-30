@@ -1,0 +1,39 @@
+category = "effect"
+construct = "db.ddl.alter-table-manage-column.alter-change-comment-first"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER COLUMN SET NOT NULL then DROP NOT NULL, after which a NULL is stored."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ALTER COLUMN b SET NOT NULL", "ALTER TABLE t ALTER COLUMN b DROP NOT NULL", "INSERT INTO t VALUES (3, NULL)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "ALTER COLUMN SET DEFAULT fills an omitted column until DROP DEFAULT."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING) TBLPROPERTIES ('delta.feature.allowColumnDefaults' = 'supported')", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ALTER COLUMN b SET DEFAULT 'd'", "INSERT INTO t (a) VALUES (4)", "ALTER TABLE t ALTER COLUMN b DROP DEFAULT", "INSERT INTO t (a) VALUES (5)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "CHANGE COLUMN COMMENT leaves the rows alone."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t CHANGE COLUMN b COMMENT 'note'", "INSERT INTO t VALUES (4, 'z')"]
+state = [{ table = "t" }]
