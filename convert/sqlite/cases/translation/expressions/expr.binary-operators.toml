@@ -941,7 +941,7 @@ tags = ["boundary"]
 
 [[case]]
 id = "t068"
-description = "integer + leaving 64 bits, which SQLite computes again as REAL."
+description = "integer + leaving 64 bits on every row, which SQLite computes again as REAL."
 columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
 rows = [
   ["9223372036854775807", "1"],
@@ -950,7 +950,6 @@ rows = [
 query = "SELECT x1 + x2 AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
-expected_divergence = "integer_overflow_real"
 
 [[case]]
 id = "t069"
@@ -967,7 +966,7 @@ tags = ["boundary"]
 
 [[case]]
 id = "t070"
-description = "integer - leaving 64 bits, which SQLite computes again as REAL."
+description = "integer - leaving 64 bits on every row, which SQLite computes again as REAL."
 columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
 rows = [
   ["-9223372036854775808", "1"],
@@ -976,7 +975,6 @@ rows = [
 query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
-expected_divergence = "integer_overflow_real"
 
 [[case]]
 id = "t071"
@@ -993,7 +991,7 @@ tags = ["boundary"]
 
 [[case]]
 id = "t072"
-description = "integer * leaving 64 bits, which SQLite computes again as REAL."
+description = "integer * leaving 64 bits on every row, which SQLite computes again as REAL."
 columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
 rows = [
   ["9223372036854775807", "2"],
@@ -1002,7 +1000,6 @@ rows = [
 query = "SELECT x1 * x2 AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
-expected_divergence = "integer_overflow_real"
 
 [[case]]
 id = "t073"
@@ -1019,7 +1016,7 @@ tags = ["boundary"]
 
 [[case]]
 id = "t074"
-description = "integer / leaving 64 bits, which SQLite computes again as REAL."
+description = "integer / leaving 64 bits on every row, which SQLite computes again as REAL."
 columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
 rows = [
   ["-9223372036854775808", "-1"],
@@ -1027,4 +1024,3 @@ rows = [
 query = "SELECT x1 / x2 AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
-expected_divergence = "integer_overflow_real"
