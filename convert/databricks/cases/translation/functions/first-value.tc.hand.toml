@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.first-value"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "first_value of STRING values: one value repeated, so no row order changes the result. Hand-written for the type-combination recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'Spark SQL'"],
+  ["'Spark SQL'"],
+  ["'Spark SQL'"],
+]
+query = "SELECT FIRST_VALUE ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
