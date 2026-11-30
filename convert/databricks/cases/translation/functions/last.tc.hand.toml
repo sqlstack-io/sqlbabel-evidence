@@ -1,0 +1,29 @@
+category = "translation"
+construct = "db.functions.last"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "last of INT values: one value repeated, so no row order changes the result. Hand-written for the type-combination recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["7"],
+  ["7"],
+  ["7"],
+]
+query = "SELECT LAST ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "last of STRING values: one value repeated, so no row order changes the result. Hand-written for the type-combination recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'Spark SQL'"],
+  ["'Spark SQL'"],
+  ["'Spark SQL'"],
+]
+query = "SELECT LAST ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.avg"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "avg of BIGINT values: small integers, so every order of addition is exact. Hand-written for the type-combination recording."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["10"],
+  ["20"],
+  ["30"],
+  ["40"],
+]
+query = "SELECT AVG ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
