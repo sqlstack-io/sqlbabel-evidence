@@ -1,0 +1,52 @@
+category = "effect"
+construct = "db.dml.insert-into.into"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "INSERT INTO with a column list in another order."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t (b, a) VALUES ('p', 7), ('q', 8)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "INSERT INTO TABLE from a query over another table."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO TABLE log SELECT a, upper(b) AS b FROM t WHERE a > 1"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e003"
+description = "INSERT INTO BY NAME matches the query's columns by name."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO log BY NAME SELECT b, a FROM t"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e004"
+description = "INSERT INTO from a query that returns no row changes nothing."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t SELECT a, b FROM t WHERE a > 10"]
+unchanged = true
+state = [{ table = "t" }]

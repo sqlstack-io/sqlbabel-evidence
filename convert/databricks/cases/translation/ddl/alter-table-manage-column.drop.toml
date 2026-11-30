@@ -1,0 +1,28 @@
+category = "effect"
+construct = "db.ddl.alter-table-manage-column.drop"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP COLUMNS drops two columns on a table with column mapping."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING) TBLPROPERTIES ('delta.columnMapping.mode' = 'name')", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD COLUMN c INT", "ALTER TABLE t DROP COLUMNS (b, c)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "DROP COLUMN IF EXISTS of an absent column changes nothing."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING) TBLPROPERTIES ('delta.columnMapping.mode' = 'name')", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t DROP COLUMN IF EXISTS (z)"]
+unchanged = true
+state = [{ table = "t" }]

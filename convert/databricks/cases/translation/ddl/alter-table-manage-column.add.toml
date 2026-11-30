@@ -1,0 +1,15 @@
+category = "effect"
+construct = "db.ddl.alter-table-manage-column.add"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "ADD COLUMNS adds two columns, which an insert then fills."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD COLUMNS (c INT, d STRING)", "INSERT INTO t VALUES (4, 'z', 40, 'w')"]
+state = [{ table = "t" }]

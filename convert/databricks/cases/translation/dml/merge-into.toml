@@ -1,0 +1,39 @@
+category = "effect"
+construct = "db.dml.merge-into"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "MERGE updates matched rows and inserts the rest."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE s (a INT, b STRING)", "INSERT INTO s VALUES (2, 'm'), (7, 'n')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["MERGE INTO t USING s ON t.a = s.a WHEN MATCHED THEN UPDATE SET b = s.b WHEN NOT MATCHED THEN INSERT (a, b) VALUES (s.a, s.b)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "MERGE deletes matched rows and updates the target rows no source row matches."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE s (a INT, b STRING)", "INSERT INTO s VALUES (2, 'm'), (7, 'n')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["MERGE INTO t AS g USING s ON g.a = s.a WHEN MATCHED THEN DELETE WHEN NOT MATCHED BY SOURCE AND g.b IS NULL THEN UPDATE SET b = 'gone'"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "MERGE with UPDATE SET * and INSERT *."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE s (a INT, b STRING)", "INSERT INTO s VALUES (2, 'm'), (7, 'n')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["MERGE INTO t USING s ON t.a = s.a WHEN MATCHED THEN UPDATE SET * WHEN NOT MATCHED THEN INSERT *"]
+state = [{ table = "t" }]

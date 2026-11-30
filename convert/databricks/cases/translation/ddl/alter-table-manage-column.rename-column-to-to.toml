@@ -1,0 +1,15 @@
+category = "effect"
+construct = "db.ddl.alter-table-manage-column.rename-column-to-to"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "RENAME COLUMN on a table with column mapping, an insert naming the new name."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING) TBLPROPERTIES ('delta.columnMapping.mode' = 'name')", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t RENAME COLUMN b TO note", "INSERT INTO t (a, note) VALUES (4, 'z')"]
+state = [{ table = "t" }]

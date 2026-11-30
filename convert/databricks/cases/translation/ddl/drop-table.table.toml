@@ -1,0 +1,28 @@
+category = "effect"
+construct = "db.ddl.drop-table.table"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP TABLE drops a table no view reads."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP TABLE log"]
+state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "e002"
+description = "DROP TABLE IF EXISTS of an absent table changes nothing."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP TABLE IF EXISTS absent"]
+unchanged = true
+state = [{ catalogue = "tables" }]

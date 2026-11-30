@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.ddl.alter-table-manage-column.alter-table-add-column"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "ADD COLUMN reads NULL in every existing row until an update fills it."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD COLUMN c INT", "UPDATE t SET c = a * 2 WHERE a < 3"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "DROP COLUMN on a table with column mapping."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING) TBLPROPERTIES ('delta.columnMapping.mode' = 'name')", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t DROP COLUMN b"]
+state = [{ table = "t" }]

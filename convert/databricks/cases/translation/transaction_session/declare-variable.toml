@@ -1,0 +1,39 @@
+category = "effect"
+construct = "db.transaction_session.declare-variable"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "DECLARE VARIABLE with a default, read by an insert."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DECLARE VARIABLE x INT DEFAULT 5", "INSERT INTO t VALUES (x, 'v')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "DECLARE OR REPLACE with = replaces the variable."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DECLARE OR REPLACE VARIABLE y STRING = 'w'", "DECLARE OR REPLACE VARIABLE y STRING = 'z'", "INSERT INTO t VALUES (1, y)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "DECLARE without a default reads NULL."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DECLARE x INT", "INSERT INTO t VALUES (coalesce(x, -1), 'none')"]
+state = [{ table = "t" }]

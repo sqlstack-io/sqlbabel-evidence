@@ -1,0 +1,15 @@
+category = "effect"
+construct = "db.ddl.create-table-like"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE LIKE copies the columns and none of the rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE u LIKE t", "INSERT INTO u SELECT a, b FROM t WHERE a = 1", "INSERT INTO log SELECT * FROM u"]
+state = [{ catalogue = "tables" }, { table = "log" }]

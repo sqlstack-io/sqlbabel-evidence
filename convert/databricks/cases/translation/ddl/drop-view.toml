@@ -1,0 +1,28 @@
+category = "effect"
+construct = "db.ddl.drop-view"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP VIEW drops the view, its table kept."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE VIEW v AS SELECT a, b FROM t WHERE a > 1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP VIEW v"]
+state = [{ catalogue = "tables" }, { table = "t" }]
+
+[[case]]
+id = "e002"
+description = "DROP VIEW IF EXISTS of an absent view changes nothing."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE VIEW v AS SELECT a, b FROM t WHERE a > 1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP VIEW IF EXISTS absent"]
+unchanged = true
+state = [{ catalogue = "tables" }]

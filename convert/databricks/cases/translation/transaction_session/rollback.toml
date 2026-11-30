@@ -1,0 +1,29 @@
+category = "effect"
+construct = "db.transaction_session.rollback"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "ROLLBACK drops the insert."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING) TBLPROPERTIES ('delta.feature.catalogManaged' = 'supported')", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["BEGIN TRANSACTION", "INSERT INTO t VALUES (9, 'b')", "ROLLBACK"]
+unchanged = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "ROLLBACK WORK drops the update."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING) TBLPROPERTIES ('delta.feature.catalogManaged' = 'supported')", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["BEGIN TRANSACTION", "UPDATE t SET b = 'r'", "ROLLBACK WORK"]
+unchanged = true
+state = [{ table = "t" }]

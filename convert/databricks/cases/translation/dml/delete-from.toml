@@ -1,0 +1,40 @@
+category = "effect"
+construct = "db.dml.delete-from"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "DELETE with a filter."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DELETE FROM t WHERE b IS NULL"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "DELETE of every row."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DELETE FROM t"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "DELETE matching no row changes nothing."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DELETE FROM t WHERE a > 10"]
+unchanged = true
+state = [{ table = "t" }]

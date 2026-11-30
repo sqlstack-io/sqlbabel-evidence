@@ -1,0 +1,15 @@
+category = "effect"
+construct = "db.ddl.alter-table-add-constraint"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "ADD CONSTRAINT PRIMARY KEY is information only: a repeated key is stored."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT NOT NULL, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD CONSTRAINT t_pk PRIMARY KEY (a)", "INSERT INTO t VALUES (1, 'z')"]
+state = [{ table = "t" }]

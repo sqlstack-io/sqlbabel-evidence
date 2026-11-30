@@ -1,0 +1,40 @@
+category = "effect"
+construct = "db.dml.update"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "UPDATE with a filter."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["UPDATE t SET b = upper(b) WHERE a > 1"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "UPDATE of every row."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["UPDATE t SET b = 'all', a = a + 100"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "UPDATE matching no row changes nothing."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["UPDATE t SET b = 'none' WHERE a > 10"]
+unchanged = true
+state = [{ table = "t" }]

@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.dml.insert-into.overwrite-into"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "INSERT OVERWRITE replaces every row with the values."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT OVERWRITE t VALUES (9, 'o')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "INSERT OVERWRITE TABLE from a query over another table."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a INT, b STRING)", "INSERT INTO log VALUES (5, 'm')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT OVERWRITE TABLE log SELECT a, b FROM t WHERE b IS NOT NULL"]
+state = [{ table = "log" }]

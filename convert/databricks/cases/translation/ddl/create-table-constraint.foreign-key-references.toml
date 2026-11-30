@@ -1,0 +1,15 @@
+category = "effect"
+construct = "db.ddl.create-table-constraint.foreign-key-references"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "A named primary key is information only: a repeated key is stored."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE u (a INT NOT NULL, b STRING, CONSTRAINT u_pk PRIMARY KEY (a))", "INSERT INTO u VALUES (1, 'p'), (1, 'q')", "INSERT INTO log SELECT * FROM u"]
+state = [{ catalogue = "tables" }, { table = "log" }]

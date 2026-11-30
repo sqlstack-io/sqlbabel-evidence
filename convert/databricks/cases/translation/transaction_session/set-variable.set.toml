@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.transaction_session.set-variable.set"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "SET VAR of a list from a query's one row."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DECLARE VARIABLE x INT", "DECLARE VARIABLE y STRING", "SET VAR (x, y) = (SELECT a AS p, b AS q FROM t WHERE a = 2)", "INSERT INTO t VALUES (x * 10, y)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "SET VAR of a list from a query returning no row sets NULL."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DECLARE VARIABLE x INT DEFAULT 1", "DECLARE VARIABLE y STRING DEFAULT 'k'", "SET VAR (x, y) = (SELECT a AS p, b AS q FROM t WHERE a = 99)", "INSERT INTO t VALUES (coalesce(x, 0), coalesce(y, 'none'))"]
+state = [{ table = "t" }]
