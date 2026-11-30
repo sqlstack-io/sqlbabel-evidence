@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.search"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "search skips an INT argument, with the mode named in mixed case. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["12", "'x'"],
+  ["NULL", "'112'"],
+  ["12", "NULL"],
+]
+query = "SELECT SEARCH ( x1 , x2 , '12' , mode => 'Substring' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

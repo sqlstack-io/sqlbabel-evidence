@@ -1,0 +1,22 @@
+category = "translation"
+construct = "db.query.select-match-recognize-pattern"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "a pattern with alternation and quantifiers. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["0"],
+  ["1"],
+  ["2"],
+  ["3"],
+  ["0"],
+  ["2"],
+  ["9"],
+  ["0"],
+  ["3"],
+]
+query = "SELECT * FROM input MATCH_RECOGNIZE ( ORDER BY ordinal MEASURES MIN ( ordinal ) AS s , COUNT ( * ) AS n ONE ROW PER MATCH PATTERN ( A ( B | C )+ D? ) DEFINE A AS x1 = 0 , B AS x1 = 1 , C AS x1 = 2 , D AS x1 = 3 ) ORDER BY s"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

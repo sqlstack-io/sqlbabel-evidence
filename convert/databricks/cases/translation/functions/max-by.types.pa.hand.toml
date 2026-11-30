@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.max-by.max-by"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "max_by of STRING by INT and INT by DATE. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }, { name = "x3", type = "DATE" }]
+rows = [
+  ["'a'", "1", "DATE'2024-01-02'"],
+  ["'b'", "5", "DATE'2023-12-31'"],
+  ["'c'", "3", "DATE'2024-03-01'"],
+]
+query = "SELECT max_by ( x1 , x2 ) AS a , max_by ( x2 , x3 ) AS b FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.collate"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "a comparison under COLLATE UTF8_BINARY, case-sensitive. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'a'"],
+  ["'A'"],
+  ["NULL"],
+]
+query = "SELECT x1 COLLATE UTF8_BINARY = 'a' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.format-number"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "format_number of a DECIMAL without places. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "DECIMAL(10,0)" }, { name = "x2", type = "INT" }]
+rows = [
+  ["1234", "2"],
+  ["-5", "0"],
+]
+query = "SELECT FORMAT_NUMBER ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

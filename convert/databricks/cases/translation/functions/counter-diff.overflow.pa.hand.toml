@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.counter-diff"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "counter_diff of an INT rise wider than INT. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-2147483648"],
+  ["2147483647"],
+]
+query = "SELECT COUNTER_DIFF ( x1 ) OVER ( ORDER BY ordinal ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "type-combination", "hand-written"]

@@ -1,0 +1,45 @@
+category = "translation"
+construct = "db.expressions.window-functions-frame"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "RANGE offsets over an INT key ascending and descending, and at INT's ends, where the bound passes the type. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["3"],
+  ["1"],
+  ["3"],
+  ["NULL"],
+  ["-2"],
+  ["5"],
+]
+query = "SELECT x1 , COUNT ( x1 ) OVER ( ORDER BY x1 RANGE BETWEEN 2 PRECEDING AND 2 FOLLOWING ) AS r , SUM ( x1 ) OVER ( ORDER BY x1 DESC RANGE BETWEEN 1 PRECEDING AND CURRENT ROW ) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "RANGE offsets over an INT key ascending and descending, and at INT's ends, where the bound passes the type. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["2147483647"],
+  ["2147483646"],
+  ["0"],
+]
+query = "SELECT x1 , COUNT ( x1 ) OVER ( ORDER BY x1 RANGE BETWEEN 2 PRECEDING AND 2 FOLLOWING ) AS r , SUM ( x1 ) OVER ( ORDER BY x1 DESC RANGE BETWEEN 1 PRECEDING AND CURRENT ROW ) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p003"
+description = "RANGE offsets over an INT key ascending and descending, and at INT's ends, where the bound passes the type. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-2147483648"],
+  ["-2147483647"],
+  ["0"],
+]
+query = "SELECT x1 , COUNT ( x1 ) OVER ( ORDER BY x1 RANGE BETWEEN 2 PRECEDING AND 2 FOLLOWING ) AS r , SUM ( x1 ) OVER ( ORDER BY x1 DESC RANGE BETWEEN 1 PRECEDING AND CURRENT ROW ) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

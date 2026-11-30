@@ -1,0 +1,20 @@
+category = "translation"
+construct = "db.functions.counter-diff"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "counter_diff of BIGINT values holding equal neighbours, a reset and two NULLs in a row. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["5"],
+  ["5"],
+  ["9000000000"],
+  ["1"],
+  ["NULL"],
+  ["NULL"],
+  ["2"],
+]
+query = "SELECT COUNTER_DIFF ( x1 ) OVER ( ORDER BY ordinal ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

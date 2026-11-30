@@ -1,0 +1,18 @@
+category = "translation"
+construct = "db.functions.vector-l2-distance"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "vector_l2_distance of FLOAT arrays whose float and double sums of squares or differences round apart, and of empty arrays. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "ARRAY<FLOAT>" }, { name = "x2", type = "ARRAY<FLOAT>" }]
+rows = [
+  ["array(CAST(0.463 AS FLOAT), CAST(-0.62 AS FLOAT), CAST(2.858 AS FLOAT))", "array(CAST(-2.721 AS FLOAT), CAST(2.151 AS FLOAT), CAST(-1.262 AS FLOAT))"],
+  ["array(CAST(-2.088 AS FLOAT), CAST(-0.066 AS FLOAT), CAST(-2.765 AS FLOAT))", "array(CAST(1.009 AS FLOAT), CAST(1.587 AS FLOAT), CAST(0.438 AS FLOAT))"],
+  ["array(CAST(2.253 AS FLOAT), CAST(-1.118 AS FLOAT), CAST(1.172 AS FLOAT))", "array(CAST(0.566 AS FLOAT), CAST(0.479 AS FLOAT), CAST(-0.263 AS FLOAT))"],
+  ["array()", "array()"],
+  ["array(CAST(-79.63166046142578 AS FLOAT), CAST(8982981.0 AS FLOAT))", "array(CAST(6670.77783203125 AS FLOAT), CAST(0.06195300072431564 AS FLOAT))"],
+]
+query = "SELECT VECTOR_L2_DISTANCE ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

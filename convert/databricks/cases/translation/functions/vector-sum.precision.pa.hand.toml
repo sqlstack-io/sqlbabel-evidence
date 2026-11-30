@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.vector-sum"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "vector_sum of FLOAT arrays whose float and double element sums round apart. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "ARRAY<FLOAT>" }]
+rows = [
+  ["array(CAST(0.1 AS FLOAT), CAST(100000000.0 AS FLOAT))"],
+  ["array(CAST(0.2 AS FLOAT), CAST(1.0 AS FLOAT))"],
+  ["array(CAST(0.3 AS FLOAT), CAST(-100000000.0 AS FLOAT))"],
+]
+query = "SELECT VECTOR_SUM ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

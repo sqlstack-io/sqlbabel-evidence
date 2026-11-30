@@ -1,0 +1,20 @@
+category = "translation"
+construct = "db.query.select-match-recognize-define"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "partitioned matches whose first row looks ahead with NEXT. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["1", "'p'"],
+  ["3", "'q'"],
+  ["2", "'p'"],
+  ["1", "'q'"],
+  ["4", "'q'"],
+  ["0", "'p'"],
+  ["5", "'p'"],
+]
+query = "SELECT * FROM input MATCH_RECOGNIZE ( PARTITION BY x2 ORDER BY ordinal MEASURES COUNT ( * ) AS n , MATCH_NUMBER ( ) AS m ONE ROW PER MATCH PATTERN ( A B ) DEFINE A AS x1 < NEXT ( x1 ) , B AS x1 >= 2 ) ORDER BY x2 , m"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

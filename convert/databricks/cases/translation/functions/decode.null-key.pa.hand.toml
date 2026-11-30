@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.decode"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "decode whose NULL key matches a NULL value. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["NULL"],
+  ["1"],
+  ["5"],
+]
+query = "SELECT DECODE ( x1 , NULL , 'null' , 1 , 'one' , 'other' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "type-combination", "hand-written"]

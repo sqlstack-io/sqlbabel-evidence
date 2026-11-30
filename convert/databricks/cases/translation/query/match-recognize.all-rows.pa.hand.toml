@@ -1,0 +1,20 @@
+category = "translation"
+construct = "db.query.select-match-recognize-measures"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "every matched row with its variable and match number. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+  ["1"],
+  ["1"],
+  ["4"],
+  ["0"],
+]
+query = "SELECT ordinal , cls , m FROM input MATCH_RECOGNIZE ( ORDER BY ordinal MEASURES CLASSIFIER ( ) AS cls , MATCH_NUMBER ( ) AS m ALL ROWS PER MATCH PATTERN ( A B* ) DEFINE A AS x1 = 1 , B AS x1 > 1 ) ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

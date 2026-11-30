@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.cast"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "a cast of DECIMAL to BIGINT, truncating. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "DECIMAL(10,2)" }]
+rows = [
+  ["3.75"],
+  ["-3.75"],
+  ["0.01"],
+]
+query = "SELECT CAST ( x1 AS BIGINT ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

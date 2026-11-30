@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.raise-error"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "raise_error in a CASE branch no row takes. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["0"],
+  ["NULL"],
+]
+query = "SELECT CASE WHEN x1 < 0 THEN raise_error ( 'negative' ) ELSE x1 END AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

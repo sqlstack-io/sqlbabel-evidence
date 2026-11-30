@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.crc32"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "crc32 of byte strings, empty and with high bytes. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "BINARY" }]
+rows = [
+  ["X'74686520717569636B2062726F776E20666F78206A756D7073206F76657220746865206C617A7920646F672C207477696365206F766572'"],
+  ["X'C3A974C3A9'"],
+  ["X''"],
+  ["X'FF80'"],
+]
+query = "SELECT crc32 ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

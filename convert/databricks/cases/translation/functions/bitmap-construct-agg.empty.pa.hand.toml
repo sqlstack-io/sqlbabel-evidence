@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.bitmap-construct-agg"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "bitmap_construct_agg over no rows. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+]
+query = "SELECT hex ( bitmap_construct_agg ( x1 ) ) AS r FROM input WHERE x1 > 100"
+order = "bag"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,18 @@
+category = "translation"
+construct = "db.functions.search"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "search for a literal pattern in two STRING columns, NULL where none matches and one is NULL. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'xa.by'", "'z'"],
+  ["'A.B'", "NULL"],
+  ["NULL", "NULL"],
+  ["'axb'", "'a.b'"],
+  ["''", "''"],
+]
+query = "SELECT SEARCH ( x1 , x2 , 'a.b' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

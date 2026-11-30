@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.count.count.syntax"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "count of INT and STRING columns and of rows. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["1", "'a'"],
+  ["NULL", "'b'"],
+  ["3", "NULL"],
+]
+query = "SELECT count ( x1 ) AS a , count ( x2 ) AS b , count ( * ) AS c FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
