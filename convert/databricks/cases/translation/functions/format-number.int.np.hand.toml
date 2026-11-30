@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.format-number"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "format_number of BIGINT values. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["-9223372036854775808", "0"],
+  ["1000", "3"],
+  ["999", "0"],
+]
+query = "SELECT FORMAT_NUMBER ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

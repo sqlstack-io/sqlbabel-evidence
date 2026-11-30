@@ -1,0 +1,25 @@
+category = "translation"
+construct = "db.functions.assert-true"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "assert_true of a false and a NULL condition. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["-1"],
+]
+query = "SELECT ASSERT_TRUE ( x1 > 0 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "assert_true of a false and a NULL condition. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT ASSERT_TRUE ( x1 > 0 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.grouping"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "grouping under ROLLUP, telling a NULL group from the grand total. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'a'", "1"],
+  ["'b'", "2"],
+  ["NULL", "4"],
+]
+query = "SELECT x1, GROUPING ( x1 ) AS g, sum(x2) AS s FROM input GROUP BY ROLLUP(x1) ORDER BY g, x1"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

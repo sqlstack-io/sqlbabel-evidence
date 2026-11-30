@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.string-agg"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "string_agg ordered within each group. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'a'", "'z'"],
+  ["'a'", "'y'"],
+  ["'b'", "NULL"],
+]
+query = "SELECT x1, STRING_AGG ( x2 , '; ' ) WITHIN GROUP ( ORDER BY x2 DESC ) AS r FROM input GROUP BY x1 ORDER BY x1"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

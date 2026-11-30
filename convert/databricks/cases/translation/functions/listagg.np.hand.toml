@@ -1,0 +1,19 @@
+category = "translation"
+construct = "db.functions.listagg"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "listagg ordered within each group, skipping NULLs, an empty string and an all-NULL group. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'a'", "'z'"],
+  ["'a'", "'y'"],
+  ["'a'", "NULL"],
+  ["'b'", "''"],
+  ["'b'", "'x'"],
+  ["'c'", "NULL"],
+]
+query = "SELECT x1, LISTAGG ( x2 , ',' ) WITHIN GROUP ( ORDER BY x2 ) AS r FROM input GROUP BY x1 ORDER BY x1"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

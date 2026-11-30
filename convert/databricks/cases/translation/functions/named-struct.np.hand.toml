@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.named-struct"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "named_struct of an INT and a STRING field. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["1", "'x'"],
+  ["NULL", "NULL"],
+  ["-7", "''"],
+]
+query = "SELECT NAMED_STRUCT ( 'a' , x1 , 'b' , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

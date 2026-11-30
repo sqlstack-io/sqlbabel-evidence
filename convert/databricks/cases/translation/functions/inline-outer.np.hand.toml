@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.inline-outer"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "inline_outer keeping a row for an empty and a NULL array. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "ARRAY<STRUCT<a: INT, b: STRING>>" }]
+rows = [
+  ["array(named_struct('a', 1, 'b', 'x'))"],
+  ["array()"],
+  ["NULL"],
+]
+query = "SELECT ordinal, inline_outer(x1) FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.extract"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "extract of each common field from TIMESTAMP values, SECOND with its fraction. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["TIMESTAMP'2016-07-30 12:34:56.789'"],
+  ["TIMESTAMP'2024-02-29 00:00:00'"],
+  ["TIMESTAMP'2020-12-31 23:59:59'"],
+  ["NULL"],
+]
+query = "SELECT EXTRACT ( YEAR FROM x1 ) AS year , EXTRACT ( QUARTER FROM x1 ) AS quarter , EXTRACT ( MONTH FROM x1 ) AS month , EXTRACT ( WEEK FROM x1 ) AS week , EXTRACT ( DAY FROM x1 ) AS day , EXTRACT ( DAYOFWEEK FROM x1 ) AS dayofweek , EXTRACT ( DOW FROM x1 ) AS dow , EXTRACT ( DOY FROM x1 ) AS doy , EXTRACT ( HOUR FROM x1 ) AS hour , EXTRACT ( MINUTE FROM x1 ) AS minute , EXTRACT ( SECOND FROM x1 ) AS second FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

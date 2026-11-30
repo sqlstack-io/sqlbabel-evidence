@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.extract"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "extract of the date fields from DATE values, across a year end. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE'2016-07-30'"],
+  ["DATE'2024-02-29'"],
+  ["DATE'2021-01-03'"],
+  ["NULL"],
+]
+query = "SELECT EXTRACT ( YEAR FROM x1 ) AS year , EXTRACT ( QUARTER FROM x1 ) AS quarter , EXTRACT ( MONTH FROM x1 ) AS month , EXTRACT ( WEEK FROM x1 ) AS week , EXTRACT ( DAY FROM x1 ) AS day , EXTRACT ( DAYOFWEEK FROM x1 ) AS dayofweek , EXTRACT ( DOW FROM x1 ) AS dow , EXTRACT ( DOY FROM x1 ) AS doy FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

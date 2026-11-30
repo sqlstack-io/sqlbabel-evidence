@@ -1,0 +1,21 @@
+category = "translation"
+construct = "db.expressions.collation.order-by-collate-utf8-lcase"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "ORDER BY a column under UTF8_LCASE, ties broken by the input order. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'b'"],
+  ["'A'"],
+  ["'a'"],
+  ["'B'"],
+  ["''"],
+  ["NULL"],
+  ["'Ä'"],
+  ["'_'"],
+]
+query = "SELECT x1 FROM input ORDER BY x1 COLLATE UTF8_LCASE , ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

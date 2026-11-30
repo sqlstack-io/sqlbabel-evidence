@@ -1,0 +1,21 @@
+category = "translation"
+construct = "db.functions.array-except"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "array_except keeping first-occurrence order without duplicates, with NULL elements and NULL or empty arrays. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "ARRAY<INT>" }]
+rows = [
+  ["array(1, 2, 2, 3, NULL)", "array(2)"],
+  ["array(3, 1, 1)", "array()"],
+  ["array(1, NULL)", "array(NULL)"],
+  ["array(1, 2)", "NULL"],
+  ["NULL", "array(1)"],
+  ["array()", "array(1)"],
+  ["array(NULL, NULL, 1)", "array(5)"],
+  ["array(4, 3, 4, 2)", "array(3, 9)"],
+]
+query = "SELECT ARRAY_EXCEPT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

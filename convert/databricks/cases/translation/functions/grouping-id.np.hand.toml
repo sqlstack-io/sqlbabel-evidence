@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.grouping-id"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "grouping_id under CUBE of two columns, the first column the high bit. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }, { name = "x3", type = "INT" }]
+rows = [
+  ["'a'", "'p'", "1"],
+  ["'a'", "'q'", "2"],
+  ["'b'", "'p'", "3"],
+]
+query = "SELECT x1, x2, grouping_id() AS g, sum(x3) AS s FROM input GROUP BY CUBE(x1, x2) ORDER BY g, x1, x2"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

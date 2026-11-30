@@ -1,0 +1,21 @@
+category = "translation"
+construct = "db.functions.format-number"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "format_number of DOUBLE values with grouping and half-even rounding. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "INT" }]
+rows = [
+  ["1234567.891", "2"],
+  ["-0.5", "0"],
+  ["0.125", "2"],
+  ["0.135", "2"],
+  ["2.5", "0"],
+  ["1e20", "1"],
+  ["12.0", "4"],
+  ["NULL", "2"],
+]
+query = "SELECT FORMAT_NUMBER ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
