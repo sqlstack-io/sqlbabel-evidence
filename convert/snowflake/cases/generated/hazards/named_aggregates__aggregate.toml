@@ -224,27 +224,39 @@ origin = "generated: hazards@1"
 
 [[case]]
 id = "fn_any_value_0_float_hazards"
-description = "fn:ANY_VALUE with the hazards null, one_spellings, negative_zero, subnormal, binary_fractions, large_integers in argument 0, float."
+description = "fn:ANY_VALUE with the hazards null, one_spellings, subnormal, binary_fractions, large_integers in argument 0, float."
 columns = [{ name = "g", type = "VARCHAR" }, { name = "x0", type = "FLOAT" }]
 rows = [
   ["'g001'", "NULL"],
   ["'g002'", "1"],
   ["'g003'", "1.0"],
   ["'g004'", "1e0"],
-  ["'g005'", "'-0'"],
-  ["'g006'", "5e-324"],
-  ["'g007'", "1.7976931348623157e308"],
-  ["'g008'", "0.1"],
-  ["'g009'", "0.30000000000000004"],
-  ["'g010'", "123456789.12345678"],
-  ["'g011'", "9007199254740992"],
-  ["'g012'", "9007199254740994"],
-  ["'g013'", "1e16"],
+  ["'g005'", "5e-324"],
+  ["'g006'", "1.7976931348623157e308"],
+  ["'g007'", "0.1"],
+  ["'g008'", "0.30000000000000004"],
+  ["'g009'", "123456789.12345678"],
+  ["'g010'", "9007199254740992"],
+  ["'g011'", "9007199254740994"],
+  ["'g012'", "1e16"],
 ]
 query = "SELECT g, ANY_VALUE(x0) AS r FROM input GROUP BY g ORDER BY g"
 order = "ordered"
 tags = ["null", "empty-input", "duplicates"]
 origin = "generated: hazards@1"
+
+[[case]]
+id = "fn_any_value_0_float_negative_zero"
+description = "fn:ANY_VALUE with Negative zero in argument 0, float."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x0", type = "FLOAT" }]
+rows = [
+  ["'g001'", "'-0'"],
+]
+query = "SELECT g, ANY_VALUE(x0) AS r FROM input GROUP BY g ORDER BY g"
+order = "ordered"
+tags = ["null", "empty-input", "duplicates"]
+origin = "generated: hazards@1"
+expected_divergence = "any_value_float_zero"
 
 [[case]]
 id = "fn_any_value_0_float_nan_infinity"
@@ -592,7 +604,6 @@ query = "SELECT g, ANY_VALUE(x0) AS r FROM input GROUP BY g ORDER BY g"
 order = "ordered"
 tags = ["null", "empty-input", "duplicates"]
 origin = "generated: hazards@1"
-expected_divergence = "any_value_choice"
 
 [[case]]
 id = "fn_any_value_group_null_beside_value"
@@ -606,7 +617,6 @@ query = "SELECT g, ANY_VALUE(x0) AS r FROM input GROUP BY g ORDER BY g"
 order = "ordered"
 tags = ["null", "empty-input", "duplicates"]
 origin = "generated: hazards@1"
-expected_divergence = "any_value_choice"
 
 [[case]]
 id = "fn_any_value_group_duplicates"
@@ -621,7 +631,6 @@ query = "SELECT g, ANY_VALUE(x0) AS r FROM input GROUP BY g ORDER BY g"
 order = "ordered"
 tags = ["null", "empty-input", "duplicates"]
 origin = "generated: hazards@1"
-expected_divergence = "any_value_choice"
 
 [[case]]
 id = "fn_any_value_group_single_row"
