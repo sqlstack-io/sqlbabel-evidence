@@ -1,0 +1,43 @@
+category = "translation"
+construct = "pg.functions.aggregate.json-agg-strict"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "json_agg_strict of integers ordered by the value Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["12"],
+  ["-7"],
+  ["NULL"],
+  ["0"],
+]
+query = "SELECT json_agg_strict(x1 ORDER BY x1) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "json_agg_strict of text ordered descending Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'b'"],
+  ["'a\"\\\\'"],
+  ["NULL"],
+  ["'é😀 ü'"],
+]
+query = "SELECT json_agg_strict(x1 ORDER BY x1 DESC) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "json_agg_strict of only NULL Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["NULL"],
+  ["NULL"],
+]
+query = "SELECT json_agg_strict(x1 ORDER BY x1) AS r FROM input"
+order = "ordered"
+tags = ["null", "hand-written"]

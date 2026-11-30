@@ -1,0 +1,40 @@
+category = "translation"
+construct = "pg.functions.aggregate.json-object-agg-order-by"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "json_object_agg ordered by the key Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'b'", "1"],
+  ["'a'", "NULL"],
+  ["'c'", "3"],
+  ["'aa'", "-7"],
+]
+query = "SELECT json_object_agg(x1, x2 ORDER BY x1) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "json_object_agg of integer keys ordered descending by the value Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["1", "10"],
+  ["2", "20"],
+]
+query = "SELECT json_object_agg(x1, x2 ORDER BY x2 DESC) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "json_object_agg of a NULL key Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["NULL", "1"],
+]
+query = "SELECT json_object_agg(x1, x2 ORDER BY x1) AS r FROM input"
+order = "ordered"
+tags = ["null", "hand-written"]

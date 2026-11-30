@@ -1,0 +1,17 @@
+category = "translation"
+construct = "pg.functions.aggregate.json-object-agg-unique-strict"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "json_object_agg_unique_strict ordered by the key Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'b'", "1"],
+  ["'a'", "NULL"],
+  ["'c'", "3"],
+  ["'aa'", "-7"],
+]
+query = "SELECT json_object_agg_unique_strict(x1, x2 ORDER BY x1) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

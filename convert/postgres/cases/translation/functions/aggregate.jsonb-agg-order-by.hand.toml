@@ -1,0 +1,41 @@
+category = "translation"
+construct = "pg.functions.aggregate.jsonb-agg-order-by"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "jsonb_agg ordered by another column Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["3", "2"],
+  ["1", "1"],
+  ["NULL", "3"],
+]
+query = "SELECT jsonb_agg(x1 ORDER BY x2) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "jsonb_agg of text ordered by the value Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'b'"],
+  ["'a\"\\\\'"],
+  ["NULL"],
+  ["'é😀 ü'"],
+]
+query = "SELECT jsonb_agg(x1 ORDER BY x1) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "jsonb_agg of only NULL Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT jsonb_agg(x1 ORDER BY x1) AS r FROM input"
+order = "ordered"
+tags = ["null", "hand-written"]

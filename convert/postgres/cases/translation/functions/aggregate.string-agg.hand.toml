@@ -1,0 +1,30 @@
+category = "translation"
+construct = "pg.functions.aggregate.string-agg"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "string_agg with each row's own separator, ordered by the value Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'b'", "','"],
+  ["'a'", "';'"],
+  ["NULL", "'-'"],
+  ["'c'", "NULL"],
+]
+query = "SELECT string_agg(x1, x2 ORDER BY x1) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "string_agg ordered by another column Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'b'", "2"],
+  ["'a'", "3"],
+  ["'c'", "1"],
+]
+query = "SELECT string_agg(x1, '-' ORDER BY x2) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
