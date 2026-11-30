@@ -1,0 +1,22 @@
+category = "translation"
+construct = "db.functions.match-recognize-next"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "NEXT with an offset of two rows. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+  ["1"],
+  ["5"],
+  ["4"],
+  ["4"],
+  ["6"],
+  ["7"],
+]
+query = "SELECT * FROM input MATCH_RECOGNIZE ( ORDER BY ordinal MEASURES MIN ( ordinal ) AS s , COUNT ( * ) AS n ONE ROW PER MATCH PATTERN ( A+ ) DEFINE A AS x1 < NEXT ( x1 , 2 ) ) ORDER BY s"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

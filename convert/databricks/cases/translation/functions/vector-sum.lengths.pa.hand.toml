@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.vector-sum"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "vector_sum of arrays of different lengths. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "ARRAY<FLOAT>" }]
+rows = [
+  ["array(CAST(1.0 AS FLOAT), CAST(2.0 AS FLOAT))"],
+  ["array(CAST(1.0 AS FLOAT))"],
+]
+query = "SELECT VECTOR_SUM ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["error-parity", "type-combination", "hand-written"]

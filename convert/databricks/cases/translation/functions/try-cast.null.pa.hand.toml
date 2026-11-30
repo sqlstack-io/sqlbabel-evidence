@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.functions.try-cast"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "try_cast of NULL. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT TRY_CAST ( x1 AS BIGINT ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "type-combination", "hand-written"]

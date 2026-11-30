@@ -1,0 +1,19 @@
+category = "translation"
+construct = "db.functions.match-number"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "MATCH_NUMBER counting matches from one. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["-1"],
+  ["3"],
+  ["4"],
+  ["5"],
+]
+query = "SELECT * FROM input MATCH_RECOGNIZE ( ORDER BY ordinal MEASURES MATCH_NUMBER ( ) AS m , MIN ( x1 ) AS low ONE ROW PER MATCH PATTERN ( A A ) DEFINE A AS x1 > 0 ) ORDER BY m"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

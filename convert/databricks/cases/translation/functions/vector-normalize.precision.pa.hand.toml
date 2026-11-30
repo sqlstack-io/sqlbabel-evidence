@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.vector-normalize"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "vector_normalize of FLOAT arrays whose float and double norms round apart, of a zero and an empty vector. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "ARRAY<FLOAT>" }]
+rows = [
+  ["array(CAST(2.028 AS FLOAT), CAST(-0.703 AS FLOAT), CAST(-1.122 AS FLOAT))"],
+  ["array(CAST(2.443 AS FLOAT), CAST(0.284 AS FLOAT), CAST(2.143 AS FLOAT))"],
+  ["array(CAST(0.0 AS FLOAT), CAST(0.0 AS FLOAT))"],
+  ["array()"],
+]
+query = "SELECT VECTOR_NORMALIZE ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

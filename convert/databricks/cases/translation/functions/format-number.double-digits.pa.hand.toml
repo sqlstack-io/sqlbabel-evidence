@@ -1,0 +1,18 @@
+category = "translation"
+construct = "db.functions.format-number"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "format_number of DOUBLE values whose exact value has more digits than Java's shortest ones. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "INT" }]
+rows = [
+  ["1e23", "0"],
+  ["0.1", "20"],
+  ["123456789012.345", "3"],
+  ["2.675", "2"],
+  ["-0.0", "2"],
+]
+query = "SELECT FORMAT_NUMBER ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

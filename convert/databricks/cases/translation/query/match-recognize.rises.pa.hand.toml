@@ -1,0 +1,22 @@
+category = "translation"
+construct = "db.query.select-match-recognize"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "runs of rising values, one row per match. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+  ["1"],
+  ["5"],
+  ["4"],
+  ["4"],
+  ["6"],
+  ["7"],
+]
+query = "SELECT * FROM input MATCH_RECOGNIZE ( ORDER BY ordinal MEASURES MIN ( ordinal ) AS s , MAX ( ordinal ) AS e , COUNT ( * ) AS n ONE ROW PER MATCH AFTER MATCH SKIP PAST LAST ROW PATTERN ( A B+ ) DEFINE B AS x1 > PREV ( x1 ) ) ORDER BY s"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

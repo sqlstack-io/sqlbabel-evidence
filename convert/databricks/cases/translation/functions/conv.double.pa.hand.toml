@@ -1,0 +1,24 @@
+category = "translation"
+construct = "db.functions.conv"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "conv of DOUBLE values Java writes plainly and in scientific form, read from base 10. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["9.999999999999999e22"],
+  ["9999999.999999998"],
+  ["1e7"],
+  ["0.001"],
+  ["9.99e-4"],
+  ["-123.75"],
+  ["-0.0"],
+  ["CAST('NaN' AS DOUBLE)"],
+  ["CAST('Infinity' AS DOUBLE)"],
+  ["CAST('-Infinity' AS DOUBLE)"],
+  ["NULL"],
+]
+query = "SELECT CONV ( x1 , 10 , 36 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

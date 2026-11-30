@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.min-by.min-by"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "min_by whose smallest ordering has a NULL value. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["NULL", "1"],
+  ["'b'", "5"],
+  ["'c'", "NULL"],
+]
+query = "SELECT min_by ( x1 , x2 ) AS r FROM input"
+order = "bag"
+tags = ["null", "type-combination", "hand-written"]

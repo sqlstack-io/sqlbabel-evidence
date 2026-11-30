@@ -1,0 +1,18 @@
+category = "translation"
+construct = "db.functions.isearch"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "isearch of capital I with dot above, which UTF8_LCASE lowers to i and a combining dot. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'İ'"],
+  ["'i̇'"],
+  ["'i'"],
+  ["'I'"],
+  ["'ǅ'"],
+]
+query = "SELECT ISEARCH ( x1 , 'İ' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

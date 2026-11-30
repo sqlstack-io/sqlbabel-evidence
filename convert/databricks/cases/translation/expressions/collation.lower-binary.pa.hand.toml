@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.expressions.collation.order-by-lower-collate"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "ORDER BY LOWER of a column under UTF8_BINARY. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'b'"],
+  ["'A'"],
+  ["'a'"],
+  ["NULL"],
+]
+query = "SELECT x1 FROM input ORDER BY LOWER ( x1 ) COLLATE UTF8_BINARY , ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

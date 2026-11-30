@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.isearch"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "isearch ignoring ASCII case across two columns. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'a needle'", "'x'"],
+  ["'x'", "NULL"],
+  ["'NEEDLES'", "NULL"],
+]
+query = "SELECT ISEARCH ( x1 , x2 , 'NeEdLe' , mode => 'substring' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

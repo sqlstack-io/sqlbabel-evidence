@@ -1,0 +1,19 @@
+category = "translation"
+construct = "db.functions.bitmap-construct-agg"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "bitmap_construct_agg of bitmap_bit_position by bucket, counted. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["32768"],
+  ["32769"],
+  ["-5"],
+  ["100000"],
+]
+query = "SELECT bitmap_bucket_number ( x1 ) AS b , bitmap_count ( bitmap_construct_agg ( bitmap_bit_position ( x1 ) ) ) AS n FROM input GROUP BY 1 ORDER BY 1"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,19 @@
+category = "translation"
+construct = "db.functions.bitmap-construct-agg"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "bitmap_construct_agg of bit positions from 0 to 32767, one repeated. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["0"],
+  ["1"],
+  ["9"],
+  ["32767"],
+  ["9"],
+  ["NULL"],
+]
+query = "SELECT hex ( bitmap_construct_agg ( x1 ) ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
