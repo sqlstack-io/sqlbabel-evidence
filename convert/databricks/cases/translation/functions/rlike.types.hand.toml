@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.rlike"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "rlike called as a function, each pattern plain text with no metacharacter, so Java and RE2 read it alike. Hand-written for the type-combination recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'Spark SQL'", "'Spark SQL'"],
+  ["'a,b,c'", "'a,b,c'"],
+  ["'2016-07-30'", "'2016-07-30'"],
+]
+query = "SELECT RLIKE ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
