@@ -27,3 +27,16 @@ tags = ["effect"]
 statements = ["ALTER TABLE t ADD CHECK (a > 0)", "INSERT INTO t VALUES (0, 'z')"]
 unchanged = true
 state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "ADD CHECK that an existing row breaks fails and leaves the table as it was."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD CHECK (a > 1)"]
+unchanged = true
+state = [{ table = "t" }]

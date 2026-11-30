@@ -1,0 +1,69 @@
+category = "effect"
+construct = "sl.dml.returning-clause"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "e001"
+description = "INSERT RETURNING * returns every column of each inserted row."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (4, 'z'), (5, NULL) RETURNING *"]
+returning = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "UPDATE RETURNING a column and an aliased column returns the new values of the updated rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["UPDATE t SET b = 'q' WHERE a > 1 RETURNING a, b AS c"]
+returning = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "DELETE RETURNING one column returns the deleted rows' values."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DELETE FROM t WHERE a <> 2 RETURNING b"]
+returning = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e004"
+description = "UPDATE RETURNING an aliased expression computes it over each new row."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["UPDATE t SET a = a + 10 RETURNING a * 2 AS d"]
+returning = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e005"
+description = "A DELETE matching no row returns no rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DELETE FROM t WHERE a > 9 RETURNING a"]
+unchanged = true
+returning = true
+state = [{ table = "t" }]

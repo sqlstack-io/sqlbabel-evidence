@@ -13,3 +13,51 @@ tags = ["effect"]
 [case.effect]
 statements = ["DELETE FROM t WHERE b = 'X'"]
 state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "an explicit COLLATE BINARY overrides the column's NOCASE."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT COLLATE NOCASE)", "INSERT INTO t VALUES (1, 'x'), (2, 'X'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DELETE FROM t WHERE b COLLATE BINARY = 'x'"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "comparing two collated columns uses the left column's collation: NOCASE."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, p TEXT COLLATE NOCASE, q TEXT COLLATE RTRIM)", "INSERT INTO t VALUES (1, 'a', 'A'), (2, 'b', 'b '), (3, NULL, 'c')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DELETE FROM t WHERE p = q"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e004"
+description = "the same columns the other way round use the left column's collation: RTRIM."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, p TEXT COLLATE NOCASE, q TEXT COLLATE RTRIM)", "INSERT INTO t VALUES (1, 'a', 'A'), (2, 'b', 'b '), (3, NULL, 'c')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DELETE FROM t WHERE q = p"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e005"
+description = "a RTRIM column matches text with trailing spaces."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b TEXT COLLATE RTRIM)", "INSERT INTO t VALUES (1, 'x  '), (2, 'x'), (3, ' x')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["UPDATE t SET a = a + 10 WHERE b = 'x '"]
+state = [{ table = "t" }]

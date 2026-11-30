@@ -13,3 +13,15 @@ tags = ["effect"]
 [case.effect]
 statements = ["ALTER TABLE t DROP CONSTRAINT k", "INSERT INTO t VALUES (0, 'z')"]
 state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "DROP CONSTRAINT removes a named column CHECK, named in another case."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER CONSTRAINT k CHECK (a > 0), b TEXT)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t DROP CONSTRAINT K", "INSERT INTO t VALUES (0, 'z')"]
+state = [{ table = "t" }]

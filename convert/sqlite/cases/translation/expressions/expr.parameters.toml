@@ -1,0 +1,73 @@
+category = "translation"
+construct = "sl.expressions.expr.parameters"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "a numbered parameter ?NNN bound to an integer."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"], ["-7"], ["42"], ["NULL"]]
+query = "SELECT x1 + ?2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+binding = [{ marker = "?2", value = "5" }]
+tags = ["type-combination"]
+
+[[case]]
+id = "t002"
+description = "a bare ? bound to text."
+columns = [{ name = "x1", type = "text" }]
+rows = [["'a'"], ["'B'"], ["NULL"]]
+query = "SELECT x1 = ? AS r FROM input ORDER BY ordinal"
+order = "ordered"
+binding = [{ marker = "?1", value = "'a'" }]
+tags = ["type-combination"]
+
+[[case]]
+id = "t003"
+description = "a :name parameter bound to text, named twice."
+columns = [{ name = "x1", type = "text" }]
+rows = [["'a'"], ["'bc'"], ["NULL"]]
+query = "SELECT x1 || :sep || :sep AS r FROM input ORDER BY ordinal"
+order = "ordered"
+binding = [{ marker = ":sep", value = "'-'" }]
+tags = ["type-combination"]
+
+[[case]]
+id = "t004"
+description = "an @name parameter bound to a real, compared with a column."
+columns = [{ name = "x1", type = "real" }]
+rows = [["1.5"], ["-0.25"], ["NULL"]]
+query = "SELECT x1 < @limit AS r FROM input ORDER BY ordinal"
+order = "ordered"
+binding = [{ marker = "@limit", value = "0.5" }]
+tags = ["type-combination"]
+
+[[case]]
+id = "t005"
+description = "a $name parameter bound to a blob."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"], ["2"]]
+query = "SELECT x1 AS a, $b AS b FROM input ORDER BY ordinal"
+order = "ordered"
+binding = [{ marker = "$b", value = "x'00ff'" }]
+tags = ["type-combination"]
+
+[[case]]
+id = "t006"
+description = "a named and a numbered parameter, the name numbered after ?1 as SQLite numbers it."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"], ["-7"], ["NULL"]]
+query = "SELECT x1 - ?1 AS a, :k AS b FROM input ORDER BY ordinal"
+order = "ordered"
+binding = [{ marker = "?1", value = "3" }, { marker = ":k", value = "'k'" }]
+tags = ["type-combination"]
+
+[[case]]
+id = "t007"
+description = "a parameter bound to NULL."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"], ["NULL"]]
+query = "SELECT x1 AS a, ?1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+binding = [{ marker = "?1", value = "NULL" }]
+tags = ["null"]
