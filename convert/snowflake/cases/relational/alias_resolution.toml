@@ -77,3 +77,39 @@ rows = [["'x'", "1"], ["'y'", "3"]]
 query = "SELECT k, SUM(a) AS a FROM input WHERE a > 99 GROUP BY k HAVING a > 0 ORDER BY k"
 order = "ordered"
 tags = ["empty-input"]
+
+[[case]]
+id = "order_by_grouped_alias_shadows_grouped_column"
+description = "ORDER BY a bare name that is an alias of -a and the grouped column a, in an aggregating query: both readings are valid and order the rows oppositely."
+columns = [{ name = "k", type = "VARCHAR" }, { name = "a", type = "NUMBER(10,0)" }]
+rows = [["'x'", "1"], ["'y'", "3"], ["'z'", "2"], ["'w'", "2"]]
+query = "SELECT -a AS a, COUNT(*) AS n FROM input GROUP BY a ORDER BY a"
+order = "ordered"
+tags = ["duplicates"]
+
+[[case]]
+id = "order_by_grouped_alias_over_ungrouped_column"
+description = "ORDER BY a bare name that is an alias of the grouped 10 - a and the ungrouped column a, in an aggregating query."
+columns = [{ name = "k", type = "VARCHAR" }, { name = "a", type = "NUMBER(10,0)" }]
+rows = [["'x'", "1"], ["'y'", "3"], ["'z'", "2"], ["'w'", "2"]]
+query = "SELECT 10 - a AS a, COUNT(*) AS n FROM input GROUP BY 10 - a ORDER BY a"
+order = "ordered"
+tags = ["duplicates"]
+
+[[case]]
+id = "order_by_aggregate_alias_shadows_ungrouped_column"
+description = "ORDER BY a bare name that is an alias of SUM(a) and the ungrouped column a."
+columns = [{ name = "k", type = "VARCHAR" }, { name = "a", type = "NUMBER(10,0)" }]
+rows = [["'x'", "1"], ["'x'", "4"], ["'y'", "3"], ["'z'", "2"], ["'z'", "2"]]
+query = "SELECT k, SUM(a) AS a FROM input GROUP BY k ORDER BY a, k"
+order = "ordered"
+tags = ["duplicates"]
+
+[[case]]
+id = "order_by_aggregate_alias_shadows_grouped_column"
+description = "ORDER BY a bare name that is an alias of MAX(b) and the grouped column a: both readings are valid and order the rows differently."
+columns = [{ name = "k", type = "VARCHAR" }, { name = "a", type = "NUMBER(10,0)" }, { name = "b", type = "NUMBER(10,0)" }]
+rows = [["'x'", "1", "30"], ["'y'", "2", "10"], ["'z'", "3", "20"]]
+query = "SELECT k, MAX(b) AS a FROM input GROUP BY k, a ORDER BY a, k"
+order = "ordered"
+tags = ["duplicates"]
