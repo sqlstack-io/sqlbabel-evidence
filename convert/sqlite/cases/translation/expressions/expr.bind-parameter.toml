@@ -1,0 +1,23 @@
+category = "translation"
+construct = "sl.expressions.expr.bind-parameter"
+session_profile = "sqlite-default-v1"
+
+[[case]]
+id = "t001"
+description = "a bound parameter as an expression, compared with a column."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"], ["7"], ["NULL"]]
+query = "SELECT x1 < ?1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+binding = [{ marker = "?1", value = "5" }]
+tags = ["type-combination"]
+
+[[case]]
+id = "t002"
+description = "a bound parameter as a whole result column."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"], ["2"]]
+query = "SELECT :v AS r FROM input ORDER BY ordinal"
+order = "ordered"
+binding = [{ marker = ":v", value = "-12" }]
+tags = ["type-combination"]
