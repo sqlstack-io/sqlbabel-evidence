@@ -1,0 +1,31 @@
+category = "translation"
+construct = "db.functions.variance"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "variance of three DOUBLE values sharing a large mean, in two orders that round apart. Hand-written for the row-order recording."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["1000000000.1"],
+  ["1000000000.7"],
+  ["1000000000.3"],
+]
+query = "SELECT VARIANCE ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+family = "large-mean-few-rows"
+
+[[case]]
+id = "p002"
+description = "variance of three DOUBLE values sharing a large mean, in two orders that round apart. Hand-written for the row-order recording."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["1000000000.1"],
+  ["1000000000.3"],
+  ["1000000000.7"],
+]
+query = "SELECT VARIANCE ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+family = "large-mean-few-rows"
