@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.minussign"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "INT minus INT. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["7", "2"],
+  ["-2147483648", "0"],
+  ["NULL", "1"],
+  ["0", "5"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

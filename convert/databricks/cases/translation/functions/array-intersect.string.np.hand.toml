@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.functions.array-intersect"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "array_intersect of STRING arrays. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "ARRAY<STRING>" }, { name = "x2", type = "ARRAY<STRING>" }]
+rows = [
+  ["array('b', 'a', 'b', 'A')", "array('A', 'b')"],
+]
+query = "SELECT ARRAY_INTERSECT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.arrays-zip"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "arrays_zip of arrays of different lengths, and of a NULL array. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "ARRAY<STRING>" }]
+rows = [
+  ["array(1, 2, 3)", "array('a', 'b')"],
+  ["array()", "array('a')"],
+  ["array(1)", "NULL"],
+]
+query = "SELECT ARRAYS_ZIP ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

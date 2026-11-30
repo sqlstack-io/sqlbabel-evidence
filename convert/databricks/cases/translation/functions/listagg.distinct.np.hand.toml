@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.listagg"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "listagg of distinct values in descending order. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'b'"],
+  ["'a'"],
+  ["'b'"],
+  ["'c'"],
+]
+query = "SELECT LISTAGG ( DISTINCT x1 , '|' ) WITHIN GROUP ( ORDER BY x1 DESC ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.functions.ip-cidr-contains"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "ip_cidr_contains of an IPv4 address in an IPv6 CIDR. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'2001:db8::/32'", "'192.168.1.1'"],
+]
+query = "SELECT IP_CIDR_CONTAINS ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

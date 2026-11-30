@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.minussign"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "DATE minus DATE. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "DATE" }]
+rows = [
+  ["DATE'2024-03-01'", "DATE'2024-02-28'"],
+  ["DATE'2016-07-30'", "DATE'2016-07-30'"],
+  ["DATE'2020-01-01'", "DATE'2021-01-01'"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

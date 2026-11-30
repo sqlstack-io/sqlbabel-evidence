@@ -1,0 +1,20 @@
+category = "translation"
+construct = "db.functions.array-position"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "array_position of a present, repeated and absent INT, past a NULL element, in a NULL and an empty array. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "INT" }]
+rows = [
+  ["array(1, 2, 3)", "2"],
+  ["array(1, 2, 2, 3)", "2"],
+  ["array(1, 2, 3)", "5"],
+  ["array(1, NULL, 3)", "3"],
+  ["NULL", "1"],
+  ["array()", "1"],
+  ["array(NULL)", "1"],
+]
+query = "SELECT ARRAY_POSITION ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

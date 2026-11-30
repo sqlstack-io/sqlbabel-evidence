@@ -1,0 +1,20 @@
+category = "translation"
+construct = "db.functions.ip-host"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "ip_host normalising IPv4 and IPv6 addresses. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'192.168.1.5'"],
+  ["'10.0.0.0'"],
+  ["'255.255.255.255'"],
+  ["'2001:db8::1'"],
+  ["'::1'"],
+  ["'2001:DB8:0:0:0:0:0:1'"],
+  ["NULL"],
+]
+query = "SELECT IP_HOST ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

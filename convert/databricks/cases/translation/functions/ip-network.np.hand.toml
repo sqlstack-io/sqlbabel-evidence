@@ -1,0 +1,20 @@
+category = "translation"
+construct = "db.functions.ip-network"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "ip_network masking the host bits. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'192.168.1.5/24'"],
+  ["'10.0.0.0/8'"],
+  ["'0.0.0.0/0'"],
+  ["'1.2.3.4/32'"],
+  ["'2001:db8::1/64'"],
+  ["'::/0'"],
+  ["NULL"],
+]
+query = "SELECT IP_NETWORK ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

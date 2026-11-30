@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.expressions.json-path-expression"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "JSON paths with bracketed names and a wildcard. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'{\"a\": 1, \"b\": {\"c\": \"x\"}, \"arr\": [10, 20], \"n\": null}'"],
+  ["'{\"a\": \"text\"}'"],
+  ["'not json'"],
+  ["NULL"],
+]
+query = "SELECT x1:['a'] AS a , x1:b['c'] AS bc , x1:arr[*] AS all_ FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

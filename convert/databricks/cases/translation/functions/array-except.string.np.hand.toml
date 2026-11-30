@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.array-except"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "array_except of STRING arrays. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "ARRAY<STRING>" }, { name = "x2", type = "ARRAY<STRING>" }]
+rows = [
+  ["array('b', 'a', 'b', 'A')", "array('a')"],
+  ["array('', 'x')", "array('x')"],
+]
+query = "SELECT ARRAY_EXCEPT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.posexplode-outer"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "posexplode_outer keeping a row for empty and NULL arrays. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array(5, NULL)"],
+  ["array()"],
+  ["NULL"],
+]
+query = "SELECT ordinal, posexplode_outer(x1) FROM input ORDER BY ordinal, pos"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.listagg"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "listagg without a delimiter. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'b'"],
+  ["'a'"],
+]
+query = "SELECT LISTAGG ( x1 ) WITHIN GROUP ( ORDER BY x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

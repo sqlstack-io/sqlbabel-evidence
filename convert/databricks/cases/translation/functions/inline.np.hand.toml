@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.inline"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "inline of an array of structs, an empty array and a NULL array. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "ARRAY<STRUCT<a: INT, b: STRING>>" }]
+rows = [
+  ["array(named_struct('a', 1, 'b', 'x'), named_struct('a', 2, 'b', NULL))"],
+  ["array()"],
+  ["NULL"],
+]
+query = "SELECT ordinal, inline(x1) FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

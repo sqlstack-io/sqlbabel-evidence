@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.map-entries"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "map_entries in insertion order, with a NULL value. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "MAP<STRING,INT>" }]
+rows = [
+  ["map('b', 2, 'a', NULL)"],
+  ["map()"],
+]
+query = "SELECT MAP_ENTRIES ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

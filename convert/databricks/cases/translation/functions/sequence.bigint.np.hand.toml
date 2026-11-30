@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.sequence"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "sequence of BIGINT bounds at the type's ends. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["9223372036854775805", "9223372036854775807"],
+  ["-9223372036854775808", "-9223372036854775807"],
+]
+query = "SELECT SEQUENCE ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

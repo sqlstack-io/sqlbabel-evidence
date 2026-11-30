@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.grouping-id"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "grouping_id of named columns in another order. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'a'", "'p'"],
+  ["'b'", "'q'"],
+]
+query = "SELECT x1, x2, grouping_id(x2, x1) AS g FROM input GROUP BY GROUPING SETS ((x1, x2), (x1), ()) ORDER BY g, x1, x2"
+order = "ordered"
+compile_error = true
+tags = ["type-combination", "hand-written"]

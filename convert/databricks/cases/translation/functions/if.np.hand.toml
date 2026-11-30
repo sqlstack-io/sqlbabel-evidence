@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.if"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "if with a NULL condition. Hand-written for the phase-2 recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["-1"],
+  ["NULL"],
+]
+query = "SELECT IF ( x1 > 0 , 'pos' , 'not' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
