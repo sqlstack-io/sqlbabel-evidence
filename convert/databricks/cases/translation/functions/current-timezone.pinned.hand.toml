@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.functions.current-timezone"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "current_timezone after the session pins a zone, stored through an insert. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (z STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET TIME ZONE 'Asia/Kolkata'", "INSERT INTO log SELECT current_timezone() AS z"]
+state = [{ table = "log" }, { catalogue = "session", names = ["timezone"] }]
+
+[[case]]
+id = "e002"
+description = "current_timezone after the session pins a zone, then UTC again. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (z STRING)", "SET TIME ZONE 'Asia/Kolkata'"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET TIME ZONE 'Etc/UTC'", "INSERT INTO log SELECT current_timezone() AS z"]
+state = [{ table = "log" }]

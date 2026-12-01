@@ -1,0 +1,47 @@
+category = "translation"
+construct = "db.functions.plussign"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "n001_overflow_input"
+description = "An INT sum that overflows, read from the input rows, next to a NULL literal. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["2147483647"],
+]
+query = "SELECT (x1 + 1) + CAST(NULL AS INT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "n002_malformed_cast_input"
+description = "A cast of text that holds no number, read from the input rows, next to a NULL literal. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'abc'"],
+]
+query = "SELECT CAST(x1 AS INT) + CAST(NULL AS INT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "n003_divide_by_zero_input"
+description = "A division by a zero read from the input rows, next to a NULL literal. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["0"],
+]
+query = "SELECT (1 / x1) + CAST(NULL AS DOUBLE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "n004_overflow_subquery"
+description = "The same overflowing sum read from a subquery of constants, next to a NULL literal. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT (a + 1) + CAST(NULL AS INT) AS r FROM (SELECT 2147483647 AS a) AS s"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
