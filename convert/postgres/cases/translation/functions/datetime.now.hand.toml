@@ -1,0 +1,17 @@
+category = "translation"
+construct = "pg.functions.datetime.now"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "now() lies between the server's clock readings around the statement, and is the same on every row and equal to transaction_timestamp(). Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT now() AS r, now() = transaction_timestamp() AS same, x1 FROM input ORDER BY ordinal"
+order = "ordered"
+clock = "statement"
+tags = ["type-combination", "hand-written"]

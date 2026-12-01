@@ -27,3 +27,20 @@ rows = [
 query = "SELECT CAST(x1 AS timestamp with time zone) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "timestamp with time zone cast to timestamptz(0) and (2): exactly on the half rounds up, a microsecond below it rounds down, before 1970 too. Hand-written."
+columns = [{ name = "x1", type = "timestamp with time zone" }]
+rows = [
+  ["'2026-11-30 12:00:00.5+00'"],
+  ["'2026-11-30 12:00:00.499999+00'"],
+  ["'2026-11-30 12:00:00.005+00'"],
+  ["'1969-12-31 23:59:59.5+00'"],
+  ["'2026-12-31 23:59:59.995+05:30'"],
+  ["'-infinity'"],
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS timestamp(0) with time zone) AS a, CAST(x1 AS timestamptz(2)) AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

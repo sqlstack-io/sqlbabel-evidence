@@ -1,0 +1,61 @@
+category = "translation"
+construct = "pg.functions.math.random"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "random() over 1000 rows: a value in [0, 1) on every row, and values on both sides of one half. Its sequence is the engine's own, so the case reads only the documented range and type. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT bool_and(r >= 0 AND r < 1) AS in_range, bool_or(r < 0.5) AND bool_or(r >= 0.5) AS varied FROM (SELECT random() AS r FROM input CROSS JOIN (VALUES (0), (1), (2), (3), (4), (5), (6), (7), (8), (9)) AS a(i) CROSS JOIN (VALUES (0), (1), (2), (3), (4), (5), (6), (7), (8), (9)) AS b(j) CROSS JOIN (VALUES (0), (1), (2), (3), (4), (5), (6), (7), (8), (9)) AS c(k)) AS q"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "random(1, 6) over 1000 rows: an integer in the closed range, both bounds and every value between reached. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT min(r) AS lo, max(r) AS hi, count(DISTINCT r) AS n, pg_typeof(min(r)) AS t FROM (SELECT random(1, 6) AS r FROM input CROSS JOIN (VALUES (0), (1), (2), (3), (4), (5), (6), (7), (8), (9)) AS a(i) CROSS JOIN (VALUES (0), (1), (2), (3), (4), (5), (6), (7), (8), (9)) AS b(j) CROSS JOIN (VALUES (0), (1), (2), (3), (4), (5), (6), (7), (8), (9)) AS c(k)) AS q"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "random(min, max) of column bounds: each value within its row's bounds, equal bounds giving that bound, and a NULL bound giving NULL. Hand-written."
+columns = [{ name = "lo", type = "integer" }, { name = "hi", type = "integer" }]
+rows = [
+  ["-2147483648", "2147483647"],
+  ["-3", "-3"],
+  ["0", "10"],
+  ["NULL", "5"],
+]
+query = "SELECT ordinal, random(lo, hi) BETWEEN lo AND hi AS within, random(lo, hi) = lo AND lo = hi AS same FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "random(min, max) with the lower bound above the upper raises. Hand-written."
+columns = [{ name = "lo", type = "integer" }]
+rows = [
+  ["5"],
+]
+query = "SELECT random(lo, 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "random() is double precision. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT pg_typeof(random()) AS t FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

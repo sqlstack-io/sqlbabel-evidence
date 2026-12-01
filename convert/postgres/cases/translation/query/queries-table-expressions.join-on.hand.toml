@@ -1,0 +1,39 @@
+category = "translation"
+construct = "pg.query.queries-table-expressions.join-on"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "An inner join ON an equality: each pair of rows whose x1 are equal, NULL never equal. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [["1", "'a'"], ["2", "'b'"], ["NULL", "'c'"], ["2", "NULL"], ["3", "'b'"]]
+query = "SELECT a.ordinal AS l, b.ordinal AS r, b.x2 FROM input a JOIN input b ON a.x1 = b.x1 ORDER BY l, r"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "LEFT, RIGHT and FULL joins ON a condition keep the unmatched rows of their outer side with NULLs. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [["1", "'a'"], ["2", "'b'"], ["NULL", "'c'"], ["2", "NULL"], ["3", "'b'"]]
+query = "SELECT a.ordinal AS l, b.ordinal AS r FROM input a FULL JOIN input b ON a.x1 = b.x1 + 1 ORDER BY l, r"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "A LEFT OUTER join, then a RIGHT join on the text column. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [["1", "'a'"], ["2", "'b'"], ["NULL", "'c'"], ["2", "NULL"], ["3", "'b'"]]
+query = "SELECT a.ordinal AS l, b.ordinal AS m, c.ordinal AS r FROM input a LEFT OUTER JOIN input b ON a.x1 = b.x1 + 1 RIGHT JOIN input c ON c.x2 = b.x2 ORDER BY r, l, m"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "An INNER join whose ON reads a subquery and both sides, then grouped. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [["1", "'a'"], ["2", "'b'"], ["NULL", "'c'"], ["2", "NULL"], ["3", "'b'"]]
+query = "SELECT a.x2, count(*) AS n FROM input a INNER JOIN input b ON a.ordinal < b.ordinal AND b.x1 > (SELECT min(x1) FROM input) GROUP BY a.x2 ORDER BY a.x2"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

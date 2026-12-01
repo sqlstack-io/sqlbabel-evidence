@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.ddl.create-function.sql-body-atomic"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "A BEGIN ATOMIC body of one SELECT, called with a value and with NULL. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION f(a integer) RETURNS integer BEGIN ATOMIC SELECT a + 1; END", "INSERT INTO t VALUES (1, f(1)::text), (2, f(NULL)::text)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "A STRICT BEGIN ATOMIC body of one RETURN. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION g(a integer) RETURNS integer LANGUAGE sql STRICT BEGIN ATOMIC RETURN CASE WHEN a IS NULL THEN 0 ELSE a END * 2; END", "INSERT INTO t VALUES (1, g(4)::text), (2, g(NULL)::text)"]
+state = [{ table = "t" }]

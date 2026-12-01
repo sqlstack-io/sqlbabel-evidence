@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.ddl.alter-function.set-schema"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ALTER FUNCTION SET SCHEMA moves a function into a schema the case created. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)", "CREATE SCHEMA sc", "CREATE FUNCTION f(a integer) RETURNS integer LANGUAGE sql AS 'SELECT a + 1'"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER FUNCTION f(integer) SET SCHEMA sc", "INSERT INTO t VALUES (1, sc.f(1)::text)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "ALTER FUNCTION SET SCHEMA moves a qualified function from one schema the case created to another. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)", "CREATE SCHEMA sc", "CREATE SCHEMA sc2", "CREATE FUNCTION sc.f(a integer) RETURNS integer RETURN a * 5"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER FUNCTION sc.f(integer) SET SCHEMA sc2", "INSERT INTO t VALUES (1, sc2.f(2)::text)"]
+state = [{ table = "t" }]

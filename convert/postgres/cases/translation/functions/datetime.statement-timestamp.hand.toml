@@ -1,0 +1,17 @@
+category = "translation"
+construct = "pg.functions.datetime.statement-timestamp"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "statement_timestamp() in autocommit lies between the server's clock readings around the statement and equals the transaction's start. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT statement_timestamp() AS r, statement_timestamp() = now() AS same, x1 FROM input ORDER BY ordinal"
+order = "ordered"
+clock = "statement"
+tags = ["type-combination", "hand-written"]

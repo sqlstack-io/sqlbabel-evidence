@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.ddl.drop-function"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "DROP FUNCTION by its signature frees the name for a function of another body. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)", "CREATE FUNCTION f(a integer) RETURNS integer LANGUAGE sql AS 'SELECT a + 1'"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["DROP FUNCTION f(integer)", "CREATE FUNCTION f(a integer) RETURNS integer RETURN a + 100", "INSERT INTO t VALUES (1, f(1)::text)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "DROP FUNCTION of a function a view calls raises, and the function stays. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)", "CREATE FUNCTION f(a integer) RETURNS integer LANGUAGE sql AS 'SELECT a + 1'", "CREATE VIEW v AS SELECT f(n) AS m FROM t"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["DROP FUNCTION f(integer)", "INSERT INTO t VALUES (1, f(1)::text)"]
+state = [{ table = "t" }]

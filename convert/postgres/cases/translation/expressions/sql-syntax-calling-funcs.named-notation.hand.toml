@@ -1,0 +1,50 @@
+category = "translation"
+construct = "pg.expressions.sql-syntax-calling-funcs.named-notation"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "make_interval with two of its seven parameters named, the others their default 0. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"], ["-3"], ["NULL"], ["2147483647"]]
+query = "SELECT make_interval(days => x1, hours => 2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "make_date with its arguments named in another order than its parameters. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"], ["12"], ["NULL"]]
+query = "SELECT make_date(day => 3, month => x1, year => 2021) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "regexp_count with both its arguments named. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [["'banana'"], ["''"], ["NULL"]]
+query = "SELECT regexp_count(string => x1, pattern => 'an') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "One parameter named twice, which PostgreSQL rejects. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"]]
+query = "SELECT make_interval(days => x1, days => 2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "A parameter without a default left out, which PostgreSQL rejects: make_date has no overload without its day. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"]]
+query = "SELECT make_date(year => 2020, month => x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]

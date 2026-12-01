@@ -1,0 +1,39 @@
+category = "effect"
+construct = "pg.ddl.create-function.sql-body-return"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "A RETURN body widens its smallint argument to the declared integer result, at both ends of smallint and for NULL. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION r1(a smallint) RETURNS integer RETURN a", "INSERT INTO t VALUES (1, r1(32767::smallint)::text), (2, r1((-32768)::smallint)::text), (3, r1(NULL)::text)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "A RETURN body of text concatenation, with a NULL argument and characters beyond ASCII. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION cat(a text, b text) RETURNS text RETURN a || b", "INSERT INTO t VALUES (1, cat('x', NULL)), (2, cat('é😀', 'ü'))"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h003"
+description = "A function of no arguments, and a call whose argument overflows integer raises before the body runs. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION seven() RETURNS integer RETURN 7", "INSERT INTO t VALUES (1, seven()::text)", "CREATE FUNCTION same(a integer) RETURNS integer RETURN a", "INSERT INTO t VALUES (2, same(2147483647 + 1)::text)"]
+state = [{ table = "t" }]

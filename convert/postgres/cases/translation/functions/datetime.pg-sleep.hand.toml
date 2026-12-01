@@ -1,0 +1,29 @@
+category = "translation"
+construct = "pg.functions.datetime.pg-sleep"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "pg_sleep returns void, written as empty text, after sleeping no time, a moment, or a negative or NaN length, which return at once; NULL for NULL. Hand-written."
+columns = [{ name = "x1", type = "double precision" }]
+rows = [
+  ["0"],
+  ["0.001"],
+  ["-1"],
+  ["'NaN'"],
+  ["NULL"],
+]
+query = "SELECT pg_sleep(x1) AS r, pg_sleep(x1) IS NULL AS n FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "pg_sleep of literals: an integer, a fraction and NULL. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT pg_sleep(0) AS a, pg_sleep(0.001) IS NULL AS b, pg_sleep(NULL) IS NULL AS c, pg_typeof(pg_sleep(0)) AS t FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

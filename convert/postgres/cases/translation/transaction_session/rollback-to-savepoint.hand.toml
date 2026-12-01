@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.transaction_session.rollback-to-savepoint"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ROLLBACK TO SAVEPOINT undoes only the rows written after the savepoint; DuckDB can only roll back a whole transaction. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "INSERT INTO t VALUES (1, 'a')", "SAVEPOINT a", "INSERT INTO t VALUES (2, 'b')", "ROLLBACK TO SAVEPOINT a", "INSERT INTO t VALUES (3, 'c')", "COMMIT"]
+state = [{ table = "t" }]

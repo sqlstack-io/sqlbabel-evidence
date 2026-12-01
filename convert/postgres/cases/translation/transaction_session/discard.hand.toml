@@ -1,0 +1,39 @@
+category = "effect"
+construct = "pg.transaction_session.discard"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "DISCARD PLANS and DISCARD TEMPORARY between writes change no row. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (1, 'a')", "DISCARD PLANS", "INSERT INTO t VALUES (2, 'b')", "DISCARD TEMPORARY", "INSERT INTO t VALUES (3, 'c')", "DISCARD TEMP"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "DISCARD SEQUENCES forgets the session's cached sequence state, but the sequence itself carries on from where it was. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n bigint, r text)", "CREATE SEQUENCE s"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (nextval('s'), 'a')", "DISCARD SEQUENCES", "INSERT INTO t VALUES (nextval('s'), 'b')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h003"
+description = "DISCARD ALL as the last statement, after a write that stays. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (1, 'a')", "DISCARD ALL"]
+state = [{ table = "t" }]

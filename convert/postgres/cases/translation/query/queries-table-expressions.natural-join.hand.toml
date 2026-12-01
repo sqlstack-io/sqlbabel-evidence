@@ -1,0 +1,30 @@
+category = "translation"
+construct = "pg.query.queries-table-expressions.natural-join"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "A NATURAL join of the input with itself merges every column, so a row with a NULL matches nothing. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [["1", "'a'"], ["2", "'b'"], ["NULL", "'c'"], ["2", "NULL"], ["3", "'b'"]]
+query = "SELECT * FROM input a NATURAL JOIN input b ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "A NATURAL LEFT join keeps every left row. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [["1", "'a'"], ["2", "'b'"], ["NULL", "'c'"], ["2", "NULL"], ["3", "'b'"]]
+query = "SELECT * FROM input a NATURAL LEFT JOIN input b ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "A NATURAL FULL join; the merged columns take the side that is not NULL. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [["1", "'a'"], ["2", "'b'"], ["NULL", "'c'"], ["2", "NULL"], ["3", "'b'"]]
+query = "SELECT ordinal, x1, x2 FROM input a NATURAL FULL JOIN input b ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

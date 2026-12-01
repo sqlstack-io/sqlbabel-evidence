@@ -1,0 +1,55 @@
+category = "translation"
+construct = "pg.functions.datetime.age"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "age of two timestamps: across a leap day and month ends, backwards, to the microsecond, and with a NULL. Hand-written."
+columns = [{ name = "x1", type = "timestamp without time zone" }, { name = "x2", type = "timestamp without time zone" }]
+rows = [
+  ["'2024-03-31 00:00:00'", "'2024-02-29 12:00:00'"],
+  ["'2024-02-29 00:00:00'", "'2024-03-31 00:00:00'"],
+  ["'2023-03-31 23:59:59.999999'", "'2024-01-31 00:00:00'"],
+  ["'2000-01-01 00:00:00'", "'1999-12-31 23:00:00'"],
+  ["'2100-12-31 23:59:59'", "'0001-01-01 00:00:00'"],
+  ["NULL", "'2024-01-01 00:00:00'"],
+]
+query = "SELECT age(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "age of two timestamps with time zone, in the session's zone, written with other offsets. Hand-written."
+columns = [{ name = "x1", type = "timestamp with time zone" }, { name = "x2", type = "timestamp with time zone" }]
+rows = [
+  ["'2024-03-31 00:00:00+00'", "'2024-02-29 12:00:00+00'"],
+  ["'2024-03-10 02:30:00-05'", "'2024-11-03 01:30:00+09:30'"],
+  ["'2024-01-31 23:00:00+00'", "'2023-02-28 23:30:00+01'"],
+  ["'2024-05-31 00:00:00+00'", "NULL"],
+]
+query = "SELECT age(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "age of literals: typed timestamps, an untyped string taking the other argument's type, a NULL, and the type of the result. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT age(timestamp '2024-03-31 00:00', timestamp '2024-02-29 12:00') AS a, age(timestamp '2024-01-31 00:00', '2023-12-31 23:59') AS b, age(NULL, timestamp '2024-01-01 00:00') AS c, pg_typeof(age(timestamp '2024-01-31 00:00', timestamp '2023-01-31 00:00')) AS t FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "age of one timestamp counts from midnight of the current date: whole days and hours back from today's midnight give the same interval on every day, and the current time is never behind that midnight. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT age(date_trunc('day', localtimestamp) - interval '3 days') AS a, age(date_trunc('day', localtimestamp) - interval '36 hours') AS b, age(localtimestamp) <= interval '0' AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

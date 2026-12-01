@@ -1,0 +1,50 @@
+category = "translation"
+construct = "pg.query.values"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "A VALUES command of three rows, as a subquery, each column the common type of its values, ordered by position. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"]]
+query = "SELECT * FROM (VALUES (1, 'a'), (2.5, NULL), (NULL, 'c') ORDER BY 1) AS v ORDER BY 1"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "VALUES ordered by its second column's name, descending, with LIMIT and OFFSET. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"]]
+query = "SELECT * FROM (VALUES (3, 'x'), (1, 'y'), (2, 'z'), (4, NULL) ORDER BY column2 DESC LIMIT 2 OFFSET 1) AS v ORDER BY column1"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "VALUES with FETCH FIRST ROWS ONLY. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"]]
+query = "SELECT * FROM (VALUES (true, 10), (false, 20), (NULL, 30) ORDER BY column2 FETCH FIRST 2 ROWS ONLY) AS v ORDER BY column2"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "VALUES rows of different lengths, which PostgreSQL rejects. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"]]
+query = "SELECT * FROM (VALUES (1, 'a'), (2)) AS v ORDER BY 1"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "VALUES whose column has no common type, which PostgreSQL rejects. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"]]
+query = "SELECT * FROM (VALUES (1), (true)) AS v ORDER BY 1"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]

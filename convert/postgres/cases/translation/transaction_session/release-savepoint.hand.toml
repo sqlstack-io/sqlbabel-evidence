@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.transaction_session.release-savepoint"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "RELEASE SAVEPOINT, then COMMIT: the rows written after the savepoint stay. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "SAVEPOINT a", "INSERT INTO t VALUES (1, 'a')", "RELEASE SAVEPOINT a", "INSERT INTO t VALUES (2, 'b')", "COMMIT"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "RELEASE of an outer savepoint releases the inner one too, and a later ROLLBACK still undoes everything: releasing commits nothing. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "SAVEPOINT a", "INSERT INTO t VALUES (1, 'a')", "SAVEPOINT b", "RELEASE a", "INSERT INTO t VALUES (2, 'b')", "ROLLBACK", "INSERT INTO t VALUES (3, 'after')"]
+state = [{ table = "t" }]

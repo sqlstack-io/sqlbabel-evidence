@@ -1,0 +1,17 @@
+category = "translation"
+construct = "pg.functions.datetime.localtimestamp-noparens"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "localtimestamp without parentheses is the transaction's start in the session's UTC zone. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT localtimestamp AS r, x1 FROM input ORDER BY ordinal"
+order = "ordered"
+clock = "statement"
+tags = ["type-combination", "hand-written"]

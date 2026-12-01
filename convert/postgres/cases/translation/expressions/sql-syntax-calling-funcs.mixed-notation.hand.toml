@@ -1,0 +1,50 @@
+category = "translation"
+construct = "pg.expressions.sql-syntax-calling-funcs.mixed-notation"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "make_interval with its years positional and its days named, the parameters between them their default 0. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"], ["-1"], ["NULL"]]
+query = "SELECT make_interval(1, days => x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "make_date with its year positional and its day and month named in reverse order. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"], ["29"], ["NULL"]]
+query = "SELECT make_date(2020, day => x1, month => 2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "regexp_count with its string positional and its pattern named. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [["'banana'"], ["''"], ["NULL"]]
+query = "SELECT regexp_count(x1, pattern => 'a') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "A positional argument after a named one, which PostgreSQL rejects. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"]]
+query = "SELECT make_interval(days => 1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "A name on a parameter a positional argument already fills, which PostgreSQL rejects. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"]]
+query = "SELECT make_interval(1, years => x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]

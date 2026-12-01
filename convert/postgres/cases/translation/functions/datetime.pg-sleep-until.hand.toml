@@ -1,0 +1,16 @@
+category = "translation"
+construct = "pg.functions.datetime.pg-sleep-until"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "pg_sleep_until a time already past returns void, written as empty text, at once; NULL for NULL. Hand-written."
+columns = [{ name = "x1", type = "timestamp with time zone" }]
+rows = [
+  ["'2000-01-01 00:00:00+00'"],
+  ["'1999-12-31 23:00:00-05'"],
+  ["NULL"],
+]
+query = "SELECT pg_sleep_until(x1) AS r, pg_sleep_until(x1) IS NULL AS n FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

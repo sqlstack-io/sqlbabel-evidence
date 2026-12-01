@@ -1,0 +1,17 @@
+category = "translation"
+construct = "pg.functions.datetime.localtime-noparens"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "localtime without parentheses is the time of day of the transaction's start in the session's UTC zone. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT localtime AS r, x1 FROM input ORDER BY ordinal"
+order = "ordered"
+clock = "statement"
+tags = ["type-combination", "hand-written"]

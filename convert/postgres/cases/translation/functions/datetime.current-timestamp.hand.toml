@@ -1,0 +1,17 @@
+category = "translation"
+construct = "pg.functions.datetime.current-timestamp"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "current_timestamp(0) and current_timestamp(3) round the transaction's start to whole seconds and milliseconds, between the readings rounded outwards. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT current_timestamp(0) AS s, current_timestamp(3) AS ms, x1 FROM input ORDER BY ordinal"
+order = "ordered"
+clock = "statement"
+tags = ["type-combination", "hand-written"]

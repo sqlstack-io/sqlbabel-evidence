@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-routine.set-schema"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ALTER ROUTINE SET SCHEMA moves a function into a schema the case created. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)", "CREATE SCHEMA sc", "CREATE FUNCTION f(a integer) RETURNS integer LANGUAGE sql AS 'SELECT a + 1'"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER ROUTINE f(integer) SET SCHEMA sc", "INSERT INTO t VALUES (1, sc.f(9)::text)"]
+state = [{ table = "t" }]
