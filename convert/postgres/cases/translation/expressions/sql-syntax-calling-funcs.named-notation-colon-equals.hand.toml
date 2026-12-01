@@ -1,0 +1,40 @@
+category = "translation"
+construct = "pg.expressions.sql-syntax-calling-funcs.named-notation-colon-equals"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "make_interval with weeks and minutes named by :=, the others their default 0. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"], ["-2"], ["NULL"]]
+query = "SELECT make_interval(weeks := x1, mins := 30) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "make_date with every argument named by :=, on a leap day and a day February lacks. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"], ["29"], ["NULL"]]
+query = "SELECT make_date(year := 2024, month := 2, day := x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "regexp_count with its arguments named by := in reverse order. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [["'banana'"], ["'xyz'"], ["NULL"]]
+query = "SELECT regexp_count(pattern := 'a', string := x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "A name := gives that no parameter has, which PostgreSQL rejects. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [["1"]]
+query = "SELECT make_interval(day := x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]

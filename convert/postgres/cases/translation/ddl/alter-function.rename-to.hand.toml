@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.ddl.alter-function.rename-to"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ALTER FUNCTION RENAME TO: the new name calls the same body, and the old name is free again. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)", "CREATE FUNCTION f(a integer) RETURNS integer LANGUAGE sql AS 'SELECT a + 1'"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER FUNCTION f(integer) RENAME TO g", "INSERT INTO t VALUES (1, g(1)::text)", "CREATE FUNCTION f(a integer) RETURNS integer RETURN a * 10", "INSERT INTO t VALUES (2, f(1)::text)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "Renaming a function a view calls leaves the view calling it, since PostgreSQL binds the call by OID. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)", "CREATE FUNCTION f(a integer) RETURNS integer LANGUAGE sql AS 'SELECT a + 1'", "CREATE VIEW v AS SELECT n, f(n) AS m FROM t", "INSERT INTO t VALUES (1, 'x')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER FUNCTION f(integer) RENAME TO g", "INSERT INTO t SELECT n + 1, m::text FROM v"]
+state = [{ table = "t" }]

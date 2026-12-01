@@ -1,0 +1,17 @@
+category = "translation"
+construct = "pg.functions.datetime.pg-sleep-for"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "pg_sleep_for returns void, written as empty text, after a moment or a negative interval, which returns at once; NULL for NULL. Hand-written."
+columns = [{ name = "x1", type = "interval" }]
+rows = [
+  ["'00:00:00.001'"],
+  ["'-1 days'"],
+  ["'00:00:00'"],
+  ["NULL"],
+]
+query = "SELECT pg_sleep_for(x1) AS r, pg_sleep_for(x1) IS NULL AS n FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

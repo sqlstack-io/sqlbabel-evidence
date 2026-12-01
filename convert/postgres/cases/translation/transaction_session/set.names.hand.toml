@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.transaction_session.set.names"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "SET NAMES to names PostgreSQL reads as UTF-8 keeps the UTF-8 client encoding: text beyond ASCII written after each is stored unchanged. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET NAMES 'utf8'", "INSERT INTO t VALUES (1, 'é😀')", "SET NAMES 'UNICODE'", "INSERT INTO t VALUES (2, 'ü')", "SET SESSION NAMES 'Utf-8'", "INSERT INTO t VALUES (3, 'ß')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "SET NAMES to LATIN1 changes how the server reads and writes text for the client; DuckDB has only UTF-8. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET NAMES 'LATIN1'", "INSERT INTO t VALUES (1, 'a')"]
+state = [{ table = "t" }]

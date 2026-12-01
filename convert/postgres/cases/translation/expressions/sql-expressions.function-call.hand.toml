@@ -1,0 +1,31 @@
+category = "translation"
+construct = "pg.expressions.sql-expressions.function-call"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Function calls of one argument each. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [["-1", "'ab'"], ["NULL", "''"], ["2", "NULL"]]
+query = "SELECT abs(x1) AS a, length(x2) AS l, upper(x2) AS u FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Function calls of no argument and of several, nested. Hand-written."
+columns = [{ name = "x1", type = "double precision" }]
+rows = [["1.5"], ["NULL"], ["-2"]]
+query = "SELECT pi() AS p, greatest(x1, 0, -1) AS g, round(abs(x1)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "A call of a built-in function with an argument type none of its overloads takes, which PostgreSQL rejects. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [["'1'"]]
+query = "SELECT abs(x1) AS v FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]

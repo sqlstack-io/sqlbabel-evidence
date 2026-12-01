@@ -1,0 +1,17 @@
+category = "translation"
+construct = "pg.functions.datetime.localtimestamp"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "localtimestamp(0) and localtimestamp(2) round the transaction's start in the session's UTC zone. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT localtimestamp(0) AS s, localtimestamp(2) AS cs, x1 FROM input ORDER BY ordinal"
+order = "ordered"
+clock = "statement"
+tags = ["type-combination", "hand-written"]

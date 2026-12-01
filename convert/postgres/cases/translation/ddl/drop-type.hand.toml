@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.drop-type"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "DROP TYPE drops an enum type, and DROP TYPE IF EXISTS of it again does nothing. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TYPE mood AS ENUM ('sad', 'ok')", "CREATE TYPE kept AS ENUM ('x')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["DROP TYPE mood", "DROP TYPE IF EXISTS mood"]
+state = [{ catalogue = "types", names = ["mood", "kept"] }]

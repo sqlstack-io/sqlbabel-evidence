@@ -1,0 +1,30 @@
+category = "translation"
+construct = "pg.query.select.table"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "TABLE of the input relation as a subquery: every column and row. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [["1", "'a'"], ["NULL", "'b'"], ["2", "NULL"]]
+query = "SELECT * FROM (TABLE input) AS t ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "TABLE ONLY of a relation the statement defines, which has no inheritance children. Hand-written."
+columns = [{ name = "x1", type = "numeric" }, { name = "x2", type = "boolean" }]
+rows = [["1.50", "true"], ["NULL", "NULL"], ["-2", "false"]]
+query = "SELECT * FROM (TABLE ONLY input) AS t ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "TABLE with the trailing * that names a table and its descendants. Hand-written."
+columns = [{ name = "x1", type = "date" }]
+rows = [["'2024-02-29'"], ["NULL"]]
+query = "SELECT * FROM (TABLE input *) AS t ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

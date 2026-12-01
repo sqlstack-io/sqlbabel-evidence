@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.functions.math.setseed"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "setseed returns void, not NULL, and the same seed gives the same sequence of random values; the sequence is the engine's own, so the case keeps only whether it repeated. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE r (k integer, v double precision)", "CREATE TABLE s (b boolean)", "CREATE TABLE same (repeated boolean)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO s SELECT setseed(0.25) IS NULL", "INSERT INTO r SELECT 1, random()", "INSERT INTO r SELECT 2, random()", "INSERT INTO s SELECT setseed(0.25) IS NULL", "INSERT INTO r SELECT 3, random()", "INSERT INTO r SELECT 4, random()", "INSERT INTO same SELECT a.v = c.v AND b.v = d.v AND a.v <> b.v AS repeated FROM r AS a, r AS b, r AS c, r AS d WHERE a.k = 1 AND b.k = 2 AND c.k = 3 AND d.k = 4", "DELETE FROM r"]
+state = [{ table = "r" }, { table = "s" }, { table = "same" }]
+
+[[case]]
+id = "h002"
+description = "setseed of a seed outside [-1, 1] raises, and of -1 and 1 does not. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE s (b boolean)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO s SELECT setseed(-1) IS NULL", "INSERT INTO s SELECT setseed(1) IS NULL", "INSERT INTO s SELECT setseed(1.5) IS NULL"]
+state = [{ table = "s" }]

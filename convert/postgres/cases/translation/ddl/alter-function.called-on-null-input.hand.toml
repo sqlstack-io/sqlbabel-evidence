@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.ddl.alter-function.called-on-null-input"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "STRICT, then CALLED ON NULL INPUT: a NULL argument skips the body only while the function is strict. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)", "CREATE FUNCTION c1(a integer) RETURNS integer LANGUAGE sql AS 'SELECT CASE WHEN a IS NULL THEN 7 ELSE a END'"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (1, c1(NULL)::text)", "ALTER FUNCTION c1 STRICT", "INSERT INTO t VALUES (2, c1(NULL)::text)", "ALTER FUNCTION c1(integer) CALLED ON NULL INPUT", "INSERT INTO t VALUES (3, c1(NULL)::text)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "RETURNS NULL ON NULL INPUT with RESTRICT makes a function strict. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)", "CREATE FUNCTION c2(a text) RETURNS text RETURN CASE WHEN a IS NULL THEN 'none' ELSE a END"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER FUNCTION c2(text) RETURNS NULL ON NULL INPUT RESTRICT", "INSERT INTO t VALUES (1, c2(NULL)), (2, c2('a'))"]
+state = [{ table = "t" }]

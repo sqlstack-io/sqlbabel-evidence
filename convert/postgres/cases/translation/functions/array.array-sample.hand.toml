@@ -1,0 +1,50 @@
+category = "translation"
+construct = "pg.functions.array.array-sample"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "array_sample returns n elements drawn from the array, in the array's type. Hand-written."
+columns = [{ name = "t", type = "text[]" }, { name = "n", type = "integer" }]
+rows = [
+  ["ARRAY['a', 'b', 'c', 'd']", "2"],
+  ["ARRAY['a', 'b', 'c', 'd']", "4"],
+]
+query = "SELECT ordinal, cardinality(array_sample(t, n)) AS size, t @> array_sample(t, n) AS subset, pg_typeof(array_sample(t, n)) AS tt FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "array_sample of size 0 is empty, and of a NULL array or a NULL size is NULL. Hand-written."
+columns = [{ name = "a", type = "integer[]" }, { name = "n", type = "integer" }]
+rows = [
+  ["ARRAY[1, 2, 3]", "0"],
+  ["NULL", "1"],
+  ["ARRAY[1, 2, 3]", "NULL"],
+]
+query = "SELECT ordinal, array_sample(a, n) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "array_sample of more elements than the array holds raises. Hand-written."
+columns = [{ name = "a", type = "integer[]" }]
+rows = [
+  ["ARRAY[1, 2, 3]"],
+]
+query = "SELECT array_sample(a, 4) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "array_sample of a negative size raises. Hand-written."
+columns = [{ name = "a", type = "integer[]" }]
+rows = [
+  ["ARRAY[1, 2, 3]"],
+]
+query = "SELECT array_sample(a, -1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]

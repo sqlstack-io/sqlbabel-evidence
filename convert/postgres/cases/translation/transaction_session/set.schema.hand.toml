@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.transaction_session.set.schema"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "SET SCHEMA moves where unqualified names resolve: a table created after it lands in that schema, not in public. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE SCHEMA sc"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET SCHEMA 'sc'", "CREATE TABLE u (n integer)"]
+state = [{ catalogue = "tables" }]

@@ -1,0 +1,51 @@
+category = "effect"
+construct = "pg.ddl.comment"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "COMMENT ON TABLE and COMMENT ON COLUMN, a quote inside the text. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["COMMENT ON TABLE t IS 'the table'", "COMMENT ON COLUMN t.b IS 'it''s b'"]
+state = [{ catalogue = "comments", table = "t" }]
+
+[[case]]
+id = "h002"
+description = "COMMENT ON VIEW and on a view's column. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "CREATE VIEW v AS SELECT a, b FROM t"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["COMMENT ON VIEW v IS 'the view'", "COMMENT ON COLUMN v.a IS 'from t'"]
+state = [{ catalogue = "comments", table = "v" }]
+
+[[case]]
+id = "h003"
+description = "An empty comment and NULL each remove a comment, and a later comment replaces an earlier one. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "COMMENT ON TABLE t IS 'old'", "COMMENT ON COLUMN t.a IS 'old a'", "COMMENT ON COLUMN t.b IS 'old b'"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["COMMENT ON TABLE t IS ''", "COMMENT ON COLUMN t.a IS NULL", "COMMENT ON COLUMN t.b IS 'new b'"]
+state = [{ catalogue = "comments", table = "t" }]
+
+[[case]]
+id = "h004"
+description = "Comments on a table and its column in a schema the case creates, leaving the same-named table outside it uncommented. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE SCHEMA sc", "CREATE TABLE sc.u (x integer)", "CREATE TABLE u (x integer)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["COMMENT ON TABLE sc.u IS 'in sc'", "COMMENT ON COLUMN sc.u.x IS 'x of u'", "COMMENT ON COLUMN u.x IS 'x of public u'"]
+state = [{ catalogue = "comments", table = "sc.u" }, { catalogue = "comments", table = "u" }]

@@ -1,0 +1,17 @@
+category = "translation"
+construct = "pg.functions.datetime.current-timestamp-noparens"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "current_timestamp without parentheses is the transaction's start, equal to now(). Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT current_timestamp AS r, current_timestamp = now() AS same, x1 FROM input ORDER BY ordinal"
+order = "ordered"
+clock = "statement"
+tags = ["type-combination", "hand-written"]

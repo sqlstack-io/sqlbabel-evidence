@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.ddl.create-type.as-enum"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "CREATE TYPE AS ENUM keeps its labels in order: a quote, an empty label and capitals. Hand-written."
+columns = []
+rows = []
+setup = []
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE TYPE mood AS ENUM ('sad', 'it''s ok', '', 'Zed')"]
+state = [{ catalogue = "types", names = ["mood"] }]
+
+[[case]]
+id = "h003"
+description = "A type created in a transaction rolled back is gone, and one committed stays. Hand-written."
+columns = []
+rows = []
+setup = []
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "CREATE TYPE gone AS ENUM ('a')", "ROLLBACK", "BEGIN", "CREATE TYPE kept AS ENUM ('b', 'a')", "COMMIT"]
+state = [{ catalogue = "types", names = ["gone", "kept"] }]

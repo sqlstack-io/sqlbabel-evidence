@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.transaction_session.set.configuration-parameter"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "SET client_encoding to UTF-8 by its PostgreSQL names, with TO and with =: text beyond ASCII written after it is stored unchanged. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET client_encoding TO 'UTF8'", "INSERT INTO t VALUES (1, 'é😀')", "SET client_encoding = 'unicode'", "INSERT INTO t VALUES (2, 'ü')"]
+state = [{ table = "t" }]

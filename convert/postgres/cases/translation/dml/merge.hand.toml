@@ -1,0 +1,90 @@
+category = "effect"
+construct = "pg.dml.merge"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "MERGE with a WHEN clause of each kind: a conditional DELETE, DO NOTHING, an UPDATE of the target rows no source row matches, and an INSERT naming its columns in another order; the first clause that holds applies. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer DEFAULT 9, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a integer, b text)", "INSERT INTO log VALUES (2, 'm'), (3, NULL), (7, 'n')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["MERGE INTO t AS d USING log AS s ON d.a = s.a WHEN MATCHED AND s.b IS NULL THEN DELETE WHEN MATCHED THEN DO NOTHING WHEN NOT MATCHED BY SOURCE AND d.a > 0 THEN UPDATE SET b = 'gone', a = d.a + 10 WHEN NOT MATCHED THEN INSERT (b, a) VALUES (s.b, s.a)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "MERGE from an aliased query, deleting the target rows it does not match and inserting default values for the rest. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer DEFAULT 9, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a integer, b text)", "INSERT INTO log VALUES (2, 'm'), (3, NULL), (7, 'n')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["MERGE INTO t AS d USING (SELECT a, b FROM log WHERE a > 2) AS s ON d.a = s.a WHEN NOT MATCHED BY SOURCE THEN DELETE WHEN NOT MATCHED THEN INSERT DEFAULT VALUES"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h003"
+description = "MERGE storing DEFAULT in an INSERT and an UPDATE, the INSERT written NOT MATCHED BY TARGET. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer DEFAULT 9, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a integer, b text)", "INSERT INTO log VALUES (2, 'm'), (3, NULL), (7, 'n')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["MERGE INTO t AS d USING log AS s ON d.a = s.a WHEN NOT MATCHED BY TARGET THEN INSERT (a, b) VALUES (s.a, DEFAULT) WHEN MATCHED THEN UPDATE SET b = DEFAULT"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h004"
+description = "MERGE whose source matches one target row twice, which PostgreSQL rejects. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer DEFAULT 9, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a integer, b text)", "INSERT INTO log VALUES (2, 'm'), (3, NULL), (7, 'n')"]
+tags = ["effect", "error-parity", "hand-written"]
+
+[case.effect]
+statements = ["MERGE INTO t USING (SELECT l.a, l.b FROM log AS l CROSS JOIN (VALUES (1), (2)) AS n (k)) AS s ON t.a = s.a WHEN MATCHED THEN UPDATE SET b = s.b"]
+unchanged = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "h005"
+description = "MERGE whose NOT MATCHED INSERT reads the target, which PostgreSQL rejects. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer DEFAULT 9, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a integer, b text)", "INSERT INTO log VALUES (2, 'm'), (3, NULL), (7, 'n')"]
+tags = ["effect", "error-parity", "hand-written"]
+
+[case.effect]
+statements = ["MERGE INTO t AS d USING log AS s ON d.a = s.a WHEN NOT MATCHED THEN INSERT VALUES (d.a, s.b)"]
+unchanged = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "h006"
+description = "MERGE whose source matches one target row twice under DELETE, which PostgreSQL rejects as it does under UPDATE. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer DEFAULT 9, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a integer, b text)", "INSERT INTO log VALUES (2, 'm'), (3, NULL), (7, 'n')"]
+tags = ["effect", "error-parity", "hand-written"]
+
+[case.effect]
+statements = ["MERGE INTO t USING (SELECT l.a, l.b FROM log AS l CROSS JOIN (VALUES (1), (2)) AS n (k)) AS s ON t.a = s.a WHEN MATCHED THEN DELETE"]
+unchanged = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "h007"
+description = "MERGE whose source matches one target row twice under DO NOTHING, which PostgreSQL accepts, then a write that shows the statement completed. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer DEFAULT 9, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE log (a integer, b text)", "INSERT INTO log VALUES (2, 'm'), (3, NULL), (7, 'n')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["MERGE INTO t USING (SELECT l.a, l.b FROM log AS l CROSS JOIN (VALUES (1), (2)) AS n (k)) AS s ON t.a = s.a WHEN MATCHED THEN DO NOTHING", "INSERT INTO t VALUES (4, 'after')"]
+state = [{ table = "t" }]

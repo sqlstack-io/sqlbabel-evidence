@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.transaction_session.savepoint"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "SAVEPOINTs in a transaction that commits: every row written around them stays. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "INSERT INTO t VALUES (1, 'a')", "SAVEPOINT a", "INSERT INTO t VALUES (2, 'b')", "SAVEPOINT b", "INSERT INTO t VALUES (3, 'c')", "COMMIT"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "SAVEPOINTs, one name set twice, in a transaction that rolls back: no row written in it stays, and a row written after it does. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "INSERT INTO t VALUES (1, 'a')", "SAVEPOINT a", "SAVEPOINT a", "INSERT INTO t VALUES (2, 'b')", "ROLLBACK", "INSERT INTO t VALUES (3, 'after')"]
+state = [{ table = "t" }]

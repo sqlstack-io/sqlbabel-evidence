@@ -1,0 +1,31 @@
+category = "effect"
+construct = "pg.transaction_session.show.name"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "SHOW TimeZone returns the zone a SET chose, in one text column named TimeZone. Hand-written."
+columns = []
+rows = []
+setup = ["SET TimeZone = 'Europe/Paris'"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SHOW timezone"]
+returning = true
+unchanged = true
+state = [{ catalogue = "session", names = ["timezone"] }]
+
+[[case]]
+id = "h002"
+description = "SHOW TimeZone after RESET returns the session default the profile pins. Hand-written."
+columns = []
+rows = []
+setup = ["SET TimeZone = 'America/New_York'", "RESET TimeZone"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SHOW TimeZone"]
+returning = true
+unchanged = true
+state = [{ catalogue = "session", names = ["timezone"] }]

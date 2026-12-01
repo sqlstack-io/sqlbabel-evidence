@@ -1,0 +1,37 @@
+category = "translation"
+construct = "pg.functions.array.array-shuffle"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "array_shuffle returns a permutation: the same elements, NULL included, the same length, in the array's type. Hand-written."
+columns = [{ name = "a", type = "integer[]" }, { name = "t", type = "text[]" }]
+rows = [
+  ["ARRAY[3, 1, NULL, 2, 2]", "ARRAY['x', 'y', NULL]"],
+]
+query = "SELECT array_sort(array_shuffle(a)) = array_sort(a) AS same_ints, cardinality(array_shuffle(a)) AS n, array_sort(array_shuffle(t)) = array_sort(t) AS same_texts, pg_typeof(array_shuffle(t)) AS tt FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "array_shuffle of a NULL array is NULL, and of an empty array is empty. Hand-written."
+columns = [{ name = "a", type = "integer[]" }]
+rows = [
+  ["NULL"],
+  ["'{}'"],
+]
+query = "SELECT ordinal, array_shuffle(a) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "array_shuffle orders at random: 1000 shuffles of three elements reach all six orders. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT count(DISTINCT array_to_string(array_shuffle(ARRAY[1, 2, 3]), ',')) AS orders FROM input CROSS JOIN (VALUES (0), (1), (2), (3), (4), (5), (6), (7), (8), (9)) AS a(i) CROSS JOIN (VALUES (0), (1), (2), (3), (4), (5), (6), (7), (8), (9)) AS b(j) CROSS JOIN (VALUES (0), (1), (2), (3), (4), (5), (6), (7), (8), (9)) AS c(k)"
+order = "ordered"
+tags = ["boundary", "hand-written"]

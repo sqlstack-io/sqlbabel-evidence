@@ -1,0 +1,17 @@
+category = "translation"
+construct = "pg.functions.datetime.current-date-noparens"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "current_date is the day of the readings in the session's UTC zone. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT current_date AS d, x1 FROM input ORDER BY ordinal"
+order = "ordered"
+clock = "statement"
+tags = ["type-combination", "hand-written"]

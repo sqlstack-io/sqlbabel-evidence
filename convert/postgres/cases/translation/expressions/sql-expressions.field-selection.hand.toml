@@ -1,0 +1,21 @@
+category = "translation"
+construct = "pg.expressions.sql-expressions.field-selection"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "A field selected from the input relation's row. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [["1", "'a'"], ["NULL", "'b'"], ["2", "NULL"]]
+query = "SELECT (input).x2 AS a, (input).x1 * 2 AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "A field selected from an aliased relation's row, in WHERE and ORDER BY. Hand-written."
+columns = [{ name = "x1", type = "numeric" }]
+rows = [["1.25"], ["-3"], ["NULL"]]
+query = "SELECT (i).x1 AS v FROM input i WHERE (i).x1 IS NOT NULL ORDER BY (i).ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
