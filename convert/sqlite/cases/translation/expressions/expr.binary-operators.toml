@@ -1024,3 +1024,16 @@ rows = [
 query = "SELECT x1 / x2 AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "t075"
+description = "integer + leaving 64 bits on one row only: SQLite gives that row a REAL; the converted BIGINT sum raises in DuckDB under the integer_overflow_real divergence."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["9223372036854775807", "1"],
+  ["1", "1"],
+]
+query = "SELECT x1 + x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+expected_divergence = "integer_overflow_real"
