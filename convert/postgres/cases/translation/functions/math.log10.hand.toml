@@ -13,3 +13,20 @@ rows = [
 query = "SELECT log10(x1) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "log10 of positive doubles, from 7e-200 to 1e300, powers of ten included. Hand-written."
+columns = [{ name = "x1", type = "double precision" }]
+rows = [
+  ["2.5"],
+  ["0.001"],
+  ["1e300"],
+  ["1"],
+  ["10"],
+  ["3.25"],
+  ["7e-200"],
+]
+query = "SELECT log10(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
