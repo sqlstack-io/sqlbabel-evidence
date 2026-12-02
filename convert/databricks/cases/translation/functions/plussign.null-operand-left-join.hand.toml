@@ -1,0 +1,47 @@
+category = "translation"
+construct = "db.functions.plussign"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_null_left_cast"
+description = "A NULL literal on the left of a cast that rejects its text. Hand-written."
+columns = [{ name = "s", type = "STRING" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT CAST(NULL AS INT) + CAST(s AS INT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_null_left_overflow"
+description = "A NULL literal on the left of an overflowing sum. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["2147483647"],
+]
+query = "SELECT CAST(NULL AS INT) + (x1 + 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t003_join_cast"
+description = "A NULL literal beside a cast that rejects its text, on rows of a join. Hand-written."
+columns = [{ name = "s", type = "STRING" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT b.v + CAST(NULL AS INT) AS r FROM input AS a JOIN (SELECT ordinal, CAST(s AS INT) AS v FROM input) AS b ON a.ordinal = b.ordinal ORDER BY a.ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t004_join_overflow"
+description = "A NULL literal beside an overflowing sum, on rows of a join. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["2147483647"],
+]
+query = "SELECT (b.x1 + 1) + CAST(NULL AS INT) AS r FROM input AS a JOIN input AS b ON a.ordinal = b.ordinal ORDER BY a.ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

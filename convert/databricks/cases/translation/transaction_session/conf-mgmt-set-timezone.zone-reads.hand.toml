@@ -1,0 +1,75 @@
+category = "effect"
+construct = "db.transaction_session.conf-mgmt-set-timezone"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "from_unixtime stored after the session sets a zone other than UTC. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (z STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET TIME ZONE 'Asia/Kolkata'", "INSERT INTO log SELECT from_unixtime(0) AS z"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e002"
+description = "The hour of an instant stored after the session sets a zone other than UTC. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (n INT)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET TIME ZONE 'Asia/Kolkata'", "INSERT INTO log SELECT hour(timestamp_seconds(0)) AS n"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e003"
+description = "The date of an instant stored as text after the session sets a zone other than UTC. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (d STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET TIME ZONE 'Asia/Kolkata'", "INSERT INTO log SELECT CAST(to_date(timestamp_seconds(-3600)) AS STRING) AS d"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e004"
+description = "from_unixtime stored while a zone other than UTC set in the setup holds. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (z STRING)", "SET TIME ZONE 'Asia/Kolkata'"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO log SELECT from_unixtime(0) AS z"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e005"
+description = "Function-style TIMESTAMP casts compared after the session sets a zone other than UTC. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE flags (b BOOLEAN)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET TIME ZONE 'Asia/Kolkata'", "INSERT INTO flags SELECT timestamp(0) = timestamp(DATE '1970-01-01') AS b"]
+state = [{ table = "flags" }]
+
+[[case]]
+id = "e006"
+description = "A write relying on a time column default after the session sets a zone other than UTC. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (id INT, z STRING DEFAULT from_unixtime(0)) TBLPROPERTIES ('delta.feature.allowColumnDefaults' = 'supported')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET TIME ZONE 'Asia/Kolkata'", "INSERT INTO log (id) VALUES (1)"]
+state = [{ table = "log" }]

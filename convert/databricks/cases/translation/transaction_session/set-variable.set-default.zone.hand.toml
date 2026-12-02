@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.transaction_session.set-variable.set-default"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "A variable with a time default reset to it after the session sets a zone other than UTC, then stored. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (z STRING)", "DECLARE VARIABLE v STRING DEFAULT from_unixtime(0)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET TIME ZONE 'Asia/Kolkata'", "SET VAR v = DEFAULT", "INSERT INTO log SELECT v AS z"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e002"
+description = "A variable set from an instant while a zone other than UTC set in the setup holds, then stored. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (z STRING)", "DECLARE VARIABLE v STRING", "SET TIME ZONE 'America/New_York'"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET VAR v = from_unixtime(0)", "INSERT INTO log SELECT v AS z"]
+state = [{ table = "log" }]

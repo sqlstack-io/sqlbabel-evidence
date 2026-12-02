@@ -1,0 +1,39 @@
+category = "effect"
+construct = "db.functions.plussign"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "A NULL literal beside an overflowing sum, on rows of a table, stored. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (x1 INT, s STRING)", "INSERT INTO t VALUES (2147483647, 'x')", "CREATE TABLE log (r INT)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO log SELECT (x1 + 1) + CAST(NULL AS INT) AS r FROM t"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e002"
+description = "A NULL literal on the left of a cast that rejects its text, on rows of a table, stored. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (x1 INT, s STRING)", "INSERT INTO t VALUES (2147483647, 'x')", "CREATE TABLE log (r INT)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO log SELECT CAST(NULL AS INT) + CAST(s AS INT) AS r FROM t"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e003"
+description = "A NULL literal beside a cast that rejects its text, on rows of a table, stored. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (x1 INT, s STRING)", "INSERT INTO t VALUES (2147483647, 'x')", "CREATE TABLE log (r INT)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO log SELECT CAST(s AS INT) + CAST(NULL AS INT) AS r FROM t"]
+state = [{ table = "log" }]
