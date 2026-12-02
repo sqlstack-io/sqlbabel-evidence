@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.expressions.datatype-pseudo.void"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "A void SQL function returns NULL, a STRICT one too for a NULL argument. Hand-written."
+columns = []
+rows = []
+setup = []
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION v(a integer) RETURNS void LANGUAGE sql AS 'SELECT 10 / a'", "CREATE FUNCTION vs(a integer) RETURNS void LANGUAGE sql STRICT AS 'SELECT 10 / a'", "SELECT v(2) AS a, vs(NULL) AS b"]
+state = []
+
+[[case]]
+id = "h002"
+description = "A void function still evaluates its body: division by zero raises, even where only IS NULL of the result is read. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION v(a integer) RETURNS void LANGUAGE sql AS 'SELECT 10 / a'", "SELECT v(0) AS a", "INSERT INTO t SELECT n, 'kept' FROM (VALUES (1), (0)) AS s (n) WHERE v(n) IS NULL"]
+state = [{ table = "t" }]

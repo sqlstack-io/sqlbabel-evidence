@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.expressions.datatype-pseudo.anycompatiblenonarray"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "A STRICT anycompatiblenonarray function adding its arguments: a sum, and NULL for a NULL argument without evaluating the body. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)", "CREATE TABLE s (k integer)", "INSERT INTO s VALUES (NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION cn(x anycompatiblenonarray, y anycompatiblenonarray) RETURNS anycompatiblenonarray LANGUAGE sql STRICT AS 'SELECT x + y'", "INSERT INTO t VALUES (1, cn(1, 2)::text)", "INSERT INTO t SELECT 2, cn(k, 2)::text FROM s"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "The integer sum past the largest integer raises integer out of range, and the insert adds no row. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION cn(x anycompatiblenonarray, y anycompatiblenonarray) RETURNS anycompatiblenonarray LANGUAGE sql AS 'SELECT x + y'", "INSERT INTO t VALUES (1, cn(2147483647, 1)::text)"]
+state = [{ table = "t" }]

@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.expressions.datatype-pseudo.record"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "A function returning record read in FROM with a column definition list, its columns cast to the defined integer and bigint, NULL for a NULL argument. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (x integer, y bigint)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION r(a integer) RETURNS record LANGUAGE sql AS 'SELECT a, a + 1'", "INSERT INTO t SELECT * FROM r(1) AS d(x integer, y bigint)", "INSERT INTO t SELECT d.y, d.x FROM r(NULL) AS d(x integer, y integer)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "A STRICT record function in FROM without an alias, its body raising division by zero for 0. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (x integer, y integer)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION rs(a integer) RETURNS record LANGUAGE sql STRICT AS 'SELECT a, 10 / a'", "INSERT INTO t SELECT * FROM rs(4) AS (x integer, y integer)", "INSERT INTO t SELECT * FROM rs(0) AS (x integer, y integer)"]
+state = [{ table = "t" }]

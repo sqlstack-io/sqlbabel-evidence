@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.expressions.datatype-pseudo.anynonarray"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "An anynonarray parameter and result: an integer, a text and a boolean pass through with their own type. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION nn(x anynonarray) RETURNS anynonarray LANGUAGE sql AS 'SELECT x'", "INSERT INTO t VALUES (1, nn(5)::text), (2, nn(CAST('z' AS text))), (3, nn(false)::text)"]
+state = [{ table = "t" }]
