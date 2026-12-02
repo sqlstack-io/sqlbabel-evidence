@@ -1,0 +1,30 @@
+category = "translation"
+construct = "pg.functions.json.jsonb-to-record"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "jsonb_to_record over rows that are all NULL gives a NULL record per row, as a strict call never asks for the row type. Hand-written."
+columns = [{ name = "x1", type = "jsonb" }]
+rows = [
+  ["NULL"],
+  ["NULL"],
+  ["NULL"],
+]
+query = "SELECT jsonb_to_record(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "jsonb_to_record over NULL rows and one object raises could not determine row type at the object, whatever order the rows come in. Hand-written."
+columns = [{ name = "x1", type = "jsonb" }]
+rows = [
+  ["NULL"],
+  ["'{\"a\":1}'"],
+  ["NULL"],
+]
+query = "SELECT jsonb_to_record(x1) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["error-parity", "hand-written"]

@@ -12,3 +12,16 @@ rows = [
 query = "SELECT current_setting('TimeZone') AS a, current_setting('timezone', true) AS b FROM input"
 order = "bag"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "current_setting of the zone with a missing_ok column is NULL where missing_ok is NULL, as the function is strict. Hand-written."
+columns = [{ name = "b", type = "boolean" }]
+rows = [
+  ["NULL"],
+  ["true"],
+  ["false"],
+]
+query = "SELECT current_setting('TimeZone', b) AS a FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]

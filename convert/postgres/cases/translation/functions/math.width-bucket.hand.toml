@@ -60,3 +60,37 @@ rows = [
 query = "SELECT width_bucket(x, 0, 10, 4) AS r FROM input"
 order = "bag"
 tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "width_bucket with the largest integer count, of operands below the upper bound, stays an integer. Hand-written."
+columns = [{ name = "i", type = "integer" }]
+rows = [
+  ["5"],
+  ["-1"],
+]
+query = "SELECT width_bucket(i, 0, 10, 2147483647) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["hand-written"]
+
+[[case]]
+id = "h006"
+description = "width_bucket with the largest integer count raises integer out of range for an operand at the upper bound, as count + 1 overflows. Hand-written."
+columns = [{ name = "i", type = "integer" }]
+rows = [
+  ["10"],
+]
+query = "SELECT width_bucket(i, 0, 10, 2147483647) AS r FROM input"
+order = "bag"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h007"
+description = "width_bucket of a numeric over descending bounds with the largest integer count raises integer out of range past the lower bound. Hand-written."
+columns = [{ name = "m", type = "numeric(6,2)" }]
+rows = [
+  ["0.00"],
+]
+query = "SELECT width_bucket(m, 10, 0, 2147483647) AS r FROM input"
+order = "bag"
+tags = ["error-parity", "hand-written"]
