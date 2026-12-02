@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.ddl.create-type.as"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "CREATE TYPE AS a composite type keeps its attributes in order, a quoted name and a numeric with its precision and scale. Hand-written."
+columns = []
+rows = []
+setup = []
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE TYPE pair AS (a integer, \"B c\" text, n numeric(10, 2), z timestamp with time zone, d date, f double precision)"]
+state = [{ catalogue = "types", names = ["pair"] }]
+
+[[case]]
+id = "h002"
+description = "A composite type created in a transaction rolled back is gone; one dropped and created again holds its new attributes. Hand-written."
+columns = []
+rows = []
+setup = []
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "CREATE TYPE gone AS (a integer)", "ROLLBACK", "CREATE TYPE kept AS (b text)", "DROP TYPE kept", "CREATE TYPE kept AS (c bigint, d boolean)"]
+state = [{ catalogue = "types", names = ["gone", "kept"] }]

@@ -1,0 +1,16 @@
+category = "effect"
+construct = "pg.functions.merge-support.merge-action"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "MERGE RETURNING merge_action() names the action each source row took: UPDATE, DELETE and INSERT. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE TABLE s (a integer, b text)", "INSERT INTO s VALUES (1, 'u'), (2, NULL), (3, 'i')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["MERGE INTO t USING s ON t.a = s.a WHEN MATCHED AND s.b IS NULL THEN DELETE WHEN MATCHED THEN UPDATE SET b = s.b WHEN NOT MATCHED THEN INSERT VALUES (s.a, s.b) RETURNING merge_action(), t.a, t.b"]
+returning = true
+state = [{ table = "t" }]

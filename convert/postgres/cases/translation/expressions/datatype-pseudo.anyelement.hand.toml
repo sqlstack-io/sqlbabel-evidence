@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.expressions.datatype-pseudo.anyelement"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "An anyelement function returns the type of each call's argument: an integer, a text and a boolean, each cast to text, and NULL of a typed column. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)", "CREATE TABLE s (k integer)", "INSERT INTO s VALUES (7), (NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION f(x anyelement) RETURNS anyelement LANGUAGE sql AS 'SELECT x'", "INSERT INTO t VALUES (1, f(5)::text), (2, f(CAST('q' AS text))), (3, f(true)::text)", "INSERT INTO t SELECT 4, f(k)::text FROM s"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "Two anyelement parameters of one type compared in the body, with a declared boolean result. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION same(x anyelement, y anyelement) RETURNS boolean LANGUAGE sql AS 'SELECT x = y'", "INSERT INTO t VALUES (1, same(3, 3)::text), (2, same(CAST('a' AS text), CAST('b' AS text))::text)"]
+state = [{ table = "t" }]
