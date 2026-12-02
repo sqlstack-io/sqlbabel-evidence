@@ -11,7 +11,7 @@ rows = [
 ]
 query = "SELECT x.amname::text AS r FROM input, sqlbabel.pg_catalog.pg_am AS x WHERE x.amname = 'btree' ORDER BY ordinal"
 order = "ordered"
-tags = ["error-parity", "hand-written"]
+tags = ["type-combination", "hand-written"]
 
 [[case]]
 id = "h002"
@@ -22,4 +22,5 @@ rows = [
 ]
 query = "SELECT x.amname::text AS r FROM input, other_db.pg_catalog.pg_am AS x WHERE x.amname = 'btree' ORDER BY ordinal"
 order = "ordered"
+compile_error = true
 tags = ["error-parity", "hand-written"]

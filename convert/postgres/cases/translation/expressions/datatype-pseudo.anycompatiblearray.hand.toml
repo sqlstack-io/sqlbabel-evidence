@@ -4,12 +4,12 @@ session_profile = "pg-default-v1"
 
 [[case]]
 id = "h001"
-description = "An anycompatiblearray result appending an anycompatible element: its third element and its length. Hand-written."
+description = "An anycompatiblearray result appending an anycompatible element: its third and first elements. Hand-written."
 columns = []
 rows = []
 setup = ["CREATE TABLE t (n integer, r text)"]
 tags = ["effect", "hand-written"]
 
 [case.effect]
-statements = ["CREATE FUNCTION ca(x anycompatiblearray, y anycompatible) RETURNS anycompatiblearray LANGUAGE sql AS 'SELECT x || y'", "INSERT INTO t VALUES (1, (ca(ARRAY[1, 2], 3))[3]::text), (2, cardinality(ca(ARRAY[1, 2], 3))::text)"]
+statements = ["CREATE FUNCTION ca(x anycompatiblearray, y anycompatible) RETURNS anycompatiblearray LANGUAGE sql AS 'SELECT x || y'", "INSERT INTO t VALUES (1, (ca(ARRAY[1, 2], 3))[3]::text), (2, (ca(ARRAY[1, 2], 3))[1]::text)"]
 state = [{ table = "t" }]

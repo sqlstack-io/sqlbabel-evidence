@@ -24,4 +24,5 @@ tags = ["effect", "hand-written"]
 
 [case.effect]
 statements = ["CREATE FUNCTION cn(x anycompatiblenonarray, y anycompatiblenonarray) RETURNS anycompatiblenonarray LANGUAGE sql AS 'SELECT x + y'", "INSERT INTO t VALUES (1, cn(2147483647, 1)::text)"]
+unchanged = true
 state = [{ table = "t" }]

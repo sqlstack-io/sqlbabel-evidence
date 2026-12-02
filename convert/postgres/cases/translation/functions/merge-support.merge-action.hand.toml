@@ -12,4 +12,5 @@ tags = ["effect", "hand-written"]
 
 [case.effect]
 statements = ["MERGE INTO t USING s ON t.a = s.a WHEN MATCHED AND s.b IS NULL THEN DELETE WHEN MATCHED THEN UPDATE SET b = s.b WHEN NOT MATCHED THEN INSERT VALUES (s.a, s.b) RETURNING merge_action(), t.a, t.b"]
+returning = true
 state = [{ table = "t" }]

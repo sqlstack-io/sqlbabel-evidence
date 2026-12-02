@@ -7,12 +7,12 @@ id = "h001"
 description = "A void SQL function returns NULL, a STRICT one too for a NULL argument. Hand-written."
 columns = []
 rows = []
-setup = []
+setup = ["CREATE TABLE t (n integer, r text)"]
 tags = ["effect", "hand-written"]
 
 [case.effect]
-statements = ["CREATE FUNCTION v(a integer) RETURNS void LANGUAGE sql AS 'SELECT 10 / a'", "CREATE FUNCTION vs(a integer) RETURNS void LANGUAGE sql STRICT AS 'SELECT 10 / a'", "SELECT v(2) AS a, vs(NULL) AS b"]
-state = []
+statements = ["CREATE FUNCTION v(a integer) RETURNS void LANGUAGE sql AS 'SELECT 10 / a'", "CREATE FUNCTION vs(a integer) RETURNS void LANGUAGE sql STRICT AS 'SELECT 10 / a'", "INSERT INTO t VALUES (1, (v(2) IS NULL)::text), (2, (vs(NULL) IS NULL)::text)"]
+state = [{ table = "t" }]
 
 [[case]]
 id = "h002"
@@ -23,5 +23,6 @@ setup = ["CREATE TABLE t (n integer, r text)"]
 tags = ["effect", "hand-written"]
 
 [case.effect]
-statements = ["CREATE FUNCTION v(a integer) RETURNS void LANGUAGE sql AS 'SELECT 10 / a'", "SELECT v(0) AS a", "INSERT INTO t SELECT n, 'kept' FROM (VALUES (1), (0)) AS s (n) WHERE v(n) IS NULL"]
+statements = ["CREATE FUNCTION v(a integer) RETURNS void LANGUAGE sql AS 'SELECT 10 / a'", "INSERT INTO t SELECT n, 'kept' FROM (VALUES (1), (0)) AS s (n) WHERE v(n) IS NULL"]
+unchanged = true
 state = [{ table = "t" }]

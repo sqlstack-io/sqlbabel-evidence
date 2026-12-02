@@ -1,0 +1,15 @@
+category = "translation"
+construct = "pg.functions.math.ln"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ln(3.25) is 1.1786549963416461 and ln(10.00) 2.3025850929940457 in PostgreSQL's decimal arithmetic; DuckDB's DOUBLE ln gives 1.1786549963416462 and 2.302585092994046. Receipt of the declared refusal of ln of a numeric. Hand-written."
+columns = [{ name = "x1", type = "numeric" }]
+rows = [
+  ["3.25"],
+  ["10.00"],
+]
+query = "SELECT ln(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
