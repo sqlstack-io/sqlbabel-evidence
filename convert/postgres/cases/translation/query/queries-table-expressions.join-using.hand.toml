@@ -28,3 +28,22 @@ rows = [["1", "'a'"], ["2", "'b'"], ["NULL", "'c'"], ["2", "NULL"], ["3", "'b'"]
 query = "SELECT x2, count(a.ordinal) AS n FROM input a RIGHT JOIN input b USING (x1, x2) GROUP BY x2 ORDER BY x2"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "A FULL join USING x1 named j: j.x1 is the merged x1, whichever side is not NULL, beside a.x1 and b.x1. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [["1", "'a'"], ["2", "'b'"], ["NULL", "'c'"], ["2", "NULL"], ["3", "'b'"]]
+query = "SELECT j.x1 AS jx, a.x1 AS ax, b.x1 AS bx, a.ordinal AS l, b.ordinal AS r FROM input a FULL JOIN (SELECT ordinal, x1 + 1 AS x1 FROM input) b USING (x1) AS j ORDER BY l, r"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "A USING join's alias offers only the columns it joins on: PostgreSQL rejects j.x2 (42703). Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [["1", "'a'"], ["2", "'b'"]]
+query = "SELECT j.x2 AS r FROM input a JOIN input b USING (x1) AS j"
+order = "bag"
+compile_error = true
+tags = ["error-parity", "hand-written"]
