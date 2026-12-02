@@ -90,3 +90,17 @@ rows = [
 ]
 expression = "s::VARCHAR(3)"
 tags = ["invalid"]
+
+[[case]]
+id = "scale_equal_to_precision_to_text"
+description = "NUMBER(2,2) and NUMBER(3,3) to text through ::VARCHAR, TO_VARCHAR, || and CONCAT keep the leading zero."
+columns = [{ name = "a", type = "NUMBER(2,2)" }, { name = "b", type = "NUMBER(3,3)" }]
+rows = [
+  ["0.5", "-0.5"],
+  ["-0.99", "0.001"],
+  ["0", "0"],
+  ["NULL", "NULL"],
+]
+query = "SELECT a::VARCHAR AS c1, TO_VARCHAR(b) AS c2, 'x' || a AS c3, CONCAT('x', b) AS c4 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "zero", "negative", "boundary"]
