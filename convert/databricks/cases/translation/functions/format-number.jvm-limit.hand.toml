@@ -1,0 +1,25 @@
+category = "translation"
+construct = "db.functions.format-number"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_below_limit"
+description = "The length of FORMAT_NUMBER with the most places whose pattern the JVM allocates. Hand-written."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["-7", "2147483619"],
+]
+query = "SELECT length(FORMAT_NUMBER(x1, x2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_above_limit"
+description = "The length of FORMAT_NUMBER with one place more. Hand-written."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["-7", "2147483620"],
+]
+query = "SELECT length(FORMAT_NUMBER(x1, x2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

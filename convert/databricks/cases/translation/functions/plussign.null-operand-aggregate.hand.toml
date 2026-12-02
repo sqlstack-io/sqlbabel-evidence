@@ -1,0 +1,25 @@
+category = "translation"
+construct = "db.functions.plussign"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_null_left_sum"
+description = "A NULL literal on the left of a sum whose rows overflow. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["2147483647"],
+]
+query = "SELECT CAST(NULL AS INT) + SUM(x1 + 1) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_null_left_window_sum"
+description = "A NULL literal on the left of a window sum whose rows overflow. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["2147483647"],
+]
+query = "SELECT CAST(NULL AS INT) + SUM(x1 + 1) OVER () AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

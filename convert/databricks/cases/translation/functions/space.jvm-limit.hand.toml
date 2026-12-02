@@ -1,0 +1,25 @@
+category = "translation"
+construct = "db.functions.space"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_below_limit"
+description = "The length of SPACE at the longest string the JVM allocates. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["2147483645"],
+]
+query = "SELECT length(space(x1)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_above_limit"
+description = "The length of SPACE one past the longest string the JVM allocates. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["2147483646"],
+]
+query = "SELECT length(space(x1)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

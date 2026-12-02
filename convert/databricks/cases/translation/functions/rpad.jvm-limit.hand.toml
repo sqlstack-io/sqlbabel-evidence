@@ -1,0 +1,47 @@
+category = "translation"
+construct = "db.functions.rpad"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_below_limit"
+description = "The length of RPAD at the longest string the JVM allocates. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["2147483645"],
+]
+query = "SELECT length(rpad('Spark SQL', x1, ' ')) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_above_limit"
+description = "The length of RPAD one past the longest string the JVM allocates. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["2147483646"],
+]
+query = "SELECT length(rpad('Spark SQL', x1, ' ')) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t003_multibyte_below_limit"
+description = "The length of RPAD with a two-byte pad to the most bytes the JVM allocates. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1073741823"],
+]
+query = "SELECT length(rpad('x', x1, 'é')) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t004_multibyte_above_limit"
+description = "The length of RPAD with a two-byte pad to one character more. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1073741824"],
+]
+query = "SELECT length(rpad('x', x1, 'é')) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,58 @@
+category = "translation"
+construct = "db.functions.lpad"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_below_limit"
+description = "The length of LPAD at the longest space-padded string Databricks returns, 2^31-8 bytes. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["2147483640"],
+]
+query = "SELECT length(lpad('Spark SQL', x1)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_above_limit"
+description = "The length of LPAD one past the longest string the JVM allocates. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["2147483646"],
+]
+query = "SELECT length(lpad('Spark SQL', x1)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t003_multibyte_below_limit"
+description = "The length of LPAD with a two-byte pad at the longest string Databricks returns. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1073741816"],
+]
+query = "SELECT length(lpad('x', x1, 'é')) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t004_multibyte_above_limit"
+description = "The length of LPAD with a two-byte pad to one character more. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1073741824"],
+]
+query = "SELECT length(lpad('x', x1, 'é')) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t005_multibyte_past_int"
+description = "The length of LPAD with a two-byte pad to more bytes than INT holds but fewer characters. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1100000000"],
+]
+query = "SELECT length(lpad('x', x1, 'é')) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
