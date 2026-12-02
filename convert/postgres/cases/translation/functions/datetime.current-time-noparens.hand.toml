@@ -1,0 +1,30 @@
+category = "translation"
+construct = "pg.functions.datetime.current-time-noparens"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "current_time without parentheses is the transaction's start as a time of day with the session's UTC offset of 0 seconds, typed time with time zone. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["2"],
+]
+query = "SELECT CAST(current_time AS time) AS r, extract(timezone FROM current_time) AS z, pg_typeof(current_time) AS t, x1 FROM input ORDER BY ordinal"
+order = "ordered"
+clock = "statement"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "In a session zone of Asia/Kolkata, current_time carries the offset +05:30, 19800 seconds, 5 hours and 30 minutes, and its clock is localtime's. Hand-written."
+columns = []
+rows = []
+setup = ["SET TimeZone = 'Asia/Kolkata'"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SELECT pg_typeof(current_time) AS t, extract(timezone FROM current_time) AS z, extract(timezone_hour FROM current_time) AS h, extract(timezone_minute FROM current_time) AS m, CAST(current_time AS time) = localtime AS same"]
+returning = true
+unchanged = true
+state = [{ catalogue = "session", names = ["timezone"] }]

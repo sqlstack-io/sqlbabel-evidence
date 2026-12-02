@@ -1,0 +1,53 @@
+category = "effect"
+construct = "pg.ddl.alter-table.add-not-valid"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ADD CONSTRAINT ... UNIQUE on a column whose rows are distinct. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (NULL, 'z')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD CONSTRAINT t_u UNIQUE (a)", "INSERT INTO t VALUES (3, 'w'), (NULL, 'v')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "ADD PRIMARY KEY on two columns, one declared nullable, whose rows hold no NULL. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer NOT NULL, b integer)", "INSERT INTO t VALUES (1, 1), (1, 2), (2, 1)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD PRIMARY KEY (a, b)", "INSERT INTO t VALUES (2, 2)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h003"
+description = "ADD CHECK, which DuckDB does not add with ALTER TABLE. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (1), (2)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD CHECK (a > 0)"]
+unchanged = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "h004"
+description = "ADD FOREIGN KEY, which DuckDB does not add with ALTER TABLE. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE p (a integer PRIMARY KEY)", "INSERT INTO p VALUES (1), (2)", "CREATE TABLE t (a integer)", "INSERT INTO t VALUES (1)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD FOREIGN KEY (a) REFERENCES p (a)"]
+unchanged = true
+state = [{ table = "t" }]

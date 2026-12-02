@@ -1,0 +1,64 @@
+category = "translation"
+construct = "pg.functions.admin.pg-size-pretty"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "pg_size_pretty of bigint sizes at each unit's limit, either sign, the extremes and NULL. Hand-written."
+columns = [{ name = "b", type = "bigint" }]
+rows = [
+  ["0"],
+  ["10239"],
+  ["-10240"],
+  ["10485247"],
+  ["10485248"],
+  ["1536"],
+  ["10737418240"],
+  ["9223372036854775807"],
+  ["-9223372036854775808"],
+  ["NULL"],
+]
+query = "SELECT pg_size_pretty(b) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "pg_size_pretty of bigint literals. Hand-written."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT pg_size_pretty(10240::bigint) AS a, pg_size_pretty(1073741824::bigint * 5) AS b FROM input"
+order = "bag"
+tags = ["hand-written"]
+
+[[case]]
+id = "h003"
+description = "pg_size_pretty of numeric(38, 2) sizes: bytes written at the column's scale either side of the bytes limit, the walk on the whole part at each unit's limit, either sign, past bigint and NULL. Hand-written."
+columns = [{ name = "n", type = "numeric(38, 2)" }]
+rows = [
+  ["10239.99"],
+  ["-10239.50"],
+  ["1536.5"],
+  ["10240.00"],
+  ["10485247.99"],
+  ["-10485248.00"],
+  ["12345678901234567890123456789012345.67"],
+  ["-999999999999999999999999999999999999.99"],
+  ["NULL"],
+]
+query = "SELECT pg_size_pretty(n) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "pg_size_pretty of numeric literals, each written at its own scale. Hand-written."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT pg_size_pretty(10239.5) AS a, pg_size_pretty(-0.00) AS b, pg_size_pretty(123456789012345678901234567890) AS c, pg_size_pretty(10240.75) AS d FROM input"
+order = "bag"
+tags = ["hand-written"]

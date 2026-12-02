@@ -1,0 +1,60 @@
+category = "translation"
+construct = "pg.functions.admin.pg-size-bytes"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "pg_size_bytes of literal sizes: each unit and the alias B in mixed case, spaces around and inside, a sign, a fraction rounded half away from zero, an exponent and an e that starts no exponent's digits, and the bigint extremes. Hand-written."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT pg_size_bytes('1 kB') AS a, pg_size_bytes(' 1.5 MB ') AS b, pg_size_bytes('-1.5 KB') AS c, pg_size_bytes('0.5') AS d, pg_size_bytes('-0.5') AS e, pg_size_bytes('1e3kB') AS f, pg_size_bytes('1E+2 mb') AS g, pg_size_bytes('+3 b') AS h, pg_size_bytes('10 Bytes') AS i, pg_size_bytes('2.5e-1') AS j, pg_size_bytes('-8192 PB') AS k, pg_size_bytes('9223372036854775807') AS l, pg_size_bytes('0.49999999999999999999999 B') AS m, pg_size_bytes('0.4999999999999999999999 PB') AS n FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "pg_size_bytes of a literal with no known unit raises invalid size (22023). Hand-written."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT pg_size_bytes('1 XB') AS r FROM input"
+order = "bag"
+tags = ["error", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "pg_size_bytes of a literal whose exponent strtol reads past a space and numeric input does not raises invalid input syntax for type numeric (22P02). Hand-written."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT pg_size_bytes('1e 3') AS r FROM input"
+order = "bag"
+tags = ["error", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "pg_size_bytes of a literal beyond bigint raises bigint out of range (22003). Hand-written."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT pg_size_bytes('8192 PB') AS r FROM input"
+order = "bag"
+tags = ["error", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "pg_size_bytes of a column: the counterexample 0.49999999999999999999999 B, which PostgreSQL reads exactly as numeric and rounds to 0 while a 38-digit decimal rounds it to 0.5 and then 1. Convert refuses a column argument. Hand-written."
+columns = [{ name = "s", type = "text" }]
+rows = [
+  ["'0.49999999999999999999999 B'"],
+  ["'1 kB'"],
+  ["NULL"],
+]
+query = "SELECT pg_size_bytes(s) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]

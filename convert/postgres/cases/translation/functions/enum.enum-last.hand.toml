@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.functions.enum.enum-last"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "enum_last of NULL and of a label cast to the type is its last label, cast to text. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TYPE mood AS ENUM ('sad', 'it''s ok', '', 'Zed')", "CREATE TABLE u (v text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO u VALUES (enum_last(NULL::mood)::text), (CAST(enum_last('sad'::mood) AS text))"]
+state = [{ table = "u" }]

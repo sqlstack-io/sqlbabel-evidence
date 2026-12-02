@@ -1,0 +1,36 @@
+category = "translation"
+construct = "pg.expressions.datatype-datetime.interval-literal-fields"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "A bare integer under a field qualifier counts the qualifier's lowest field. Hand-written."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT INTERVAL '2' YEAR AS a, INTERVAL '2' MONTH AS b, INTERVAL '-2' DAY AS c, INTERVAL '2' HOUR AS d, INTERVAL '2' YEAR TO MONTH AS e, INTERVAL '2' DAY TO HOUR AS f, INTERVAL '2' HOUR TO SECOND AS g, INTERVAL '2' MINUTE TO SECOND AS h FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Interval text under a field qualifier keeps its reading and loses the parts below the lowest field, toward zero and without carrying. Hand-written."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT INTERVAL '1 day 02:03:04' DAY TO MINUTE AS a, INTERVAL '1 day 02:03:04' HOUR AS b, INTERVAL '1 year 2 months 3 days' YEAR AS c, INTERVAL '-1 day -02:03:04.5' HOUR TO MINUTE AS d, INTERVAL '25 hours' DAY AS e, INTERVAL '-14 months' YEAR AS f FROM input"
+order = "bag"
+tags = ["hand-written"]
+
+[[case]]
+id = "h003"
+description = "A seconds precision on interval text rounds half away from zero, written after SECOND or after INTERVAL. Hand-written."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT INTERVAL '-02:03:04.5' SECOND(0) AS a, INTERVAL '02:03:04.25' SECOND(1) AS b, INTERVAL(0) '02:03:04.5' AS c, INTERVAL(2) '3' AS d FROM input"
+order = "bag"
+tags = ["hand-written"]

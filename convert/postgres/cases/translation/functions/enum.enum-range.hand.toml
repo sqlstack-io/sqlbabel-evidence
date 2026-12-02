@@ -1,0 +1,41 @@
+category = "effect"
+construct = "pg.functions.enum.enum-range"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "enum_range of the whole type, cast to text, quotes the label with a space and the empty label. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TYPE mood AS ENUM ('sad', 'it''s ok', '', 'Zed')", "CREATE TABLE u (v text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO u VALUES (enum_range(NULL::mood)::text)"]
+state = [{ table = "u" }]
+
+[[case]]
+id = "h002"
+description = "enum_range with bounds: an open upper bound, an open lower bound, both bounds and a reversed pair. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TYPE mood AS ENUM ('sad', 'it''s ok', '', 'Zed')", "CREATE TABLE u (v text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO u VALUES (enum_range('it''s ok'::mood, NULL)::text), (enum_range(NULL, ''::mood)::text)", "INSERT INTO u VALUES (enum_range('it''s ok'::mood, 'Zed'::mood)::text), (enum_range('Zed'::mood, 'sad'::mood)::text)"]
+state = [{ table = "u" }]
+
+[[case]]
+id = "h003"
+description = "enum_range cast to text[] keeps the labels as array elements. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TYPE mood AS ENUM ('sad', 'it''s ok', '', 'Zed')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SELECT enum_range(NULL::mood)::text[] AS r"]
+returning = true
+unchanged = true
+state = [{ catalogue = "types", names = ["mood"] }]

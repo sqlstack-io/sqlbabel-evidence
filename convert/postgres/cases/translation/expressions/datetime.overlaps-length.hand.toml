@@ -1,0 +1,30 @@
+category = "translation"
+construct = "pg.expressions.datetime.overlaps-length"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "OVERLAPS of periods given by a start and a length: positive, negative and zero lengths, and NULL ones. Hand-written."
+columns = [{ name = "t1", type = "timestamp" }, { name = "i1", type = "interval" }, { name = "t2", type = "timestamp" }, { name = "i2", type = "interval" }]
+rows = [
+  ["'2001-02-16 00:00:00'", "'100 days'", "'2001-05-01 00:00:00'", "'1 day'"],
+  ["'2001-02-16 00:00:00'", "'-1 day'", "'2001-02-15 12:00:00'", "'2 hours'"],
+  ["'2001-02-16 00:00:00'", "'0 days'", "'2001-02-16 00:00:00'", "'1 day'"],
+  ["'2001-02-16 00:00:00'", "'1 day'", "'2001-02-17 00:00:00'", "'1 day'"],
+  ["'2001-02-16 00:00:00'", "NULL", "'2001-02-15 00:00:00'", "'2 days'"],
+  ["'2001-02-16 00:00:00'", "NULL", "'2001-02-17 00:00:00'", "'2 days'"],
+]
+query = "SELECT (t1, i1) OVERLAPS (t2, i2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "OVERLAPS of a timestamp literal and an INTERVAL literal, as PostgreSQL's documentation writes it. Hand-written."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT (TIMESTAMP '2001-02-16 00:00:00', INTERVAL '100 days') OVERLAPS (TIMESTAMP '2001-10-30 00:00:00', TIMESTAMP '2002-10-30 00:00:00') AS r FROM input"
+order = "bag"
+tags = ["hand-written"]
