@@ -1,0 +1,41 @@
+category = "effect"
+construct = "pg.functions.sequence.setval"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "setval returns the value it sets, and the sequence reads it as called, so the next value follows it. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE SEQUENCE s"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SELECT setval('s', 42) AS r", "SELECT nextval('s') AS n"]
+returning = true
+state = [{ catalogue = "sequences", names = ["s"] }]
+
+[[case]]
+id = "h002"
+description = "setval with is_called false returns the value and leaves the sequence not yet called, so the next value is the value itself. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE SEQUENCE s"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SELECT setval('s', 10, false) AS r", "SELECT nextval('s') AS n"]
+returning = true
+state = [{ catalogue = "sequences", names = ["s"] }]
+
+[[case]]
+id = "h003"
+description = "nextval after setval continues from the value set. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE SEQUENCE s", "CREATE TABLE u (v bigint)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO u VALUES (setval('s', 7))", "INSERT INTO u VALUES (nextval('s'))", "INSERT INTO u VALUES (setval('s', 20, false))", "INSERT INTO u VALUES (nextval('s'))"]
+state = [{ catalogue = "sequences", names = ["s"] }, { table = "u" }]

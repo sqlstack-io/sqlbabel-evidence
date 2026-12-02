@@ -1,0 +1,52 @@
+category = "effect"
+construct = "pg.functions.admin.set-config"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "set_config of timezone to utc in lower case sets the zone and returns UTC. Hand-written."
+columns = []
+rows = []
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SELECT set_config('timezone', 'utc', false)"]
+returning = true
+unchanged = true
+state = [{ catalogue = "session", names = ["timezone"] }]
+
+[[case]]
+id = "h002"
+description = "set_config of TimeZone to a region returns the name as written, under an alias. Hand-written."
+columns = []
+rows = []
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SELECT set_config('TimeZone', 'America/New_York', false) AS z"]
+returning = true
+state = [{ catalogue = "session", names = ["timezone"] }]
+
+[[case]]
+id = "h003"
+description = "A second set_config replaces the zone the first set. Hand-written."
+columns = []
+rows = []
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SELECT set_config('TimeZone', 'Europe/London', false)", "SELECT set_config('TimeZone', 'Asia/Tokyo', false)"]
+returning = true
+state = [{ catalogue = "session", names = ["timezone"] }]
+
+[[case]]
+id = "h004"
+description = "current_setting reads back the zone set_config set. Hand-written."
+columns = []
+rows = []
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SELECT set_config('TimeZone', 'Europe/Paris', false)", "SELECT current_setting('TimeZone') AS z"]
+returning = true
+state = [{ catalogue = "session", names = ["timezone"] }]

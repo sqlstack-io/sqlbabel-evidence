@@ -1,0 +1,26 @@
+category = "translation"
+construct = "pg.functions.info.current-schema"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "current_schema() is the first schema on the default search path. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["2"],
+]
+query = "SELECT x1, current_schema() AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "current_schema() compared and concatenated as text. Hand-written."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT current_schema() = 'public' AS r, 'in ' || current_schema() AS s FROM input"
+order = "bag"
+tags = ["hand-written"]

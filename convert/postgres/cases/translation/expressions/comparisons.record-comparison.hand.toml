@@ -1,0 +1,31 @@
+category = "translation"
+construct = "pg.expressions.comparisons.record-comparison"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Whole rows of two relations compare as records, field by field: two NULL fields are equal and a NULL follows every value, so the result is never NULL; NaN equals NaN and follows every number, -0 equals 0, and text orders bytewise. Hand-written."
+columns = [{ name = "x", type = "integer" }, { name = "y", type = "text" }, { name = "z", type = "double precision" }]
+rows = [
+  ["1", "'a'", "1.5"],
+  ["1", "'B'", "'NaN'"],
+  ["NULL", "'a'", "0"],
+  ["1", "NULL", "'-0'"],
+  ["1", "NULL", "0"],
+  ["NULL", "NULL", "NULL"],
+]
+query = "SELECT i.k, o.k AS j, i = o AS eq, i <> o AS ne, i < o AS lt, i >= o AS ge, i IS DISTINCT FROM o AS d FROM (SELECT x, y, z, ordinal AS k FROM input) AS i CROSS JOIN (SELECT x, y, z, ordinal AS k FROM input) AS o ORDER BY i.k, o.k"
+order = "ordered"
+tags = ["type-combination", "null", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Whole rows compare by position, not by name: a relation whose columns are named in another order compares its first column with the other's first. Hand-written."
+columns = [{ name = "x", type = "integer" }, { name = "y", type = "integer" }]
+rows = [
+  ["1", "2"],
+  ["2", "1"],
+]
+query = "SELECT i.x, o.y AS oy, i = o AS eq FROM (SELECT x, y FROM input) AS i CROSS JOIN (SELECT y, x FROM input) AS o ORDER BY i.x, o.y"
+order = "ordered"
+tags = ["hand-written"]

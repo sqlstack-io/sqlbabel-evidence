@@ -1,0 +1,51 @@
+category = "effect"
+construct = "pg.ddl.alter-table.add"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ADD UNIQUE USING INDEX takes over a unique index under its own name; NULL keys stay allowed. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (NULL, 'y'), (NULL, 'z')", "CREATE UNIQUE INDEX i ON t (a)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD UNIQUE USING INDEX i", "INSERT INTO t VALUES (NULL, 'n'), (2, 'w')"]
+state = [{ table = "t" }, { catalogue = "indexes", table = "t", names = ["i"] }]
+
+[[case]]
+id = "h002"
+description = "ADD CONSTRAINT k PRIMARY KEY USING INDEX renames the index to the constraint's name. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer NOT NULL, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE UNIQUE INDEX i ON t (a)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD CONSTRAINT k PRIMARY KEY USING INDEX i", "INSERT INTO t VALUES (3, 'z')"]
+state = [{ table = "t" }, { catalogue = "indexes", table = "t", names = ["i", "k"] }]
+
+[[case]]
+id = "h003"
+description = "After ADD UNIQUE USING INDEX, a duplicate key fails, and the index is still there and still refuses it. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE UNIQUE INDEX i ON t (a)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD UNIQUE USING INDEX i", "INSERT INTO t VALUES (1, 'd')", "INSERT INTO t VALUES (3, 'z')"]
+state = [{ table = "t" }, { catalogue = "indexes", table = "t", names = ["i"] }]
+
+[[case]]
+id = "h004"
+description = "After ADD CONSTRAINT k PRIMARY KEY USING INDEX, a duplicate key fails, and the index, renamed k, still refuses it. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer NOT NULL, b text)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE UNIQUE INDEX i ON t (a)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD CONSTRAINT k PRIMARY KEY USING INDEX i", "INSERT INTO t VALUES (2, 'd')", "INSERT INTO t VALUES (3, 'z')"]
+state = [{ table = "t" }, { catalogue = "indexes", table = "t", names = ["i", "k"] }]

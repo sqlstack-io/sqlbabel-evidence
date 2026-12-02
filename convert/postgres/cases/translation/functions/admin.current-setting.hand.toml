@@ -1,0 +1,14 @@
+category = "translation"
+construct = "pg.functions.admin.current-setting"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "current_setting of the zone, in either case and with missing_ok. Hand-written."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT current_setting('TimeZone') AS a, current_setting('timezone', true) AS b FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

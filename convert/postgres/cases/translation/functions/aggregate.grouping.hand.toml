@@ -1,0 +1,30 @@
+category = "translation"
+construct = "pg.functions.aggregate.grouping"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "grouping under a plain GROUP BY is 0 for every grouped column, in the select list and in HAVING. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "s", type = "text" }]
+rows = [
+  ["1", "'a'"],
+  ["1", "'a'"],
+  ["2", "'b'"],
+  ["3", "'a'"],
+]
+query = "SELECT x1, s, grouping(x1) AS g, grouping(x1, s) AS h FROM input GROUP BY x1, s HAVING grouping(s) = 0"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "grouping of a column with NULL groups is still 0. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["NULL"],
+  ["NULL"],
+]
+query = "SELECT x1, count(*) AS c, grouping(x1) AS g FROM input GROUP BY x1"
+order = "bag"
+tags = ["hand-written"]

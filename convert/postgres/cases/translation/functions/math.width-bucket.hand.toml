@@ -1,0 +1,62 @@
+category = "translation"
+construct = "pg.functions.math.width-bucket"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "width_bucket of doubles over ascending and descending bounds: before, at and past each bound, an infinite operand, a share rounding to the last bucket, and NULL. Hand-written."
+columns = [{ name = "x", type = "double precision" }, { name = "a", type = "double precision" }, { name = "b", type = "double precision" }, { name = "n", type = "integer" }]
+rows = [
+  ["-5", "0", "10", "4"],
+  ["0", "0", "10", "4"],
+  ["4.999999999999999", "0", "10", "4"],
+  ["10", "0", "10", "4"],
+  ["'Infinity'", "10", "0", "4"],
+  ["7.3", "10", "0", "3"],
+  ["0.1", "-1.7e308", "1.7e308", "10"],
+  ["1", "0", "49", "49"],
+  ["NULL", "0", "10", "4"],
+  ["5", "0", "10", "NULL"],
+]
+query = "SELECT width_bucket(x, a, b, n) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "width_bucket of numerics divides exactly, so 1 of 49 buckets over 0 to 49 is bucket 2, where the double overload gives 1. Hand-written."
+columns = [{ name = "x", type = "numeric(10,3)" }, { name = "a", type = "numeric(10,3)" }, { name = "b", type = "numeric(10,3)" }, { name = "n", type = "integer" }]
+rows = [
+  ["1.000", "0.000", "49.000", "49"],
+  ["-1.000", "0.000", "10.000", "4"],
+  ["9.999", "10.000", "0.000", "4"],
+  ["2.500", "-3.250", "7.125", "7"],
+  ["10.000", "0.000", "10.000", "4"],
+  ["NULL", "0.000", "10.000", "4"],
+]
+query = "SELECT width_bucket(x, a, b, n) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "width_bucket over constant bounds and count, of a double, an integer and a numeric column. Hand-written."
+columns = [{ name = "d", type = "double precision" }, { name = "i", type = "integer" }, { name = "m", type = "numeric(6,2)" }]
+rows = [
+  ["2.5", "1", "1.25"],
+  ["-1", "49", "5.00"],
+]
+query = "SELECT width_bucket(d, 0, 10, 4) AS a, width_bucket(i, 0, 49, 49) AS b, width_bucket(m, 0.5, 5.25, 3) AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["hand-written"]
+
+[[case]]
+id = "h004"
+description = "width_bucket raises for a NaN operand, as PostgreSQL does. Hand-written."
+columns = [{ name = "x", type = "double precision" }]
+rows = [
+  ["'NaN'"],
+]
+query = "SELECT width_bucket(x, 0, 10, 4) AS r FROM input"
+order = "bag"
+tags = ["error-parity", "hand-written"]

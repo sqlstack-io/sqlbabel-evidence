@@ -1,0 +1,28 @@
+category = "translation"
+construct = "pg.functions.datetime.localtime"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "localtime(0), localtime(3) and localtime(6) round the transaction's start as a time of day to whole seconds, milliseconds and microseconds, between the readings rounded outwards. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["2"],
+]
+query = "SELECT localtime(0) AS s, localtime(3) AS ms, localtime(6) AS us, x1 FROM input ORDER BY ordinal"
+order = "ordered"
+clock = "statement"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "localtime without parentheses keeps microseconds. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT localtime AS t, x1 FROM input ORDER BY ordinal"
+order = "ordered"
+clock = "statement"
+tags = ["type-combination", "hand-written"]

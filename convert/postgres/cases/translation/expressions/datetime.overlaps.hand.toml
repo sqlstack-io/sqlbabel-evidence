@@ -1,0 +1,33 @@
+category = "translation"
+construct = "pg.expressions.datetime.overlaps"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "OVERLAPS of date periods: overlapping, touching at an end, ends given in reverse, equal starts, and NULL ends that leave it NULL or not. Hand-written."
+columns = [{ name = "a", type = "date" }, { name = "b", type = "date" }, { name = "c", type = "date" }, { name = "d", type = "date" }]
+rows = [
+  ["'2001-02-16'", "'2001-12-21'", "'2001-10-30'", "'2002-10-30'"],
+  ["'2001-02-16'", "'2001-10-30'", "'2001-10-30'", "'2002-10-30'"],
+  ["'2001-12-21'", "'2001-02-16'", "'2002-10-30'", "'2001-10-30'"],
+  ["'2001-01-01'", "'2001-01-01'", "'2001-01-01'", "'2001-01-05'"],
+  ["'2001-01-03'", "NULL", "'2001-01-01'", "'2001-01-05'"],
+  ["'2001-01-01'", "NULL", "'2001-01-03'", "'2001-01-05'"],
+  ["NULL", "NULL", "'2001-01-01'", "'2001-01-02'"],
+  ["'2001-01-01'", "NULL", "'2001-01-01'", "'2001-01-02'"],
+]
+query = "SELECT (a, b) OVERLAPS (c, d) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "OVERLAPS of timestamp literals and of a computed end beside a NULL. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["0"],
+  ["5"],
+]
+query = "SELECT (TIMESTAMP '2001-02-16 00:00:00', TIMESTAMP '2001-12-21 00:00:00') OVERLAPS (TIMESTAMP '2001-10-30 00:00:00', TIMESTAMP '2002-10-30 00:00:00') AS r, (DATE '2001-01-01' + x1, NULL) OVERLAPS (DATE '2001-01-02', DATE '2001-01-03') AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]

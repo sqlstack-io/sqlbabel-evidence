@@ -1,0 +1,43 @@
+category = "translation"
+construct = "pg.functions.string.to-ascii"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "to_ascii from each encoding it has a table for, by name and by code, over UTF-8 text whose every byte from 128 up becomes that table's character: Latin letters, a euro sign, an emoji, empty text and NULL. Hand-written."
+columns = [{ name = "s", type = "text" }]
+rows = [
+  ["'PostgreSQL'"],
+  ["'héllo wörld ñ ß Æ'"],
+  ["'Ťžluťoučký kůň € ¿'"],
+  ["'é😀 ü'"],
+  ["''"],
+  ["NULL"],
+]
+query = "SELECT to_ascii(s, 'latin1') AS l1, to_ascii(s, 'LATIN2') AS l2, to_ascii(s, 'iso-8859-15') AS l9, to_ascii(s, 'Windows-1250') AS w, to_ascii(s, 8) AS c8, to_ascii(s, 29) AS c29 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "to_ascii of literal text in LATIN1 and WIN1250, and of a character(n) column, whose trailing spaces text drops. Hand-written."
+columns = [{ name = "c", type = "character(6)" }]
+rows = [
+  ["'ä ö'"],
+  ["NULL"],
+]
+query = "SELECT to_ascii('Ærøskøbing', 'latin1') AS a, to_ascii('Łódź', 'win1250') AS b, to_ascii(c, 'latin2') || '|' AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "to_ascii without an encoding raises in a UTF8 database, as PostgreSQL has no conversion from UTF8 to ASCII. Hand-written."
+columns = [{ name = "s", type = "text" }]
+rows = [
+  ["'abc'"],
+]
+query = "SELECT to_ascii(s) AS r FROM input"
+order = "bag"
+compile_error = true
+tags = ["error-parity", "hand-written"]

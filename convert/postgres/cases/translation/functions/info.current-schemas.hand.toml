@@ -1,0 +1,25 @@
+category = "translation"
+construct = "pg.functions.info.current-schemas"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "current_schemas with and without the implicit schemas, on the default search path. Hand-written."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT current_schemas(true) AS r, current_schemas(false) AS s FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "current_schemas cast to text. Hand-written."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT current_schemas(true)::text AS r, CAST(current_schemas(false) AS text) AS s FROM input"
+order = "bag"
+tags = ["hand-written"]

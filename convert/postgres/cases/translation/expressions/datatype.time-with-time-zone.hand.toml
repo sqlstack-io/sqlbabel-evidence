@@ -1,0 +1,59 @@
+category = "translation"
+construct = "pg.expressions.datatype.time-with-time-zone"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Text cast to time with time zone keeps the time and the offset as written, in every spelling with an offset: a short clock, a fraction, an offset in seconds, the end of the day, a negative zero offset and the widest offset; NULL stays NULL. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["2"],
+]
+query = "SELECT CAST('10:00:00.123456+02' AS time with time zone) AS a, '10:00+05:30'::timetz AS b, '23:59:59.5-03:15:07'::timetz AS c, '24:00:00+00'::timetz AS d, '10:00:00-00'::timetz AS e, '00:00:00+15:59:59'::timetz AS f, CAST(NULL AS timetz) AS g, x1 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "A time with time zone cast to time keeps the clock and drops the offset, and cast to text writes both; pg_typeof names the type. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT CAST('10:00:00.5+05:30'::timetz AS time) AS a, CAST('24:00:00-03:15:07'::timetz AS text) AS b, pg_typeof('10:00:00+05:30'::timetz) AS c, x1 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "Times with time zone compare by their instant without wrapping at midnight, then by offset, so equal instants at other offsets are neither equal nor unordered; NULL compares to NULL. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT v.i, w.i AS j, v.a < w.a AS lt, v.a = w.a AS eq FROM input CROSS JOIN (VALUES (1, '00:00:00+00'::timetz), (2, '01:00:00+05'::timetz), (3, '23:00:00-05'::timetz), (4, '04:30:00+00'::timetz), (5, '10:00:00+05:30'::timetz), (6, '24:00:00+00'::timetz), (7, '24:00:00-15:59'::timetz), (8, '12:00:00-00:00:01'::timetz), (9, '11:59:59+00'::timetz), (10, NULL::timetz)) AS v(i, a) CROSS JOIN (VALUES (1, '00:00:00+00'::timetz), (2, '01:00:00+05'::timetz), (3, '23:00:00-05'::timetz), (4, '04:30:00+00'::timetz), (5, '10:00:00+05:30'::timetz), (6, '24:00:00+00'::timetz), (7, '24:00:00-15:59'::timetz), (8, '12:00:00-00:00:01'::timetz), (9, '11:59:59+00'::timetz), (10, NULL::timetz)) AS w(i, a) ORDER BY v.i, w.i"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "ORDER BY a time with time zone sorts by instant then offset, NULL last. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT v.i AS k, v.a AS r FROM input CROSS JOIN (VALUES (1, '00:00:00+00'::timetz), (2, '01:00:00+05'::timetz), (3, '23:00:00-05'::timetz), (4, '04:30:00+00'::timetz), (5, '10:00:00+05:30'::timetz), (6, '24:00:00+00'::timetz), (7, '24:00:00-15:59'::timetz), (8, '12:00:00-00:00:01'::timetz), (9, '11:59:59+00'::timetz), (10, NULL::timetz)) AS v(i, a) ORDER BY v.a, v.i"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "extract and date_part of the zone fields of a time with time zone read its offset in seconds, hours and minutes, each signed as the offset, seconds included. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT extract(timezone FROM '10:00:00-03:15:07'::timetz) AS a, extract(timezone_hour FROM '10:00:00-03:15:07'::timetz) AS b, extract(TIMEZONE_MINUTE FROM '10:00:00-03:15:07'::timetz) AS c, date_part('timezone', '10:00:00+05:30'::timetz) AS d, date_part('timezone_minute', '24:00:00+15:59'::timetz) AS e, extract(timezone FROM CAST(NULL AS timetz)) AS f, x1 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

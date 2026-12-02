@@ -1,0 +1,40 @@
+category = "effect"
+construct = "pg.functions.sequence.lastval"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "lastval reads the sequence the last nextval advanced, which setval of another leaves. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE SEQUENCE a", "CREATE SEQUENCE b", "CREATE TABLE u (v bigint)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO u VALUES (nextval('a'))", "INSERT INTO u VALUES (nextval('a'))", "INSERT INTO u VALUES (setval('b', 40))", "INSERT INTO u VALUES (lastval())"]
+state = [{ table = "u" }]
+
+[[case]]
+id = "h002"
+description = "lastval after a serial default reads the serial's sequence, which a ROLLBACK does not undo. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (id serial, v integer)", "CREATE TABLE u (v bigint)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "INSERT INTO t (v) VALUES (1), (2)", "ROLLBACK", "INSERT INTO u VALUES (lastval())"]
+state = [{ table = "t" }, { table = "u" }]
+
+[[case]]
+id = "h003"
+description = "lastval selected alone returns the last value nextval gave. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE SEQUENCE a", "CREATE TABLE u (v bigint)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO u VALUES (nextval('a')), (nextval('a')) RETURNING v", "SELECT lastval()"]
+returning = true
+state = [{ table = "u" }]

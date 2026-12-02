@@ -1,0 +1,28 @@
+category = "translation"
+construct = "pg.functions.aggregate.regr-sxy"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "regr_sxy over two rows of whole doubles, whose running sums PostgreSQL keeps exactly in either order. Hand-written."
+columns = [{ name = "x1", type = "double precision" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["3", "5"],
+  ["7", "-2"],
+]
+query = "SELECT regr_sxy(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "regr_sxy over three rows of one whole double, whose running sums of squares stay zero in every order. Hand-written."
+columns = [{ name = "x1", type = "double precision" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["4", "9"],
+  ["4", "9"],
+  ["4", "9"],
+]
+query = "SELECT regr_sxy(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
