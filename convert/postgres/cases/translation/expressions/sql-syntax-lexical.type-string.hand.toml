@@ -1,0 +1,28 @@
+category = "translation"
+construct = "pg.expressions.sql-syntax-lexical.type-string"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "N'...' is a character constant, as NCHAR '...' and char '...' are: text drops its trailing spaces, so N'ab ' || 'x' is abx, and it compares equal to the same text without them, N'' to ''. Hand-written."
+columns = [{ name = "s", type = "text" }]
+rows = [
+  ["'x'"],
+  ["'ab'"],
+  ["''"],
+  ["NULL"],
+]
+query = "SELECT N'ab ' || s AS a, N'' = '' AS b, N'ab ' = 'ab' AS c, length(N'ab  ') AS d, N'ab' || N'c ' AS e, char 'ab ' || s AS f FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "N'...' keeps the spaces it is written with as a character value, and N'' is empty. Hand-written."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT N'ab ' AS a, octet_length(N'ab ') AS b, N'' AS c, upper(N'ab ') AS d FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
