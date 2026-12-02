@@ -31,11 +31,11 @@ id = "h003"
 description = "ADD CHECK, which DuckDB does not add with ALTER TABLE. Hand-written."
 columns = []
 rows = []
-setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (1), (2)"]
+setup = ["CREATE TABLE t (a boolean)", "INSERT INTO t VALUES (true), (NULL)"]
 tags = ["effect", "hand-written"]
 
 [case.effect]
-statements = ["ALTER TABLE t ADD CHECK (a > 0)"]
+statements = ["ALTER TABLE t ADD CHECK (a)"]
 unchanged = true
 state = [{ table = "t" }]
 
