@@ -26,3 +26,14 @@ rows = [
 query = "SELECT N'ab ' AS a, octet_length(N'ab ') AS b, N'' AS c, upper(N'ab ') AS d FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "N'...' compared with a string or another N'...' of another length: PostgreSQL resolves the string to character with no length, which neither pads nor truncates it, and compares both without trailing spaces. Hand-written."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT N'a' = 'abc' AS a, N'a' < 'abc' AS b, N'a' = N'abc' AS c, 'abc' >= N'a' AS d, N'ab' > 'ab  ' AS e, N'a' IS DISTINCT FROM 'a  ' AS f, N'' < 'a' AS g FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
