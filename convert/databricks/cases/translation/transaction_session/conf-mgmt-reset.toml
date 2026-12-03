@@ -12,6 +12,7 @@ tags = ["effect"]
 
 [case.effect]
 statements = ["SET ANSI_MODE = FALSE", "RESET ANSI_MODE", "INSERT INTO t SELECT CAST('q' AS INT), 'cast'"]
+unchanged = true
 state = [{ table = "t" }]
 
 [[case]]
@@ -24,4 +25,5 @@ tags = ["effect"]
 
 [case.effect]
 statements = ["SET LEGACY_TIME_PARSER_POLICY = LEGACY", "RESET LEGACY_TIME_PARSER_POLICY", "INSERT INTO t SELECT 2, CAST(to_date('2026-02-30', 'yyyy-MM-dd') AS STRING)"]
+unchanged = true
 state = [{ table = "t" }]

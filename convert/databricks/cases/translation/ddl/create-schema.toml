@@ -12,6 +12,7 @@ tags = ["effect"]
 
 [case.effect]
 statements = ["CREATE SCHEMA s1 COMMENT 'c' WITH DBPROPERTIES ('k' = 'v')", "SHOW SCHEMAS LIKE 's1'"]
+unchanged = true
 returning = true
 state = [{ catalogue = "tables" }]
 
@@ -38,6 +39,7 @@ tags = ["effect"]
 
 [case.effect]
 statements = ["CREATE SCHEMA IF NOT EXISTS s1", "CREATE SCHEMA IF NOT EXISTS s1 COMMENT 'second'", "SHOW SCHEMAS LIKE 's1'"]
+unchanged = true
 returning = true
 state = [{ catalogue = "tables" }]
 
@@ -51,5 +53,6 @@ tags = ["effect"]
 
 [case.effect]
 statements = ["CREATE SCHEMA s1", "CREATE SCHEMA s1"]
+unchanged = true
 returning = true
 state = [{ catalogue = "tables" }]

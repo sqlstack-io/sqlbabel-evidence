@@ -24,6 +24,7 @@ tags = ["effect"]
 
 [case.effect]
 statements = ["SET LEGACY_TIME_PARSER_POLICY = CORRECTED", "INSERT INTO t SELECT 1, CAST(to_date('2026-1-5', 'yyyy-MM-dd') AS STRING)"]
+unchanged = true
 state = [{ table = "t" }]
 
 [[case]]
@@ -36,6 +37,7 @@ tags = ["effect"]
 
 [case.effect]
 statements = ["SET LEGACY_TIME_PARSER_POLICY = EXCEPTION", "INSERT INTO t SELECT 1, CAST(to_date('2026-1-5', 'yyyy-MM-dd') AS STRING)"]
+unchanged = true
 state = [{ table = "t" }]
 
 [[case]]
@@ -48,4 +50,5 @@ tags = ["effect"]
 
 [case.effect]
 statements = ["SET LEGACY_TIME_PARSER_POLICY = LEGACY", "INSERT INTO t SELECT 2, CAST(to_date('2026-02-30', 'yyyy-MM-dd') AS STRING)"]
+unchanged = true
 state = [{ table = "t" }]
