@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-materialized-view.rename-to"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ALTER MATERIALIZED VIEW RENAME TO, then a refresh under the new name. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (1)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE MATERIALIZED VIEW mv AS SELECT a FROM t", "ALTER MATERIALIZED VIEW mv RENAME TO mv2", "INSERT INTO t VALUES (2)", "REFRESH MATERIALIZED VIEW mv2", "INSERT INTO t SELECT a + 100 FROM mv2"]
+state = [{ table = "t" }]

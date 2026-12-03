@@ -1,0 +1,39 @@
+category = "translation"
+construct = "pg.expressions.datatype.pg-lsn"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "pg_lsn compared, moved by integers and numerics, and subtracted. Hand-written."
+columns = [{ name = "x1", type = "pg_lsn" }, { name = "x2", type = "pg_lsn" }, { name = "x3", type = "numeric" }]
+rows = [
+  ["'16/B374D848'", "'0/1'", "'1.5'"],
+  ["'1/0'", "'0/FFFFFFFF'", "'-0.5'"],
+  ["'0/0'", "'0/0'", "'0'"],
+  ["NULL", "'0/1'", "'2'"],
+]
+query = "SELECT x1 > x2 AS a, x1 = x2 AS b, x1 - x2 AS c, x1 + 10 AS d, x1 + x3 AS e FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "pg_lsn moved before its first location raises. Hand-written."
+columns = [{ name = "x1", type = "pg_lsn" }]
+rows = [
+  ["'0/1'"],
+]
+query = "SELECT x1 - 2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "pg_lsn text with a half longer than eight digits raises. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'123456789/1'"],
+]
+query = "SELECT CAST(x1 AS pg_lsn) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

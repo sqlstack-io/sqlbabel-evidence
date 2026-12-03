@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-type.rename-attribute-to"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "RENAME ATTRIBUTE keeps the attribute in its place. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TYPE comp AS (a integer, b text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TYPE comp RENAME ATTRIBUTE a TO z"]
+state = [{ catalogue = "types", names = ["comp"] }]

@@ -1,0 +1,71 @@
+category = "translation"
+construct = "pg.expressions.textsearch.op-bar-bar"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "op-bar-bar with arguments of type tsvector, tsvector."
+columns = [{ name = "x1", type = "tsvector" }, { name = "x2", type = "tsvector" }]
+rows = [
+  ["'a fat cat'", "'a fat cat'"],
+  ["'the:1 cat:2'", "'the:1 cat:2'"],
+  ["'b:1A c:2B'", "'b:1A c:2B'"],
+]
+query = "SELECT x1 || x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "op-bar-bar with NULL as argument 1."
+columns = [{ name = "x1", type = "tsvector" }, { name = "x2", type = "tsvector" }]
+rows = [
+  ["NULL", "'a fat cat'"],
+]
+query = "SELECT x1 || x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "op-bar-bar with NULL as argument 2."
+columns = [{ name = "x1", type = "tsvector" }, { name = "x2", type = "tsvector" }]
+rows = [
+  ["'a fat cat'", "NULL"],
+]
+query = "SELECT x1 || x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "op-bar-bar with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "tsvector" }, { name = "x2", type = "tsvector" }]
+rows = [
+  ["''", "'a fat cat'"],
+]
+query = "SELECT x1 || x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "op-bar-bar with the boundary '' as argument 2."
+columns = [{ name = "x1", type = "tsvector" }, { name = "x2", type = "tsvector" }]
+rows = [
+  ["'a fat cat'", "''"],
+]
+query = "SELECT x1 || x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_wrong_kind"
+description = "op-bar-bar with a text value where the page documents tsvector."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "tsvector" }]
+rows = [
+  ["'x'", "'a fat cat'"],
+]
+query = "SELECT x1 || x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity"]

@@ -1,0 +1,20 @@
+category = "translation"
+construct = "pg.expressions.textsearch.op-lt-minus-gt"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "<-> of two queries: lexemes, operators that need parentheses, an empty side, and NULL. Hand-written."
+columns = [{ name = "x1", type = "tsquery" }, { name = "x2", type = "tsquery" }]
+rows = [
+  ["'a'", "'b'"],
+  ["'a | b'", "'c & d'"],
+  ["'a <-> b'", "'c <-> d'"],
+  ["'!a'", "'b:*A'"],
+  ["''", "'b'"],
+  ["'a'", "''"],
+  ["NULL", "'b'"],
+]
+query = "SELECT x1 <-> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

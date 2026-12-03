@@ -1,0 +1,50 @@
+category = "translation"
+construct = "pg.expressions.textsearch.op-lt-at"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "op-lt-at with arguments of type tsquery, tsquery."
+columns = [{ name = "x1", type = "tsquery" }, { name = "x2", type = "tsquery" }]
+rows = [
+  ["'fat & cat'", "'fat & cat'"],
+  ["'cat | dog'", "'cat | dog'"],
+  ["'!a'", "'!a'"],
+]
+query = "SELECT x1 <@ x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "op-lt-at with NULL as argument 1."
+columns = [{ name = "x1", type = "tsquery" }, { name = "x2", type = "tsquery" }]
+rows = [
+  ["NULL", "'fat & cat'"],
+]
+query = "SELECT x1 <@ x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "op-lt-at with NULL as argument 2."
+columns = [{ name = "x1", type = "tsquery" }, { name = "x2", type = "tsquery" }]
+rows = [
+  ["'fat & cat'", "NULL"],
+]
+query = "SELECT x1 <@ x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_wrong_kind"
+description = "op-lt-at with a text value where the page documents tsquery."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "tsquery" }]
+rows = [
+  ["'x'", "'fat & cat'"],
+]
+query = "SELECT x1 <@ x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

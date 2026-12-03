@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.ddl.alter-type.add-value"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ADD VALUE appends a label, or places it BEFORE or AFTER another. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TYPE mood AS ENUM ('sad', 'ok', 'happy')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TYPE mood ADD VALUE 'great'", "ALTER TYPE mood ADD VALUE 'meh' BEFORE 'ok'", "ALTER TYPE mood ADD VALUE 'fine' AFTER 'ok'"]
+state = [{ catalogue = "types", names = ["mood"] }]
+
+[[case]]
+id = "h002"
+description = "ADD VALUE IF NOT EXISTS of a label the enum holds changes nothing. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TYPE mood AS ENUM ('sad', 'ok', 'happy')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TYPE mood ADD VALUE IF NOT EXISTS 'ok'", "ALTER TYPE mood ADD VALUE IF NOT EXISTS 'new' AFTER 'happy'"]
+state = [{ catalogue = "types", names = ["mood"] }]

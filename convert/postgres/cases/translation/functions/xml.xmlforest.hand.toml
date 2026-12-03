@@ -1,0 +1,41 @@
+category = "translation"
+construct = "pg.functions.xml.xmlforest"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "XMLFOREST of text, integer, boolean and xml columns, named by the column or AS: escapes, NULLs skipped, NULL when every value is. Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }, { name = "x3", type = "boolean" }, { name = "x4", type = "xml" }]
+rows = [
+  ["E'<&>\\r\"'", "1", "true", "'<b/>'"],
+  ["'é😀'", "NULL", "false", "NULL"],
+  ["NULL", "NULL", "NULL", "NULL"],
+  ["''", "-42", "NULL", "'x'"],
+]
+query = "SELECT xmlforest(x1, x2 AS \"n m\", x3 AS _xb, x4 AS y) AS r, xmlforest(x2, x2 AS x2) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "XMLFOREST of constants and a NULL alone. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["NULL"],
+]
+query = "SELECT xmlforest('a' AS x, NULL AS y, '' AS z, x1 AS w) AS r, xmlforest(NULL AS x) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "An unnamed XMLFOREST value other than a column reference is an error. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT xmlforest(x1 + 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]

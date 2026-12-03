@@ -1,0 +1,14 @@
+category = "translation"
+construct = "pg.expressions.datatype-json.jsonpath-type"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "jsonpath constants written back as PostgreSQL writes them: keys quoted, spaces dropped, wildcards and subscripts. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT CAST(CAST('$.a[1]' AS jsonpath) AS text) AS a, CAST(CAST('$[*].*' AS jsonpath) AS text) AS b, CAST(CAST(' $ . \"a b\".c[0][*]' AS jsonpath) AS text) AS c, CAST(CAST('$' AS jsonpath) AS text) AS d FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

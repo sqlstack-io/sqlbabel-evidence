@@ -1,0 +1,39 @@
+category = "effect"
+construct = "pg.ddl.create-collation.from"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "CREATE COLLATION FROM a locale other than C, POSIX or ucs_basic, which the converter refuses. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE COLLATION c1 FROM \"en_US\"", "INSERT INTO t VALUES (1)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "CREATE COLLATION FROM \"C\" orders text by its bytes. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a text, before_a boolean)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE COLLATION c1 FROM \"C\"", "INSERT INTO t SELECT v, v COLLATE c1 < 'a' FROM (VALUES ('b'), ('B'), ('a'), ('_'), ('A')) AS w(v)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h003"
+description = "CREATE COLLATION FROM ucs_basic orders text by code point. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a text, before_a boolean)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE COLLATION c1 FROM ucs_basic", "INSERT INTO t SELECT v, v COLLATE c1 < 'a' FROM (VALUES ('b'), ('B'), ('a'), ('_'), ('A')) AS w(v)"]
+state = [{ table = "t" }]

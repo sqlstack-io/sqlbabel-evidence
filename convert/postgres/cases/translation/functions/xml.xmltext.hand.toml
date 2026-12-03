@@ -1,0 +1,15 @@
+category = "translation"
+construct = "pg.functions.xml.xmltext"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "xmltext escapes &, <, >, double quotes and carriage returns, and keeps single quotes, newlines and tabs. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["E'a&b<c>d\"e''f\\rg\\nh\\ti'"],
+  ["'&amp;'"],
+]
+query = "SELECT xmltext(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,28 @@
+category = "effect"
+construct = "pg.transaction_session.reset.all"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "RESET ALL returns a changed time zone to the server default, so the zone ends as it began. Hand-written."
+columns = []
+rows = []
+setup = []
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET TIME ZONE 'Asia/Tokyo'", "RESET ALL"]
+state = [{ catalogue = "session", names = ["timezone"] }]
+unchanged = true
+
+[[case]]
+id = "h002"
+description = "RESET ALL after a table created under a changed search path, as the last statement. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE SCHEMA s"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET search_path = s", "CREATE TABLE t (a integer)", "RESET ALL"]
+state = [{ catalogue = "tables" }]

@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.drop-materialized-view"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "DROP MATERIALIZED VIEW frees its name for a table. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (1)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE MATERIALIZED VIEW mv AS SELECT a FROM t", "DROP MATERIALIZED VIEW mv", "CREATE TABLE mv (a integer)", "INSERT INTO mv VALUES (5)", "INSERT INTO t SELECT a + 100 FROM mv"]
+state = [{ table = "t" }]

@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-type.add-attribute"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ADD ATTRIBUTE appends attributes, one with CASCADE. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TYPE comp AS (a integer, b text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TYPE comp ADD ATTRIBUTE c numeric(10,2)", "ALTER TYPE comp ADD ATTRIBUTE d boolean CASCADE"]
+state = [{ catalogue = "types", names = ["comp"] }]

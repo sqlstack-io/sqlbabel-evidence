@@ -1,0 +1,39 @@
+category = "effect"
+construct = "pg.utility.declare"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "A WITH HOLD cursor over a refreshed materialized view is still open when the case ends. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (1)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE MATERIALIZED VIEW mv AS SELECT a FROM t", "INSERT INTO t VALUES (2)", "REFRESH MATERIALIZED VIEW mv", "INSERT INTO t SELECT a + 10 FROM mv", "BEGIN", "DECLARE c CURSOR WITH HOLD FOR SELECT a FROM mv ORDER BY a", "FETCH 1 FROM c", "COMMIT"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "A WITH HOLD cursor declared outside a transaction block, which the converter refuses. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (1)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["DECLARE c CURSOR WITH HOLD FOR SELECT a FROM t", "FETCH 1 FROM c", "CLOSE c", "INSERT INTO t VALUES (2)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h003"
+description = "DECLARE a cursor over an ordered query, whose rows a later write does not change. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (3), (1), (2)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "DECLARE c CURSOR FOR SELECT a FROM t ORDER BY a", "INSERT INTO t VALUES (4)", "FETCH ALL FROM c", "COMMIT"]
+state = [{ table = "t" }]

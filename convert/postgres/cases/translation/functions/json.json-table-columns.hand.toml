@@ -1,0 +1,29 @@
+category = "translation"
+construct = "pg.functions.json.json-table-columns"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "JSON_TABLE columns of text, jsonb, EXISTS and FOR ORDINALITY: scalars, booleans as t and f, arrays and objects NULL as text, JSON null, a missing key, a scalar row and a NULL document. Hand-written."
+columns = [{ name = "x1", type = "jsonb" }]
+rows = [
+  ["'[{\"a\":1,\"b\":\"x\"},{\"a\":[1,2],\"b\":null},{\"a\":true,\"b\":{\"k\":1}},5]'"],
+  ["'{\"a\":\"é\"}'"],
+  ["'[]'"],
+  ["NULL"],
+]
+query = "SELECT ordinal, t.n, t.a, t.q, t.e, t.b FROM input, JSON_TABLE(x1, '$[*]' COLUMNS (n FOR ORDINALITY, a text PATH '$.a', q jsonb PATH '$.a', e boolean EXISTS PATH '$.b', b text)) AS t ORDER BY ordinal, t.n"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "JSON_TABLE over nested wildcards and a key path, its default column path the column name. Hand-written."
+columns = [{ name = "x1", type = "jsonb" }]
+rows = [
+  ["'{\"m\":[{\"k\":\"1\",\"v\":[1,2]},{\"k\":2}]}'"],
+  ["'{\"m\":{\"k\":\"x\"}}'"],
+]
+query = "SELECT ordinal, t.o, t.k, t.v FROM input, JSON_TABLE(x1, '$.m[*]' COLUMNS (o FOR ORDINALITY, k text, v jsonb PATH '$.v[*]')) AS t ORDER BY ordinal, t.o"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

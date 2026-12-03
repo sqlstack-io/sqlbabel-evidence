@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-type.rename-value-to"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "RENAME VALUE keeps the label in its place. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TYPE mood AS ENUM ('sad', 'ok', 'happy')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TYPE mood RENAME VALUE 'ok' TO 'fine'"]
+state = [{ catalogue = "types", names = ["mood"] }]

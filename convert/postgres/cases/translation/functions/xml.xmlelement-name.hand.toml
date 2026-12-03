@@ -1,0 +1,55 @@
+category = "translation"
+construct = "pg.functions.xml.xmlelement-name"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "XMLELEMENT with attributes and content of text, numbers, booleans and xml: escapes, non-ASCII attribute text, NULL attributes left out, NULL content skipped. Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }, { name = "x3", type = "boolean" }, { name = "x4", type = "xml" }]
+rows = [
+  ["E'a&b<c>d\"e''f\\rg\\nh\\ti'", "7", "true", "'<b/>'"],
+  ["'é😀'", "-3", "false", "'t&amp;x'"],
+  ["NULL", "NULL", "NULL", "NULL"],
+  ["''", "0", "true", "'<!--c--><?p q?>'"],
+]
+query = "SELECT xmlelement(NAME e, xmlattributes(x1, x2 AS \"n m\", x3 AS b), x1, x2, x3, x4) AS r, xmlelement(NAME \"a b:c_xd\", xmlattributes(x4 AS x), x1) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "XMLELEMENT with no content, only NULL content, empty text, content of each integer width, and names PostgreSQL escapes. Hand-written."
+columns = [{ name = "x1", type = "smallint" }, { name = "x2", type = "bigint" }]
+rows = [
+  ["-32768", "9223372036854775807"],
+  ["0", "NULL"],
+  ["NULL", "-1"],
+  ["NULL", "NULL"],
+]
+query = "SELECT xmlelement(NAME \":a\") AS r, xmlelement(NAME \"1a\", NULL) AS s, xmlelement(NAME e, '') AS t, xmlelement(NAME e, x1, x2) AS u FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "XMLATTRIBUTES naming one attribute twice is an error. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT xmlelement(NAME e, xmlattributes(x1 AS a, x1 AS a)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "An unnamed XMLATTRIBUTES value other than a column reference is an error. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT xmlelement(NAME e, xmlattributes(x1 + 1)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]

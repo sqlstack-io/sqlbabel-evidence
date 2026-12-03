@@ -1,0 +1,16 @@
+category = "translation"
+construct = "pg.functions.xml.xmlagg"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "xmlagg of rows holding one value, with NULLs skipped, and of no value. Hand-written."
+columns = [{ name = "x1", type = "xml" }]
+rows = [
+  ["'<a/>'"],
+  ["NULL"],
+  ["'<a/>'"],
+]
+query = "SELECT xmlagg(x1) AS r, xmlagg(x1) FILTER (WHERE x1 IS NULL) AS s FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

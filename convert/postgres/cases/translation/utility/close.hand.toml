@@ -1,0 +1,16 @@
+category = "effect"
+construct = "pg.utility.close"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "CLOSE frees the cursor name for a second cursor in the same block. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (3), (1), (2)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "DECLARE c CURSOR FOR SELECT a FROM t ORDER BY a", "FETCH 1 FROM c", "CLOSE c", "DECLARE c CURSOR FOR SELECT a FROM t ORDER BY a DESC", "FETCH 1 FROM c", "CLOSE ALL", "COMMIT"]
+state = [{ table = "t" }]
+unchanged = true

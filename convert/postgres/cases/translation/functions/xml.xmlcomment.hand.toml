@@ -1,0 +1,38 @@
+category = "translation"
+construct = "pg.functions.xml.xmlcomment"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "xmlcomment of text starting with - and holding single dashes. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'-a'"],
+  ["'a-b-c'"],
+  ["' '"],
+]
+query = "SELECT xmlcomment(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "xmlcomment of text holding -- raises. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'a--b'"],
+]
+query = "SELECT xmlcomment(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "xmlcomment of text ending in - raises. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'a-'"],
+]
+query = "SELECT xmlcomment(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

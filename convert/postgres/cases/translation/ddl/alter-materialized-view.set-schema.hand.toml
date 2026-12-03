@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-materialized-view.set-schema"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ALTER MATERIALIZED VIEW SET SCHEMA into a schema the case created, in place of a table there, then a refresh. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "CREATE SCHEMA s", "CREATE TABLE s.mv (a integer)", "INSERT INTO t VALUES (1)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["DROP TABLE s.mv", "CREATE MATERIALIZED VIEW mv AS SELECT a FROM t", "ALTER MATERIALIZED VIEW mv SET SCHEMA s", "INSERT INTO t VALUES (2)", "REFRESH MATERIALIZED VIEW s.mv"]
+state = [{ table = "t" }, { table = "s.mv" }]

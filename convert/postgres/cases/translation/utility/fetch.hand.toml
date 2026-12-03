@@ -1,0 +1,28 @@
+category = "effect"
+construct = "pg.utility.fetch"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "FETCH forward in steps, then past the last row. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (3), (1), (2)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "DECLARE c CURSOR FOR SELECT a FROM t ORDER BY a DESC", "FETCH 2 FROM c", "FETCH NEXT FROM c", "FETCH FORWARD 5 FROM c", "INSERT INTO t VALUES (9)", "COMMIT"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "FETCH BACKWARD, which the converter refuses. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (3), (1), (2)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "DECLARE c SCROLL CURSOR FOR SELECT a FROM t ORDER BY a", "FETCH 2 FROM c", "FETCH BACKWARD 1 FROM c", "COMMIT"]
+state = [{ table = "t" }]
+unchanged = true

@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-table.disable-row-level-security"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "DISABLE ROW LEVEL SECURITY on a table, then writes to it. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE t DISABLE ROW LEVEL SECURITY", "INSERT INTO t VALUES (1)"]
+state = [{ table = "t" }]

@@ -1,0 +1,96 @@
+category = "translation"
+construct = "pg.functions.textsearch.ts-delete"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "ts_delete with arguments of type tsvector, text."
+columns = [{ name = "x1", type = "tsvector" }, { name = "x2", type = "text" }]
+rows = [
+  ["'a fat cat'", "'PostgreSQL'"],
+  ["'the:1 cat:2'", "'a,b,c'"],
+  ["'b:1A c:2B'", "'2016-07-30'"],
+]
+query = "SELECT ts_delete ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "ts_delete with arguments of type tsvector, text[]."
+columns = [{ name = "x1", type = "tsvector" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["'a fat cat'", "'{a,b}'"],
+  ["'the:1 cat:2'", "'{b,a,c}'"],
+  ["'b:1A c:2B'", "'{\"\"}'"],
+]
+query = "SELECT ts_delete ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null_1"
+description = "ts_delete with NULL as argument 1."
+columns = [{ name = "x1", type = "tsvector" }, { name = "x2", type = "text" }]
+rows = [
+  ["NULL", "'PostgreSQL'"],
+]
+query = "SELECT ts_delete ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_null_2"
+description = "ts_delete with NULL as argument 2."
+columns = [{ name = "x1", type = "tsvector" }, { name = "x2", type = "text" }]
+rows = [
+  ["'a fat cat'", "NULL"],
+]
+query = "SELECT ts_delete ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary_1"
+description = "ts_delete with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "tsvector" }, { name = "x2", type = "text" }]
+rows = [
+  ["''", "'PostgreSQL'"],
+]
+query = "SELECT ts_delete ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_2"
+description = "ts_delete with the boundary '' as argument 2."
+columns = [{ name = "x1", type = "tsvector" }, { name = "x2", type = "text" }]
+rows = [
+  ["'a fat cat'", "''"],
+]
+query = "SELECT ts_delete ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary_3"
+description = "ts_delete with the boundary 'é😀 ü' as argument 2."
+columns = [{ name = "x1", type = "tsvector" }, { name = "x2", type = "text" }]
+rows = [
+  ["'a fat cat'", "'é😀 ü'"],
+]
+query = "SELECT ts_delete ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_wrong_kind"
+description = "ts_delete with a text value where the page documents tsvector."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'x'", "'PostgreSQL'"],
+]
+query = "SELECT ts_delete ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

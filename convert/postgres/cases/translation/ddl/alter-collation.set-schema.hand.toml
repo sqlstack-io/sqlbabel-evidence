@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-collation.set-schema"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ALTER COLLATION SET SCHEMA into a schema the case created, then an order by the moved name. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a text, before_a boolean)", "CREATE SCHEMA s"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE COLLATION c1 FROM \"C\"", "ALTER COLLATION c1 SET SCHEMA s", "INSERT INTO t SELECT v, v COLLATE s.c1 < 'a' FROM (VALUES ('b'), ('B'), ('a'), ('_'), ('A')) AS w(v)"]
+state = [{ table = "t" }]

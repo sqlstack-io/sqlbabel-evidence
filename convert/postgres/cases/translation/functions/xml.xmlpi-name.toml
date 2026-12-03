@@ -1,0 +1,38 @@
+category = "translation"
+construct = "pg.functions.xml.xmlpi-name"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "xmlpi with arguments of type name."
+columns = [{ name = "x1", type = "name" }]
+rows = [
+  ["'abc'"],
+  ["'Mixed'"],
+  ["'x'"],
+]
+query = "SELECT xmlpi ( NAME x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "xmlpi with NULL as argument 1."
+columns = [{ name = "x1", type = "name" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT xmlpi ( NAME x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_wrong_kind"
+description = "xmlpi with a text value where the page documents name."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT xmlpi ( NAME x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity"]

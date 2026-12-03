@@ -1,0 +1,40 @@
+category = "effect"
+construct = "pg.ddl.drop-domain"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "DROP DOMAIN frees its name, which a domain over another type then takes. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE DOMAIN d AS integer", "DROP DOMAIN d", "CREATE DOMAIN d AS text", "CREATE TABLE u (a d)", "INSERT INTO u VALUES ('x')", "INSERT INTO t SELECT a FROM u"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "DROP DOMAIN of two unused domains at once. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE DOMAIN d1 AS integer", "CREATE DOMAIN d2 AS text", "DROP DOMAIN d1, d2", "CREATE DOMAIN d1 AS integer", "CREATE TABLE u (a d1)", "INSERT INTO u VALUES (4)", "INSERT INTO t SELECT a FROM u"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h003"
+description = "DROP DOMAIN of a domain a column uses raises, as PostgreSQL refuses to drop it. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE DOMAIN d AS integer", "CREATE TABLE u (a d)", "DROP DOMAIN d"]
+state = [{ table = "t" }]
+unchanged = true

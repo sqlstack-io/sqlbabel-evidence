@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-type.set-schema"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "SET SCHEMA moves a type out of public. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE SCHEMA s", "CREATE TYPE mood AS ENUM ('sad', 'ok', 'happy')", "CREATE TYPE comp AS (a integer, b text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TYPE mood SET SCHEMA s", "ALTER TYPE comp SET SCHEMA s"]
+state = [{ catalogue = "types", names = ["mood", "comp"] }]

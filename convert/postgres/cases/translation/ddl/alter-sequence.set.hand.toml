@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-sequence.set"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ALTER SEQUENCE SET UNLOGGED and back to LOGGED keeps its values. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE u (a bigint)", "CREATE SEQUENCE q"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO u VALUES (nextval('q'))", "ALTER SEQUENCE q SET UNLOGGED", "INSERT INTO u VALUES (nextval('q'))", "ALTER SEQUENCE q SET LOGGED"]
+state = [{ catalogue = "sequences", names = ["q"] }, { table = "u" }]

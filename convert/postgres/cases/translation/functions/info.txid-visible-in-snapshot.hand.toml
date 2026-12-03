@@ -1,0 +1,21 @@
+category = "translation"
+construct = "pg.functions.info.txid-visible-in-snapshot"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "txid_visible_in_snapshot before xmin, at an in-progress ID, between them, at xmax, past 2^63, and NULL. Hand-written."
+columns = [{ name = "x1", type = "bigint" }, { name = "x2", type = "txid_snapshot" }]
+rows = [
+  ["'9'", "'10:20:10,14,15'"],
+  ["'10'", "'10:20:10,14,15'"],
+  ["'14'", "'10:20:10,14,15'"],
+  ["'12'", "'10:20:10,14,15'"],
+  ["'20'", "'10:20:10,14,15'"],
+  ["'-1'", "'1:18446744073709551615:18446744073709551614'"],
+  ["NULL", "'1:18446744073709551615:18446744073709551614'"],
+  ["'12'", "NULL"],
+]
+query = "SELECT txid_visible_in_snapshot(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

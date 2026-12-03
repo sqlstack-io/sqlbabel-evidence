@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-domain.set-schema"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ALTER DOMAIN SET SCHEMA into a schema the case created, then a column of the moved domain. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a text)", "CREATE SCHEMA s"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE DOMAIN d AS text", "ALTER DOMAIN d SET SCHEMA s", "CREATE TABLE u (a s.d)", "INSERT INTO u VALUES ('m')", "INSERT INTO t SELECT a FROM u"]
+state = [{ table = "t" }]

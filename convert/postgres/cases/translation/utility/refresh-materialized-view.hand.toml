@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.utility.refresh-materialized-view"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "REFRESH MATERIALIZED VIEW reads its query again. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (1)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE MATERIALIZED VIEW mv AS SELECT a FROM t", "INSERT INTO t VALUES (2)", "REFRESH MATERIALIZED VIEW mv", "INSERT INTO t SELECT a + 100 FROM mv"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "REFRESH MATERIALIZED VIEW inside a transaction that rolls back leaves the old rows. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (1)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE MATERIALIZED VIEW mv AS SELECT a FROM t", "INSERT INTO t VALUES (2)", "BEGIN", "REFRESH MATERIALIZED VIEW mv", "ROLLBACK", "INSERT INTO t SELECT a + 100 FROM mv"]
+state = [{ table = "t" }]

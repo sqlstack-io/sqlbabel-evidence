@@ -1,0 +1,17 @@
+category = "translation"
+construct = "pg.functions.textsearch.ts-filter"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ts_filter keeps positions of the listed weights and drops lexemes left without any, and those with no positions. Hand-written."
+columns = [{ name = "x1", type = "tsvector" }]
+rows = [
+  ["'a:1A,2B b:3C c d:4A'"],
+  ["'a b'"],
+  ["''"],
+  ["NULL"],
+]
+query = "SELECT ts_filter(x1, '{a,c}') AS r, ts_filter(x1, '{d}') AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

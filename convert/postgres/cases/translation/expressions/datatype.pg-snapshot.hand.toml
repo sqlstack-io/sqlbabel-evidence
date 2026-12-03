@@ -1,0 +1,40 @@
+category = "translation"
+construct = "pg.expressions.datatype.pg-snapshot"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "pg_snapshot read from text and written back: in-progress IDs, none, duplicates, IDs past 2^63, and NULL. Hand-written."
+columns = [{ name = "x1", type = "pg_snapshot" }]
+rows = [
+  ["'10:20:10,14,15'"],
+  ["'10:20:'"],
+  ["'1:18446744073709551615:5,18446744073709551614'"],
+  ["NULL"],
+  ["'10:20:10,10,14,'"],
+]
+query = "SELECT x1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "pg_snapshot text with in-progress IDs out of order raises. Hand-written."
+columns = [{ name = "x1", type = "pg_snapshot" }]
+rows = [
+  ["'10:20:15,14'"],
+]
+query = "SELECT x1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "pg_snapshot text whose xmax precedes its xmin raises. Hand-written."
+columns = [{ name = "x1", type = "pg_snapshot" }]
+rows = [
+  ["'20:10:'"],
+]
+query = "SELECT x1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

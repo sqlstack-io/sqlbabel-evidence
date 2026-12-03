@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-table.of"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ALTER TABLE OF ties a table whose columns are the attributes to the type; the rows stay. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TYPE comp AS (a integer, b text)", "CREATE TABLE u (a integer, b text)", "INSERT INTO u VALUES (1, 'x')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE u OF comp", "INSERT INTO u VALUES (2, 'y')"]
+state = [{ table = "u" }, { catalogue = "types", names = ["comp"] }]

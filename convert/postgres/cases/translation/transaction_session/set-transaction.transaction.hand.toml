@@ -1,0 +1,39 @@
+category = "effect"
+construct = "pg.transaction_session.set-transaction.transaction"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "SET TRANSACTION outside a transaction block only warns, so a later write still runs. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET TRANSACTION ISOLATION LEVEL SERIALIZABLE, READ ONLY", "INSERT INTO t VALUES (1)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "SET TRANSACTION of the default modes first in a block, then a write and COMMIT. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "SET TRANSACTION ISOLATION LEVEL READ COMMITTED, READ WRITE, NOT DEFERRABLE", "INSERT INTO t VALUES (1)", "COMMIT"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h003"
+description = "SET TRANSACTION of the level already in force after a write in the block does not raise. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "INSERT INTO t VALUES (1)", "SET TRANSACTION ISOLATION LEVEL READ COMMITTED", "INSERT INTO t VALUES (2)", "COMMIT"]
+state = [{ table = "t" }]

@@ -1,0 +1,61 @@
+category = "translation"
+construct = "pg.functions.textsearch.setweight"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "setweight with arguments of type tsvector, \"char\"."
+columns = [{ name = "x1", type = "tsvector" }, { name = "x2", type = "\"char\"" }]
+rows = [
+  ["'a fat cat'", "'a'"],
+  ["'the:1 cat:2'", "'Z'"],
+  ["'b:1A c:2B'", "'0'"],
+]
+query = "SELECT setweight ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "setweight with NULL as argument 1."
+columns = [{ name = "x1", type = "tsvector" }, { name = "x2", type = "\"char\"" }]
+rows = [
+  ["NULL", "'a'"],
+]
+query = "SELECT setweight ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "setweight with NULL as argument 2."
+columns = [{ name = "x1", type = "tsvector" }, { name = "x2", type = "\"char\"" }]
+rows = [
+  ["'a fat cat'", "NULL"],
+]
+query = "SELECT setweight ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "setweight with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "tsvector" }, { name = "x2", type = "\"char\"" }]
+rows = [
+  ["''", "'a'"],
+]
+query = "SELECT setweight ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_wrong_kind"
+description = "setweight with a text value where the page documents tsvector."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "\"char\"" }]
+rows = [
+  ["'x'", "'a'"],
+]
+query = "SELECT setweight ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

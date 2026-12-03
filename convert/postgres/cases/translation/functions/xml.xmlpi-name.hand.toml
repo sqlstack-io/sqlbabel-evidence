@@ -1,0 +1,40 @@
+category = "translation"
+construct = "pg.functions.xml.xmlpi-name"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "XMLPI with content: leading spaces dropped, tabs kept, empty and NULL content. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'   a b '"],
+  ["E'\\t a'"],
+  ["''"],
+  ["NULL"],
+  ["'echo \"hi\";'"],
+]
+query = "SELECT xmlpi(NAME php, x1) AS r, xmlpi(NAME \"a b\") AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "XMLPI content holding ?> raises. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'a?>b'"],
+]
+query = "SELECT xmlpi(NAME php, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "XMLPI with the target name xml raises, even for NULL content. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT xmlpi(NAME XmL, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

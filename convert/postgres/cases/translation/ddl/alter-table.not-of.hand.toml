@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-table.not-of"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ALTER TABLE NOT OF frees a typed table, which then takes a new column the type lacks. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TYPE comp AS (a integer, b text)", "CREATE TABLE u OF comp", "INSERT INTO u VALUES (1, 'x')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE u NOT OF", "ALTER TABLE u ADD COLUMN c integer", "INSERT INTO u VALUES (2, 'y', 3)"]
+state = [{ table = "u" }, { catalogue = "types", names = ["comp"] }]

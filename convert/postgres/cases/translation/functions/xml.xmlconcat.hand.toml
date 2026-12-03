@@ -1,0 +1,17 @@
+category = "translation"
+construct = "pg.functions.xml.xmlconcat"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "XMLCONCAT of several values: NULLs skipped, NULL when every value is, untyped constants read as xml. Hand-written."
+columns = [{ name = "x1", type = "xml" }, { name = "x2", type = "xml" }]
+rows = [
+  ["'<a/>'", "'b'"],
+  ["NULL", "'<c x=\"1\"/>'"],
+  ["NULL", "NULL"],
+  ["''", "'<d>&lt;</d>'"],
+]
+query = "SELECT xmlconcat(x1, x2) AS r, xmlconcat(x1, NULL, '<e/>', x2) AS s, xmlconcat(NULL, NULL) AS t FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -37,3 +37,15 @@ tags = ["effect", "hand-written"]
 [case.effect]
 statements = ["INSERT INTO t VALUES (1, 'a')", "DISCARD ALL"]
 state = [{ table = "t" }]
+
+[[case]]
+id = "h004"
+description = "DISCARD ALL as the last statement resets the time zone after a prepared write. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET TIME ZONE 'Asia/Tokyo'", "PREPARE p (integer) AS INSERT INTO t VALUES ($1)", "EXECUTE p(1)", "DISCARD ALL"]
+state = [{ table = "t" }, { catalogue = "session", names = ["timezone"] }]

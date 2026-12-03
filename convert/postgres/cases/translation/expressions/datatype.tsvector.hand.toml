@@ -1,0 +1,17 @@
+category = "translation"
+construct = "pg.expressions.datatype.tsvector"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "tsvector read from text: quoted and escaped lexemes, duplicates merged with their positions, the highest weight kept, a position past the largest. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["$$'a b' c:3,1A,1B,2 c:5$$"],
+  ["E'a\\\\\\\\\\\\\\\\b it''s'"],
+  ["'b:20000 a:3,3'"],
+  ["'  z  '"],
+]
+query = "SELECT CAST(x1 AS tsvector) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

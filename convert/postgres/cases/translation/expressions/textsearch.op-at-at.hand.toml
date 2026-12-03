@@ -1,0 +1,25 @@
+category = "translation"
+construct = "pg.expressions.textsearch.op-at-at"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "@@ with phrases at a distance, prefixes, weights, negation inside a phrase, a stripped vector and an empty query. Hand-written."
+columns = [{ name = "x1", type = "tsvector" }, { name = "x2", type = "tsquery" }]
+rows = [
+  ["'a:1 b:2 c:4'", "'a <-> b'"],
+  ["'a:1 b:2 c:4'", "'b <2> c'"],
+  ["'a:1 b:2 c:4'", "'a <-> c'"],
+  ["'ab:1A cd:3B'", "'a:*A'"],
+  ["'ab:1A cd:3B'", "'cd:A'"],
+  ["'a:1 b:2 c:3'", "'a <-> !c'"],
+  ["'a:1 b:2 c:3'", "'!a <-> b'"],
+  ["'a b c'", "'a <-> b'"],
+  ["'a b c'", "'a & !d'"],
+  ["'a:1 b:2'", "''"],
+  ["'a:1 b:3'", "'(a | x) <2> (b | y)'"],
+  ["'a:1 b:2'", "'a <0> a'"],
+]
+query = "SELECT x1 @@ x2 AS r, x2 @@ x1 AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

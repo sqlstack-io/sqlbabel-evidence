@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.drop-collation"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "DROP COLLATION of two collations frees a name, which a collation from another base then takes. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a text, before_a boolean)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE COLLATION c1 FROM \"C\"", "CREATE COLLATION c2 FROM \"POSIX\"", "DROP COLLATION c1, c2", "CREATE COLLATION c1 FROM ucs_basic", "INSERT INTO t SELECT v, v COLLATE c1 < 'a' FROM (VALUES ('b'), ('B'), ('a'), ('_'), ('A')) AS w(v)"]
+state = [{ table = "t" }]

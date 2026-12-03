@@ -1,0 +1,39 @@
+category = "effect"
+construct = "pg.ddl.create-domain"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "CREATE DOMAIN over integer, used by a table column whose rows are copied to t. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE DOMAIN d AS integer", "CREATE TABLE u (a d)", "INSERT INTO u VALUES (1), (2)", "INSERT INTO t SELECT a FROM u"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "CREATE DOMAIN over numeric(10,2) rounds a stored value to the base type. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a numeric(10,2))"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE DOMAIN amount AS numeric(10,2)", "CREATE TABLE u (a amount)", "INSERT INTO u VALUES (1.25), (-3.10)", "INSERT INTO t SELECT a FROM u"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h003"
+description = "CREATE DOMAIN with a CHECK constraint, which the converter refuses. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE DOMAIN pos AS integer CHECK (VALUE > 0)", "CREATE TABLE u (a pos)", "INSERT INTO u VALUES (1)", "INSERT INTO t SELECT a FROM u"]
+state = [{ table = "t" }]

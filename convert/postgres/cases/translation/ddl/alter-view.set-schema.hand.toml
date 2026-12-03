@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-view.set-schema"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ALTER VIEW SET SCHEMA into a schema the case created, in place of a table there, still reading its table. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "CREATE SCHEMA s", "CREATE TABLE s.v (a integer)", "INSERT INTO t VALUES (1), (2)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["DROP TABLE s.v", "CREATE VIEW v AS SELECT a FROM t WHERE a > 1", "ALTER VIEW v SET SCHEMA s", "INSERT INTO t VALUES (3)"]
+state = [{ table = "s.v" }, { catalogue = "tables" }]

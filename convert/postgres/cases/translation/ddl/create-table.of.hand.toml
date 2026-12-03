@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.create-table.of"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "CREATE TABLE OF a composite type takes its attributes as columns, which rows fill. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TYPE comp AS (a integer, b text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE TABLE u OF comp", "INSERT INTO u VALUES (1, 'x'), (2, NULL)", "INSERT INTO u (b) VALUES ('y')"]
+state = [{ catalogue = "tables" }, { catalogue = "types", names = ["comp"] }]

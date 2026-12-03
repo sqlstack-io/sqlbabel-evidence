@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-type.alter-attribute-type"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ALTER ATTRIBUTE changes an attribute type in place, with and without SET DATA, and several actions in one statement. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TYPE comp AS (a integer, b text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TYPE comp ALTER ATTRIBUTE a SET DATA TYPE bigint", "ALTER TYPE comp ALTER ATTRIBUTE b TYPE numeric(5,1), ADD ATTRIBUTE e date"]
+state = [{ catalogue = "types", names = ["comp"] }]

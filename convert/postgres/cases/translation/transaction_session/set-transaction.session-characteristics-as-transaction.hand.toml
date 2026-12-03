@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.transaction_session.set-transaction.session-characteristics-as-transaction"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "SET SESSION CHARACTERISTICS of the default modes leaves the next transaction as it was. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET SESSION CHARACTERISTICS AS TRANSACTION ISOLATION LEVEL READ COMMITTED, READ WRITE", "BEGIN", "INSERT INTO t VALUES (1)", "COMMIT"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "SET SESSION CHARACTERISTICS AS TRANSACTION NOT DEFERRABLE, then a write outside a block. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET SESSION CHARACTERISTICS AS TRANSACTION NOT DEFERRABLE", "INSERT INTO t VALUES (1)"]
+state = [{ table = "t" }]

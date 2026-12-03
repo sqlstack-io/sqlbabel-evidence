@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-view.rename-to-column"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ALTER VIEW RENAME COLUMN of the second of two columns, then read by its new name. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (1), (2)", "CREATE VIEW v AS SELECT a, a * 2 AS b FROM t WHERE a > 1"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER VIEW v RENAME COLUMN b TO c", "INSERT INTO t SELECT c + 100 FROM v"]
+state = [{ table = "t" }]

@@ -1,0 +1,17 @@
+category = "translation"
+construct = "pg.functions.info.pg-snapshot-xmax"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "pg_snapshot_xmax of snapshots, one with IDs past 2^63, and NULL. Hand-written."
+columns = [{ name = "x1", type = "pg_snapshot" }]
+rows = [
+  ["'10:20:10,14,15'"],
+  ["'10:20:'"],
+  ["'1:18446744073709551615:5,18446744073709551614'"],
+  ["NULL"],
+]
+query = "SELECT pg_snapshot_xmax(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

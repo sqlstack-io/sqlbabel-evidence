@@ -1,0 +1,17 @@
+category = "translation"
+construct = "pg.functions.admin.pg-wal-lsn-diff"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "pg_wal_lsn_diff of locations either way round, at both ends, and NULL. Hand-written."
+columns = [{ name = "x1", type = "pg_lsn" }, { name = "x2", type = "pg_lsn" }]
+rows = [
+  ["'16/B374D848'", "'0/1'"],
+  ["'0/1'", "'FFFFFFFF/FFFFFFFF'"],
+  ["'0/0'", "'0/0'"],
+  ["NULL", "'0/1'"],
+]
+query = "SELECT pg_wal_lsn_diff(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-table.set-schema"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ALTER TABLE SET SCHEMA moves a table and its rows into a schema the case created, in place of a table there. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE SCHEMA s", "CREATE TABLE s.u (a integer, b text)", "CREATE TABLE u (a integer, b text)", "INSERT INTO u VALUES (1, 'x'), (2, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["DROP TABLE s.u", "ALTER TABLE u SET SCHEMA s", "INSERT INTO s.u VALUES (3, 'z')", "CREATE TABLE u (c date)"]
+state = [{ table = "s.u" }, { catalogue = "tables" }]

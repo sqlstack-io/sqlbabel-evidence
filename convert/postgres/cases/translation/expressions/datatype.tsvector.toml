@@ -1,0 +1,38 @@
+category = "translation"
+construct = "pg.expressions.datatype.tsvector"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_cast_text"
+description = "Text cast to tsvector."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'a fat cat'"],
+  ["'the:1 cat:2'"],
+  ["'b:1A c:2B'"],
+]
+query = "SELECT CAST(x1 AS tsvector) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_boundary_1"
+description = "The boundary '' cast to tsvector."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["''"],
+]
+query = "SELECT CAST(x1 AS tsvector) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t003_null_1"
+description = "NULL cast to tsvector."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS tsvector) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

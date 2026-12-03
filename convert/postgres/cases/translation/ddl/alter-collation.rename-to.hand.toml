@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-collation.rename-to"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ALTER COLLATION RENAME TO, then an order by the new name. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a text, before_a boolean)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE COLLATION c1 FROM \"POSIX\"", "ALTER COLLATION c1 RENAME TO c2", "INSERT INTO t SELECT v, v COLLATE c2 < 'a' FROM (VALUES ('b'), ('B'), ('a'), ('_'), ('A')) AS w(v)"]
+state = [{ table = "t" }]

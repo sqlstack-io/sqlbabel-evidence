@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.ddl.create-materialized-view"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "CREATE MATERIALIZED VIEW keeps the rows of its query when it was created. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (1), (2)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE MATERIALIZED VIEW mv AS SELECT a FROM t", "INSERT INTO t VALUES (3)", "INSERT INTO t SELECT a + 100 FROM mv"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "CREATE MATERIALIZED VIEW over a filtered DISTINCT query, read back. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (1), (2), (2)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE MATERIALIZED VIEW mv AS SELECT DISTINCT a FROM t WHERE a > 1", "INSERT INTO t SELECT a + 100 FROM mv"]
+state = [{ table = "t" }]

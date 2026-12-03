@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-type.rename-to"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "RENAME TO renames an enum and a composite type. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TYPE mood AS ENUM ('sad', 'ok', 'happy')", "CREATE TYPE comp AS (a integer, b text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TYPE mood RENAME TO feeling", "ALTER TYPE comp RENAME TO pair"]
+state = [{ catalogue = "types", names = ["mood", "feeling", "comp", "pair"] }]

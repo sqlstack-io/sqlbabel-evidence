@@ -1,0 +1,39 @@
+category = "translation"
+construct = "pg.functions.info.pg-options-to-table"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "pg_options_to_table splits each option at its first =: no =, an empty name or value, a value holding =, non-ASCII text, an empty array and a NULL one. Hand-written."
+columns = [{ name = "x1", type = "text[]" }]
+rows = [
+  ["'{a=1,b,c=x=y,=v,d=}'"],
+  ["'{é=ü}'"],
+  ["'{}'"],
+  ["NULL"],
+]
+query = "SELECT ordinal, o.option_name, o.option_value FROM input, pg_options_to_table(x1) AS o ORDER BY ordinal, o.option_name"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "pg_options_to_table of an array of constants, its columns renamed. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT ordinal, o.n, o.v FROM input, pg_options_to_table(ARRAY['a=1', 'b', 'c=x=y', '=v']) AS o(n, v) ORDER BY ordinal, o.n"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "pg_options_to_table of an array holding NULL raises. Hand-written."
+columns = [{ name = "x1", type = "text[]" }]
+rows = [
+  ["'{a=1,NULL}'"],
+]
+query = "SELECT ordinal, o.option_name, o.option_value FROM input, pg_options_to_table(x1) AS o ORDER BY ordinal, o.option_name"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

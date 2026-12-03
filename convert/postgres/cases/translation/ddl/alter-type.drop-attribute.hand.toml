@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.ddl.alter-type.drop-attribute"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "DROP ATTRIBUTE removes an attribute; IF EXISTS of a missing one changes nothing. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TYPE comp AS (a integer, b text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TYPE comp DROP ATTRIBUTE a", "ALTER TYPE comp DROP ATTRIBUTE IF EXISTS zz RESTRICT"]
+state = [{ catalogue = "types", names = ["comp"] }]

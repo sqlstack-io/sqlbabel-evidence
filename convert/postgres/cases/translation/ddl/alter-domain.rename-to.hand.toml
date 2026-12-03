@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.ddl.alter-domain.rename-to"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ALTER DOMAIN RENAME TO, then a table column of the new name. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE DOMAIN d AS integer", "ALTER DOMAIN d RENAME TO e", "CREATE TABLE u (a e)", "INSERT INTO u VALUES (7)", "INSERT INTO t SELECT a FROM u"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "ALTER DOMAIN RENAME TO of a domain a column uses, whose rows stay as they were. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE DOMAIN d AS integer", "CREATE TABLE u (a d)", "INSERT INTO u VALUES (1)", "ALTER DOMAIN d RENAME TO e", "INSERT INTO u VALUES (2)", "INSERT INTO t SELECT a FROM u"]
+state = [{ table = "t" }]

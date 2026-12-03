@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.ddl.alter-index.rename-to"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ALTER INDEX RENAME TO of a unique index keeps it unique under its new name. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (1), (2)", "CREATE UNIQUE INDEX i ON t (a)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER INDEX i RENAME TO j", "INSERT INTO t VALUES (3)"]
+state = [{ catalogue = "indexes", table = "t", names = ["i", "j"] }, { table = "t" }]
+
+[[case]]
+id = "h002"
+description = "ALTER INDEX RENAME TO, then a new index under the old name. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "CREATE INDEX i ON t (a)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER INDEX i RENAME TO j", "CREATE INDEX i ON t (a)"]
+state = [{ catalogue = "indexes", table = "t", names = ["i", "j"] }]

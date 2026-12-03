@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.utility.move"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "MOVE skips rows a later FETCH then does not read. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (3), (1), (2)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "DECLARE c CURSOR FOR SELECT a FROM t WHERE a > 1 ORDER BY a", "MOVE 1 IN c", "FETCH ALL FROM c", "INSERT INTO t VALUES (8)", "COMMIT"]
+state = [{ table = "t" }]

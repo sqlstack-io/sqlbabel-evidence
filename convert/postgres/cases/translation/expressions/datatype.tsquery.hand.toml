@@ -1,0 +1,32 @@
+category = "translation"
+construct = "pg.expressions.datatype.tsquery"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "tsquery read from text: precedence of !, <->, & and |, parentheses kept where needed, weights and prefixes, quoted operands. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'a | b & c'"],
+  ["'(a | b) & c'"],
+  ["'!a <-> b'"],
+  ["'a <-> (b <-> c)'"],
+  ["'a <2> b <-> c'"],
+  ["'x:Ba* & ''y z'''"],
+  ["'!!a'"],
+  ["'   '"],
+]
+query = "SELECT CAST(x1 AS tsquery) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "A phrase distance past 16384 raises. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'a <16385> b'"],
+]
+query = "SELECT CAST(x1 AS tsquery) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

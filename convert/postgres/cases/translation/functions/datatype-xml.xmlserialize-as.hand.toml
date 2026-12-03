@@ -1,0 +1,39 @@
+category = "translation"
+construct = "pg.functions.datatype-xml.xmlserialize-as"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "XMLSERIALIZE(CONTENT ... AS text) and AS varchar give the value text as it is. Hand-written."
+columns = [{ name = "x1", type = "xml" }]
+rows = [
+  ["'a<b/>'"],
+  ["'<a x=\"1\">t</a>'"],
+  ["NULL"],
+  ["''"],
+]
+query = "SELECT xmlserialize(CONTENT x1 AS text) AS r, xmlserialize(CONTENT x1 AS varchar) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "XMLSERIALIZE(DOCUMENT ...) of a document with comments and space around its root. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT xmlserialize(DOCUMENT '<!--c--> <b>x</b> ' AS text) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "XMLSERIALIZE(DOCUMENT ...) of content that is no document raises. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT xmlserialize(DOCUMENT 'a<b/>' AS text) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
