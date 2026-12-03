@@ -1,0 +1,29 @@
+category = "translation"
+construct = "db.functions.randstr"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "q001"
+description = "randstr returns a string of the requested length, of letters and digits only. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT bool_and ( length ( randstr ( 8 ) ) = 8 AND randstr ( 8 ) RLIKE '^[A-Za-z0-9]{8}$' ) AS shaped FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "q002"
+description = "randstr with a seed gives the same string for the same seed. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT bool_and ( randstr ( 6 , 7 ) = randstr ( 6 , 7 ) ) AS same FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
