@@ -1,0 +1,29 @@
+category = "translation"
+construct = "db.functions.randn"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "q001"
+description = "randn returns a DOUBLE that is never NULL. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT LEAST ( randn ( ) , CAST ( -1e300 AS DOUBLE ) ) AS r , randn ( ) IS NOT NULL AS present FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "q002"
+description = "randn with a seed gives the same value for the same seed. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT bool_and ( randn ( 7 ) = randn ( 7 ) ) AS same FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,29 @@
+category = "translation"
+construct = "db.functions.localtimestamp"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "q001"
+description = "localtimestamp ( ) keeps its documented result type: LEAST with an early literal returns the literal in that type. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT LEAST ( localtimestamp ( ) , TIMESTAMP_NTZ '2000-01-01 00:00:00' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "q002"
+description = "localtimestamp ( ) lies after the recording period's start and is one value across every row of the statement. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT count ( DISTINCT localtimestamp ( ) ) AS n , min ( localtimestamp ( ) ) >= TIMESTAMP_NTZ '2026-12-01 00:00:00' AS after_start FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
