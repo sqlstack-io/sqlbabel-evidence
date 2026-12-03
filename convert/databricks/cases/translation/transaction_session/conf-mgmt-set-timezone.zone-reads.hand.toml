@@ -73,3 +73,15 @@ tags = ["effect", "hand-written"]
 [case.effect]
 statements = ["SET TIME ZONE 'Asia/Kolkata'", "INSERT INTO log (id) VALUES (1)"]
 state = [{ table = "log" }]
+
+[[case]]
+id = "e007"
+description = "TIMESTAMP of a DATE literal compared with each instant its local midnight could be, where America/Havana repeats midnight on 1 November 2026 and skips it on 8 March 2026. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE flags (overlap_earlier BOOLEAN, overlap_later BOOLEAN, gap_before BOOLEAN, gap_after BOOLEAN)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET TIME ZONE 'America/Havana'", "INSERT INTO flags SELECT timestamp(DATE '2026-11-01') = timestamp(1793505600) AS overlap_earlier, timestamp(DATE '2026-11-01') = timestamp(1793509200) AS overlap_later, timestamp(DATE '2026-03-08') = timestamp(1772946000) AS gap_before, timestamp(DATE '2026-03-08') = timestamp(1772942400) AS gap_after"]
+state = [{ table = "flags" }]

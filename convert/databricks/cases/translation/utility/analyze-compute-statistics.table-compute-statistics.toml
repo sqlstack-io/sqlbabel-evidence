@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.utility.analyze-compute-statistics.table-compute-statistics"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "ANALYZE TABLE COMPUTE STATISTICS."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ANALYZE TABLE t COMPUTE STATISTICS", "INSERT INTO t VALUES (3, 'z')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "ANALYZE TABLE COMPUTE STATISTICS FOR ALL COLUMNS."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ANALYZE TABLE t COMPUTE STATISTICS FOR ALL COLUMNS", "INSERT INTO t VALUES (3, 'z')"]
+state = [{ table = "t" }]

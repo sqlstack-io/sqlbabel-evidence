@@ -1,0 +1,15 @@
+category = "effect"
+construct = "db.ddl.clone.replace-table-clone"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE OR REPLACE TABLE ... DEEP CLONE replaces another table's columns and rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE TABLE u (z STRING)", "INSERT INTO u VALUES ('old')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE OR REPLACE TABLE u DEEP CLONE t", "INSERT INTO t SELECT a + 10, b FROM u"]
+state = [{ catalogue = "tables" }, { table = "t" }]

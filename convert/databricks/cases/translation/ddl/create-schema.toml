@@ -1,0 +1,16 @@
+category = "effect"
+construct = "db.ddl.create-schema"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e002"
+description = "A schema's default collation applies to a table created in it: 'A' finds 'a' too."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE SCHEMA s1 DEFAULT COLLATION UTF8_LCASE", "CREATE TABLE s1.u (b STRING)", "INSERT INTO s1.u VALUES ('A'), ('a')", "INSERT INTO t SELECT 1, b FROM s1.u WHERE b = 'A'"]
+returning = true
+state = [{ table = "t" }]

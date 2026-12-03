@@ -1,0 +1,39 @@
+category = "effect"
+construct = "db.scripting.execute-immediate"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "EXECUTE IMMEDIATE of an INSERT."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["EXECUTE IMMEDIATE \"INSERT INTO t VALUES (3, 'z')\""]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "EXECUTE IMMEDIATE of an UPDATE."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["EXECUTE IMMEDIATE 'UPDATE t SET a = a * 2'"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "EXECUTE IMMEDIATE of a CREATE TABLE."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["EXECUTE IMMEDIATE 'CREATE TABLE u (a INT)'"]
+state = [{ catalogue = "tables" }]

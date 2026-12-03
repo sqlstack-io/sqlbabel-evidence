@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.transaction_session.max-partition-bytes"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "SET MAX_FILE_PARTITION_BYTES, the page's key, leaves later statements' rows as they were."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SET MAX_FILE_PARTITION_BYTES = 64mb", "INSERT INTO t SELECT a + 10, b FROM t"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "SET MAX_PARTITION_BYTES, without FILE."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SET MAX_PARTITION_BYTES = 64mb", "INSERT INTO t SELECT a + 10, b FROM t"]
+state = [{ table = "t" }]

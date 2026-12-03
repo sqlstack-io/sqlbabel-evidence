@@ -1,0 +1,16 @@
+category = "effect"
+construct = "db.ddl.alter-database"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e002"
+description = "ALTER DATABASE DEFAULT COLLATION applies to a table created after it."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE DATABASE s1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER DATABASE s1 DEFAULT COLLATION UTF8_LCASE", "CREATE TABLE s1.u (b STRING)", "INSERT INTO s1.u VALUES ('A'), ('a')", "INSERT INTO t SELECT 1, b FROM s1.u WHERE b = 'A'"]
+returning = true
+state = [{ table = "t" }]
