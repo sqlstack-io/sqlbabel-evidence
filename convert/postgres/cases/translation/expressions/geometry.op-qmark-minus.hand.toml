@@ -1,0 +1,41 @@
+category = "translation"
+construct = "pg.expressions.geometry.op-qmark-minus"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Whether segments are horizontal, within EPSILON. Hand-written."
+columns = [{ name = "x1", type = "lseg" }]
+rows = [
+  ["'[(-1,0),(1,0)]'"],
+  ["'[(0,0),(1,1)]'"],
+  ["'[(0,0),(1,0.0000005)]'"],
+  ["'[(0,0),(1,0.000002)]'"],
+]
+query = "SELECT ?- x1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Whether points are horizontally aligned. Hand-written."
+columns = [{ name = "x1", type = "point" }, { name = "x2", type = "point" }]
+rows = [
+  ["'(1,0)'", "'(0,0)'"],
+  ["'(1,0)'", "'(0,1)'"],
+  ["'(0,NaN)'", "'(1,NaN)'"],
+]
+query = "SELECT x1 ?- x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "The documented examples, folded at convert time. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT ?- lseg '[(-1,0),(1,0)]' AS a, point '(1,0)' ?- point '(0,0)' AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

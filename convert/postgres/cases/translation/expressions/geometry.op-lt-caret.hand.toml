@@ -1,0 +1,17 @@
+category = "translation"
+construct = "pg.expressions.geometry.op-lt-caret"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "<^ between boxes, touching edges included. Hand-written."
+columns = [{ name = "x1", type = "box" }, { name = "x2", type = "box" }]
+rows = [
+  ["'((1,1),(0,0))'", "'((2,2),(1,1))'"],
+  ["'((2,2),(1,1))'", "'((1,1),(0,0))'"],
+  ["'((1,1),(0,0))'", "'((2,2),(1.0000005,1.0000005))'"],
+  ["'((1,1),(0,0))'", "'((3,3),(2,2))'"],
+]
+query = "SELECT x1 <^ x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

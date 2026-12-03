@@ -1,0 +1,50 @@
+category = "translation"
+construct = "pg.expressions.geometry.op-qmark-minus-bar"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "op-qmark-minus-bar with arguments of type line, line."
+columns = [{ name = "x1", type = "line" }, { name = "x2", type = "line" }]
+rows = [
+  ["'{1,-1,0}'", "'{1,-1,0}'"],
+  ["'{0,1,-2}'", "'{0,1,-2}'"],
+  ["'{1,0,3}'", "'{1,0,3}'"],
+]
+query = "SELECT x1 ?-| x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "op-qmark-minus-bar with NULL as argument 1."
+columns = [{ name = "x1", type = "line" }, { name = "x2", type = "line" }]
+rows = [
+  ["NULL", "'{1,-1,0}'"],
+]
+query = "SELECT x1 ?-| x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "op-qmark-minus-bar with NULL as argument 2."
+columns = [{ name = "x1", type = "line" }, { name = "x2", type = "line" }]
+rows = [
+  ["'{1,-1,0}'", "NULL"],
+]
+query = "SELECT x1 ?-| x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_wrong_kind"
+description = "op-qmark-minus-bar with a text value where the page documents line."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "line" }]
+rows = [
+  ["'x'", "'{1,-1,0}'"],
+]
+query = "SELECT x1 ?-| x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

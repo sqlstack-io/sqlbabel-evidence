@@ -1,0 +1,48 @@
+category = "translation"
+construct = "pg.functions.geometry.point"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "The center of segments. Hand-written."
+columns = [{ name = "x1", type = "lseg" }]
+rows = [
+  ["'[(-1,0),(1,0)]'"],
+  ["'[(1,1),(2,2)]'"],
+]
+query = "SELECT point(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "The center of a polygon, the documented example. Hand-written."
+columns = [{ name = "x1", type = "polygon" }]
+rows = [
+  ["'((0,0),(1,1),(2,0))'"],
+]
+query = "SELECT point(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "The center of a box, the documented example. Hand-written."
+columns = [{ name = "x1", type = "box" }]
+rows = [
+  ["'(1,0),(-1,0)'"],
+]
+query = "SELECT point(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "Points from numbers folded at convert time. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT point(23.4, -44.5) AS a, point(-0.0, 1e-5) AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

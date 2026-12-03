@@ -1,0 +1,17 @@
+category = "translation"
+construct = "pg.functions.geometry.slope"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Slopes, the documented example first. Hand-written."
+columns = [{ name = "x1", type = "point" }, { name = "x2", type = "point" }]
+rows = [
+  ["'(0,0)'", "'(2,1)'"],
+  ["'(0,0)'", "'(2,0)'"],
+  ["'(0,0)'", "'(0,2)'"],
+  ["'(1,1)'", "'(-3,-7)'"],
+]
+query = "SELECT slope(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

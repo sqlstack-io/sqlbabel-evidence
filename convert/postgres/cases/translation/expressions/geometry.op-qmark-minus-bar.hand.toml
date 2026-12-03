@@ -1,0 +1,27 @@
+category = "translation"
+construct = "pg.expressions.geometry.op-qmark-minus-bar"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Whether segments are perpendicular. Hand-written."
+columns = [{ name = "x1", type = "lseg" }, { name = "x2", type = "lseg" }]
+rows = [
+  ["'[(0,0),(0,1)]'", "'[(0,0),(1,0)]'"],
+  ["'[(0,0),(1,1)]'", "'[(0,0),(1,-1)]'"],
+  ["'[(0,0),(1,1)]'", "'[(0,0),(1,2)]'"],
+]
+query = "SELECT x1 ?-| x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "The documented example, folded at convert time. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT lseg '[(0,0),(0,1)]' ?-| lseg '[(0,0),(1,0)]' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

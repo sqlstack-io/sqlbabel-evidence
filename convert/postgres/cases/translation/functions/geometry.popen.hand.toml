@@ -1,0 +1,16 @@
+category = "translation"
+construct = "pg.functions.geometry.popen"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Paths made open, the documented example first. Hand-written."
+columns = [{ name = "x1", type = "path" }]
+rows = [
+  ["'((0,0),(1,1),(2,0))'"],
+  ["'[(0,0),(1,1)]'"],
+  ["NULL"],
+]
+query = "SELECT popen(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

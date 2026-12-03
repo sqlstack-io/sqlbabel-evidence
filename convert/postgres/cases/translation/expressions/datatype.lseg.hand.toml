@@ -1,0 +1,40 @@
+category = "translation"
+construct = "pg.expressions.datatype.lseg"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Text in the spellings lseg input reads, written back as PostgreSQL writes a lseg. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'[(0,0),(1,1)]'"],
+  ["'(1,2),(3,4)'"],
+  ["'((1,1),(2,2))'"],
+  ["' [ (0,0) , (-1,-1) ] '"],
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS lseg) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Text with no number, which lseg input rejects. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'nothing'"],
+]
+query = "SELECT CAST(x1 AS lseg) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "lseg literals folded at convert time. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT CAST('[(0,0),(1,1)]' AS lseg) AS a, CAST('(1,2),(3,4)' AS lseg) AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

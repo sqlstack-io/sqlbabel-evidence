@@ -1,0 +1,39 @@
+category = "translation"
+construct = "pg.expressions.datatype.polygon"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Text in the spellings polygon input reads, written back as PostgreSQL writes a polygon. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'((0,0),(1,1),(1,0))'"],
+  ["'(0,0),(0,2),(2,2),(2,0)'"],
+  ["'((7,7))'"],
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS polygon) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Text with no number, which polygon input rejects. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'nothing'"],
+]
+query = "SELECT CAST(x1 AS polygon) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "polygon literals folded at convert time. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT CAST('((0,0),(1,1),(1,0))' AS polygon) AS a, CAST('(0,0),(0,2),(2,2),(2,0)' AS polygon) AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

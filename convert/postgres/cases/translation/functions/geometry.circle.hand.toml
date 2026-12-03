@@ -1,0 +1,27 @@
+category = "translation"
+construct = "pg.functions.geometry.circle"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Circles from a center and a radius. Hand-written."
+columns = [{ name = "x1", type = "point" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["'(0,0)'", "2.0"],
+  ["'(1,2)'", "-1"],
+  ["'(1,2)'", "NULL"],
+]
+query = "SELECT circle(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "The documented examples, folded at convert time. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT circle(polygon '((0,0),(1,3),(2,0))') AS a, circle(box '(1,1),(0,0)') AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

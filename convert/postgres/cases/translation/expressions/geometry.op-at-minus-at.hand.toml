@@ -1,0 +1,54 @@
+category = "translation"
+construct = "pg.expressions.geometry.op-at-minus-at"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "The length of segments. Hand-written."
+columns = [{ name = "x1", type = "lseg" }]
+rows = [
+  ["'[(0,0),(3,4)]'"],
+  ["'[(1,1),(1,1)]'"],
+  ["'[(0,0),(NaN,1)]'"],
+  ["NULL"],
+]
+query = "SELECT @-@ x1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "The length of open and closed paths, a closed one counting its closing segment. Hand-written."
+columns = [{ name = "x1", type = "path" }]
+rows = [
+  ["'[(0,0),(1,0),(1,1)]'"],
+  ["'((0,0),(1,0),(1,1))'"],
+  ["'[(5,5)]'"],
+  ["'((5,5))'"],
+  ["NULL"],
+]
+query = "SELECT @-@ x1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "Lengths folded at convert time, the documented example first. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT @-@ path '[(0,0),(1,0),(1,1)]' AS a, @-@ lseg '[(0,0),(1e-200,1e-200)]' AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "A segment whose length overflows. Hand-written."
+columns = [{ name = "x1", type = "lseg" }]
+rows = [
+  ["'[(-1e308,0),(1e308,0)]'"],
+]
+query = "SELECT @-@ x1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

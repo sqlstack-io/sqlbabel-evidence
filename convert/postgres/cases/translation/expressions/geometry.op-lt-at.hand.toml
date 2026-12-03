@@ -1,0 +1,28 @@
+category = "translation"
+construct = "pg.expressions.geometry.op-lt-at"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Whether points lie in circles, the documented example first. Hand-written."
+columns = [{ name = "x1", type = "point" }, { name = "x2", type = "circle" }]
+rows = [
+  ["'(1,1)'", "'<(0,0),2>'"],
+  ["'(3,4)'", "'<(0,0),5>'"],
+  ["'(3,4)'", "'<(0,0),4.9999999>'"],
+]
+query = "SELECT x1 <@ x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Whether points lie in boxes. Hand-written."
+columns = [{ name = "x1", type = "point" }, { name = "x2", type = "box" }]
+rows = [
+  ["'(0,0)'", "'(1,1),(0,0)'"],
+  ["'(-0.0000001,0)'", "'(1,1),(0,0)'"],
+]
+query = "SELECT x1 <@ x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

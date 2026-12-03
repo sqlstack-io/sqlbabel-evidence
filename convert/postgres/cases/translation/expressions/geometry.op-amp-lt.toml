@@ -1,0 +1,63 @@
+category = "translation"
+construct = "pg.expressions.geometry.op-amp-lt"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "op-amp-lt with arguments of type box, box."
+columns = [{ name = "x1", type = "box" }, { name = "x2", type = "box" }]
+rows = [
+  ["'(1,1),(0,0)'", "'(1,1),(0,0)'"],
+  ["'(2,3),(1,1)'", "'(2,3),(1,1)'"],
+  ["'(0,0),(0,0)'", "'(0,0),(0,0)'"],
+]
+query = "SELECT x1 &< x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "op-amp-lt with arguments of type circle, circle."
+columns = [{ name = "x1", type = "circle" }, { name = "x2", type = "circle" }]
+rows = [
+  ["'<(0,0),1>'", "'<(0,0),1>'"],
+  ["'<(1,2),3>'", "'<(1,2),3>'"],
+  ["'<(0,0),0>'", "'<(0,0),0>'"],
+]
+query = "SELECT x1 &< x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null_1"
+description = "op-amp-lt with NULL as argument 1."
+columns = [{ name = "x1", type = "box" }, { name = "x2", type = "box" }]
+rows = [
+  ["NULL", "'(1,1),(0,0)'"],
+]
+query = "SELECT x1 &< x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_null_2"
+description = "op-amp-lt with NULL as argument 2."
+columns = [{ name = "x1", type = "box" }, { name = "x2", type = "box" }]
+rows = [
+  ["'(1,1),(0,0)'", "NULL"],
+]
+query = "SELECT x1 &< x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_wrong_kind"
+description = "op-amp-lt with a text value where the page documents box."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "box" }]
+rows = [
+  ["'x'", "'(1,1),(0,0)'"],
+]
+query = "SELECT x1 &< x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

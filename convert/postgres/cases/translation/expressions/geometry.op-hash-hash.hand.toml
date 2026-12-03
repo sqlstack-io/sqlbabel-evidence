@@ -1,0 +1,26 @@
+category = "translation"
+construct = "pg.expressions.geometry.op-hash-hash"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "The documented example: the point of a segment closest to a point. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT point '(0,0)' ## lseg '[(2,0),(0,2)]' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "The point of a box closest to a point. Hand-written."
+columns = [{ name = "x1", type = "point" }, { name = "x2", type = "box" }]
+rows = [
+  ["'(0,0)'", "'(2,2),(1,1)'"],
+  ["'(1.5,3)'", "'(2,2),(1,1)'"],
+]
+query = "SELECT x1 ## x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

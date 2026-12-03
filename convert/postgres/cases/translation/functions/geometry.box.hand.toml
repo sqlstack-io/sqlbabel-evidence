@@ -1,0 +1,27 @@
+category = "translation"
+construct = "pg.functions.geometry.box"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Boxes from two corners, sorted. Hand-written."
+columns = [{ name = "x1", type = "point" }, { name = "x2", type = "point" }]
+rows = [
+  ["'(0,1)'", "'(1,0)'"],
+  ["'(5,5)'", "'(-1,7)'"],
+  ["'(NaN,0)'", "'(1,1)'"],
+]
+query = "SELECT box(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "The documented examples, folded at convert time. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT box(circle '<(0,0),2>') AS a, box(polygon '((0,0),(1,1),(2,0))') AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

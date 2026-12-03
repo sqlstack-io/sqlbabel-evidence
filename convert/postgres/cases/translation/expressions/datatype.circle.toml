@@ -1,0 +1,27 @@
+category = "translation"
+construct = "pg.expressions.datatype.circle"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_cast_text"
+description = "Text cast to circle."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'<(0,0),1>'"],
+  ["'<(1,2),3>'"],
+  ["'<(0,0),0>'"],
+]
+query = "SELECT CAST(x1 AS circle) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "NULL cast to circle."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS circle) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
