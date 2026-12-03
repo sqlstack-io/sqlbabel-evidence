@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.expressions.datatype-pseudo.anycompatible"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "anycompatible parameters resolve to their common type: two integers, and a smallint beside a bigint, whose sum past the largest smallint the bigint holds, with a NULL smallint column. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)", "CREATE TABLE s (k smallint)", "INSERT INTO s VALUES (32767), (NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION h(x anycompatible, y anycompatible) RETURNS anycompatible LANGUAGE sql AS 'SELECT x + y'", "INSERT INTO t VALUES (1, h(1, 2)::text), (2, h(CAST(32767 AS smallint), CAST(1 AS bigint))::text)", "INSERT INTO t SELECT 3, h(k, CAST(7 AS bigint))::text FROM s"]
+state = [{ table = "t" }]

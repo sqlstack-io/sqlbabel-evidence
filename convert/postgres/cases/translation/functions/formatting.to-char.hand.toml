@@ -1,0 +1,199 @@
+category = "translation"
+construct = "pg.functions.formatting.to-char"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Numeric date and clock patterns padded to their widths: infinity and NULL giving NULL. Hand-written."
+columns = [{ name = "x1", type = "timestamp" }]
+rows = [
+  ["'2020-07-05 13:04:05.123456'"],
+  ["'2000-02-29 00:00:00'"],
+  ["'1999-12-31 23:59:59.999999'"],
+  ["'2011-01-11 12:00:00'"],
+  ["'2023-12-03 00:00:00.5'"],
+  ["'infinity'"],
+  ["'-infinity'"],
+  ["NULL"],
+]
+query = "SELECT to_char(x1, 'YYYY-MM-DD HH24:MI:SS.US') AS a, to_char(x1, 'YY DDD D Q MS') AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "The 12-hour clock and its AM and PM markers in each case, at midnight, noon and the afternoon. Hand-written."
+columns = [{ name = "x1", type = "timestamp" }]
+rows = [
+  ["'2020-07-05 13:04:05.123456'"],
+  ["'2000-02-29 00:00:00'"],
+  ["'1999-12-31 23:59:59.999999'"],
+  ["'2011-01-11 12:00:00'"],
+  ["'2023-12-03 00:00:00.5'"],
+  ["'infinity'"],
+  ["'-infinity'"],
+  ["NULL"],
+]
+query = "SELECT to_char(x1, 'HH12:MI AM|HH pm|hh12 PM am') AS a FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "Month and day names padded to nine characters in capitals, initial capitals and lower case, and their three-letter forms. Hand-written."
+columns = [{ name = "x1", type = "timestamp" }]
+rows = [
+  ["'2020-07-05 13:04:05.123456'"],
+  ["'2000-02-29 00:00:00'"],
+  ["'1999-12-31 23:59:59.999999'"],
+  ["'2011-01-11 12:00:00'"],
+  ["'2023-12-03 00:00:00.5'"],
+  ["'infinity'"],
+  ["'-infinity'"],
+  ["NULL"],
+]
+query = "SELECT to_char(x1, 'Day, DD Month YYYY|DAY MONTH|day month|') AS a, to_char(x1, 'Dy Mon|DY MON|dy mon') AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "FM drops the padding of the pattern after it only, and TH and th append the ordinal suffix, teens taking th. Hand-written."
+columns = [{ name = "x1", type = "timestamp" }]
+rows = [
+  ["'2020-07-05 13:04:05.123456'"],
+  ["'2000-02-29 00:00:00'"],
+  ["'1999-12-31 23:59:59.999999'"],
+  ["'2011-01-11 12:00:00'"],
+  ["'2023-12-03 00:00:00.5'"],
+  ["'infinity'"],
+  ["'-infinity'"],
+  ["NULL"],
+]
+query = "SELECT to_char(x1, 'FMDDth FMMonth, FMHH12 am FMYYYY') AS a, to_char(x1, 'DDTH DDDth Dth Qth MMth YYYYth fmmsth') AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "Lower-case numeric patterns, double-quoted text kept as written, a percent sign and characters no pattern starts with. Hand-written."
+columns = [{ name = "x1", type = "timestamp" }]
+rows = [
+  ["'2020-07-05 13:04:05.123456'"],
+  ["'2000-02-29 00:00:00'"],
+  ["'1999-12-31 23:59:59.999999'"],
+  ["'2011-01-11 12:00:00'"],
+  ["'2023-12-03 00:00:00.5'"],
+  ["'infinity'"],
+  ["'-infinity'"],
+  ["NULL"],
+]
+query = "SELECT to_char(x1, 'yyyy-mm-dd hh24:mi:ss') AS a, to_char(x1, '\"Q of YYYY:\" Q % x é') AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h006"
+description = "A date column: its clock patterns read midnight, and infinity gives NULL. Hand-written."
+columns = [{ name = "x1", type = "date" }]
+rows = [
+  ["'2020-07-05'"],
+  ["'2000-02-29'"],
+  ["'infinity'"],
+  ["NULL"],
+]
+query = "SELECT to_char(x1, 'YYYY-MM-DD HH24:MI:SS Dy FMDDth') AS a FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "hand-written"]
+
+[[case]]
+id = "h007"
+description = "A timestamp with time zone column written in the session's UTC zone. Hand-written."
+columns = [{ name = "x1", type = "timestamp with time zone" }]
+rows = [
+  ["'2020-07-05 13:04:05.123456+00'"],
+  ["'2020-07-05 23:30:00-02'"],
+  ["'infinity'"],
+  ["NULL"],
+]
+query = "SELECT to_char(x1, 'YYYY-MM-DD HH24:MI:SS Day') AS a FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "hand-written"]
+
+[[case]]
+id = "h008"
+description = "A template without patterns gives its text for a finite value and NULL for infinity and NULL; an empty template gives NULL. Hand-written."
+columns = [{ name = "x1", type = "timestamp" }]
+rows = [
+  ["'2020-07-05 13:04:05.123456'"],
+  ["'2000-02-29 00:00:00'"],
+  ["'1999-12-31 23:59:59.999999'"],
+  ["'2011-01-11 12:00:00'"],
+  ["'2023-12-03 00:00:00.5'"],
+  ["'infinity'"],
+  ["'-infinity'"],
+  ["NULL"],
+]
+query = "SELECT to_char(x1, '\"no fields\" -/x') AS a, to_char(x1, '') AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "hand-written"]
+
+[[case]]
+id = "h009"
+description = "Integers by a run of 9s or 0s, after FM or not: right-aligned behind a sign place, zero-padded, and # in every place past the run. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["'0'"],
+  ["'5'"],
+  ["'-5'"],
+  ["'999'"],
+  ["'-999'"],
+  ["'1000'"],
+  ["'-1000'"],
+  ["'2147483647'"],
+  ["'-2147483648'"],
+  ["NULL"],
+]
+query = "SELECT to_char(x1, '999') AS a, to_char(x1, 'FM999') AS b, to_char(x1, '000') AS c, to_char(x1, 'FM000') AS d, to_char(x1, '9999999999') AS e FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "hand-written"]
+
+[[case]]
+id = "h010"
+description = "A bigint and a smallint by runs wider than their largest values, and a literal integer written at convert time. Hand-written."
+columns = [{ name = "x1", type = "bigint" }, { name = "x2", type = "smallint" }]
+rows = [
+  ["'-9223372036854775808'", "'-32768'"],
+  ["'9223372036854775807'", "'32767'"],
+  ["'7'", "'-7'"],
+]
+query = "SELECT to_char(x1, '9999999999999999999') AS a, to_char(x2, 'FM000000') AS b, to_char(1234, '999') AS c, to_char(-12, 'FM0000') AS d FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h012"
+description = "Years outside four digits, made from an integer year: a BC year written without its sign, as YYYY, YY, FM and with th, on a timestamp, a date and a timestamp with time zone, and a five-digit year. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["'-44'"],
+  ["'-1'"],
+  ["'12345'"],
+  ["'2020'"],
+  ["NULL"],
+]
+query = "SELECT to_char(make_timestamp(x1, 3, 15, 7, 8, 9), 'YYYY YY FMYYYY YYYYth Mon DD') AS a, to_char(make_date(x1, 3, 15), 'YYYY-MM-DD Dy') AS b, to_char(make_timestamptz(x1, 3, 15, 7, 8, 9), 'YYYY HH24:MI Day') AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "hand-written"]
+
+[[case]]
+id = "h011"
+description = "A template held in a column, read only when the statement runs: a date-like text read as a number template writes 12 as 2 016-17-32. Receipt of the declared refusal of column templates. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["'12'", "'2016-07-30'"],
+  ["'-7'", "'9 9'"],
+]
+query = "SELECT to_char(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

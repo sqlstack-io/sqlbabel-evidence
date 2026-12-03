@@ -1,0 +1,15 @@
+category = "translation"
+construct = "pg.functions.formatting.to-date"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "A template held in a column, read only when the statement runs: the date-like template reads 2016-07-30 as 0001-01-01 BC, and YYYYMMDD reads it as 2016-01-07. Receipt of the declared refusal of column templates. Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'2016-07-30'", "'2016-07-30'"],
+  ["'2016-07-30'", "'YYYYMMDD'"],
+]
+query = "SELECT to_date(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

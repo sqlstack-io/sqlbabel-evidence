@@ -1,0 +1,31 @@
+category = "translation"
+construct = "pg.expressions.math.op-caret"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "power(2.0, 0.5) is 1.4142135623730950 and power(1.5, 2.5) 2.7556759606310754 in PostgreSQL's decimal arithmetic; DuckDB's DOUBLE power gives 1.4142135623730951 and 2.7556759606310752. Receipt of the declared refusal of ^ of numerics. Hand-written."
+columns = [{ name = "x1", type = "numeric" }, { name = "x2", type = "numeric" }]
+rows = [
+  ["2.0", "0.5"],
+  ["1.5", "2.5"],
+]
+query = "SELECT x1 ^ x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "^ of doubles in its domain: fractional, negative and large exponents of positive bases. Hand-written."
+columns = [{ name = "x1", type = "double precision" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["2.5", "3.3"],
+  ["2", "0.5"],
+  ["10", "-2"],
+  ["0.001", "1.5"],
+  ["1.0000001", "1e7"],
+  ["3.25", "2"],
+]
+query = "SELECT x1 ^ x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

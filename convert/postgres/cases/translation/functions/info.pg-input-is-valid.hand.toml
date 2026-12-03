@@ -1,0 +1,14 @@
+category = "translation"
+construct = "pg.functions.info.pg-input-is-valid"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "pg_input_is_valid of integer text for each integer type: a sign, spaces, an underscore, a hexadecimal prefix, past the type's range, a fraction and two numbers. Hand-written."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT pg_input_is_valid('42', 'integer') AS a, pg_input_is_valid(' -7 ', 'smallint') AS b, pg_input_is_valid('1_000', 'integer') AS c, pg_input_is_valid('0x1F', 'bigint') AS d, pg_input_is_valid('40000', 'smallint') AS e, pg_input_is_valid('2147483648', 'integer') AS f, pg_input_is_valid('2147483648', 'bigint') AS g, pg_input_is_valid('4.5', 'integer') AS h, pg_input_is_valid('1 2', 'bigint') AS i FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

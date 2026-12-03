@@ -1,0 +1,32 @@
+category = "translation"
+construct = "pg.functions.math.log"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "log(13.0) is 1.1139433523068368 and log(5.0) 0.6989700043360188 in PostgreSQL's decimal arithmetic; DuckDB's DOUBLE log10 gives 1.1139433523068367 and 0.6989700043360189. Receipt of the declared refusal of log of a numeric. Hand-written."
+columns = [{ name = "x1", type = "numeric" }]
+rows = [
+  ["13.0"],
+  ["5.0"],
+]
+query = "SELECT log(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "log of positive doubles, the base-10 logarithm, from 7e-200 to 1e300, powers of ten included. Hand-written."
+columns = [{ name = "x1", type = "double precision" }]
+rows = [
+  ["2.5"],
+  ["0.001"],
+  ["1e300"],
+  ["1"],
+  ["10"],
+  ["3.25"],
+  ["7e-200"],
+]
+query = "SELECT log(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

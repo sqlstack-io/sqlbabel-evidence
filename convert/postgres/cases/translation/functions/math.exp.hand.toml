@@ -1,0 +1,15 @@
+category = "translation"
+construct = "pg.functions.math.exp"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "exp(1.0) is 2.7182818284590452 and exp(0.01) 1.0100501670841681, PostgreSQL's own decimal result rounded at a scale it picks for each value; DuckDB's DOUBLE exp gives 2.718281828459045 and 1.010050167084168. Receipt of the declared refusal of exp of a numeric. Hand-written."
+columns = [{ name = "x1", type = "numeric" }]
+rows = [
+  ["1.0"],
+  ["0.01"],
+]
+query = "SELECT exp(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
