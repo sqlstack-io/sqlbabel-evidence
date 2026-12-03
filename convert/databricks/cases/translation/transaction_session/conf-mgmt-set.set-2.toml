@@ -1,0 +1,15 @@
+category = "effect"
+construct = "db.transaction_session.conf-mgmt-set.set-2"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "SET of a lower-case key and value."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SET ansi_mode = false", "INSERT INTO t SELECT CAST('q' AS INT), 'cast'"]
+state = [{ table = "t" }]

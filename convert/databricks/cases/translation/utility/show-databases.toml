@@ -1,0 +1,16 @@
+category = "effect"
+construct = "db.utility.show-databases"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "SHOW DATABASES LIKE the case's database."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE DATABASE s1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SHOW DATABASES LIKE 's1'"]
+returning = true
+state = [{ catalogue = "tables" }]

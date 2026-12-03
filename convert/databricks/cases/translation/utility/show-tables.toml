@@ -1,0 +1,29 @@
+category = "effect"
+construct = "db.utility.show-tables"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "SHOW TABLES lists the case's tables."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE VIEW v AS SELECT a FROM t"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SHOW TABLES"]
+returning = true
+state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "e002"
+description = "SHOW TABLES LIKE a pattern."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE TABLE u (a INT)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SHOW TABLES LIKE 't*'"]
+returning = true
+state = [{ catalogue = "tables" }]

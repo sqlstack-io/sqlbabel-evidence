@@ -1,0 +1,42 @@
+category = "effect"
+construct = "db.ddl.alter-schema"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER SCHEMA SET DBPROPERTIES on a schema the case created."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE SCHEMA s1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER SCHEMA s1 SET DBPROPERTIES ('k' = 'v')", "SHOW SCHEMAS LIKE 's1'"]
+returning = true
+state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "e002"
+description = "ALTER SCHEMA DEFAULT COLLATION applies to a table created after it."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE SCHEMA s1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER SCHEMA s1 DEFAULT COLLATION UTF8_LCASE", "CREATE TABLE s1.u (b STRING)", "INSERT INTO s1.u VALUES ('A'), ('a')", "INSERT INTO t SELECT 1, b FROM s1.u WHERE b = 'A'"]
+returning = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "ALTER SCHEMA DEFAULT COLLATION leaves a table created before it as it was."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE SCHEMA s1 DEFAULT COLLATION UTF8_LCASE", "CREATE TABLE s1.u (b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER SCHEMA s1 DEFAULT COLLATION UTF8_BINARY", "INSERT INTO s1.u VALUES ('A'), ('a')", "INSERT INTO t SELECT 1, b FROM s1.u WHERE b = 'A'"]
+returning = true
+state = [{ table = "t" }]

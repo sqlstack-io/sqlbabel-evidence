@@ -1,0 +1,55 @@
+category = "effect"
+construct = "db.ddl.drop-schema"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP SCHEMA of an empty schema removes it."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE SCHEMA s1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP SCHEMA s1", "SHOW SCHEMAS LIKE 's1'"]
+returning = true
+state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "e002"
+description = "DROP SCHEMA of a schema holding a table fails without CASCADE."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE SCHEMA s1", "CREATE TABLE s1.u (a INT)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP SCHEMA s1"]
+returning = true
+state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "e003"
+description = "DROP SCHEMA CASCADE removes a schema and its table."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE SCHEMA s1", "CREATE TABLE s1.u (a INT)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP SCHEMA s1 CASCADE", "SHOW SCHEMAS LIKE 's1'"]
+returning = true
+state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "e004"
+description = "DROP SCHEMA IF EXISTS RESTRICT of an empty schema removes it."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE SCHEMA s1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP SCHEMA IF EXISTS s1 RESTRICT", "SHOW SCHEMAS LIKE 's1'"]
+returning = true
+state = [{ catalogue = "tables" }]

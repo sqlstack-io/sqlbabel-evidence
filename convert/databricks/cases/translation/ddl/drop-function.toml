@@ -1,0 +1,51 @@
+category = "effect"
+construct = "db.ddl.drop-function"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP FUNCTION, then a new body under the same name."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE FUNCTION f(a INT) RETURNS INT RETURN a + 1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP FUNCTION f", "CREATE FUNCTION f(a INT) RETURNS INT RETURN a + 100", "INSERT INTO t VALUES (f(1), 'new')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "DROP FUNCTION IF EXISTS of a missing function."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP FUNCTION IF EXISTS f2", "INSERT INTO t VALUES (3, 'z')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "DROP FUNCTION of a missing function fails."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP FUNCTION f2"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e004"
+description = "DROP TEMPORARY FUNCTION IF EXISTS of a temporary function."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TEMPORARY FUNCTION f(a INT) RETURNS INT RETURN a - 1", "DROP TEMPORARY FUNCTION IF EXISTS f", "INSERT INTO t VALUES (3, 'z')"]
+state = [{ table = "t" }]

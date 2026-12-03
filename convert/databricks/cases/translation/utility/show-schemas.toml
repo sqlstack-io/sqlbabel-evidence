@@ -1,0 +1,16 @@
+category = "effect"
+construct = "db.utility.show-schemas"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "SHOW SCHEMAS LIKE the case's schema."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE SCHEMA s1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SHOW SCHEMAS LIKE 's1'"]
+returning = true
+state = [{ catalogue = "tables" }]

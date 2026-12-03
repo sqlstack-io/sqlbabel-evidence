@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.dml.insert-into.into-replace-on"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "REPLACE ON deletes the matching rows and inserts the query's."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE TABLE u (a INT, b STRING)", "INSERT INTO u VALUES (1, 'new'), (5, 'add')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t AS x REPLACE ON x.a <=> y.a (SELECT * FROM u) AS y"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "REPLACE ON with BY NAME."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE TABLE u (a INT, b STRING)", "INSERT INTO u VALUES (2, 'new')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t AS x BY NAME REPLACE ON x.a <=> y.a SELECT b, a FROM u AS y"]
+state = [{ table = "t" }]

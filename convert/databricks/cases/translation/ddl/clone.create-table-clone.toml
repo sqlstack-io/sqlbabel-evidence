@@ -1,0 +1,51 @@
+category = "effect"
+construct = "db.ddl.clone.create-table-clone"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "SHALLOW CLONE copies the rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE u SHALLOW CLONE t", "INSERT INTO t SELECT a + 10, b FROM u"]
+state = [{ catalogue = "tables" }, { table = "t" }]
+
+[[case]]
+id = "e002"
+description = "DEEP CLONE copies the rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE u DEEP CLONE t", "INSERT INTO t SELECT a + 10, b FROM u"]
+state = [{ catalogue = "tables" }, { table = "t" }]
+
+[[case]]
+id = "e003"
+description = "CLONE without SHALLOW or DEEP."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE u CLONE t", "INSERT INTO t SELECT a + 10, b FROM u"]
+state = [{ catalogue = "tables" }, { table = "t" }]
+
+[[case]]
+id = "e004"
+description = "CREATE TABLE IF NOT EXISTS ... SHALLOW CLONE with properties."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE IF NOT EXISTS u SHALLOW CLONE t TBLPROPERTIES ('k' = 'v')", "INSERT INTO t SELECT a + 10, b FROM u"]
+state = [{ catalogue = "tables" }, { table = "t" }]

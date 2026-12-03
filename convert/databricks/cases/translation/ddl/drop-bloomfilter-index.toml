@@ -1,0 +1,15 @@
+category = "effect"
+construct = "db.ddl.drop-bloomfilter-index"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP BLOOMFILTER INDEX of a column without one."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP BLOOMFILTER INDEX ON TABLE t FOR COLUMNS (a)", "INSERT INTO t VALUES (3, 'z')"]
+state = [{ table = "t" }]

@@ -1,0 +1,31 @@
+category = "effect"
+construct = "db.utility.describe-table"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "DESCRIBE TABLE lists the columns in order."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+order = "ordered"
+tags = ["effect"]
+
+[case.effect]
+statements = ["DESCRIBE TABLE t"]
+returning = true
+state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "e002"
+description = "DESCRIBE TABLE of a table with a comment on a column."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT COMMENT 'k', b STRING)"]
+order = "ordered"
+tags = ["effect"]
+
+[case.effect]
+statements = ["DESCRIBE TABLE t"]
+returning = true
+state = [{ catalogue = "tables" }]

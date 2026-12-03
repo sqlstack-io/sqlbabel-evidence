@@ -1,0 +1,39 @@
+category = "effect"
+construct = "db.transaction_session.begin-atomic"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "BEGIN ATOMIC runs its statements in order."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["BEGIN ATOMIC INSERT INTO t VALUES (3, 'z'); UPDATE t SET a = a + 10 WHERE b = 'x'; END"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "BEGIN ATOMIC whose second statement fails."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["BEGIN ATOMIC INSERT INTO t VALUES (3, 'z'); INSERT INTO t SELECT CAST('q' AS INT), 'w'; END"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "BEGIN ATOMIC whose second statement fails, on a catalog-managed table."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING) TBLPROPERTIES ('delta.feature.catalogManaged' = 'supported')", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["BEGIN ATOMIC INSERT INTO t VALUES (3, 'z'); INSERT INTO t SELECT CAST('q' AS INT), 'w'; END"]
+state = [{ table = "t" }]
