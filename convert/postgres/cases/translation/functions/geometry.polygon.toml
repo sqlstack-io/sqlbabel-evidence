@@ -1,0 +1,52 @@
+category = "translation"
+construct = "pg.functions.geometry.polygon"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "polygon with arguments of type box."
+columns = [{ name = "x1", type = "box" }]
+rows = [
+  ["'(1,1),(0,0)'"],
+  ["'(2,3),(1,1)'"],
+  ["'(0,0),(0,0)'"],
+]
+query = "SELECT polygon ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "polygon with arguments of type circle."
+columns = [{ name = "x1", type = "circle" }]
+rows = [
+  ["'<(0,0),1>'"],
+  ["'<(1,2),3>'"],
+  ["'<(0,0),0>'"],
+]
+query = "SELECT polygon ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null_1"
+description = "polygon with NULL as argument 1."
+columns = [{ name = "x1", type = "box" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT polygon ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_wrong_kind"
+description = "polygon with a text value where the page documents box."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT polygon ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity"]

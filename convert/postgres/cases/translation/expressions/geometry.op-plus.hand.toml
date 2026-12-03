@@ -1,0 +1,51 @@
+category = "translation"
+construct = "pg.expressions.geometry.op-plus"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Open paths joined; NULL where either is closed. Hand-written."
+columns = [{ name = "x1", type = "path" }, { name = "x2", type = "path" }]
+rows = [
+  ["'[(0,0),(1,1)]'", "'[(2,2),(3,3),(4,4)]'"],
+  ["'((0,0),(1,1))'", "'[(2,2)]'"],
+  ["'[(0,0)]'", "'((2,2))'"],
+  ["NULL", "'[(1,1)]'"],
+]
+query = "SELECT x1 + x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Paths moved by a point. Hand-written."
+columns = [{ name = "x1", type = "path" }, { name = "x2", type = "point" }]
+rows = [
+  ["'[(0,0),(1,1)]'", "'(2,0)'"],
+  ["'((0,0),(1,1),(2,0))'", "'(-0.5,1e-5)'"],
+]
+query = "SELECT x1 + x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "The documented examples, folded at convert time. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT box '(1,1),(0,0)' + point '(2,0)' AS a, path '[(0,0),(1,1)]' + path '[(2,2),(3,3),(4,4)]' AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "Points whose sum overflows. Hand-written."
+columns = [{ name = "x1", type = "point" }, { name = "x2", type = "point" }]
+rows = [
+  ["'(1e308,0)'", "'(1e308,0)'"],
+]
+query = "SELECT x1 + x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

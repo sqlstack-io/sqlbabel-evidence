@@ -1,0 +1,42 @@
+category = "translation"
+construct = "pg.expressions.geometry.op-at-gt"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Whether circles hold points, the documented example first. Hand-written."
+columns = [{ name = "x1", type = "circle" }, { name = "x2", type = "point" }]
+rows = [
+  ["'<(0,0),2>'", "'(1,1)'"],
+  ["'<(0,0),1>'", "'(1,1)'"],
+  ["'<(0,0),5>'", "'(3,4)'"],
+  ["'<(0,0),1>'", "'(NaN,0)'"],
+]
+query = "SELECT x1 @> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Whether boxes hold points, without EPSILON. Hand-written."
+columns = [{ name = "x1", type = "box" }, { name = "x2", type = "point" }]
+rows = [
+  ["'(1,1),(0,0)'", "'(1,1)'"],
+  ["'(1,1),(0,0)'", "'(1.0000005,1)'"],
+]
+query = "SELECT x1 @> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "Whether boxes hold boxes, within EPSILON. Hand-written."
+columns = [{ name = "x1", type = "box" }, { name = "x2", type = "box" }]
+rows = [
+  ["'(2,2),(0,0)'", "'(1,1),(0,0)'"],
+  ["'(1,1),(0,0)'", "'(1.0000005,1),(0,0)'"],
+  ["'(1,1),(0,0)'", "'(2,2),(0,0)'"],
+]
+query = "SELECT x1 @> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

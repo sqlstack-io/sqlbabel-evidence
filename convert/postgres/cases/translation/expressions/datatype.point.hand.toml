@@ -1,0 +1,42 @@
+category = "translation"
+construct = "pg.expressions.datatype.point"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Text in the spellings point input reads, written back as PostgreSQL writes a point. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'(1,2)'"],
+  ["' ( -3.5 , 4 ) '"],
+  ["'1e-5,1e15'"],
+  ["'NaN,Infinity'"],
+  ["'-0,0.1'"],
+  ["'(1234567890123456,-1e300)'"],
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS point) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Text with no number, which point input rejects. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'nothing'"],
+]
+query = "SELECT CAST(x1 AS point) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "point literals folded at convert time. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT CAST('(1,2)' AS point) AS a, CAST(' ( -3.5 , 4 ) ' AS point) AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,52 @@
+category = "translation"
+construct = "pg.expressions.datatype.circle"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Text in the spellings circle input reads, written back as PostgreSQL writes a circle. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'<(0,0),1>'"],
+  ["'((1,2),3)'"],
+  ["'(1,2),3'"],
+  ["'1,2,3'"],
+  ["'<(0,0),0>'"],
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS circle) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Text with no number, which circle input rejects. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'nothing'"],
+]
+query = "SELECT CAST(x1 AS circle) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "circle literals folded at convert time. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT CAST('<(0,0),1>' AS circle) AS a, CAST('((1,2),3)' AS circle) AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "A circle of negative radius, which circle input rejects. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'<(0,0),-1>'"],
+]
+query = "SELECT CAST(x1 AS circle) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

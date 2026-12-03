@@ -1,0 +1,14 @@
+category = "translation"
+construct = "pg.functions.geometry.path"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "A polygon as a closed path, the documented example. Hand-written."
+columns = [{ name = "x1", type = "polygon" }]
+rows = [
+  ["'((0,0),(1,1),(2,0))'"],
+]
+query = "SELECT path(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

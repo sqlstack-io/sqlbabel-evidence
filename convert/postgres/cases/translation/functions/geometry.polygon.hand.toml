@@ -1,0 +1,36 @@
+category = "translation"
+construct = "pg.functions.geometry.polygon"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "A circle as a 12-point polygon, the documented example. Hand-written."
+columns = [{ name = "x1", type = "circle" }]
+rows = [
+  ["'<(0,0),2>'"],
+]
+query = "SELECT polygon(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "A closed path as a polygon. Hand-written."
+columns = [{ name = "x1", type = "path" }]
+rows = [
+  ["'((0,0),(1,1),(2,0))'"],
+]
+query = "SELECT polygon(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "An open path, which polygon rejects. Hand-written."
+columns = [{ name = "x1", type = "path" }]
+rows = [
+  ["'[(0,0),(1,1),(2,0)]'"],
+]
+query = "SELECT polygon(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

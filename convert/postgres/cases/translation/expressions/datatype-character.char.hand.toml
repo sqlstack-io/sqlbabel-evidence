@@ -1,0 +1,32 @@
+category = "translation"
+construct = "pg.expressions.datatype-character.char"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Text read as \"char\": its first byte, a byte past ASCII written as an octal escape, empty text kept empty. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'a'"],
+  ["'é'"],
+  ["''"],
+  ["'\\\\'"],
+  ["NULL"],
+  ["'abc'"],
+  ["'€'"],
+  ["' z'"],
+]
+query = "SELECT CAST(x1 AS \"char\") AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "String literals read as \"char\", folded at convert time. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT CAST('é' AS \"char\") AS a, CAST('' AS \"char\") AS b, CAST('xyz' AS \"char\") AS c, CAST('7' AS \"char\") AS d FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,55 @@
+category = "translation"
+construct = "pg.expressions.geometry.op-lt-minus-gt"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "The documented example: the distance between circles. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT circle '<(0,0),1>' <-> circle '<(5,0),1>' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "The distance between points; an infinite difference gives Infinity. Hand-written."
+columns = [{ name = "x1", type = "point" }, { name = "x2", type = "point" }]
+rows = [
+  ["'(0,0)'", "'(3,4)'"],
+  ["'(1,1)'", "'(1,1)'"],
+  ["'(0,0)'", "'(NaN,0)'"],
+  ["'(1e300,0)'", "'(-1e300,0)'"],
+  ["NULL", "'(0,0)'"],
+]
+query = "SELECT x1 <-> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "The distance between the centers of boxes. Hand-written."
+columns = [{ name = "x1", type = "box" }, { name = "x2", type = "box" }]
+rows = [
+  ["'(1,1),(0,0)'", "'(5,5),(3,3)'"],
+  ["'(1,1),(-1,-1)'", "'(2,2),(-2,-2)'"],
+]
+query = "SELECT x1 <-> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "The distance between circles, zero where they overlap. Hand-written."
+columns = [{ name = "x1", type = "circle" }, { name = "x2", type = "circle" }]
+rows = [
+  ["'<(0,0),1>'", "'<(5,0),1>'"],
+  ["'<(0,0),3>'", "'<(1,0),1>'"],
+  ["'<(0,0),1>'", "'<(3,4),0>'"],
+  ["'<(0,0),1>'", "'<(NaN,0),1>'"],
+]
+query = "SELECT x1 <-> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

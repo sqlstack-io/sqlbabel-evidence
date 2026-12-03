@@ -1,0 +1,39 @@
+category = "translation"
+construct = "pg.functions.geometry.diameter"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "diameter with arguments of type circle."
+columns = [{ name = "x1", type = "circle" }]
+rows = [
+  ["'<(0,0),1>'"],
+  ["'<(1,2),3>'"],
+  ["'<(0,0),0>'"],
+]
+query = "SELECT diameter ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "diameter with NULL as argument 1."
+columns = [{ name = "x1", type = "circle" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT diameter ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_wrong_kind"
+description = "diameter with a text value where the page documents circle."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT diameter ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

@@ -1,0 +1,44 @@
+category = "translation"
+construct = "pg.expressions.geometry.op-tilde-eq"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Whether polygons are the same: the same points in order or reversed, from any start. Hand-written."
+columns = [{ name = "x1", type = "polygon" }, { name = "x2", type = "polygon" }]
+rows = [
+  ["'((0,0),(1,1))'", "'((1,1),(0,0))'"],
+  ["'((0,0),(1,0),(1,1))'", "'((1,1),(0,0),(1,0))'"],
+  ["'((0,0),(1,0),(1,1))'", "'((1,1),(1,0),(0,0))'"],
+  ["'((0,0),(1,0),(1,1))'", "'((0,0),(1,1),(2,0))'"],
+  ["'((0,0),(1,0))'", "'((0,0),(1,0),(1,1))'"],
+  ["'((0,0))'", "'((0.0000005,0))'"],
+]
+query = "SELECT x1 ~= x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Whether points are the same within EPSILON, NaN equal to NaN. Hand-written."
+columns = [{ name = "x1", type = "point" }, { name = "x2", type = "point" }]
+rows = [
+  ["'(0,0)'", "'(0.0000009,0)'"],
+  ["'(0,0)'", "'(0.000002,0)'"],
+  ["'(NaN,0)'", "'(NaN,0)'"],
+  ["'(NaN,0)'", "'(1,0)'"],
+]
+query = "SELECT x1 ~= x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "The documented example, folded at convert time. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT polygon '((0,0),(1,1))' ~= polygon '((1,1),(0,0))' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

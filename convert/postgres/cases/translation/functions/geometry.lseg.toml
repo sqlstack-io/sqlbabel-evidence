@@ -1,0 +1,38 @@
+category = "translation"
+construct = "pg.functions.geometry.lseg"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "lseg with arguments of type box."
+columns = [{ name = "x1", type = "box" }]
+rows = [
+  ["'(1,1),(0,0)'"],
+  ["'(2,3),(1,1)'"],
+  ["'(0,0),(0,0)'"],
+]
+query = "SELECT lseg ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "lseg with NULL as argument 1."
+columns = [{ name = "x1", type = "box" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT lseg ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_wrong_kind"
+description = "lseg with a text value where the page documents box."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT lseg ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity"]

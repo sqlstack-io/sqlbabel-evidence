@@ -1,0 +1,61 @@
+category = "translation"
+construct = "pg.expressions.datatype.line"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Text in the spellings line input reads, written back as PostgreSQL writes a line. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'{1,-1,0}'"],
+  ["'{0,1,-2}'"],
+  ["'{ 2 , 0 , 1e-5 }'"],
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS line) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Text with no number, which line input rejects. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'nothing'"],
+]
+query = "SELECT CAST(x1 AS line) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "line literals folded at convert time. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT CAST('{1,-1,0}' AS line) AS a, CAST('{0,1,-2}' AS line) AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "A line whose A and B are both zero, which line input rejects. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'{0,0,1}'"],
+]
+query = "SELECT CAST(x1 AS line) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "Lines written as two points, folded at convert time to A, B and C. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT CAST('[(0,0),(1,2)]' AS line) AS a, CAST('(1,1),(1,5)' AS line) AS b, CAST('(0,3),(4,3)' AS line) AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

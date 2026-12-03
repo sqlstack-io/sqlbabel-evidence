@@ -1,0 +1,60 @@
+category = "translation"
+construct = "pg.expressions.geometry.op-star"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Paths scaled and rotated by a point. Hand-written."
+columns = [{ name = "x1", type = "path" }, { name = "x2", type = "point" }]
+rows = [
+  ["'((0,0),(1,0),(1,1))'", "'(3.0,0)'"],
+  ["'[(1,2),(-3,4)]'", "'(0.5,-2)'"],
+]
+query = "SELECT x1 * x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Boxes rotated by a point, the corners sorted again. Hand-written."
+columns = [{ name = "x1", type = "box" }, { name = "x2", type = "point" }]
+rows = [
+  ["'(1,1),(0,0)'", "'(0,1)'"],
+  ["'(2,3),(1,1)'", "'(-1,0)'"],
+]
+query = "SELECT x1 * x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "The documented example, folded at convert time. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT path '((0,0),(1,0),(1,1))' * point '(3.0,0)' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "A product that overflows. Hand-written."
+columns = [{ name = "x1", type = "point" }, { name = "x2", type = "point" }]
+rows = [
+  ["'(1e300,1e300)'", "'(1e10,0)'"],
+]
+query = "SELECT x1 * x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "A product that underflows. Hand-written."
+columns = [{ name = "x1", type = "point" }, { name = "x2", type = "point" }]
+rows = [
+  ["'(1e-300,0)'", "'(1e-300,0)'"],
+]
+query = "SELECT x1 * x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
