@@ -13,3 +13,43 @@ rows = [
 query = "SELECT to_number(x1, x2) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "to_number of text held in a column by literal templates: a group separator, a decimal point, a sign under S and digits past the scale dropped. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'1,234.56'"],
+  ["'-12.3'"],
+  ["' 5'"],
+  ["'12'"],
+  ["NULL"],
+  ["'9.999'"],
+]
+query = "SELECT to_number(x1, '9,999.99') AS a, to_number(x1, 'S999.9') AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "to_number in fill mode and with D and G for the decimal point and group separator. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'1234'"],
+  ["'1,234.5'"],
+  ["'-7'"],
+]
+query = "SELECT to_number(x1, 'FM9999') AS a, to_number(x1, '9G999D9') AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "to_number of literal text, folded when converted. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT to_number('12,454.8-', '99G999D9S') AS a, to_number('-34,338,492', '99G999G999') AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

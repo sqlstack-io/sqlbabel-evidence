@@ -1,0 +1,18 @@
+category = "translation"
+construct = "pg.functions.json.json-query"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "json_query of a member as jsonb, and of its elements with a wrapper: an array, a string, a JSON null, a missing member and a NULL document. Hand-written."
+columns = [{ name = "x1", type = "jsonb" }]
+rows = [
+  ["'{\"a\":[1, 2]}'"],
+  ["'{\"a\":\"s\"}'"],
+  ["'{\"a\":null}'"],
+  ["'{\"b\":1}'"],
+  ["NULL"],
+]
+query = "SELECT json_query(x1, '$.a') AS a, json_query(x1, '$.a[*]' WITH WRAPPER) AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

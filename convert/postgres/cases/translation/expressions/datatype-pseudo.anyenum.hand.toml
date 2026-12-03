@@ -1,0 +1,40 @@
+category = "effect"
+construct = "pg.expressions.datatype-pseudo.anyenum"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "An anyenum function comparing two labels by their position in the type, a NULL label giving NULL. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TYPE mood AS ENUM ('sad', 'ok', 'happy')", "CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION later(x anyenum, y anyenum) RETURNS boolean LANGUAGE sql AS 'SELECT x > y'", "INSERT INTO t VALUES (1, later('happy'::mood, 'sad'::mood)::text), (2, later('sad'::mood, 'ok'::mood)::text), (3, later('ok'::mood, NULL::mood)::text)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "An anyenum function returning its label as text, and one returning anyenum. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TYPE mood AS ENUM ('sad', 'ok', 'happy')", "CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION lbl(x anyenum) RETURNS text LANGUAGE sql AS 'SELECT x::text'", "CREATE FUNCTION same(x anyenum) RETURNS anyenum LANGUAGE sql AS 'SELECT x'", "INSERT INTO t VALUES (1, lbl('ok'::mood)), (2, lbl(NULL::mood)), (3, same('happy'::mood)::text)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h003"
+description = "A label the enum does not hold raises before an anyenum function reads it. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TYPE mood AS ENUM ('sad', 'ok', 'happy')", "CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "error-parity", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION lbl(x anyenum) RETURNS text LANGUAGE sql AS 'SELECT x::text'", "INSERT INTO t VALUES (1, lbl('meh'::mood))"]
+state = [{ table = "t" }]
+unchanged = true

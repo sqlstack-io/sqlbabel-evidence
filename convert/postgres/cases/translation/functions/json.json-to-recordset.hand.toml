@@ -1,0 +1,28 @@
+category = "translation"
+construct = "pg.functions.json.json-to-recordset"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "json_to_recordset of json held in a column, one row per element in element order: a missing key as NULL, a number read from a string, an empty array giving no rows. Hand-written."
+columns = [{ name = "x1", type = "json" }]
+rows = [
+  ["'[{\"a\":1,\"b\":\"x\"},{\"a\":\"2\"}]'"],
+  ["'[]'"],
+  ["NULL"],
+  ["'[{\"b\":\"z\"}]'"],
+]
+query = "SELECT input.ordinal AS n, t.a AS a, t.b AS b FROM input, json_to_recordset(x1) AS t(a integer, b text) ORDER BY input.ordinal, t.a"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "json_to_recordset of a literal array. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT t.a AS a, t.b AS b FROM input, json_to_recordset('[{\"a\":1},{\"a\":2,\"b\":\"q\"}]') AS t(a integer, b text) ORDER BY t.a"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,51 @@
+category = "translation"
+construct = "pg.functions.aggregate.json-objectagg"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "json_objectagg returning jsonb: a NULL value kept as null, and left out under ABSENT ON NULL. Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'b'", "1"],
+  ["'a'", "NULL"],
+  ["'c'", "3"],
+]
+query = "SELECT json_objectagg(x1 : x2 RETURNING jsonb) AS a, json_objectagg(x1 VALUE x2 ABSENT ON NULL RETURNING jsonb) AS b FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "json_objectagg of one row as json, with the key: value and VALUE spellings. Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'k'", "1"],
+]
+query = "SELECT json_objectagg(x1 : x2) AS a, json_objectagg(x1 VALUE x2) AS b FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "json_objectagg WITH UNIQUE KEYS raises for a repeated key. Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'a'", "1"],
+  ["'a'", "2"],
+]
+query = "SELECT json_objectagg(x1 : x2 WITH UNIQUE KEYS RETURNING jsonb) AS r FROM input"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "json_objectagg raises for a NULL key. Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+rows = [
+  ["'a'", "1"],
+  ["NULL", "2"],
+]
+query = "SELECT json_objectagg(x1 : x2 RETURNING jsonb) AS r FROM input"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

@@ -13,3 +13,39 @@ rows = [
 query = "SELECT to_timestamp(x1, x2) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "to_timestamp of text held in a column by a literal template with the 24-hour clock: unpadded fields and a leap day. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'2020-07-05 13:04:05'"],
+  ["'2020-07-05 1:2:3'"],
+  ["NULL"],
+  ["'2000-02-29 23:59:59'"],
+]
+query = "SELECT to_timestamp(x1, 'YYYY-MM-DD HH24:MI:SS') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "to_timestamp of literal text, folded when converted. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT to_timestamp('2020-07-05 13:04', 'YYYY-MM-DD HH24:MI') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "to_timestamp raises for an hour past 23. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'2020-07-05 24:00:00'"],
+]
+query = "SELECT to_timestamp(x1, 'YYYY-MM-DD HH24:MI:SS') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

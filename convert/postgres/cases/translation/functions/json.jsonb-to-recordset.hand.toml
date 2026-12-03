@@ -1,0 +1,27 @@
+category = "translation"
+construct = "pg.functions.json.jsonb-to-recordset"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "jsonb_to_recordset of jsonb held in a column, one row per element: a missing key as NULL, a nested value as its text, an empty array giving no rows. Hand-written."
+columns = [{ name = "x1", type = "jsonb" }]
+rows = [
+  ["'[{\"a\":1,\"b\":\"x\"},{\"a\":\"2\"},{\"a\":3,\"b\":{\"k\":[1,2]}}]'"],
+  ["'[]'"],
+  ["NULL"],
+]
+query = "SELECT input.ordinal AS n, t.a AS a, t.b AS b FROM input, jsonb_to_recordset(x1) AS t(a integer, b text) ORDER BY input.ordinal, t.a"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "jsonb_to_recordset raises for an element that is no object. Hand-written."
+columns = [{ name = "x1", type = "jsonb" }]
+rows = [
+  ["'[{\"a\":1}, 5]'"],
+]
+query = "SELECT t.a AS a FROM input, jsonb_to_recordset(x1) AS t(a integer)"
+order = "bag"
+tags = ["error-parity", "hand-written"]

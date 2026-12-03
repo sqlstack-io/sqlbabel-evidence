@@ -1,0 +1,15 @@
+category = "effect"
+construct = "pg.functions.json.jsonb-populate-record-valid"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "jsonb_populate_record_valid: true for an object every field reads, false for one a field rejects, and NULL for a NULL document. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE pr (a integer, b text, d boolean)", "CREATE TABLE t (n integer, v boolean)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO t SELECT v.n, jsonb_populate_record_valid(NULL::pr, v.j) FROM (VALUES (1, CAST('{\"a\":\"1\",\"d\":\"yes\"}' AS jsonb)), (2, CAST('{\"a\":\"x\"}' AS jsonb)), (3, NULL), (4, CAST('{\"a\":99999999999}' AS jsonb))) AS v(n, j)"]
+state = [{ table = "t" }]

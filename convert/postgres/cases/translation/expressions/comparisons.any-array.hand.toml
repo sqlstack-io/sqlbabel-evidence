@@ -1,0 +1,46 @@
+category = "translation"
+construct = "pg.expressions.comparisons.any-array"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "ANY over an integer array held in a column: a NULL array, a NULL element, an empty array and a NULL operand, compared with = and <. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer[]" }]
+rows = [
+  ["1", "'{1,2}'"],
+  ["3", "NULL"],
+  ["NULL", "'{1,NULL}'"],
+  ["2", "'{}'"],
+  ["3", "'{3,NULL}'"],
+  ["5", "'{3,NULL}'"],
+]
+query = "SELECT x1 = ANY(x2) AS a, x1 < ANY(x2) AS b, x1 <> ANY(x2) AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "ANY over a text array held in a column and a text constant compared with it. Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["'a'", "'{a,B}'"],
+  ["'é'", "'{z,NULL}'"],
+  ["NULL", "NULL"],
+  ["'b'", "'{a,b,c}'"],
+]
+query = "SELECT x1 = ANY(x2) AS a, 'b' >= ANY(x2) AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "ANY over an array written in the statement, with a NULL element, and over an array literal. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["NULL"],
+]
+query = "SELECT x1 = ANY(ARRAY[1, NULL, 3]) AS a, x1 >= ANY('{1,2}') AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

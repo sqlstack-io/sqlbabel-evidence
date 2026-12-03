@@ -1,0 +1,28 @@
+category = "effect"
+construct = "pg.functions.json.json-populate-recordset"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "json_populate_recordset of a literal array into a table's row type, one row per element. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE pr (a integer, b text, d boolean)", "CREATE TABLE t (n integer, a integer, b text, d boolean)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO t SELECT p.a, p.a, p.b, p.d FROM json_populate_recordset(NULL::pr, '[{\"a\":1,\"b\":\"x\"},{\"a\":2,\"d\":false}]') AS p"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "json_populate_recordset raises for an element that is no object. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE pr (a integer, b text, d boolean)", "CREATE TABLE t (n integer, a integer, b text, d boolean)"]
+tags = ["effect", "error-parity", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO t SELECT p.a, p.a, p.b, p.d FROM json_populate_recordset(NULL::pr, '[{\"a\":1},5]') AS p"]
+state = [{ table = "t" }]
+unchanged = true

@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.functions.json.json-populate-record"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "json_populate_record of a literal object into a table's row type: a number read from a string, a missing key as NULL, an unknown key ignored. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE pr (a integer, b text, d boolean)", "CREATE TABLE t (n integer, a integer, b text, d boolean)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO t SELECT 1, p.a, p.b, p.d FROM json_populate_record(NULL::pr, '{\"a\":\"7\",\"b\":\"x y\",\"z\":1}') AS p", "INSERT INTO t SELECT 2, p.a, p.b, p.d FROM json_populate_record(NULL::pr, '{\"d\":true}') AS p"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "json_populate_record of objects held in rows read laterally, a NULL document giving a row of NULLs. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE pr (a integer, b text, d boolean)", "CREATE TABLE t (n integer, a integer, b text, d boolean)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO t SELECT v.n, p.a, p.b, p.d FROM (VALUES (1, CAST('{\"a\":1,\"b\":\"q\"}' AS json)), (2, NULL), (3, CAST('{\"d\":false}' AS json))) AS v(n, j), json_populate_record(NULL::pr, v.j) AS p"]
+state = [{ table = "t" }]

@@ -13,3 +13,52 @@ rows = [
 query = "SELECT to_date(x1, x2) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "to_date of text held in a column by a literal template outside FX mode: any separator, unpadded fields, leading blanks and trailing text. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'2020-07-05'"],
+  ["'2020/7/5'"],
+  ["' 2020-07-05'"],
+  ["'2020-07-05 13:00'"],
+  ["NULL"],
+  ["'0099-02-28'"],
+]
+query = "SELECT to_date(x1, 'YYYY-MM-DD') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "to_date and to_timestamp of literal text, folded when converted. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT to_date('2020.07.05', 'YYYY.MM.DD') AS a, to_date('5 7 2020', 'DD MM YYYY') AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "to_date raises for a month past 12. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'2020-13-01'"],
+]
+query = "SELECT to_date(x1, 'YYYY-MM-DD') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "to_date raises for letters where the year is read. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'abcd-07-05'"],
+]
+query = "SELECT to_date(x1, 'YYYY-MM-DD') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

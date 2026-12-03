@@ -1,0 +1,42 @@
+category = "translation"
+construct = "pg.functions.aggregate.json-arrayagg"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "json_arrayagg in row order, absent NULLs by default, and with NULL ON NULL returning jsonb. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["3", "'a'"],
+  ["NULL", "NULL"],
+  ["1", "'c'"],
+  ["2", "'a'"],
+]
+query = "SELECT json_arrayagg(x1 ORDER BY ordinal) AS a, json_arrayagg(x2 ORDER BY ordinal NULL ON NULL RETURNING jsonb) AS b FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "json_arrayagg per group, ordered by the value descending, with a FILTER. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["3", "'a'"],
+  ["NULL", "NULL"],
+  ["1", "'c'"],
+  ["2", "'a'"],
+]
+query = "SELECT x2 AS k, json_arrayagg(x1 ORDER BY x1 DESC) FILTER (WHERE x1 > 1) AS r FROM input GROUP BY x2 ORDER BY x2"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "json_arrayagg over no rows is NULL. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT json_arrayagg(x1) AS r FROM input WHERE x1 > 9"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

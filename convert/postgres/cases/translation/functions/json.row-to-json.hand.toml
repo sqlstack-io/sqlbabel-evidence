@@ -1,0 +1,40 @@
+category = "translation"
+construct = "pg.functions.json.row-to-json"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "row_to_json of a row constructor over an integer and a text: NULL fields as null, a quote escaped, the fields named f1 and f2. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["1", "'a'"],
+  ["NULL", "'q\"z'"],
+  ["-5", "NULL"],
+]
+query = "SELECT row_to_json(ROW(x1, x2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "row_to_json of a parenthesised row with pretty printing on, a boolean among its fields. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }, { name = "x3", type = "boolean" }]
+rows = [
+  ["1", "'a'", "true"],
+  ["NULL", "'é'", "false"],
+]
+query = "SELECT row_to_json((x1, x2, x3), true) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "row_to_json of a subquery's whole row, each field under its column name. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
+rows = [
+  ["7", "'a'"],
+  ["NULL", "NULL"],
+]
+query = "SELECT row_to_json(v) AS r FROM (SELECT ordinal, x1 AS a, x2 AS b FROM input) AS v ORDER BY v.ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

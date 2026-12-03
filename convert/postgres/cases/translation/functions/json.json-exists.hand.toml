@@ -1,0 +1,32 @@
+category = "translation"
+construct = "pg.functions.json.json-exists"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "json_exists of a member, a lax array step over an object and a wildcard, over jsonb held in a column. Hand-written."
+columns = [{ name = "x1", type = "jsonb" }]
+rows = [
+  ["'{\"a\":1}'"],
+  ["'{\"a\":\"x y\"}'"],
+  ["'{\"a\":true}'"],
+  ["'{\"a\":null}'"],
+  ["'{\"b\":1}'"],
+  ["NULL"],
+  ["'{\"a\":[1,2]}'"],
+  ["'[1,2]'"],
+]
+query = "SELECT json_exists(x1, '$.a') AS a, json_exists(x1, '$[1]') AS b, json_exists(x1, '$.a[*]') AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "json_exists of a jsonb literal, a missing member and an index past the end. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT json_exists(CAST('{\"a\":[1,2]}' AS jsonb), '$.a[1]') AS a, json_exists(CAST('{\"a\":[1,2]}' AS jsonb), '$.b') AS b, json_exists(CAST('[1,2]' AS jsonb), '$[5]') AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
