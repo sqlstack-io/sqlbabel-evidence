@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.ddl.create-type.as-range-subtype"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "CREATE TYPE AS RANGE over float8, then a value of it written as text. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE TYPE floatrange AS RANGE (subtype = float8, subtype_diff = float8mi)", "INSERT INTO t VALUES (1, '[1.5,2.5)'::floatrange::text), (2, '(1.5,3]'::floatrange::text)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "CREATE TYPE AS RANGE over integer without a canonical function, which keeps an inclusive upper bound as written. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE TYPE intspan AS RANGE (subtype = integer)", "INSERT INTO t VALUES (1, '[1,2]'::intspan::text), (2, ('[1,3)'::intspan * '[2,5)'::intspan)::text)"]
+state = [{ table = "t" }]

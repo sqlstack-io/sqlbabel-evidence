@@ -1,0 +1,78 @@
+category = "translation"
+construct = "pg.expressions.rangetypes.range-constructor"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "int4range of two integer columns with each of the four bound flags: equal bounds, adjacent bounds made empty, and NULL for an infinite bound. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["1", "5"],
+  ["5", "5"],
+  ["NULL", "3"],
+  ["2", "NULL"],
+  ["4", "5"],
+  ["NULL", "NULL"],
+]
+query = "SELECT int4range(x1, x2) AS a, int4range(x1, x2, '[]') AS b, int4range(x1, x2, '()') AS c, int4range(x1, x2, '(]') AS d FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "int8range of bigint columns and numrange of numeric(5,2) columns, which keep the columns' scale. Hand-written."
+columns = [{ name = "x1", type = "bigint" }, { name = "x2", type = "bigint" }, { name = "x3", type = "numeric(5,2)" }, { name = "x4", type = "numeric(5,2)" }]
+rows = [
+  ["-3", "9000000000", "1.5", "2"],
+  ["7", "7", "NULL", "-1.25"],
+  ["NULL", "NULL", "0", "0"],
+]
+query = "SELECT int8range(x1, x2, '(]') AS a, numrange(x3, x4, '[]') AS b, numrange(x3, x4) AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "daterange, tsrange and tstzrange of date and timestamp columns: an infinity date kept as an inclusive bound, and NULL bounds. Hand-written."
+columns = [{ name = "x1", type = "date" }, { name = "x2", type = "date" }, { name = "x3", type = "timestamp" }, { name = "x4", type = "timestamp" }, { name = "x5", type = "timestamptz" }, { name = "x6", type = "timestamptz" }]
+rows = [
+  ["'2020-01-01'", "'infinity'", "'2020-01-01 10:00'", "'2020-01-01 10:00:00.5'", "'2020-01-01 00:00+00'", "'2020-06-01 12:00+00'"],
+  ["'2024-02-28'", "'2024-02-29'", "NULL", "'infinity'", "NULL", "NULL"],
+  ["NULL", "'2020-03-01'", "'2020-01-02 00:00:00'", "'2020-01-02 00:00:00'", "'2020-01-01 00:00:00+00'", "'2020-01-01 00:00:00+00'"],
+]
+query = "SELECT daterange(x1, x2, '[]') AS a, daterange(x1, x2, '()') AS b, tsrange(x3, x4, '(]') AS c, tstzrange(x5, x6) AS d FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "Range constructors of constants, folded when converted. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT int4range(1, 10, '(]') AS a, numrange(1.5, NULL) AS b, daterange('2020-01-01', '2020-02-01') AS c, tsrange('2020-01-01 10:00', NULL, '()') AS d, int8range(NULL, NULL) AS e FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "A range constructor raises where the lower bound is past the upper. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["3", "2"],
+]
+query = "SELECT int4range(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h006"
+description = "A discrete range constructor raises where the canonical upper bound passes the subtype. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["1", "2147483647"],
+]
+query = "SELECT int4range(x1, x2, '[]') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

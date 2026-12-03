@@ -1,0 +1,39 @@
+category = "translation"
+construct = "pg.functions.range.unnest"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "unnest with arguments of type int4multirange."
+columns = [{ name = "x1", type = "int4multirange" }]
+rows = [
+  ["'{[1,5), [7,9)}'"],
+  ["'{}'"],
+  ["'{(0,10]}'"],
+]
+query = "SELECT unnest ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "unnest with NULL as argument 1."
+columns = [{ name = "x1", type = "int4multirange" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT unnest ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_wrong_kind"
+description = "unnest with a text value where the page documents int4multirange."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT unnest ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

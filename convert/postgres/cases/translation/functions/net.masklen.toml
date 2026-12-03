@@ -1,0 +1,39 @@
+category = "translation"
+construct = "pg.functions.net.masklen"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "masklen with arguments of type inet."
+columns = [{ name = "x1", type = "inet" }]
+rows = [
+  ["'192.168.1.5/24'"],
+  ["'10.0.0.1'"],
+  ["'::1'"],
+]
+query = "SELECT masklen ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "masklen with NULL as argument 1."
+columns = [{ name = "x1", type = "inet" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT masklen ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_wrong_kind"
+description = "masklen with a text value where the page documents inet."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT masklen ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

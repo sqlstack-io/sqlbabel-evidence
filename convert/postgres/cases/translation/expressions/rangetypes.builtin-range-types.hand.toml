@@ -1,0 +1,63 @@
+category = "translation"
+construct = "pg.expressions.rangetypes.builtin-range-types"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Every built-in range type read from text and written back: inclusive and exclusive bounds, a discrete type made canonical, infinite bounds, an infinity value, empty, and NULL. Hand-written."
+columns = [{ name = "x1", type = "int4range" }, { name = "x2", type = "int8range" }, { name = "x3", type = "numrange" }, { name = "x4", type = "daterange" }, { name = "x5", type = "tsrange" }, { name = "x6", type = "tstzrange" }]
+rows = [
+  ["'[1,5]'", "'(10,20)'", "'[1.50,2.5)'", "'(2024-02-28,2024-03-01]'", "'[2020-01-01 10:00, 2020-01-02)'", "'[2020-01-01 10:00+02,)'"],
+  ["'(,3)'", "'[-9223372036854775808,0]'", "'(,)'", "'[2020-01-01,infinity]'", "'(,\"2020-01-01 00:00:00.25\"]'", "' EMPTY '"],
+  ["'empty'", "'[5,5)'", "'[2,2]'", "'empty'", "'[2020-01-01,2020-01-01]'", "NULL"],
+  ["NULL", "'(2147483647,9223372036854775806]'", "NULL", "NULL", "NULL", "'(2020-01-01 00:00+00,2020-01-02 00:00+00)'"],
+]
+query = "SELECT x1 AS a, x2 AS b, x3 AS c, x4 AS d, x5 AS e, x6 AS f FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "lower, upper, isempty, lower_inc and the infinity tests on each built-in range type. Hand-written."
+columns = [{ name = "x1", type = "int4range" }, { name = "x2", type = "int8range" }, { name = "x3", type = "numrange" }, { name = "x4", type = "daterange" }, { name = "x5", type = "tsrange" }, { name = "x6", type = "tstzrange" }]
+rows = [
+  ["'[1,5]'", "'(10,20)'", "'[1.50,2.5)'", "'(2024-02-28,2024-03-01]'", "'[2020-01-01 10:00, 2020-01-02)'", "'[2020-01-01 10:00+02,)'"],
+  ["'empty'", "'(,0]'", "'empty'", "'(,)'", "'(,2020-01-01)'", "'empty'"],
+  ["NULL", "NULL", "NULL", "NULL", "NULL", "NULL"],
+]
+query = "SELECT lower(x1) AS a, upper(x2) AS b, isempty(x3) AS c, lower_inc(x4) AS d, upper_inf(x5) AS e, lower(x6) AS f FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "A discrete range whose canonical upper bound passes the subtype raises. Hand-written."
+columns = [{ name = "x1", type = "int4range" }]
+rows = [
+  ["'[1,2147483647]'"],
+]
+query = "SELECT x1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "A range whose lower bound is past its upper raises. Hand-written."
+columns = [{ name = "x1", type = "daterange" }]
+rows = [
+  ["'[2020-01-05,2020-01-01)'"],
+]
+query = "SELECT x1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "Range text without its closing bracket raises. Hand-written."
+columns = [{ name = "x1", type = "numrange" }]
+rows = [
+  ["'[1,5'"],
+]
+query = "SELECT x1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

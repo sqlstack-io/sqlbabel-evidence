@@ -1,0 +1,72 @@
+category = "translation"
+construct = "pg.expressions.net.op-minus"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "op-minus with arguments of type inet, bigint."
+columns = [{ name = "x1", type = "inet" }, { name = "x2", type = "bigint" }]
+rows = [
+  ["'192.168.1.5/24'", "-7"],
+  ["'10.0.0.1'", "0"],
+  ["'::1'", "12"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "op-minus with NULL as argument 1."
+columns = [{ name = "x1", type = "inet" }, { name = "x2", type = "bigint" }]
+rows = [
+  ["NULL", "-7"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null_2"
+description = "op-minus with NULL as argument 2."
+columns = [{ name = "x1", type = "inet" }, { name = "x2", type = "bigint" }]
+rows = [
+  ["'192.168.1.5/24'", "NULL"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary_1"
+description = "op-minus with the boundary 9223372036854775807 as argument 2."
+columns = [{ name = "x1", type = "inet" }, { name = "x2", type = "bigint" }]
+rows = [
+  ["'192.168.1.5/24'", "9223372036854775807"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_2"
+description = "op-minus with the boundary -9223372036854775808 as argument 2."
+columns = [{ name = "x1", type = "inet" }, { name = "x2", type = "bigint" }]
+rows = [
+  ["'192.168.1.5/24'", "-9223372036854775808"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_wrong_kind"
+description = "op-minus with a text value where the page documents inet."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "bigint" }]
+rows = [
+  ["'x'", "-7"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

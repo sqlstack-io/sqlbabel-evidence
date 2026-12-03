@@ -1,0 +1,52 @@
+category = "translation"
+construct = "pg.functions.net.trunc"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "trunc with arguments of type macaddr."
+columns = [{ name = "x1", type = "macaddr" }]
+rows = [
+  ["'08:00:2b:01:02:03'"],
+  ["'00:00:00:00:00:00'"],
+  ["'ff:ff:ff:ff:ff:ff'"],
+]
+query = "SELECT trunc ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "trunc with arguments of type macaddr8."
+columns = [{ name = "x1", type = "macaddr8" }]
+rows = [
+  ["'08:00:2b:01:02:03:04:05'"],
+  ["'00:00:00:00:00:00:00:00'"],
+  ["'ff:ff:ff:ff:ff:ff:ff:ff'"],
+]
+query = "SELECT trunc ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null_1"
+description = "trunc with NULL as argument 1."
+columns = [{ name = "x1", type = "macaddr" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT trunc ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_wrong_kind"
+description = "trunc with a text value where the page documents macaddr."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT trunc ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

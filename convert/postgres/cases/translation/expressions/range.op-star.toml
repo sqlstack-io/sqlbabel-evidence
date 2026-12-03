@@ -1,0 +1,111 @@
+category = "translation"
+construct = "pg.expressions.range.op-star"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "op-star with arguments of type int4range, int4range."
+columns = [{ name = "x1", type = "int4range" }, { name = "x2", type = "int4range" }]
+rows = [
+  ["'[1,5)'", "'[1,5)'"],
+  ["'(0,10]'", "'(0,10]'"],
+  ["'empty'", "'empty'"],
+]
+query = "SELECT x1 * x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "op-star with arguments of type numrange, numrange."
+columns = [{ name = "x1", type = "numrange" }, { name = "x2", type = "numrange" }]
+rows = [
+  ["'[1.5,2.5)'", "'[1.5,2.5)'"],
+  ["'(0,10]'", "'(0,10]'"],
+  ["'empty'", "'empty'"],
+]
+query = "SELECT x1 * x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types_3"
+description = "op-star with arguments of type daterange, daterange."
+columns = [{ name = "x1", type = "daterange" }, { name = "x2", type = "daterange" }]
+rows = [
+  ["'[2016-07-30,2016-08-02)'", "'[2016-07-30,2016-08-02)'"],
+  ["'(2024-02-28,2024-03-01]'", "'(2024-02-28,2024-03-01]'"],
+  ["'empty'", "'empty'"],
+]
+query = "SELECT x1 * x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_types_4"
+description = "op-star with arguments of type int4multirange, int4multirange."
+columns = [{ name = "x1", type = "int4multirange" }, { name = "x2", type = "int4multirange" }]
+rows = [
+  ["'{[1,5), [7,9)}'", "'{[1,5), [7,9)}'"],
+  ["'{}'", "'{}'"],
+  ["'{(0,10]}'", "'{(0,10]}'"],
+]
+query = "SELECT x1 * x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null_1"
+description = "op-star with NULL as argument 1."
+columns = [{ name = "x1", type = "int4range" }, { name = "x2", type = "int4range" }]
+rows = [
+  ["NULL", "'[1,5)'"],
+]
+query = "SELECT x1 * x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_null_2"
+description = "op-star with NULL as argument 2."
+columns = [{ name = "x1", type = "int4range" }, { name = "x2", type = "int4range" }]
+rows = [
+  ["'[1,5)'", "NULL"],
+]
+query = "SELECT x1 * x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary_1"
+description = "op-star with the boundary '(,)' as argument 1."
+columns = [{ name = "x1", type = "int4range" }, { name = "x2", type = "int4range" }]
+rows = [
+  ["'(,)'", "'[1,5)'"],
+]
+query = "SELECT x1 * x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary_2"
+description = "op-star with the boundary '(,)' as argument 2."
+columns = [{ name = "x1", type = "int4range" }, { name = "x2", type = "int4range" }]
+rows = [
+  ["'[1,5)'", "'(,)'"],
+]
+query = "SELECT x1 * x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t009_wrong_kind"
+description = "op-star with a text value where the page documents int4range."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "int4range" }]
+rows = [
+  ["'x'", "'[1,5)'"],
+]
+query = "SELECT x1 * x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

@@ -1,0 +1,27 @@
+category = "translation"
+construct = "pg.expressions.datatype.cidr"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_cast_text"
+description = "Text cast to cidr."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'192.168.1.0/24'"],
+  ["'10.0.0.0/8'"],
+  ["'::/0'"],
+]
+query = "SELECT CAST(x1 AS cidr) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null_1"
+description = "NULL cast to cidr."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS cidr) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

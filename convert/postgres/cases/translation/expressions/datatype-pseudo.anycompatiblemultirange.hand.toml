@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.expressions.datatype-pseudo.anycompatiblemultirange"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "An anycompatiblemultirange function returning the intersection of a multirange with itself. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION h(x anycompatiblemultirange) RETURNS anycompatiblemultirange LANGUAGE sql AS 'SELECT x * x'", "INSERT INTO t VALUES (1, h('{[1,3),[5,6)}'::int4multirange)::text), (2, h('{[2020-01-01,2020-01-03)}'::datemultirange)::text)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "An anycompatiblemultirange function testing whether the multirange holds an anycompatible value. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION has(x anycompatiblemultirange, y anycompatible) RETURNS boolean LANGUAGE sql AS 'SELECT x @> y'", "INSERT INTO t VALUES (1, has('{[1,3),[5,8)}'::int4multirange, 6)::text), (2, has('{[1,3)}'::int8multirange, 3)::text)"]
+state = [{ table = "t" }]

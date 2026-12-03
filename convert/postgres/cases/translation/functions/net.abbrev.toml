@@ -1,0 +1,52 @@
+category = "translation"
+construct = "pg.functions.net.abbrev"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "abbrev with arguments of type inet."
+columns = [{ name = "x1", type = "inet" }]
+rows = [
+  ["'192.168.1.5/24'"],
+  ["'10.0.0.1'"],
+  ["'::1'"],
+]
+query = "SELECT abbrev ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types_2"
+description = "abbrev with arguments of type cidr."
+columns = [{ name = "x1", type = "cidr" }]
+rows = [
+  ["'192.168.1.0/24'"],
+  ["'10.0.0.0/8'"],
+  ["'::/0'"],
+]
+query = "SELECT abbrev ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null_1"
+description = "abbrev with NULL as argument 1."
+columns = [{ name = "x1", type = "inet" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT abbrev ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_wrong_kind"
+description = "abbrev with a text value where the page documents inet."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT abbrev ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]

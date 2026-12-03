@@ -1,0 +1,40 @@
+category = "translation"
+construct = "pg.expressions.rangetypes.builtin-multirange-types"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Every built-in multirange type read from text and written back: ranges sorted, empties dropped, and overlapping or touching ranges merged. Hand-written."
+columns = [{ name = "x1", type = "int4multirange" }, { name = "x2", type = "int8multirange" }, { name = "x3", type = "nummultirange" }, { name = "x4", type = "datemultirange" }, { name = "x5", type = "tsmultirange" }, { name = "x6", type = "tstzmultirange" }]
+rows = [
+  ["'{[1,3), [2,6), [8,9]}'", "'{}'", "'{[1.5,2), [2,3.25)}'", "'{[2020-01-01,2020-01-03), (2020-01-02,2020-01-05]}'", "'{[2020-01-01 10:00, 2020-01-02), empty}'", "'{[2020-01-01 00:00+00,)}'"],
+  ["'{empty}'", "'{(,5), [5,7)}'", "'{(,)}'", "NULL", "'{}'", "'{[2020-01-03 00:00+00,2020-01-04 00:00+00), [2020-01-01 00:00+00,2020-01-02 00:00+00)}'"],
+  ["NULL", "NULL", "NULL", "'{[2020-01-10,2020-01-12], [2020-01-01,2020-01-02]}'", "NULL", "NULL"],
+]
+query = "SELECT x1 AS a, x2 AS b, x3 AS c, x4 AS d, x5 AS e, x6 AS f FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "lower, upper, isempty, lower_inc and the infinity tests on each built-in multirange type. Hand-written."
+columns = [{ name = "x1", type = "int4multirange" }, { name = "x2", type = "int8multirange" }, { name = "x3", type = "nummultirange" }, { name = "x4", type = "datemultirange" }, { name = "x5", type = "tsmultirange" }, { name = "x6", type = "tstzmultirange" }]
+rows = [
+  ["'{[1,3), [5,8)}'", "'{(,5), [7,9)}'", "'{[1.5,2)}'", "'{[2020-01-01,2020-01-03)}'", "'{[2020-01-01 10:00,)}'", "'{[2020-01-01 00:00+00,2020-01-02 00:00+00]}'"],
+  ["'{}'", "'{}'", "'{}'", "'{}'", "'{}'", "'{}'"],
+  ["NULL", "NULL", "NULL", "NULL", "NULL", "NULL"],
+]
+query = "SELECT lower(x1) AS a, upper_inf(x2) AS b, isempty(x3) AS c, upper(x4) AS d, lower_inc(x5) AS e, upper(x6) AS f FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "Multirange text without its closing brace raises. Hand-written."
+columns = [{ name = "x1", type = "int4multirange" }]
+rows = [
+  ["'{[1,3)'"],
+]
+query = "SELECT x1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

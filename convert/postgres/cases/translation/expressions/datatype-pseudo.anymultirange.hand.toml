@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.expressions.datatype-pseudo.anymultirange"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "An anymultirange function returning the union of a multirange with itself, and NULL. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION f(x anymultirange) RETURNS anymultirange LANGUAGE sql AS 'SELECT x + x'", "INSERT INTO t VALUES (1, f('{[1,3),[5,6)}'::int4multirange)::text), (2, f(NULL::int8multirange)::text), (3, f('{}'::datemultirange)::text)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "An anymultirange function returning its upper bound as anyelement. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION g(x anymultirange) RETURNS anyelement LANGUAGE sql AS 'SELECT upper(x)'", "INSERT INTO t VALUES (1, g('{[1,3),[5,8)}'::int4multirange)::text), (2, g('{}'::datemultirange)::text), (3, g('{[2020-01-01,2020-01-05]}'::datemultirange)::text)"]
+state = [{ table = "t" }]

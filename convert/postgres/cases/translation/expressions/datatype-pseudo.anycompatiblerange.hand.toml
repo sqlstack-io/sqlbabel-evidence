@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.expressions.datatype-pseudo.anycompatiblerange"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "An anycompatiblerange function testing whether the range holds an anycompatible value, an integer widened to the range's bigint. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION has(x anycompatiblerange, y anycompatible) RETURNS boolean LANGUAGE sql AS 'SELECT x @> y'", "INSERT INTO t VALUES (1, has('[1,5)'::int4range, 3)::text), (2, has('[1,5)'::int8range, 7)::text), (3, has('[1,5)'::int4range, NULL::integer)::text)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "An anycompatiblerange function returning its upper bound as anycompatible. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION up(x anycompatiblerange) RETURNS anycompatible LANGUAGE sql AS 'SELECT upper(x)'", "INSERT INTO t VALUES (1, up('[2020-01-01,2020-01-31]'::daterange)::text), (2, up('[1,)'::int4range)::text)"]
+state = [{ table = "t" }]
