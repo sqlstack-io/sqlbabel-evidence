@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.ddl.create-table-hiveformat"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE STORED AS PARQUET holds the rows inserted into it."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE u (a INT, b STRING) STORED AS PARQUET", "INSERT INTO u SELECT a, b FROM t"]
+state = [{ table = "u" }]
+
+[[case]]
+id = "e002"
+description = "CREATE TABLE ROW FORMAT DELIMITED STORED AS TEXTFILE holds the rows inserted into it."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE u (a INT, b STRING) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' STORED AS TEXTFILE", "INSERT INTO u SELECT a, b FROM t"]
+state = [{ table = "u" }]

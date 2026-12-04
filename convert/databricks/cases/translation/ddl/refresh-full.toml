@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.ddl.refresh-full"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "REFRESH MATERIALIZED VIEW FULL picks up rows inserted after the view was created."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE MATERIALIZED VIEW mv AS SELECT a, b FROM t WHERE a > 1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (4, 'y'), (5, 'z')", "REFRESH MATERIALIZED VIEW mv FULL", "INSERT INTO log SELECT a, b FROM mv"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e002"
+description = "REFRESH MATERIALIZED VIEW picks up a deleted row."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE MATERIALIZED VIEW mv AS SELECT a, b FROM t WHERE a > 1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DELETE FROM t WHERE a = 3", "REFRESH MATERIALIZED VIEW mv", "INSERT INTO log SELECT a, b FROM mv"]
+state = [{ table = "log" }]

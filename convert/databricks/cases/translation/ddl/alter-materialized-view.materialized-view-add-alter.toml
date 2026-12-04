@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.ddl.alter-materialized-view.materialized-view-add-alter"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER MATERIALIZED VIEW ADD SCHEDULE then ALTER SCHEDULE leaves the view's rows as they were."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE MATERIALIZED VIEW mv AS SELECT a, b FROM t WHERE a > 1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER MATERIALIZED VIEW mv ADD SCHEDULE EVERY 1 HOUR", "ALTER MATERIALIZED VIEW mv ALTER SCHEDULE EVERY 2 HOURS", "INSERT INTO log SELECT a, b FROM mv"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e002"
+description = "ALTER MATERIALIZED VIEW DROP SCHEDULE leaves the view's rows as they were."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE MATERIALIZED VIEW mv AS SELECT a, b FROM t WHERE a > 1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER MATERIALIZED VIEW mv ADD SCHEDULE EVERY 1 DAY", "ALTER MATERIALIZED VIEW mv DROP SCHEDULE", "INSERT INTO log SELECT a, b FROM mv"]
+state = [{ table = "log" }]
