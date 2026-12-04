@@ -1,0 +1,30 @@
+category = "effect"
+construct = "db.expressions.names.identifier"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "A schema name in a schema position: SHOW TABLES IN a schema the case created."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE SCHEMA s1", "CREATE TABLE s1.u (a INT)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SHOW TABLES IN s1"]
+unchanged = true
+returning = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "A schema-qualified table name in an insert target."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE SCHEMA s1", "CREATE TABLE s1.u (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO s1.u SELECT a, b FROM t", "INSERT INTO t SELECT a + 10, b FROM s1.u"]
+returning = true
+state = [{ table = "t" }]

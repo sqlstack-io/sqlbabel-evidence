@@ -27,3 +27,16 @@ tags = ["effect"]
 statements = ["SET LEGACY_TIME_PARSER_POLICY = LEGACY", "RESET LEGACY_TIME_PARSER_POLICY", "INSERT INTO t SELECT 2, CAST(to_date('2026-02-30', 'yyyy-MM-dd') AS STRING)"]
 unchanged = true
 state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "RESET TIMEZONE after SET TIME ZONE returns the session to its starting zone."
+columns = []
+rows = []
+setup = []
+tags = ["effect"]
+
+[case.effect]
+statements = ["SET TIME ZONE 'America/New_York'", "RESET TIMEZONE"]
+unchanged = true
+state = [{ catalogue = "session", names = ["timezone"] }]

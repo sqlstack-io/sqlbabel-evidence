@@ -15,3 +15,17 @@ statements = ["DESCRIBE DATABASE s1"]
 unchanged = true
 returning = true
 state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "DESCRIBE DATABASE of a database the case created without a comment."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE DATABASE s1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DESCRIBE DATABASE s1"]
+unchanged = true
+returning = true
+state = [{ table = "t" }]
