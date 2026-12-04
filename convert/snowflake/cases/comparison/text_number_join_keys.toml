@@ -1,0 +1,32 @@
+category = "comparison"
+construct = "node:eq"
+session_profile = "utc-v1"
+
+[[case]]
+id = "text_key_join_number"
+description = "A LEFT JOIN on text = NUMBER where a text key is no number and some NUMBER keys are not NULL."
+columns = [{ name = "s", type = "VARCHAR" }, { name = "n", type = "NUMBER(10,0)" }]
+rows = [
+  ["'abc'", "NULL"],
+  ["'1'", "1"],
+  ["' 2 '", "2"],
+]
+query = "SELECT a.s, b.n FROM input a LEFT JOIN input b ON a.s = b.n"
+order = "bag"
+tags = ["null", "whitespace", "mixed-types"]
+
+[[case]]
+id = "text_key_join_number_numeric_text"
+description = "A LEFT JOIN on text = NUMBER where every text key spells a number, some with spaces, signs and decimals, two of them the same number."
+columns = [{ name = "s", type = "VARCHAR" }, { name = "n", type = "NUMBER(10,0)" }]
+rows = [
+  ["'1'", "1"],
+  ["' 2 '", "2"],
+  ["'+3'", "3"],
+  ["'4.0'", "4"],
+  ["NULL", "5"],
+  ["'1.00'", "NULL"],
+]
+query = "SELECT a.s, b.n FROM input a LEFT JOIN input b ON a.s = b.n"
+order = "bag"
+tags = ["null", "whitespace", "ties", "mixed-types"]
