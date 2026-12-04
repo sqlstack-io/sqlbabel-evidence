@@ -1,0 +1,92 @@
+# Set operations, DISTINCT and GROUP BY over VARIANTs holding typed dates, times and timestamps,
+# against the same values as text, at other precisions and as other timestamp types.
+category = "semi-structured-typed"
+construct = "node:except"
+session_profile = "utc-v1"
+
+[[case]]
+id = "typed_except_timestamp_arrays"
+description = "EXCEPT of ARRAYs of TIMESTAMP_NTZ: the same value, its text, the same value at NTZ(3), its LTZ, and NULL."
+columns = [{ name = "id", type = "NUMBER(2,0)" }, { name = "side", type = "VARCHAR" }, { name = "k", type = "VARCHAR" }, { name = "t", type = "TIMESTAMP_NTZ(9)" }, { name = "s", type = "VARCHAR" }]
+rows = [
+  ["1", "'l'", "'typed'", "'2024-01-01 10:00:00'", "NULL"],
+  ["2", "'l'", "'typed'", "'2024-01-01 11:00:00'", "NULL"],
+  ["3", "'l'", "'typed'", "'2024-01-01 12:00:00.123'", "NULL"],
+  ["4", "'l'", "'typed'", "'2024-01-01 13:00:00'", "NULL"],
+  ["5", "'l'", "'typed'", "NULL", "NULL"],
+  ["1", "'r'", "'typed'", "'2024-01-01 10:00:00'", "NULL"],
+  ["2", "'r'", "'text'", "NULL", "'2024-01-01 11:00:00.000'"],
+  ["3", "'r'", "'ntz3'", "'2024-01-01 12:00:00.123'", "NULL"],
+  ["4", "'r'", "'ltz'", "'2024-01-01 13:00:00'", "NULL"],
+  ["5", "'r'", "'typed'", "NULL", "NULL"],
+]
+query = "SELECT id FROM (SELECT id, ARRAY_CONSTRUCT(t) AS v FROM input WHERE side = 'l' EXCEPT SELECT id, CASE k WHEN 'typed' THEN ARRAY_CONSTRUCT(t) WHEN 'text' THEN ARRAY_CONSTRUCT(s) WHEN 'ntz3' THEN ARRAY_CONSTRUCT(t::TIMESTAMP_NTZ(3)) WHEN 'ltz' THEN ARRAY_CONSTRUCT(t::TIMESTAMP_LTZ) END FROM input WHERE side = 'r') ORDER BY id"
+order = "ordered"
+tags = ["null", "boundary"]
+
+[[case]]
+id = "typed_intersect_date_objects"
+description = "INTERSECT of OBJECTs holding a DATE: the same date, its text, its midnight TIMESTAMP_NTZ, the next day, and NULL."
+columns = [{ name = "id", type = "NUMBER(2,0)" }, { name = "side", type = "VARCHAR" }, { name = "k", type = "VARCHAR" }, { name = "d", type = "DATE" }, { name = "s", type = "VARCHAR" }]
+rows = [
+  ["1", "'l'", "'typed'", "'2024-01-01'", "NULL"],
+  ["2", "'l'", "'typed'", "'2024-01-02'", "NULL"],
+  ["3", "'l'", "'typed'", "'2024-01-03'", "NULL"],
+  ["4", "'l'", "'typed'", "'2024-01-04'", "NULL"],
+  ["5", "'l'", "'typed'", "NULL", "NULL"],
+  ["1", "'r'", "'typed'", "'2024-01-01'", "NULL"],
+  ["2", "'r'", "'text'", "NULL", "'2024-01-02'"],
+  ["3", "'r'", "'midnight'", "'2024-01-03'", "NULL"],
+  ["4", "'r'", "'typed'", "'2024-01-05'", "NULL"],
+  ["5", "'r'", "'typed'", "NULL", "NULL"],
+]
+query = "SELECT id FROM (SELECT id, OBJECT_CONSTRUCT('d', d) AS v FROM input WHERE side = 'l' INTERSECT SELECT id, CASE k WHEN 'typed' THEN OBJECT_CONSTRUCT('d', d) WHEN 'text' THEN OBJECT_CONSTRUCT('d', s) WHEN 'midnight' THEN OBJECT_CONSTRUCT('d', d::TIMESTAMP_NTZ) END FROM input WHERE side = 'r') ORDER BY id"
+order = "ordered"
+tags = ["null", "boundary"]
+
+[[case]]
+id = "typed_union_ltz_arrays"
+description = "UNION of ARRAYs of TIMESTAMP_LTZ: a duplicate typed value, the same value as text, and the TIMESTAMP_NTZ of the same wall time."
+columns = [{ name = "id", type = "NUMBER(2,0)" }, { name = "side", type = "VARCHAR" }, { name = "k", type = "VARCHAR" }, { name = "x", type = "TIMESTAMP_LTZ(9)" }, { name = "s", type = "VARCHAR" }]
+rows = [
+  ["1", "'l'", "'typed'", "'2024-01-01 10:00:00'", "NULL"],
+  ["2", "'l'", "'typed'", "'2024-01-01 11:00:00.5'", "NULL"],
+  ["1", "'r'", "'typed'", "'2024-01-01 10:00:00'", "NULL"],
+  ["1", "'r'", "'text'", "NULL", "'2024-01-01 10:00:00.000 Z'"],
+  ["2", "'r'", "'ntz'", "'2024-01-01 11:00:00.5'", "NULL"],
+]
+query = "SELECT id, TYPEOF(v[0]) AS ty FROM (SELECT id, ARRAY_CONSTRUCT(x) AS v FROM input WHERE side = 'l' UNION SELECT id, CASE k WHEN 'typed' THEN ARRAY_CONSTRUCT(x) WHEN 'text' THEN ARRAY_CONSTRUCT(s) WHEN 'ntz' THEN ARRAY_CONSTRUCT(x::TIMESTAMP_NTZ) END FROM input WHERE side = 'r') ORDER BY id, ty"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "typed_distinct_mixed_variants"
+description = "SELECT DISTINCT over VARIANTs holding a DATE twice, the next day, its text twice, and its midnight TIMESTAMP_NTZ."
+columns = [{ name = "k", type = "VARCHAR" }, { name = "d", type = "DATE" }, { name = "s", type = "VARCHAR" }]
+rows = [
+  ["'typed'", "'2024-01-01'", "NULL"],
+  ["'typed'", "'2024-01-01'", "NULL"],
+  ["'typed'", "'2024-01-02'", "NULL"],
+  ["'text'", "NULL", "'2024-01-01'"],
+  ["'text'", "NULL", "'2024-01-01'"],
+  ["'midnight'", "'2024-01-01'", "NULL"],
+]
+query = "SELECT TYPEOF(v) AS ty, COUNT(*) AS n FROM (SELECT DISTINCT CASE k WHEN 'typed' THEN TO_VARIANT(d) WHEN 'text' THEN TO_VARIANT(s) WHEN 'midnight' THEN TO_VARIANT(d::TIMESTAMP_NTZ) END AS v FROM input) GROUP BY ty ORDER BY ty"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "typed_group_by_timestamp_arrays"
+description = "GROUP BY an ARRAY of TIMESTAMP_NTZ beside the same value twice, its text, its LTZ, the same value at NTZ(3), and NULL."
+columns = [{ name = "id", type = "NUMBER(2,0)" }, { name = "k", type = "VARCHAR" }, { name = "t", type = "TIMESTAMP_NTZ(9)" }, { name = "s", type = "VARCHAR" }]
+rows = [
+  ["1", "'typed'", "'2024-01-01 10:00:00'", "NULL"],
+  ["2", "'typed'", "'2024-01-01 10:00:00'", "NULL"],
+  ["3", "'text'", "NULL", "'2024-01-01 10:00:00.000'"],
+  ["4", "'ltz'", "'2024-01-01 10:00:00'", "NULL"],
+  ["5", "'ntz3'", "'2024-01-01 10:00:00'", "NULL"],
+  ["6", "'typed'", "NULL", "NULL"],
+]
+query = "SELECT MIN(id) AS first_id, COUNT(*) AS n FROM (SELECT id, CASE k WHEN 'typed' THEN ARRAY_CONSTRUCT(t) WHEN 'text' THEN ARRAY_CONSTRUCT(s) WHEN 'ltz' THEN ARRAY_CONSTRUCT(t::TIMESTAMP_LTZ) WHEN 'ntz3' THEN ARRAY_CONSTRUCT(t::TIMESTAMP_NTZ(3)) END AS v FROM input) GROUP BY v ORDER BY first_id"
+order = "ordered"
+tags = ["null", "boundary"]
