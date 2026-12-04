@@ -1,0 +1,45 @@
+category = "string"
+construct = "fn:REGEXP_LIKE"
+session_profile = "utc-v1"
+
+[[case]]
+id = "regexp_like_word_boundary"
+description = "REGEXP_LIKE and RLIKE with \\b around a code: at the text's ends, beside punctuation, digits, underscores, spaces and non-ASCII letters, and in empty text."
+columns = [{ name = "t", type = "VARCHAR" }]
+rows = [
+  ["'AB123'"],
+  ["'declined: CD456.'"],
+  ["'xEF789'"],
+  ["'GH012x'"],
+  ["'_IJ345_'"],
+  ["'9KL678'"],
+  ["'éMN901é'"],
+  ["'(OP234)-QR567'"],
+  ["'none here'"],
+  ["''"],
+  ["'   ST890   '"],
+  ["NULL"],
+]
+query = "SELECT t, REGEXP_LIKE(t, '.*\\\\b[A-Z]{2}[0-9]{3}\\\\b.*') AS inside, REGEXP_LIKE(t, '\\\\b[A-Z]{2}[0-9]{3}\\\\b') AS whole, t RLIKE '.*\\\\b[A-Z]{2}[0-9]{3}\\\\b.*' AS rlike_inside FROM input"
+order = "bag"
+tags = ["null", "boundary", "empty", "whitespace", "unicode"]
+
+[[case]]
+id = "regexp_like_word_boundary_parameters"
+description = "REGEXP_LIKE with \\b and the parameters i and c, around a lowercase word beside letters, digits, underscores and non-ASCII letters."
+columns = [{ name = "t", type = "VARCHAR" }]
+rows = [
+  ["'the cat sat'"],
+  ["'The CAT sat'"],
+  ["'concatenate'"],
+  ["'cat_1'"],
+  ["'cat1'"],
+  ["'écat'"],
+  ["'caté'"],
+  ["'cat'"],
+  ["'a-cat-b'"],
+  ["NULL"],
+]
+query = "SELECT t, REGEXP_LIKE(t, '.*\\\\bcat\\\\b.*') AS plain, REGEXP_LIKE(t, '.*\\\\bcat\\\\b.*', 'i') AS folded, REGEXP_LIKE(t, '.*\\\\bcat\\\\b.*', 'c') AS sensitive FROM input"
+order = "bag"
+tags = ["null", "boundary", "unicode"]
