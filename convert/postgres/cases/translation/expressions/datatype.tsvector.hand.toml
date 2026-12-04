@@ -15,3 +15,17 @@ rows = [
 query = "SELECT CAST(x1 AS tsvector) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Text read as tsvector with letters after a position: digits and D weights skipped, one other weight kept. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'a:1a2'"],
+  ["'a:1d2b3 b:4a'"],
+  ["'a:1dd2'"],
+  ["'a:1*'"],
+]
+query = "SELECT CAST(x1 AS tsvector) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

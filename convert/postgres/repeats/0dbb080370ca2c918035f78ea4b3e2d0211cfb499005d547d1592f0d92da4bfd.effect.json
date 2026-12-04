@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "case_hash": "0dbb080370ca2c918035f78ea4b3e2d0211cfb499005d547d1592f0d92da4bfd",
+  "statements_sha256": "362734d1a505bc0cd8944f935b1b704d0737eb4654268f81edc395a454509878",
+  "setup_sha256": "39c1302829c5a9c4019702ea78c61eacdde5748187c233def37717e004e6746d",
+  "state_sha256": "74316b092dc46f610e64e1214acb2307b9248e5a979c3f812c7a6daa994a18e2",
+  "parameters_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "outcomes": [
+    {
+      "outcome": "done",
+      "command": "BEGIN"
+    },
+    {
+      "outcome": "done",
+      "command": "DECLARE CURSOR"
+    },
+    {
+      "outcome": "done",
+      "affected_rows": 1,
+      "command": "FETCH"
+    },
+    {
+      "outcome": "done",
+      "affected_rows": 1,
+      "command": "INSERT"
+    },
+    {
+      "outcome": "error",
+      "error": {
+        "errno": null,
+        "sqlstate": "55006",
+        "message": "cannot REFRESH MATERIALIZED VIEW \"mv\" because it is being used by active queries in this session"
+      }
+    },
+    {
+      "outcome": "done",
+      "command": "ROLLBACK"
+    }
+  ],
+  "probes": [
+    {
+      "before": {
+        "columns": [
+          {
+            "name": "a",
+            "type_code": null,
+            "type_name": "INT4",
+            "precision": null,
+            "scale": null,
+            "internal_size": null,
+            "nullable": null
+          }
+        ],
+        "row_count": 2,
+        "arrow_sha256": "78daef67e3e306d69bf550fe388870aa49963e808fb74bd1c73855ffe91c130b"
+      },
+      "after": {
+        "columns": [
+          {
+            "name": "a",
+            "type_code": null,
+            "type_name": "INT4",
+            "precision": null,
+            "scale": null,
+            "internal_size": null,
+            "nullable": null
+          }
+        ],
+        "row_count": 2,
+        "arrow_sha256": "78daef67e3e306d69bf550fe388870aa49963e808fb74bd1c73855ffe91c130b"
+      }
+    }
+  ]
+}

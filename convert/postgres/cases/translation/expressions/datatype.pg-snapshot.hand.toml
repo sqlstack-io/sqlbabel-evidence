@@ -38,3 +38,29 @@ rows = [
 query = "SELECT x1 AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "pg_snapshot has no equality, which PostgreSQL refuses. Hand-written."
+columns = [{ name = "x1", type = "pg_snapshot" }]
+rows = [
+  ["'10:20:10,14'"],
+  ["'5:9:'"],
+]
+query = "SELECT x1 = x1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h006"
+description = "GROUP BY a pg_snapshot, which has no equality PostgreSQL groups by. Hand-written."
+columns = [{ name = "x1", type = "pg_snapshot" }]
+rows = [
+  ["'10:20:10,14'"],
+  ["'5:9:'"],
+]
+query = "SELECT count(*) AS r FROM input GROUP BY x1"
+order = "bag"
+compile_error = true
+tags = ["error-parity", "hand-written"]

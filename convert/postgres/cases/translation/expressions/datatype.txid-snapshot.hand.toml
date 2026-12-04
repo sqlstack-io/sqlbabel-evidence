@@ -38,3 +38,16 @@ rows = [
 query = "SELECT x1 AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "ORDER BY a txid_snapshot, which has no ordering PostgreSQL sorts by. Hand-written."
+columns = [{ name = "x1", type = "txid_snapshot" }]
+rows = [
+  ["'10:20:10,14'"],
+  ["'5:9:'"],
+]
+query = "SELECT x1 AS r FROM input ORDER BY x1"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]

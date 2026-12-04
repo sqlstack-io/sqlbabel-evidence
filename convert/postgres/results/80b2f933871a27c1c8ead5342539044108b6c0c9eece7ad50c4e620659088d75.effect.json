@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "case_hash": "80b2f933871a27c1c8ead5342539044108b6c0c9eece7ad50c4e620659088d75",
+  "statements_sha256": "c14626053e813ec81618fad33cee4dd8b6c00e6a4505d0e68284b1b685e3fc57",
+  "setup_sha256": "ead5ad66d941081d1bf6a28aad8e9ba6a521f92ba7d2135d6fad72909a2669c1",
+  "state_sha256": "74316b092dc46f610e64e1214acb2307b9248e5a979c3f812c7a6daa994a18e2",
+  "parameters_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "outcomes": [
+    {
+      "outcome": "done",
+      "command": "BEGIN"
+    },
+    {
+      "outcome": "done",
+      "command": "DECLARE CURSOR"
+    },
+    {
+      "outcome": "done",
+      "affected_rows": 1,
+      "command": "FETCH"
+    },
+    {
+      "outcome": "error",
+      "error": {
+        "errno": null,
+        "sqlstate": "55006",
+        "message": "cannot DROP TABLE \"t\" because it is being used by active queries in this session"
+      }
+    },
+    {
+      "outcome": "done",
+      "command": "ROLLBACK"
+    }
+  ],
+  "probes": [
+    {
+      "before": {
+        "columns": [
+          {
+            "name": "a",
+            "type_code": null,
+            "type_name": "INT4",
+            "precision": null,
+            "scale": null,
+            "internal_size": null,
+            "nullable": null
+          }
+        ],
+        "row_count": 2,
+        "arrow_sha256": "78daef67e3e306d69bf550fe388870aa49963e808fb74bd1c73855ffe91c130b"
+      },
+      "after": {
+        "columns": [
+          {
+            "name": "a",
+            "type_code": null,
+            "type_name": "INT4",
+            "precision": null,
+            "scale": null,
+            "internal_size": null,
+            "nullable": null
+          }
+        ],
+        "row_count": 2,
+        "arrow_sha256": "78daef67e3e306d69bf550fe388870aa49963e808fb74bd1c73855ffe91c130b"
+      }
+    }
+  ]
+}

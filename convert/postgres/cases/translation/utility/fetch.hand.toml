@@ -12,6 +12,7 @@ tags = ["effect", "hand-written"]
 
 [case.effect]
 statements = ["BEGIN", "DECLARE c CURSOR FOR SELECT a FROM t ORDER BY a DESC", "FETCH 2 FROM c", "FETCH NEXT FROM c", "FETCH FORWARD 5 FROM c", "INSERT INTO t VALUES (9)", "COMMIT"]
+returning = true
 state = [{ table = "t" }]
 
 [[case]]
@@ -26,3 +27,16 @@ tags = ["effect", "hand-written"]
 statements = ["BEGIN", "DECLARE c SCROLL CURSOR FOR SELECT a FROM t ORDER BY a", "FETCH 2 FROM c", "FETCH BACKWARD 1 FROM c", "COMMIT"]
 state = [{ table = "t" }]
 unchanged = true
+
+[[case]]
+id = "h003"
+description = "FETCH returns the rows it reads in the cursor's order: a first step, the rows after a MOVE, then none past the end. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer, b text)", "INSERT INTO t VALUES (3, 'c'), (1, 'a'), (2, 'b'), (5, 'e')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "DECLARE c CURSOR FOR SELECT a, b FROM t ORDER BY a DESC", "FETCH 2 FROM c", "MOVE 1 IN c", "FETCH ALL FROM c", "FETCH 1 FROM c", "INSERT INTO t VALUES (9, 'i')", "COMMIT"]
+returning = true
+state = [{ table = "t" }]

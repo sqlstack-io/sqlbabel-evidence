@@ -36,4 +36,96 @@ tags = ["effect", "hand-written"]
 
 [case.effect]
 statements = ["BEGIN", "DECLARE c CURSOR FOR SELECT a FROM t ORDER BY a", "INSERT INTO t VALUES (4)", "FETCH ALL FROM c", "COMMIT"]
+returning = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "h004"
+description = "TRUNCATE of the table an open cursor reads raises, and the block rolls back with the table unchanged. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (2), (1)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "DECLARE c CURSOR FOR SELECT a FROM t ORDER BY a", "FETCH 1 FROM c", "TRUNCATE t", "COMMIT"]
+unchanged = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "h005"
+description = "DROP TABLE of the table an open cursor reads raises, and the block rolls back with the table unchanged. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (2), (1)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "DECLARE c CURSOR FOR SELECT a FROM t ORDER BY a", "FETCH 1 FROM c", "DROP TABLE t", "COMMIT"]
+unchanged = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "h006"
+description = "ALTER TABLE ADD COLUMN of the table an open cursor reads raises, and the block rolls back with the table unchanged. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (2), (1)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "DECLARE c CURSOR FOR SELECT a FROM t ORDER BY a", "FETCH 1 FROM c", "ALTER TABLE t ADD COLUMN b integer", "COMMIT"]
+unchanged = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "h007"
+description = "CREATE INDEX of the table an open cursor reads raises, and the block rolls back with the table unchanged. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (2), (1)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "DECLARE c CURSOR FOR SELECT a FROM t ORDER BY a", "FETCH 1 FROM c", "CREATE INDEX ON t (a)", "COMMIT"]
+unchanged = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "h008"
+description = "REFRESH of the materialized view an open cursor reads raises, and the block rolls back. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (2), (1)", "CREATE MATERIALIZED VIEW mv AS SELECT a FROM t"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "DECLARE c CURSOR FOR SELECT a FROM mv ORDER BY a", "FETCH 1 FROM c", "INSERT INTO t VALUES (7)", "REFRESH MATERIALIZED VIEW mv", "COMMIT"]
+unchanged = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "h009"
+description = "A cursor without ORDER BY returns rows in an order PostgreSQL does not fix, which convert refuses. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer)", "INSERT INTO t VALUES (2), (1)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "DECLARE c CURSOR FOR SELECT a FROM t", "FETCH 1 FROM c", "INSERT INTO t VALUES (9)", "COMMIT"]
+returning = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "h010"
+description = "A cursor over a view reads its rows as FETCH asks: a row FETCH never reaches, which would divide by zero, never raises. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a integer PRIMARY KEY)", "INSERT INTO t VALUES (1), (0)", "CREATE VIEW v AS SELECT 10 / a AS q, a FROM t"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "DECLARE c CURSOR FOR SELECT q FROM v ORDER BY a DESC", "FETCH 1 FROM c", "INSERT INTO t VALUES (2)", "COMMIT"]
+returning = true
 state = [{ table = "t" }]

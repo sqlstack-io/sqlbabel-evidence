@@ -1,0 +1,29 @@
+category = "translation"
+construct = "pg.expressions.datatype.xml"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "GROUP BY an xml value, which has no equality PostgreSQL groups by. Hand-written."
+columns = [{ name = "x1", type = "xml" }]
+rows = [
+  ["'<a/>'"],
+  ["'<a/>'"],
+]
+query = "SELECT count(*) AS r FROM input GROUP BY x1"
+order = "bag"
+compile_error = true
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "An xml column written back as its text: an element, text content and NULL. Hand-written."
+columns = [{ name = "x1", type = "xml" }]
+rows = [
+  ["'<a><b>x</b></a>'"],
+  ["'plain text'"],
+  ["NULL"],
+]
+query = "SELECT x1 AS r, CAST(x1 AS text) AS t FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

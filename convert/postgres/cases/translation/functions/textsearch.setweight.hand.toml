@@ -1,0 +1,27 @@
+category = "translation"
+construct = "pg.functions.textsearch.setweight"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "setweight reads only the first letter of its weight. Hand-written."
+columns = [{ name = "x1", type = "tsvector" }]
+rows = [
+  ["'a:1 b:2,3'"],
+  ["NULL"],
+]
+query = "SELECT setweight(x1, 'ba') AS a, setweight(x1, 'Cx') AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "setweight of a text column weight, which PostgreSQL has no overload for. Hand-written."
+columns = [{ name = "x1", type = "tsvector" }, { name = "x2", type = "text" }]
+rows = [
+  ["'a:1'", "'b'"],
+]
+query = "SELECT setweight(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]

@@ -25,3 +25,15 @@ tags = ["effect", "hand-written"]
 [case.effect]
 statements = ["ALTER TYPE mood ADD VALUE IF NOT EXISTS 'ok'", "ALTER TYPE mood ADD VALUE IF NOT EXISTS 'new' AFTER 'happy'"]
 state = [{ catalogue = "types", names = ["mood"] }]
+
+[[case]]
+id = "h003"
+description = "ADD VALUE BEFORE a label a table holds: the stored value orders after the new label. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TYPE mood AS ENUM ('sad', 'ok', 'happy')", "CREATE TABLE t AS SELECT 'ok'::mood AS c", "CREATE TABLE r (b boolean)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TYPE mood ADD VALUE 'meh' BEFORE 'ok'", "INSERT INTO r SELECT c > 'meh' FROM t"]
+state = [{ table = "r" }]

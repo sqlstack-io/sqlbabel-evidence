@@ -13,3 +13,15 @@ tags = ["effect", "hand-written"]
 [case.effect]
 statements = ["ALTER TYPE mood RENAME VALUE 'ok' TO 'fine'"]
 state = [{ catalogue = "types", names = ["mood"] }]
+
+[[case]]
+id = "h002"
+description = "RENAME VALUE of a label a table holds: the stored value reads as the new label. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TYPE mood AS ENUM ('sad', 'ok', 'happy')", "CREATE TABLE t AS SELECT 'ok'::mood AS c", "CREATE TABLE r (label text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TYPE mood RENAME VALUE 'ok' TO 'fine'", "INSERT INTO r SELECT c::text FROM t"]
+state = [{ table = "r" }]

@@ -12,5 +12,6 @@ tags = ["effect", "hand-written"]
 
 [case.effect]
 statements = ["BEGIN", "DECLARE c CURSOR FOR SELECT a FROM t ORDER BY a", "FETCH 1 FROM c", "CLOSE c", "DECLARE c CURSOR FOR SELECT a FROM t ORDER BY a DESC", "FETCH 1 FROM c", "CLOSE ALL", "COMMIT"]
+returning = true
 state = [{ table = "t" }]
 unchanged = true

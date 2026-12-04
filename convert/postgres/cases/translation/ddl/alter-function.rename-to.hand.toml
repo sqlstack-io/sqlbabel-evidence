@@ -25,3 +25,15 @@ tags = ["effect", "hand-written"]
 [case.effect]
 statements = ["ALTER FUNCTION f(integer) RENAME TO g", "INSERT INTO t SELECT n + 1, m::text FROM v"]
 state = [{ table = "t" }]
+
+[[case]]
+id = "h003"
+description = "Renaming a function a view calls, then replacing it under the new name: the view reads the new body. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)", "CREATE FUNCTION f(a integer) RETURNS integer LANGUAGE sql AS 'SELECT a + 1'", "CREATE VIEW v AS SELECT n, f(n) AS m FROM t", "INSERT INTO t VALUES (1, 'x')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER FUNCTION f(integer) RENAME TO g", "CREATE OR REPLACE FUNCTION g(a integer) RETURNS integer LANGUAGE sql AS 'SELECT a + 100'", "INSERT INTO t SELECT n + 1, m::text FROM v"]
+state = [{ table = "t" }]
