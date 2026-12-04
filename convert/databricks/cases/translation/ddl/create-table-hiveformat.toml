@@ -4,7 +4,7 @@ session_profile = "dbx-default-v1"
 
 [[case]]
 id = "e001"
-description = "CREATE TABLE STORED AS PARQUET holds the rows inserted into it."
+description = "CREATE TABLE STORED AS PARQUET: the warehouse refuses a managed Hive-format table, so the inserts into it fail and no table or row changes."
 columns = []
 rows = []
 setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)"]
@@ -17,7 +17,7 @@ state = [{ catalogue = "tables" }, { table = "log" }]
 
 [[case]]
 id = "e002"
-description = "CREATE TABLE ROW FORMAT DELIMITED STORED AS TEXTFILE holds the rows inserted into it."
+description = "CREATE TABLE ROW FORMAT DELIMITED STORED AS TEXTFILE: the warehouse refuses a managed Hive-format table, so the inserts into it fail and no table or row changes."
 columns = []
 rows = []
 setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)"]
