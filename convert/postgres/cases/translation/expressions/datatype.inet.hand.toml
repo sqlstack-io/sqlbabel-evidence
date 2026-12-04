@@ -1,0 +1,81 @@
+category = "translation"
+construct = "pg.expressions.datatype.inet"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "inet text of three octets raises. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'1.2.3'"],
+]
+query = "SELECT CAST(x1 AS inet) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "inet compared with cidr: equal, a host inside the network, the same network, and NULL. Hand-written."
+columns = [{ name = "x1", type = "inet" }, { name = "x2", type = "cidr" }]
+rows = [
+  ["'1.2.3.4'", "'1.2.3.4/32'"],
+  ["'1.2.3.4'", "'1.2.3.0/24'"],
+  ["'10.0.0.0/8'", "'10.0.0.0/8'"],
+  ["NULL", "'10.0.0.0/8'"],
+]
+query = "SELECT x1 = x2 AS a, x1 <> x2 AS b, x1 IS DISTINCT FROM x2 AS c, x1 IN (x2) AS d, x1 < x2 AS e, x2 >= x1 AS f FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "coalesce of an inet and a cidr is an inet. Hand-written."
+columns = [{ name = "x1", type = "inet" }, { name = "x2", type = "cidr" }]
+rows = [
+  ["'1.2.3.4'", "'10.0.0.0/8'"],
+  ["NULL", "'10.0.0.0/8'"],
+  ["NULL", "NULL"],
+]
+query = "SELECT coalesce(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "inet text with fewer octets than four under a mask they cover, a trailing dot, leading zeros, and NULL. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'10/8'"],
+  ["'1.2/16'"],
+  ["'1.2./16'"],
+  ["'1.2.3.4.'"],
+  ["'1.2.3.4./8'"],
+  ["'0000010.1.2.3'"],
+  ["'1.2.3.4/0000000032'"],
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS inet) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h006"
+description = "inet text of two octets under a mask wider than them raises. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'1.2/24'"],
+]
+query = "SELECT CAST(x1 AS inet) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "An inet constant compared with a cidr constant. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT '10.0.0.0/8'::cidr = '10.0.0.0/8'::inet AS a, '1.2.3.4'::inet < '1.2.3.0/24'::cidr AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

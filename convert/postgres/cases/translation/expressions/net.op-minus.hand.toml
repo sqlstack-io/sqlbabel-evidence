@@ -1,0 +1,85 @@
+category = "translation"
+construct = "pg.expressions.net.op-minus"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "An IPv4 address minus an integer below 0.0.0.0 raises. Hand-written."
+columns = [{ name = "x1", type = "inet" }]
+rows = [
+  ["'0.0.0.0'"],
+]
+query = "SELECT x1 - 1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "An IPv6 address minus an integer below :: raises. Hand-written."
+columns = [{ name = "x1", type = "inet" }]
+rows = [
+  ["'::'"],
+]
+query = "SELECT x1 - 1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "inet minus inet: the IPv4 extremes both ways, a small gap, both bigint edges, and NULL. Hand-written."
+columns = [{ name = "x1", type = "inet" }, { name = "x2", type = "inet" }]
+rows = [
+  ["'255.255.255.255'", "'0.0.0.0'"],
+  ["'0.0.0.0'", "'255.255.255.255'"],
+  ["'10.0.0.5'", "'10.0.0.1'"],
+  ["'::7fff:ffff:ffff:ffff'", "'::'"],
+  ["'::'", "'::8000:0:0:0'"],
+  ["NULL", "'::'"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "inet minus inet far past bigint raises. Hand-written."
+columns = [{ name = "x1", type = "inet" }, { name = "x2", type = "inet" }]
+rows = [
+  ["'ffff::'", "'::'"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "inet minus inet one past the top of bigint raises. Hand-written."
+columns = [{ name = "x1", type = "inet" }, { name = "x2", type = "inet" }]
+rows = [
+  ["'::8000:0:0:0'", "'::'"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h006"
+description = "inet minus inet one past the bottom of bigint raises. Hand-written."
+columns = [{ name = "x1", type = "inet" }, { name = "x2", type = "inet" }]
+rows = [
+  ["'::'", "'::8000:0:0:1'"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h007"
+description = "inet constants subtracted, folded when converted. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT '255.255.255.255'::inet - '0.0.0.0'::inet AS a, '0.0.0.0'::inet - '255.255.255.255'::inet AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

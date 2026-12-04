@@ -76,3 +76,14 @@ rows = [
 query = "SELECT int4range(x1, x2, '[]') AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h007"
+description = "int4range whose inclusive upper bound is the largest integer raises, as its canonical form adds one. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["1", "2147483647"],
+]
+query = "SELECT int4range(x1, x2, '[]') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

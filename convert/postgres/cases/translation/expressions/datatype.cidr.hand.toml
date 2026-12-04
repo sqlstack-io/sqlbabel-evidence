@@ -1,0 +1,49 @@
+category = "translation"
+construct = "pg.expressions.datatype.cidr"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Text read as cidr in its classful and short forms: one to three octets, a leading zero, a mask without the octets it covers, and NULL. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'10'"],
+  ["'128'"],
+  ["'192.168'"],
+  ["'224'"],
+  ["'240'"],
+  ["'10.1.2'"],
+  ["'010'"],
+  ["'10/8'"],
+  ["'10.1/16'"],
+  ["'0'"],
+  ["'224.1'"],
+  ["'0000010.1.2.3'"],
+  ["'1.2.3.4/0000000032'"],
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS cidr) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Classful and short cidr constants, folded when converted. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT CAST('10' AS cidr) AS a, CAST('128' AS cidr) AS b, CAST('192.168' AS cidr) AS c, CAST('224' AS cidr) AS d, '240'::cidr AS e, '10.1.2'::cidr AS f FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "Short cidr text with bits set right of its mask raises. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'10.1/8'"],
+]
+query = "SELECT CAST(x1 AS cidr) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

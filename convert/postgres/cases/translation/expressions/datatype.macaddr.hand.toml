@@ -1,0 +1,32 @@
+category = "translation"
+construct = "pg.expressions.datatype.macaddr"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "macaddr text of five bytes raises. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'08:00:2b:01:02'"],
+]
+query = "SELECT CAST(x1 AS macaddr) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Text read as macaddr in its documented formats, and NULL. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'08:00:2b:01:02:03'"],
+  ["'08-00-2b-01-02-03'"],
+  ["'08002b:010203'"],
+  ["'08002b-010203'"],
+  ["'0800.2b01.0203'"],
+  ["'0800-2b01-0203'"],
+  ["'08002b010203'"],
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS macaddr) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

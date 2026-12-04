@@ -1,0 +1,41 @@
+category = "translation"
+construct = "pg.expressions.net.op-plus"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "An IPv6 address plus an integer past the top raises. Hand-written."
+columns = [{ name = "x1", type = "inet" }]
+rows = [
+  ["'ffff:ffff:ffff:ffff:ffff:ffff:ffff:fff0'"],
+]
+query = "SELECT x1 + 100 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "An IPv4 address plus an integer past 255.255.255.255 raises. Hand-written."
+columns = [{ name = "x1", type = "inet" }]
+rows = [
+  ["'255.255.255.255'"],
+]
+query = "SELECT x1 + 1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "inet plus bigint within range: an IPv4 host and network up to the top address, IPv6, and NULL on either side. Hand-written."
+columns = [{ name = "x1", type = "inet" }, { name = "x2", type = "bigint" }]
+rows = [
+  ["'1.2.3.4'", "5"],
+  ["'255.255.255.0'", "255"],
+  ["'10.0.0.1/24'", "1"],
+  ["'::'", "1"],
+  ["NULL", "1"],
+  ["'10.0.0.1'", "NULL"],
+]
+query = "SELECT x1 + x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

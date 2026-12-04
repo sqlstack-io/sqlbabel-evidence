@@ -1,0 +1,51 @@
+category = "translation"
+construct = "pg.expressions.datatype.macaddr8"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "Text read as macaddr8 in every documented format, four-digit groups, a six-byte address widened with ff:fe, leading and trailing spaces, one last character after the bytes, and NULL. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'08:00:2b:01:02:03:04:05'"],
+  ["'08-00-2b-01-02-03-04-05'"],
+  ["'08002b:0102030405'"],
+  ["'08002b-0102030405'"],
+  ["'0800.2b01.0203.0405'"],
+  ["'0800-2b01-0203-0405'"],
+  ["'08002b01:02030405'"],
+  ["'08002b0102030405'"],
+  ["'0800:2b01:0203:0405'"],
+  ["'08:00:2b:01:02:03'"],
+  ["NULL"],
+  ["' 08:00:2b:01:02:03'"],
+  ["'08:00:2b:01:02:03  '"],
+  ["'08002b0102030'"],
+  ["'08:00:2b:01:02:03x'"],
+  ["'08:00:2b:01:02:03:04:05:'"],
+]
+query = "SELECT CAST(x1 AS macaddr8) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "macaddr8 text mixing separators raises. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'08:00-2b:01:02:03:04:05'"],
+]
+query = "SELECT CAST(x1 AS macaddr8) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "macaddr8 text of five bytes raises. Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'08:00:2b:01:02'"],
+]
+query = "SELECT CAST(x1 AS macaddr8) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
