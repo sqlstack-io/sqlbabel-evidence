@@ -7,21 +7,23 @@ id = "e001"
 description = "CREATE TABLE STORED AS PARQUET holds the rows inserted into it."
 columns = []
 rows = []
-setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')"]
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)"]
 tags = ["effect"]
 
 [case.effect]
-statements = ["CREATE TABLE u (a INT, b STRING) STORED AS PARQUET", "INSERT INTO u SELECT a, b FROM t"]
-state = [{ table = "u" }]
+statements = ["CREATE TABLE u (a INT, b STRING) STORED AS PARQUET", "INSERT INTO u SELECT a, b FROM t", "INSERT INTO log SELECT a, b FROM u"]
+unchanged = true
+state = [{ catalogue = "tables" }, { table = "log" }]
 
 [[case]]
 id = "e002"
 description = "CREATE TABLE ROW FORMAT DELIMITED STORED AS TEXTFILE holds the rows inserted into it."
 columns = []
 rows = []
-setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')"]
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)"]
 tags = ["effect"]
 
 [case.effect]
-statements = ["CREATE TABLE u (a INT, b STRING) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' STORED AS TEXTFILE", "INSERT INTO u SELECT a, b FROM t"]
-state = [{ table = "u" }]
+statements = ["CREATE TABLE u (a INT, b STRING) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' STORED AS TEXTFILE", "INSERT INTO u SELECT a, b FROM t", "INSERT INTO log SELECT a, b FROM u"]
+unchanged = true
+state = [{ catalogue = "tables" }, { table = "log" }]
