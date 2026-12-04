@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.expressions.collation.utf8-binary-utf8-lcase-unicode"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "Equality under COLLATE UNICODE, where case and accents still count. Hand-written for session 2."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'a'", "'a'"],
+  ["'a'", "'A'"],
+  ["'é'", "'e'"],
+  ["'b'", "NULL"],
+]
+query = "SELECT x1 COLLATE UNICODE = x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
