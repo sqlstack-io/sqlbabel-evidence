@@ -1,0 +1,29 @@
+category = "effect"
+construct = "db.transaction_session.conf-mgmt-reset"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "RESET ANSI_MODE after turning it off: a failed cast fails again."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SET ANSI_MODE = FALSE", "RESET ANSI_MODE", "INSERT INTO t SELECT CAST('q' AS INT), 'cast'"]
+unchanged = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "RESET of the time parser policy after LEGACY."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SET LEGACY_TIME_PARSER_POLICY = LEGACY", "RESET LEGACY_TIME_PARSER_POLICY", "INSERT INTO t SELECT 2, CAST(to_date('2026-02-30', 'yyyy-MM-dd') AS STRING)"]
+unchanged = true
+state = [{ table = "t" }]

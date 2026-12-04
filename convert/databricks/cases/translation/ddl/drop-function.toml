@@ -37,3 +37,15 @@ tags = ["effect"]
 [case.effect]
 statements = ["CREATE TEMPORARY FUNCTION f(a INT) RETURNS INT RETURN a - 1", "DROP TEMPORARY FUNCTION IF EXISTS f", "INSERT INTO t VALUES (3, 'z')"]
 state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "DROP FUNCTION of a missing function fails."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP FUNCTION f2"]
+state = [{ table = "t" }]

@@ -85,3 +85,15 @@ tags = ["effect"]
 [case.effect]
 statements = ["CREATE FUNCTION f(a INT) RETURNS INT LANGUAGE SQL DETERMINISTIC CONTAINS SQL COMMENT 'c' RETURN a + 1", "INSERT INTO t VALUES (f(a => 2), 'n')"]
 state = [{ table = "t" }]
+
+[[case]]
+id = "e008"
+description = "CREATE FUNCTION of an existing function fails."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE FUNCTION f(a INT) RETURNS INT RETURN a + 1", "CREATE FUNCTION f(a INT) RETURNS INT RETURN a"]
+state = [{ table = "t" }]

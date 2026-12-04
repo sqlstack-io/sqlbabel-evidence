@@ -13,3 +13,15 @@ tags = ["effect"]
 [case.effect]
 statements = ["CREATE OR REPLACE TABLE u DEEP CLONE t", "INSERT INTO t SELECT a + 10, b FROM u"]
 state = [{ catalogue = "tables" }, { table = "t" }]
+
+[[case]]
+id = "e002"
+description = "REPLACE TABLE ... SHALLOW CLONE."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE TABLE u (z STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["REPLACE TABLE u SHALLOW CLONE t", "INSERT INTO t SELECT a + 10, b FROM u"]
+state = [{ catalogue = "tables" }, { table = "t" }]
