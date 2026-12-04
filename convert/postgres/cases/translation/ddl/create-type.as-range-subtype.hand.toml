@@ -25,3 +25,39 @@ tags = ["effect", "hand-written"]
 [case.effect]
 statements = ["CREATE TYPE intspan AS RANGE (subtype = integer)", "INSERT INTO t VALUES (1, '[1,2]'::intspan::text), (2, ('[1,3)'::intspan * '[2,5)'::intspan)::text)"]
 state = [{ table = "t" }]
+
+[[case]]
+id = "h003"
+description = "The range type's two-argument constructor, which includes the lower bound and excludes the upper one, over constants and over integer columns PostgreSQL casts to float8. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE TYPE floatrange AS RANGE (subtype = float8, subtype_diff = float8mi)", "INSERT INTO t VALUES (1, floatrange(1.5, 2.5)::text), (2, floatrange(-1, 0.25)::text)", "INSERT INTO t SELECT n, floatrange(n, n * 2)::text FROM (VALUES (3), (4)) AS v(n)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h004"
+description = "The three-argument constructor with each pair of bound flags and a NULL bound, which leaves that side unbounded; the integer range keeps each bound as written. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE TYPE floatrange AS RANGE (subtype = float8)", "CREATE TYPE intspan AS RANGE (subtype = integer)", "INSERT INTO t VALUES (1, floatrange(1, 2, '[]')::text), (2, floatrange(1, 2, '(]')::text), (3, floatrange(1, 3, '()')::text), (4, floatrange(NULL, 2, '(]')::text), (5, intspan(1, 2, '[]')::text), (6, intspan(4, 5, '()')::text)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h005"
+description = "Constructors that make the empty range: equal bounds not both included, and an integer range with nothing between its exclusive bounds only once canonical, which this type is not. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE TYPE floatrange AS RANGE (subtype = float8)", "CREATE TYPE intspan AS RANGE (subtype = integer)", "INSERT INTO t VALUES (1, floatrange(1, 1)::text), (2, floatrange(2, 2, '(]')::text), (3, intspan(3, 3, '()')::text), (4, floatrange(2, 2, '[]')::text), (5, intspan(3, 4, '()')::text)"]
+state = [{ table = "t" }]
