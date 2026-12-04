@@ -1,0 +1,56 @@
+category = "semi-structured-typed"
+construct = "node:cast"
+session_profile = "utc-v1"
+
+[[case]]
+id = "variant_from_float_read_back"
+description = "A FLOAT made a VARIANT, read back as JSON text, as text, as a FLOAT and by its type: whole, fractional, large, tiny, NaN, infinite and signed-zero values."
+columns = [{ name = "f", type = "FLOAT" }]
+rows = [
+  ["1.0"],
+  ["1.5"],
+  ["0.1"],
+  ["1e20"],
+  ["1e-7"],
+  ["'nan'::FLOAT"],
+  ["'inf'::FLOAT"],
+  ["-0.0"],
+  ["0"],
+  ["-2.25"],
+  ["NULL"],
+]
+query = "SELECT f, TO_JSON(f::VARIANT) AS j, TO_VARCHAR(f::VARIANT) AS s, (f::VARIANT)::FLOAT AS back, TYPEOF(f::VARIANT) AS ty FROM input"
+order = "bag"
+tags = ["null", "boundary", "nan", "infinity", "signed-zero"]
+
+[[case]]
+id = "variant_from_float_paths"
+description = "A FLOAT made a VARIANT inside an object, read back by path as a VARIANT, a FLOAT, a NUMBER and text."
+columns = [{ name = "f", type = "FLOAT" }]
+rows = [
+  ["1.0"],
+  ["1.5"],
+  ["1e20"],
+  ["'nan'::FLOAT"],
+  ["-0.0"],
+  ["NULL"],
+]
+query = "SELECT f, TO_JSON(OBJECT_CONSTRUCT('a', f::VARIANT):a) AS j, OBJECT_CONSTRUCT('a', f::VARIANT):a::FLOAT AS back, TRY_CAST(OBJECT_CONSTRUCT('a', f::VARIANT):a::VARCHAR AS NUMBER(38, 2)) AS n, OBJECT_CONSTRUCT('a', f::VARIANT):a::VARCHAR AS s FROM input"
+order = "bag"
+tags = ["null", "boundary", "nan", "signed-zero"]
+
+[[case]]
+id = "variant_from_float_object_agg"
+description = "OBJECT_AGG of FLOATs made VARIANTs per group, written as JSON and read back by key."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "k", type = "VARCHAR" }, { name = "f", type = "FLOAT" }]
+rows = [
+  ["'a'", "'x'", "1.0"],
+  ["'a'", "'y'", "1.5"],
+  ["'b'", "'x'", "1e20"],
+  ["'b'", "'y'", "-0.0"],
+  ["'c'", "'x'", "'nan'::FLOAT"],
+  ["'c'", "'y'", "NULL"],
+]
+query = "SELECT g, TO_JSON(OBJECT_AGG(k, f::VARIANT)) AS o, OBJECT_AGG(k, f::VARIANT):x::FLOAT AS x FROM input GROUP BY g ORDER BY g"
+order = "ordered"
+tags = ["null", "boundary", "nan", "signed-zero"]
