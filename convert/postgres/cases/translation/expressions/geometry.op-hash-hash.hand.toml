@@ -24,3 +24,21 @@ rows = [
 query = "SELECT x1 ## x2 AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "The point of a segment closest to a point, both read from columns: inside its span, past either end, on it, on a vertical segment and with NaN. Hand-written."
+columns = [{ name = "x1", type = "point" }, { name = "x2", type = "lseg" }]
+rows = [
+  ["'(0,0)'", "'[(2,0),(0,2)]'"],
+  ["'(5,5)'", "'[(0,0),(1,0)]'"],
+  ["'(-3,1)'", "'[(0,0),(1,0)]'"],
+  ["'(0.5,0.5)'", "'[(0,0),(1,1)]'"],
+  ["'(-0.5,0.25)'", "'[(0,-1),(0,1)]'"],
+  ["'(1,2)'", "'[(0,0),(3,1)]'"],
+  ["'(NaN,0)'", "'[(0,0),(1,0)]'"],
+  ["NULL", "'[(0,0),(1,1)]'"],
+]
+query = "SELECT x1 ## x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
