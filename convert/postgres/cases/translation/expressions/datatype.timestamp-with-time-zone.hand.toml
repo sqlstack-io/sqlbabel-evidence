@@ -44,3 +44,50 @@ rows = [
 query = "SELECT CAST(x1 AS timestamp(0) with time zone) AS a, CAST(x1 AS timestamptz(2)) AS b FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "text cast to timestamptz with explicit offsets: a leap day, the last microsecond of a day, a quarter-hour offset Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'2024-02-29 00:00:00+00'"],
+  ["'1999-12-31 23:59:59.999999-08'"],
+  ["'2016-07-30 12:34:56.5+05:45'"],
+]
+query = "SELECT CAST(x1 AS timestamptz) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "the epoch and minus infinity cast to timestamp with time zone Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'1970-01-01 00:00:00+00'"],
+  ["'-infinity'"],
+]
+query = "SELECT CAST(x1 AS timestamp with time zone) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h006"
+description = "a NULL text column and a NULL literal cast to timestamptz Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS timestamptz) AS a, CAST(NULL AS timestamp with time zone) AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h007"
+description = "text cast to timestamptz with a month out of range Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'2024-13-01 00:00:00+00'"],
+]
+query = "SELECT CAST(x1 AS timestamptz) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

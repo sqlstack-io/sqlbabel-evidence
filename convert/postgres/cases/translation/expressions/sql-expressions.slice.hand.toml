@@ -88,3 +88,53 @@ query = "SELECT x1[1:2] AS r FROM input ORDER BY ordinal"
 order = "ordered"
 compile_error = true
 tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h007"
+description = "an integer column as a slice's lower bound: inside, at 0, below 1 and past the end Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["2"],
+  ["0"],
+  ["-7"],
+  ["12"],
+]
+query = "SELECT (ARRAY[10, 20, 30, 40])[x1:3] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h008"
+description = "a text array's slice up to an integer column Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["5"],
+]
+query = "SELECT (ARRAY['PostgreSQL', 'a,b,c', '2016-07-30'])[1:x1] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h009"
+description = "a NULL bound, and a slice of a NULL array Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer[]" }]
+rows = [
+  ["NULL", "NULL"],
+]
+query = "SELECT (ARRAY[1, 2, 3])[x1:2] AS a, x2[1:2] AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h010"
+description = "a text slice bound, which PostgreSQL rejects Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT (ARRAY[1, 2, 3])[x1:2] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]
