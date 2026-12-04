@@ -1,0 +1,40 @@
+# These cases do not exercise the form this file is named for: they select or cast their input
+# column without it. They are kept because evidence is append-only, and cite nothing.
+category = "retained"
+construct = "pg.expressions.datatype.time-with-time-zone"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_cast_text"
+description = "Text cast to time without time zone."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'12:34:56'"],
+  ["'00:00:00'"],
+  ["'23:59:59.999999'"],
+]
+query = "SELECT CAST(x1 AS time without time zone) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = []
+
+[[case]]
+id = "t002_boundary_1"
+description = "The boundary '24:00:00' cast to time without time zone."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'24:00:00'"],
+]
+query = "SELECT CAST(x1 AS time without time zone) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = []
+
+[[case]]
+id = "t003_null_1"
+description = "NULL cast to time without time zone."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS time without time zone) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = []
