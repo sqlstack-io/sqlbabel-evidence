@@ -1,0 +1,42 @@
+category = "translation"
+construct = "db.functions.uniform"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "q001"
+description = "uniform over INT bounds returns an INT: LEAST with -1 returns -1 in that type. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT LEAST ( uniform ( 10 , 20 ) , -1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "q002"
+description = "uniform lies between its bounds on every row, for INT and DOUBLE bounds. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT uniform ( 10 , 20 ) BETWEEN 10 AND 20 AND uniform ( 0.5D , 1.5D ) BETWEEN 0.5D AND 1.5D AS in_range FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "q003"
+description = "uniform with a seed gives the same value for the same seed. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT uniform ( 1 , 1000 , 7 ) = uniform ( 1 , 1000 , 7 ) AS same FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
