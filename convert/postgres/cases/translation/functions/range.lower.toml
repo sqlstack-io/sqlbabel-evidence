@@ -51,12 +51,13 @@ order = "ordered"
 tags = ["boundary"]
 
 [[case]]
-id = "t005_wrong_kind"
-description = "lower with a text value where the page documents int4range."
-columns = [{ name = "x1", type = "text" }]
+id = "t006_wrong_kind"
+description = "lower with a integer[] value, which no overload of lower takes."
+columns = [{ name = "x1", type = "integer[]" }]
 rows = [
-  ["'x'"],
+  ["'{1}'"],
 ]
 query = "SELECT lower ( x1 ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
+compile_error = true
 tags = ["error-parity"]

@@ -1,0 +1,106 @@
+category = "translation"
+construct = "pg.functions.bitstring.substring"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "substring of bit varying with a start and length from columns: starts of 0 and below 1 shortening the length, a length past the end, NULL in each argument Hand-written."
+columns = [{ name = "x1", type = "bit varying" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["B'10110'", "2", "3"],
+  ["B'10110'", "0", "3"],
+  ["B'10110'", "-2", "5"],
+  ["B'10110'", "3", "100"],
+  ["B'10110'", "1", "5"],
+  ["NULL", "1", "2"],
+  ["B'101'", "NULL", "2"],
+  ["B'101'", "1", "NULL"],
+]
+query = "SELECT substring ( x1 FROM x2 FOR x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "substring of bit(5) with a start from a column and no length: starts of 0 and below 1, NULL in each argument Hand-written."
+columns = [{ name = "x1", type = "bit(5)" }, { name = "x2", type = "integer" }]
+rows = [
+  ["B'10110'", "3"],
+  ["B'10110'", "0"],
+  ["B'10110'", "-4"],
+  ["B'10110'", "5"],
+  ["NULL", "2"],
+  ["B'10110'", "NULL"],
+]
+query = "SELECT substring ( x1 FROM x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "substring of a bit string with a negative length from a column, which PostgreSQL rejects Hand-written."
+columns = [{ name = "x1", type = "bit varying" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["B'101'", "1", "-1"],
+]
+query = "SELECT substring ( x1 FROM x2 FOR x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "substring of a bit string starting past its end, zero bits, which DuckDB's BIT cannot hold Hand-written."
+columns = [{ name = "x1", type = "bit varying" }, { name = "x2", type = "integer" }]
+rows = [
+  ["B'101'", "4"],
+]
+query = "SELECT substring ( x1 FROM x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "empty_bit_string"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "substring of a bit string taking no bits, a length of 0 and a start far below 1, zero bits, which DuckDB's BIT cannot hold Hand-written."
+columns = [{ name = "x1", type = "bit varying" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["B'101'", "1", "0"],
+  ["B'101'", "-3", "2"],
+]
+query = "SELECT substring ( x1 FROM x2 FOR x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "empty_bit_string"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h006"
+description = "substring of bit string literals with literal starts and lengths, a start below 1 and a length past a bit(3)'s end, folded with no guard Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT substring ( B'10110' FROM -1 FOR 4 ) AS a, substring ( CAST ( B'101' AS bit(3) ) FROM 2 FOR 9 ) AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h007"
+description = "substring of a bit string with a literal negative length and a NULL start, NULL before the length is checked Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT substring ( B'101' FROM x1 FOR -1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h008"
+description = "substring of a bit string with a literal negative length, which PostgreSQL rejects Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT substring ( B'101' FROM x1 FOR -1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

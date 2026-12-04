@@ -1,4 +1,7 @@
-category = "translation"
+# These cases do not exercise the form this file is named for: a call without the OVER clause the
+# form always writes, which PostgreSQL rejects. They are kept because evidence is append-only, and
+# cite nothing.
+category = "retained"
 construct = "pg.functions.window.percent-rank"
 session_profile = "pg-default-v1"
 
@@ -12,4 +15,4 @@ rows = [
 query = "SELECT percent_rank () AS r FROM input ORDER BY ordinal"
 order = "ordered"
 compile_error = true
-tags = ["type-combination"]
+tags = []

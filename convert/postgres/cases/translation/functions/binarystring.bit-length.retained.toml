@@ -1,0 +1,17 @@
+# These cases do not exercise the form this file is named for: each passes a first argument another
+# form of the same name takes, so it is that form's call and is measured there. They are kept
+# because evidence is append-only, and cite nothing.
+category = "retained"
+construct = "pg.functions.binarystring.bit-length"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t004_wrong_kind"
+description = "bit_length with a text value where the page documents bytea."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT bit_length ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = []

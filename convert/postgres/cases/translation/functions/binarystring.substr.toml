@@ -71,12 +71,13 @@ order = "ordered"
 tags = ["boundary"]
 
 [[case]]
-id = "t007_wrong_kind"
-description = "substr with a text value where the page documents bytea."
-columns = [{ name = "x1", type = "text" }, { name = "x2", type = "integer" }]
+id = "t008_wrong_kind"
+description = "substr with a integer[] value, which no overload of substr takes."
+columns = [{ name = "x1", type = "integer[]" }, { name = "x2", type = "integer" }]
 rows = [
-  ["'x'", "-7"],
+  ["'{1}'", "-7"],
 ]
 query = "SELECT substr ( x1, x2 ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
+compile_error = true
 tags = ["error-parity"]

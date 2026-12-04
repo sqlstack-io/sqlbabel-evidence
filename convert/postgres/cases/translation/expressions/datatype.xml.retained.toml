@@ -1,4 +1,6 @@
-category = "translation"
+# These cases do not exercise the form this file is named for: the xml type is signed off as not
+# translatable. They are kept because evidence is append-only, and cite nothing.
+category = "retained"
 construct = "pg.expressions.datatype.xml"
 session_profile = "pg-default-v1"
 
@@ -13,7 +15,7 @@ rows = [
 query = "SELECT count(*) AS r FROM input GROUP BY x1"
 order = "bag"
 compile_error = true
-tags = ["error-parity", "hand-written"]
+tags = []
 
 [[case]]
 id = "h002"
@@ -26,4 +28,4 @@ rows = [
 ]
 query = "SELECT x1 AS r, CAST(x1 AS text) AS t FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["type-combination", "hand-written"]
+tags = []

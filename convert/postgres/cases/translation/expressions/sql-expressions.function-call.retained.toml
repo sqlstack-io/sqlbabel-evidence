@@ -1,4 +1,7 @@
-category = "translation"
+# These cases do not exercise the form this file is named for: they call built-in functions, each
+# measured under its own form; the form's cases call functions the case defines. They are kept
+# because evidence is append-only, and cite nothing.
+category = "retained"
 construct = "pg.expressions.sql-expressions.function-call"
 session_profile = "pg-default-v1"
 
@@ -9,7 +12,7 @@ columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "text" }]
 rows = [["-1", "'ab'"], ["NULL", "''"], ["2", "NULL"]]
 query = "SELECT abs(x1) AS a, length(x2) AS l, upper(x2) AS u FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["type-combination", "hand-written"]
+tags = []
 
 [[case]]
 id = "h002"
@@ -18,7 +21,7 @@ columns = [{ name = "x1", type = "double precision" }]
 rows = [["1.5"], ["NULL"], ["-2"]]
 query = "SELECT pi() AS p, greatest(x1, 0, -1) AS g, round(abs(x1)) AS r FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["type-combination", "hand-written"]
+tags = []
 
 [[case]]
 id = "h003"
@@ -28,4 +31,4 @@ rows = [["'1'"]]
 query = "SELECT abs(x1) AS v FROM input ORDER BY ordinal"
 order = "ordered"
 compile_error = true
-tags = ["error-parity", "hand-written"]
+tags = []

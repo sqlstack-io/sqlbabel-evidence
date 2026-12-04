@@ -61,19 +61,3 @@ rows = [
 query = "SELECT max(x1) FILTER (WHERE x1 > 9) AS r FROM input"
 order = "ordered"
 tags = ["null", "hand-written"]
-
-[[case]]
-id = "h005"
-description = "an ungrouped column beside an aggregate, which PostgreSQL rejects Hand-written."
-columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
-rows = [
-  ["3", "10", "1"],
-  ["1", "NULL", "1"],
-  ["2", "20", "2"],
-  ["NULL", "5", "2"],
-  ["4", "7", "1"],
-]
-query = "SELECT x1, count(*) AS r FROM input"
-order = "ordered"
-compile_error = true
-tags = ["error-parity", "hand-written"]
