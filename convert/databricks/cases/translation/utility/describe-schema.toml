@@ -1,0 +1,31 @@
+category = "effect"
+construct = "db.utility.describe-schema"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "DESCRIBE SCHEMA of the case's schema."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE SCHEMA s1 COMMENT 'c'"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DESCRIBE SCHEMA s1"]
+unchanged = true
+returning = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "DESC SCHEMA of the case's schema."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE SCHEMA s1 COMMENT 'c'"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DESC SCHEMA s1"]
+unchanged = true
+returning = true
+state = [{ table = "t" }]

@@ -1,0 +1,39 @@
+category = "effect"
+construct = "db.ddl.create-materialized-view-refresh-policy"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "A materialized view with REFRESH POLICY INCREMENTAL holds its query's rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE MATERIALIZED VIEW mv REFRESH POLICY INCREMENTAL AS SELECT a, b FROM t WHERE a > 1", "INSERT INTO log SELECT a, b FROM mv"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e002"
+description = "A materialized view with REFRESH POLICY FULL holds its query's rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE MATERIALIZED VIEW mv REFRESH POLICY FULL AS SELECT a, b FROM t WHERE a > 1", "INSERT INTO log SELECT a, b FROM mv"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e003"
+description = "A materialized view with REFRESH POLICY AUTO holds its query's rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE MATERIALIZED VIEW mv REFRESH POLICY AUTO AS SELECT a, b FROM t WHERE a > 1", "INSERT INTO log SELECT a, b FROM mv"]
+state = [{ table = "log" }]

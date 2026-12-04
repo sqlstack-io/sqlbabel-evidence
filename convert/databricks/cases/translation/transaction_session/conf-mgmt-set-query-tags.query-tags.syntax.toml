@@ -1,0 +1,17 @@
+category = "effect"
+construct = "db.transaction_session.conf-mgmt-set-query-tags.query-tags.syntax"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "SET QUERY_TAGS lists the tags the session set."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SET QUERY_TAGS['k'] = 'v'", "SET QUERY_TAGS"]
+unchanged = true
+returning = true
+state = [{ table = "t" }]

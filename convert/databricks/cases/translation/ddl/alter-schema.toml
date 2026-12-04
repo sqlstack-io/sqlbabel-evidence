@@ -27,3 +27,17 @@ tags = ["effect"]
 statements = ["ALTER SCHEMA s1 DEFAULT COLLATION UTF8_BINARY", "INSERT INTO s1.u VALUES ('A'), ('a')", "INSERT INTO t SELECT 1, b FROM s1.u WHERE b = 'A'"]
 returning = true
 state = [{ table = "t" }]
+
+[[case]]
+id = "e001"
+description = "ALTER SCHEMA SET DBPROPERTIES on a schema the case created."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE SCHEMA s1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER SCHEMA s1 SET DBPROPERTIES ('k' = 'v')", "SHOW SCHEMAS LIKE 's1'"]
+unchanged = true
+returning = true
+state = [{ catalogue = "tables" }]

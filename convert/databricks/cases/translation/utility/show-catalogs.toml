@@ -1,0 +1,17 @@
+category = "effect"
+construct = "db.utility.show-catalogs"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "SHOW CATALOGS LIKE the case's catalog."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE CATALOG c1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SHOW CATALOGS LIKE 'c1'"]
+unchanged = true
+returning = true
+state = [{ catalogue = "tables" }]

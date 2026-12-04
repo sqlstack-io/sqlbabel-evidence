@@ -1,0 +1,15 @@
+category = "effect"
+construct = "db.transaction_session.collation"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "SET COLLATION UTF8_LCASE makes a later literal comparison ignore case."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SET COLLATION UTF8_LCASE", "INSERT INTO t SELECT 3, 'eq' WHERE 'A' = 'a'"]
+state = [{ table = "t" }]

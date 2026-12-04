@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "case_hash": "80a6f3b265cf327221250704fad1b842c9512b3fc42e08775e937b577d183439",
+  "outcome": "error",
+  "recorder": "sqlbabel import-databricks 0.47.0",
+  "connector": "Databricks SQL Statement Execution API 2.0",
+  "query_id_sha256": "3602c76fd8fa4818b2a7feb39de597cd9686b2ea739edb7b367bffbbcfb5efb5",
+  "warehouse_version": "2026.47",
+  "duckdb_version": "v2.0.0",
+  "recorded_at": "2026-12-04T07:37:44.652863+00:00",
+  "session_parameters": {},
+  "columns": [],
+  "row_count": null,
+  "arrow_sha256": null,
+  "error": {
+    "errno": null,
+    "sqlstate": "42601",
+    "message": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near '<': missing ')'. SQLSTATE: 42601 (line 1, pos 236)\n\n== SQL ==\nWITH input AS (SELECT * FROM VALUES (1, CAST('{\"a\": 1, \"b\": \"x\"}' AS STRING)), (2, CAST('{\"a\": 2.5}' AS STRING)), (3, CAST('[1, 2]' AS STRING)), (4, CAST(NULL AS STRING)) AS input(ordinal, x1)) SELECT CAST ( parse_json ( x1 ) AS OBJECT < a : DOUBLE , b : STRING > ) AS r FROM input ORDER BY ordinal\n--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------^^^\n"
+  },
+  "source_dialect": "databricks"
+}

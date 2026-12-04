@@ -14,3 +14,45 @@ tags = ["effect"]
 statements = ["CREATE SCHEMA s1 DEFAULT COLLATION UTF8_LCASE", "CREATE TABLE s1.u (b STRING)", "INSERT INTO s1.u VALUES ('A'), ('a')", "INSERT INTO t SELECT 1, b FROM s1.u WHERE b = 'A'"]
 returning = true
 state = [{ table = "t" }]
+
+[[case]]
+id = "e001"
+description = "CREATE SCHEMA with a comment and properties, then listed by its name."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SHOW SCHEMAS LIKE 's1'", "CREATE SCHEMA s1 COMMENT 'c' WITH DBPROPERTIES ('k' = 'v')", "SHOW SCHEMAS LIKE 's1'"]
+unchanged = true
+returning = true
+state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "e003"
+description = "CREATE SCHEMA IF NOT EXISTS of an existing schema changes nothing."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SHOW SCHEMAS LIKE 's1'", "CREATE SCHEMA IF NOT EXISTS s1", "CREATE SCHEMA IF NOT EXISTS s1 COMMENT 'second'", "SHOW SCHEMAS LIKE 's1'"]
+unchanged = true
+returning = true
+state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "e004"
+description = "CREATE SCHEMA of an existing schema fails."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SHOW SCHEMAS LIKE 's1'", "CREATE SCHEMA s1", "SHOW SCHEMAS LIKE 's1'", "CREATE SCHEMA s1"]
+unchanged = true
+returning = true
+state = [{ catalogue = "tables" }]

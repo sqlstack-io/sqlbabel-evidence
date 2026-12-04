@@ -14,3 +14,17 @@ tags = ["effect"]
 statements = ["CREATE DATABASE IF NOT EXISTS s1 WITH DBPROPERTIES ('k' = 'v')", "CREATE TABLE s1.u (a INT)", "INSERT INTO s1.u VALUES (7)", "INSERT INTO t SELECT a, 'db' FROM s1.u"]
 returning = true
 state = [{ table = "t" }]
+
+[[case]]
+id = "e001"
+description = "CREATE DATABASE with a comment, then listed by its name."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SHOW DATABASES LIKE 's1'", "CREATE DATABASE s1 COMMENT 'c'", "SHOW DATABASES LIKE 's1'"]
+unchanged = true
+returning = true
+state = [{ catalogue = "tables" }]

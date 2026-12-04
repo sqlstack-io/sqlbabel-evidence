@@ -1,0 +1,40 @@
+category = "effect"
+construct = "db.utility.analyze-compute-statistics.tables-compute-statistics"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "ANALYZE TABLES COMPUTE STATISTICS of the current schema leaves the rows as they were."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ANALYZE TABLES COMPUTE STATISTICS", "INSERT INTO t VALUES (3, 'z')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "ANALYZE TABLES COMPUTE STATISTICS NOSCAN."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ANALYZE TABLES COMPUTE STATISTICS NOSCAN", "INSERT INTO t VALUES (3, 'z')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "ANALYZE TABLES IN a schema the case created."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE SCHEMA s1", "CREATE TABLE s1.u (a INT)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ANALYZE TABLES IN s1 COMPUTE STATISTICS", "INSERT INTO t VALUES (3, 'z')"]
+returning = true
+state = [{ table = "t" }]

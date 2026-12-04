@@ -1,0 +1,39 @@
+category = "effect"
+construct = "db.ddl.create-materialized-view"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE MATERIALIZED VIEW over a filter, read through an insert."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE MATERIALIZED VIEW mv AS SELECT a, b FROM t WHERE a > 1", "INSERT INTO log SELECT a, b FROM mv"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e002"
+description = "CREATE MATERIALIZED VIEW IF NOT EXISTS creates a view that did not exist."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE MATERIALIZED VIEW IF NOT EXISTS mv AS SELECT a, b FROM t WHERE a > 1", "INSERT INTO log SELECT a, b FROM mv"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e003"
+description = "CREATE OR REPLACE MATERIALIZED VIEW replaces a view's query."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE MATERIALIZED VIEW mv AS SELECT a, b FROM t WHERE a > 1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE OR REPLACE MATERIALIZED VIEW mv AS SELECT a + 10 AS a, b FROM t", "INSERT INTO log SELECT a, b FROM mv"]
+state = [{ table = "log" }]

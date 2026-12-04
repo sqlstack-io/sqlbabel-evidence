@@ -1,0 +1,16 @@
+category = "effect"
+construct = "db.ddl.alter-table-manage-partition.recover-partitions"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "RECOVER PARTITIONS on a Delta table."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "CREATE TABLE p (a INT, b INT) PARTITIONED BY (b)", "INSERT INTO p VALUES (1, 1), (2, 2)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE p RECOVER PARTITIONS"]
+unchanged = true
+state = [{ table = "p" }]

@@ -1,0 +1,15 @@
+category = "effect"
+construct = "db.transaction_session.statement-timeout"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "SET STATEMENT_TIMEOUT leaves a quick later statement to run."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SET STATEMENT_TIMEOUT = 3600", "INSERT INTO t VALUES (3, 'z')"]
+state = [{ table = "t" }]

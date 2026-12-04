@@ -1,0 +1,40 @@
+category = "effect"
+construct = "db.ddl.drop-table.temp-temporary-table"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP TEMPORARY TABLE removes a temporary table: one created again under its name starts empty."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE TEMPORARY TABLE u (a INT)", "INSERT INTO u VALUES (5)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP TEMPORARY TABLE u", "CREATE TEMPORARY TABLE u (a INT)", "INSERT INTO u VALUES (6)", "INSERT INTO t SELECT a, 'u' FROM u"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "DROP TEMP TABLE IF EXISTS of a temporary table removes it."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE TEMPORARY TABLE u (a INT)", "INSERT INTO u VALUES (5)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP TEMP TABLE IF EXISTS u", "CREATE TEMPORARY TABLE u (a INT)", "INSERT INTO u VALUES (6)", "INSERT INTO t SELECT a, 'u' FROM u"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "DROP TEMP TABLE IF EXISTS of a missing temporary table changes nothing."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP TEMP TABLE IF EXISTS u"]
+unchanged = true
+state = [{ table = "t" }]

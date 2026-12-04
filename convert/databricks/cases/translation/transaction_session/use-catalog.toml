@@ -1,0 +1,31 @@
+category = "effect"
+construct = "db.transaction_session.use-catalog"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "USE CATALOG then USE SCHEMA moves a later CREATE TABLE into the case's own catalog and schema."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE CATALOG c1", "CREATE SCHEMA c1.s1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SHOW TABLES IN c1.s1", "USE CATALOG c1", "USE SCHEMA s1", "CREATE TABLE u (a INT)", "SHOW TABLES IN c1.s1"]
+unchanged = true
+returning = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "SET CATALOG of a quoted name does the same."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE CATALOG c1", "CREATE SCHEMA c1.s1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SHOW TABLES IN c1.s1", "SET CATALOG 'c1'", "USE SCHEMA s1", "CREATE TABLE u (a INT)", "SHOW TABLES IN c1.s1"]
+unchanged = true
+returning = true
+state = [{ table = "t" }]

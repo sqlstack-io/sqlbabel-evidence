@@ -1,0 +1,39 @@
+category = "effect"
+construct = "db.ddl.create-table-constraint.references"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "A column REFERENCES its parent's key, information only: a row the parent lacks is stored."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (a INT, b STRING)", "CREATE TABLE p (a INT NOT NULL, CONSTRAINT p_pk PRIMARY KEY (a))"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE u (a INT REFERENCES p (a), b STRING)", "INSERT INTO u VALUES (9, 'orphan')", "INSERT INTO log SELECT * FROM u"]
+state = [{ catalogue = "tables" }, { table = "log" }]
+
+[[case]]
+id = "e002"
+description = "A named column PRIMARY KEY, information only: a repeated key is stored."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE u (a INT NOT NULL CONSTRAINT u_pk PRIMARY KEY, b STRING)", "INSERT INTO u VALUES (1, 'p'), (1, 'q')", "INSERT INTO log SELECT * FROM u"]
+state = [{ catalogue = "tables" }, { table = "log" }]
+
+[[case]]
+id = "e003"
+description = "A column FOREIGN KEY REFERENCES without the parent's column, NOT ENFORCED."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (a INT, b STRING)", "CREATE TABLE p (a INT NOT NULL, CONSTRAINT p_pk PRIMARY KEY (a))"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE u (a INT FOREIGN KEY REFERENCES p NOT ENFORCED, b STRING)", "INSERT INTO u VALUES (9, 'orphan')", "INSERT INTO log SELECT * FROM u"]
+state = [{ catalogue = "tables" }, { table = "log" }]
