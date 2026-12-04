@@ -25,3 +25,15 @@ tags = ["effect"]
 [case.effect]
 statements = ["INSERT INTO t AS x BY NAME REPLACE ON x.a <=> y.a SELECT b, a FROM u AS y"]
 state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "REPLACE ON whose insert fails on a NOT NULL column keeps the table's rows, and the next statement in the session still runs."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT NOT NULL, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE TABLE u (a INT, b STRING)", "INSERT INTO u VALUES (1, 'new'), (NULL, 'bad')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t AS x REPLACE ON x.a <=> y.a (SELECT * FROM u) AS y", "INSERT INTO t VALUES (9, 'z')"]
+state = [{ table = "t" }]
