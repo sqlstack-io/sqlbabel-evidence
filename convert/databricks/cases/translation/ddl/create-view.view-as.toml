@@ -37,3 +37,16 @@ tags = ["effect"]
 [case.effect]
 statements = ["CREATE VIEW v (k, label) AS SELECT a, b FROM t", "INSERT INTO log SELECT k, label FROM v"]
 state = [{ catalogue = "tables" }, { table = "log" }]
+
+[[case]]
+id = "e004"
+description = "CREATE VIEW over a temporary table fails: a lasting view cannot read one."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE TEMPORARY TABLE u (a INT)", "INSERT INTO u VALUES (5)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE VIEW v AS SELECT a FROM u"]
+unchanged = true
+state = [{ catalogue = "tables" }]

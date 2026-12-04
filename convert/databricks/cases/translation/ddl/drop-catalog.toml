@@ -1,0 +1,17 @@
+category = "effect"
+construct = "db.ddl.drop-catalog"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP CATALOG CASCADE removes a catalog the case created, with its default schema."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE CATALOG c1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SHOW CATALOGS LIKE 'c1'", "DROP CATALOG c1 CASCADE", "SHOW CATALOGS LIKE 'c1'"]
+unchanged = true
+returning = true
+state = [{ catalogue = "tables" }]

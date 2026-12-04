@@ -29,3 +29,17 @@ statements = ["DESC SCHEMA s1"]
 unchanged = true
 returning = true
 state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "DESCRIBE SCHEMA of a schema the case created without a comment."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE SCHEMA s1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DESCRIBE SCHEMA s1"]
+unchanged = true
+returning = true
+state = [{ table = "t" }]

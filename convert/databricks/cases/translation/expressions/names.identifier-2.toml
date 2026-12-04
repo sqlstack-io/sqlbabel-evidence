@@ -1,0 +1,28 @@
+category = "effect"
+construct = "db.expressions.names.identifier-2"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "A schema-qualified view name in a relation position."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE SCHEMA s1", "CREATE VIEW s1.v1 AS SELECT a, b FROM t WHERE a > 1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t SELECT a + 10, b FROM s1.v1"]
+returning = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "An unqualified view name in a relation position."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE VIEW v1 AS SELECT a, b FROM t WHERE a < 2"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t SELECT a + 20, b FROM v1"]
+state = [{ table = "t" }]
