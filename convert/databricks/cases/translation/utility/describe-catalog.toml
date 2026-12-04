@@ -1,0 +1,17 @@
+category = "effect"
+construct = "db.utility.describe-catalog"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "DESCRIBE CATALOG of the case's catalog."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE CATALOG c1 COMMENT 'c'"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DESCRIBE CATALOG c1"]
+unchanged = true
+returning = true
+state = [{ table = "t" }]

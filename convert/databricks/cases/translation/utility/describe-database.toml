@@ -1,0 +1,17 @@
+category = "effect"
+construct = "db.utility.describe-database"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "DESCRIBE DATABASE of the case's database."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE DATABASE s1 COMMENT 'c'"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DESCRIBE DATABASE s1"]
+unchanged = true
+returning = true
+state = [{ table = "t" }]

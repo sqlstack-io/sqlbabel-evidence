@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.ddl.tblproperties.options"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "OPTIONS of the user's own key on a new Delta table, then rows inserted."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE u (a INT) USING DELTA OPTIONS ('sqb.note' = 'kept')", "INSERT INTO u VALUES (1)", "INSERT INTO log (a) SELECT a FROM u"]
+state = [{ catalogue = "tables" }, { table = "log" }]
+
+[[case]]
+id = "e002"
+description = "OPTIONS written without `=`."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE u (a INT) USING DELTA OPTIONS ('sqb.note' 'kept')", "INSERT INTO u VALUES (2)", "INSERT INTO log (a) SELECT a FROM u"]
+state = [{ catalogue = "tables" }, { table = "log" }]

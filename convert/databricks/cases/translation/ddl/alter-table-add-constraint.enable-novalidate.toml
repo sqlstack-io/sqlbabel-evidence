@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.ddl.alter-table-add-constraint.enable-novalidate"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "A primary key added ENABLE NOVALIDATE is information only: a repeated key is stored."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (a INT, b STRING)", "CREATE TABLE u (a INT NOT NULL, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE u ADD CONSTRAINT u_pk PRIMARY KEY (a) ENABLE NOVALIDATE", "INSERT INTO u VALUES (1, 'p'), (1, 'q')", "INSERT INTO log SELECT * FROM u"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e002"
+description = "A foreign key added ENABLE NOVALIDATE, without a name, stores a row its parent lacks."
+columns = []
+rows = []
+setup = ["CREATE TABLE log (a INT, b STRING)", "CREATE TABLE p (a INT NOT NULL, CONSTRAINT p_pk PRIMARY KEY (a))", "CREATE TABLE u (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE u ADD FOREIGN KEY (a) REFERENCES p (a) ENABLE NOVALIDATE", "INSERT INTO u VALUES (9, 'orphan')", "INSERT INTO log SELECT * FROM u"]
+state = [{ table = "log" }]

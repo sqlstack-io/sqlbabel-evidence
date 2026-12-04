@@ -1,0 +1,31 @@
+category = "effect"
+construct = "db.utility.describe-function"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "DESCRIBE FUNCTION of the case's function."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE FUNCTION f(a INT) RETURNS INT RETURN a + 1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DESCRIBE FUNCTION f"]
+unchanged = true
+returning = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "DESC FUNCTION EXTENDED of the case's function."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE FUNCTION f(a INT) RETURNS INT RETURN a + 1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DESC FUNCTION EXTENDED f"]
+unchanged = true
+returning = true
+state = [{ table = "t" }]

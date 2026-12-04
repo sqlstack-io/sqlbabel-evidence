@@ -1,0 +1,31 @@
+category = "effect"
+construct = "db.utility.show-create-table"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "SHOW CREATE TABLE of the case's table."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SHOW CREATE TABLE t"]
+unchanged = true
+returning = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "SHOW CREATE TABLE of the case's view."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE VIEW v AS SELECT a FROM t"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SHOW CREATE TABLE v"]
+unchanged = true
+returning = true
+state = [{ table = "t" }]
