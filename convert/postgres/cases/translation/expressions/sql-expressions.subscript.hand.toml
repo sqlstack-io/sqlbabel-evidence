@@ -68,3 +68,53 @@ query = "SELECT x1[1] AS r FROM input ORDER BY ordinal"
 order = "ordered"
 compile_error = true
 tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h006"
+description = "an integer column as a subscript: inside, at 0, below 1 and past the end Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["3"],
+  ["0"],
+  ["-7"],
+  ["12"],
+]
+query = "SELECT (ARRAY[10, 20, 30])[x1] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h007"
+description = "a text array's element at an integer column Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["4"],
+]
+query = "SELECT (ARRAY['PostgreSQL', 'a,b,c', '2016-07-30'])[x1] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h008"
+description = "a NULL subscript column, and a subscript of a NULL array Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer[]" }]
+rows = [
+  ["NULL", "NULL"],
+]
+query = "SELECT (ARRAY[10, 20, 30])[x1] AS a, x2[1] AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h009"
+description = "a text subscript, which PostgreSQL rejects Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT (ARRAY[10, 20, 30])[x1] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity", "hand-written"]

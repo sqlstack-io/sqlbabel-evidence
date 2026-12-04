@@ -1,4 +1,6 @@
-category = "translation"
+# These cases do not exercise the form this file is named for: they select or cast their input
+# column without it. They are kept because evidence is append-only, and cite nothing.
+category = "retained"
 construct = "pg.expressions.datatype.time-with-time-zone"
 session_profile = "pg-default-v1"
 
@@ -13,7 +15,7 @@ rows = [
 ]
 query = "SELECT CAST(x1 AS time without time zone) AS r FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["type-combination"]
+tags = []
 
 [[case]]
 id = "t002_boundary_1"
@@ -24,7 +26,7 @@ rows = [
 ]
 query = "SELECT CAST(x1 AS time without time zone) AS r FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["boundary"]
+tags = []
 
 [[case]]
 id = "t003_null_1"
@@ -35,4 +37,4 @@ rows = [
 ]
 query = "SELECT CAST(x1 AS time without time zone) AS r FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["null"]
+tags = []

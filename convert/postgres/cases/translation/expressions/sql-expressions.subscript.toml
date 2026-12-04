@@ -1,4 +1,6 @@
-category = "translation"
+# These cases do not exercise the form this file is named for: they select or cast their input
+# column without it. They are kept because evidence is append-only, and cite nothing.
+category = "retained"
 construct = "pg.expressions.sql-expressions.subscript"
 session_profile = "pg-default-v1"
 
@@ -13,7 +15,7 @@ rows = [
 ]
 query = "SELECT x1 AS r FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["type-combination"]
+tags = []
 
 [[case]]
 id = "t002_types_2"
@@ -26,7 +28,7 @@ rows = [
 ]
 query = "SELECT x1 AS r FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["type-combination"]
+tags = []
 
 [[case]]
 id = "t003_null_1"
@@ -37,7 +39,7 @@ rows = [
 ]
 query = "SELECT x1 AS r FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["null"]
+tags = []
 
 [[case]]
 id = "t004_boundary_1"
@@ -48,7 +50,7 @@ rows = [
 ]
 query = "SELECT x1 AS r FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["boundary"]
+tags = []
 
 [[case]]
 id = "t005_boundary_2"
@@ -59,7 +61,7 @@ rows = [
 ]
 query = "SELECT x1 AS r FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["boundary"]
+tags = []
 
 [[case]]
 id = "t006_wrong_kind"
@@ -70,4 +72,4 @@ rows = [
 ]
 query = "SELECT x1 AS r FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["error-parity"]
+tags = []

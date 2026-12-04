@@ -57,3 +57,38 @@ rows = [
 query = "SELECT extract(timezone FROM '10:00:00-03:15:07'::timetz) AS a, extract(timezone_hour FROM '10:00:00-03:15:07'::timetz) AS b, extract(TIMEZONE_MINUTE FROM '10:00:00-03:15:07'::timetz) AS c, date_part('timezone', '10:00:00+05:30'::timetz) AS d, date_part('timezone_minute', '24:00:00+15:59'::timetz) AS e, extract(timezone FROM CAST(NULL AS timetz)) AS f, x1 FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h006"
+description = "text cast to timetz with explicit offsets, to the microsecond Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'12:34:56+02'"],
+  ["'00:00:00-05:30'"],
+  ["'23:59:59.999999+00'"],
+]
+query = "SELECT CAST(x1 AS timetz) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h007"
+description = "the boundary '24:00:00+00' cast to time with time zone Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'24:00:00+00'"],
+]
+query = "SELECT CAST(x1 AS time with time zone) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h008"
+description = "a NULL text column cast to timetz Hand-written."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS timetz) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
