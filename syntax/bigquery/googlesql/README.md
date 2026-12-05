@@ -1,0 +1,31 @@
+# GoogleSQL built-in function signatures
+
+Unmodified copies of GoogleSQL's built-in function signature sources, read by SQLBabel to choose the
+argument types of BigQuery function cases. A form is still verified only by its BigQuery receipts.
+
+- Repository: https://github.com/google/googlesql
+- Commit: d48c569aebd63870ff6acecf08b6611015ef1d9d (2026.11.1, the commit the BigQuery catalogue's grammar is pinned to)
+- Files: `googlesql/common/builtin_function*.cc`, without the `_test.cc` file, at their paths in that commit
+- Licence: Apache License 2.0, in `LICENSE` here and in each file's header. GoogleSQL has no NOTICE file.
+
+SHA-256 of each file:
+
+```
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE
+4e08f9cc17df4f69ee84fb7e79526bfbbd1dbd5c2777ad50ea67b85749377cd4  googlesql/common/builtin_function_ai.cc
+c9ff223547e908244d66f85f5236f6f897e711dfd17be4e883ccce0fdb623bc7  googlesql/common/builtin_function_array.cc
+9f897bae51ce64324f571111588f8e0a0b59cb935d7bf8d110a00ff2b73e9c8a  googlesql/common/builtin_function_comparison.cc
+de9ad96e1bf7259e218dd8ef01173122a0b48820307c5f141c6ced6d1d080d05  googlesql/common/builtin_function_differential_privacy.cc
+04136c9d21bc475181a42b100cd8180e6abc64e684fb2ba963f7000d78a96962  googlesql/common/builtin_function_distance.cc
+83532fccf08977325135ceab8dba7ac2cf98cf1fbd2a7466648d82cd8888add5  googlesql/common/builtin_function_graph.cc
+5cad3c7350140949159b890ff7538ba8ca7375a3fc21a3097e449d4ddeb52c0b  googlesql/common/builtin_function_internal_1.cc
+c6b0fe338c24c85b57bf235f6cb03594c4d57f732103ea747e862480af980abd  googlesql/common/builtin_function_internal_2.cc
+1626c4d9043af904a81fe16505078e45c79b574fbc6aa2e4065f8f97c5976356  googlesql/common/builtin_function_internal_3.cc
+4a2db87688ed13cf1122181025e2d0a83001823d9c72950c9616d2075eaed19e  googlesql/common/builtin_function_map.cc
+6fb35b4f66d911a959315abea7011607399fb92c60727f9a1ebfc2433dd3633d  googlesql/common/builtin_function_match_recognize.cc
+3be8dc227cadc80821e4e856808013809489d03d4c9ae140d41f678d2b0dc29f  googlesql/common/builtin_function_measure.cc
+805aaa4ce291af1f98cb65174a636815b297df86a1f7a7979550d5fabf08282a  googlesql/common/builtin_function_range.cc
+291c5d6a946c62bb9c2e530fe15327c48a0657efb9f8fe51aa1971d81bc2485f  googlesql/common/builtin_function_sketches.cc
+53636b4cd45d28ea0c65222b291a6c0f190cf5cf02cb3a72d944fb38ce4258fa  googlesql/common/builtin_function_time_series.cc
+cb04ac51cfd451ec56cf012acf0369cba356f63e50f298cba3495e3c1aa0d6cd  googlesql/common/builtin_function_vector.cc
+```
