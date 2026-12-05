@@ -1,9 +1,65 @@
-# These cases do not exercise the form this file is named for: each passes a first argument another
-# form of the same name takes, so it is that form's call and is measured there. They are kept
-# because evidence is append-only, and cite nothing.
+# These cases do not exercise the form this file is named for, and cite nothing; they are kept
+# because evidence is append-only. t001 to t004 call length on box, point and circle values, which
+# no overload of length takes (the form takes lseg and path), so PostgreSQL rejects each call as it
+# does any argument of another kind; the form's error parity is t006, an integer[] value. t005 passes
+# a first argument another form of the same name takes, so it is that form's call and is measured there.
 category = "retained"
 construct = "pg.functions.geometry.length"
 session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "length with arguments of type box."
+columns = [{ name = "x1", type = "box" }]
+rows = [
+  ["'(1,1),(0,0)'"],
+  ["'(2,3),(1,1)'"],
+  ["'(0,0),(0,0)'"],
+]
+query = "SELECT length ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = []
+
+[[case]]
+id = "t002_types_2"
+description = "length with arguments of type point."
+columns = [{ name = "x1", type = "point" }]
+rows = [
+  ["'(1,2)'"],
+  ["'(0,0)'"],
+  ["'(-3.5,4)'"],
+]
+query = "SELECT length ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = []
+
+[[case]]
+id = "t003_types_3"
+description = "length with arguments of type circle."
+columns = [{ name = "x1", type = "circle" }]
+rows = [
+  ["'<(0,0),1>'"],
+  ["'<(1,2),3>'"],
+  ["'<(0,0),0>'"],
+]
+query = "SELECT length ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = []
+
+[[case]]
+id = "t004_null_1"
+description = "length with NULL as argument 1."
+columns = [{ name = "x1", type = "box" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT length ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = []
 
 [[case]]
 id = "t005_wrong_kind"
