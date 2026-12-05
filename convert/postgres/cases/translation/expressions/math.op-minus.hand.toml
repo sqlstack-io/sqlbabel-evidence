@@ -1,0 +1,17 @@
+category = "translation"
+construct = "pg.expressions.math.op-minus"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "The prefix minus negating integer, numeric and double precision columns, NULL staying NULL and a numeric keeping its scale Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "numeric" }, { name = "x3", type = "double precision" }]
+rows = [
+  ["1", "2.50", "1.5"],
+  ["0", "0.000", "-2.25"],
+  ["-3", "-0.001", "1e300"],
+  ["NULL", "NULL", "NULL"],
+]
+query = "SELECT - x1 AS a, - x2 AS b, - x3 AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -3,39 +3,40 @@ construct = "pg.functions.aggregate.string-agg-order-by"
 session_profile = "pg-default-v1"
 
 [[case]]
-id = "h001"
-description = "string_agg ordered by its value Hand-written."
-columns = [{ name = "x1", type = "text" }]
+id = "h004"
+description = "string_agg of bytea values with a bytea delimiter, ordered by the value: a NULL value skipped, an empty value and a zero byte kept Hand-written."
+columns = [{ name = "x1", type = "bytea" }]
 rows = [
-  ["'b'"],
-  ["'a'"],
+  ["'\\x62'"],
+  ["'\\x61ff'"],
   ["NULL"],
-  ["'é'"],
+  ["'\\x'"],
+  ["'\\x00'"],
 ]
-query = "SELECT string_agg(x1, '-' ORDER BY x1) AS r FROM input"
+query = "SELECT string_agg(x1, '\\x2c'::bytea ORDER BY x1) AS r FROM input"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
 
 [[case]]
-id = "h002"
-description = "string_agg ordered descending Hand-written."
-columns = [{ name = "x1", type = "text" }]
+id = "h005"
+description = "string_agg of bytea values ordered descending by another column, each row's own bytea delimiter, a NULL delimiter adding nothing Hand-written."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "bytea" }, { name = "x3", type = "integer" }]
 rows = [
-  ["'b'"],
-  ["'a'"],
-  ["'c'"],
+  ["'\\x01'", "'\\x2d'", "1"],
+  ["'\\x02'", "'\\x3b3b'", "3"],
+  ["'\\x03'", "NULL", "2"],
 ]
-query = "SELECT string_agg(x1, ', ' ORDER BY x1 DESC) AS r FROM input"
+query = "SELECT string_agg(x1, x2 ORDER BY x3 DESC) AS r FROM input"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
 
 [[case]]
-id = "h003"
-description = "string_agg of only NULL Hand-written."
-columns = [{ name = "x1", type = "text" }]
+id = "h006"
+description = "string_agg of only NULL bytea values is NULL Hand-written."
+columns = [{ name = "x1", type = "bytea" }]
 rows = [
   ["NULL"],
 ]
-query = "SELECT string_agg(x1, ',' ORDER BY x1) AS r FROM input"
+query = "SELECT string_agg(x1, '\\x2c'::bytea ORDER BY x1) AS r FROM input"
 order = "ordered"
 tags = ["null", "hand-written"]
