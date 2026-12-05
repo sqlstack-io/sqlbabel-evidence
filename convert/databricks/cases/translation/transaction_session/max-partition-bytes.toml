@@ -16,12 +16,12 @@ state = [{ table = "t" }]
 
 [[case]]
 id = "e002"
-description = "SET MAX_PARTITION_BYTES, without FILE."
+description = "SET max_file_partition_bytes in lower case, with the kb measure the page's Settings name."
 columns = []
 rows = []
 setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
 tags = ["effect"]
 
 [case.effect]
-statements = ["SET MAX_PARTITION_BYTES = 64mb", "INSERT INTO t SELECT a + 10, b FROM t"]
+statements = ["SET max_file_partition_bytes = 131072kb", "INSERT INTO t SELECT a + 10, b FROM t"]
 state = [{ table = "t" }]
