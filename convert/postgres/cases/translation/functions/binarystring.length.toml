@@ -38,12 +38,13 @@ order = "ordered"
 tags = ["boundary"]
 
 [[case]]
-id = "t004_wrong_kind"
-description = "length with a text value where the page documents bytea."
-columns = [{ name = "x1", type = "text" }]
+id = "t005_wrong_kind"
+description = "length with a integer[] value, which no overload of length takes."
+columns = [{ name = "x1", type = "integer[]" }]
 rows = [
-  ["'x'"],
+  ["'{1}'"],
 ]
 query = "SELECT length ( x1 ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
+compile_error = true
 tags = ["error-parity"]

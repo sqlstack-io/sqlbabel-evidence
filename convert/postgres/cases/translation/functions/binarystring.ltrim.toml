@@ -60,13 +60,13 @@ order = "ordered"
 tags = ["boundary"]
 
 [[case]]
-id = "t006_wrong_kind"
-description = "ltrim with a text value where the page documents bytea."
-columns = [{ name = "x1", type = "text" }, { name = "x2", type = "bytea" }]
+id = "t007_wrong_kind"
+description = "ltrim with a integer[] value, which no overload of ltrim takes."
+columns = [{ name = "x1", type = "integer[]" }]
 rows = [
-  ["'x'", "'\\x0102'"],
+  ["'{1}'"],
 ]
-query = "SELECT ltrim ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+query = "SELECT ltrim ( x1 ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 compile_error = true
 tags = ["error-parity"]

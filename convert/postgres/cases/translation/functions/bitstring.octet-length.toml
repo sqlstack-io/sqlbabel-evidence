@@ -27,12 +27,13 @@ order = "ordered"
 tags = ["null"]
 
 [[case]]
-id = "t003_wrong_kind"
-description = "octet_length with a text value where the page documents bit."
-columns = [{ name = "x1", type = "text" }]
+id = "t004_wrong_kind"
+description = "octet_length with a integer[] value, which no overload of octet_length takes."
+columns = [{ name = "x1", type = "integer[]" }]
 rows = [
-  ["'x'"],
+  ["'{1}'"],
 ]
 query = "SELECT octet_length ( x1 ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
+compile_error = true
 tags = ["error-parity"]

@@ -1,0 +1,27 @@
+category = "effect"
+construct = "pg.expressions.sql-expressions.function-call"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "h001"
+description = "A string-bodied SQL function of two arguments: NULL passes through, and a text literal argument is read as an integer. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION add2(a integer, b integer) RETURNS integer LANGUAGE sql AS 'SELECT a + b'", "INSERT INTO t VALUES (1, add2(1, 2)::text), (2, add2(NULL, 2)::text), (3, add2('3', 4)::text)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "STRICT returns NULL for a NULL argument without running the body, which would return 7 for it. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (n integer, r text)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE FUNCTION s1(a integer) RETURNS integer STRICT LANGUAGE sql AS 'SELECT CASE WHEN a IS NULL THEN 7 ELSE a END'", "INSERT INTO t VALUES (1, s1(NULL)::text), (2, s1(5)::text)"]
+state = [{ table = "t" }]

@@ -15,3 +15,15 @@ query = "SELECT localtime AS r, x1 FROM input ORDER BY ordinal"
 order = "ordered"
 clock = "statement"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "localtime without parentheses keeps microseconds. Hand-written."
+columns = [{ name = "x1", type = "integer" }]
+rows = [
+  ["1"],
+]
+query = "SELECT localtime AS t, x1 FROM input ORDER BY ordinal"
+order = "ordered"
+clock = "statement"
+tags = ["type-combination", "hand-written"]
