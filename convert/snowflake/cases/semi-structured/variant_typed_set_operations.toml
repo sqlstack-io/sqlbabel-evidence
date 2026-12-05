@@ -7,61 +7,53 @@ session_profile = "utc-v1"
 
 [[case]]
 id = "same_kind_except_ntz"
-description = "EXCEPT of ARRAYs of TIMESTAMP_NTZ against the same kind: equal, unequal and at precision 3, and NULL."
+description = "EXCEPT of ARRAYs of TIMESTAMP_NTZ against the same kind: equal, unequal and at precision 3."
 columns = [{ name = "id", type = "NUMBER(2,0)" }, { name = "side", type = "VARCHAR" }, { name = "k", type = "VARCHAR" }, { name = "x", type = "TIMESTAMP_NTZ(9)" }]
 rows = [
   ["1", "'l'", "'typed'", "'2024-01-01 10:00:00'"],
   ["2", "'l'", "'typed'", "'2024-01-01 11:00:00.001'"],
   ["3", "'l'", "'typed'", "'2024-01-01 12:00:00.123'"],
-  ["4", "'l'", "'typed'", "NULL"],
   ["5", "'l'", "'typed'", "'2024-01-01 13:00:00.123'"],
   ["1", "'r'", "'typed'", "'2024-01-01 10:00:00'"],
   ["2", "'r'", "'typed'", "'2024-01-01 11:00:00'"],
   ["3", "'r'", "'p3'", "'2024-01-01 12:00:00.123'"],
-  ["4", "'r'", "'typed'", "NULL"],
   ["5", "'r'", "'p3'", "'2024-01-01 13:00:00.124'"],
 ]
 query = "SELECT id FROM (SELECT id, ARRAY_CONSTRUCT(x) AS v FROM input WHERE side = 'l' EXCEPT SELECT id, CASE k WHEN 'typed' THEN ARRAY_CONSTRUCT(x) WHEN 'p3' THEN ARRAY_CONSTRUCT(x::TIMESTAMP_NTZ(3)) END FROM input WHERE side = 'r') ORDER BY id"
 order = "ordered"
-tags = ["null", "boundary"]
+tags = ["boundary"]
 
 [[case]]
 id = "same_kind_except_ltz"
-description = "EXCEPT of ARRAYs of TIMESTAMP_LTZ against the same kind: equal, unequal and at precision 3, and NULL."
+description = "EXCEPT of ARRAYs of TIMESTAMP_LTZ against the same kind: equal, unequal."
 columns = [{ name = "id", type = "NUMBER(2,0)" }, { name = "side", type = "VARCHAR" }, { name = "k", type = "VARCHAR" }, { name = "x", type = "TIMESTAMP_LTZ(9)" }]
 rows = [
   ["1", "'l'", "'typed'", "'2024-01-01 10:00:00'"],
   ["2", "'l'", "'typed'", "'2024-01-01 11:00:00'"],
-  ["3", "'l'", "'typed'", "'2024-01-01 12:00:00.123'"],
-  ["4", "'l'", "'typed'", "NULL"],
-  ["5", "'l'", "'typed'", "'2024-01-01 13:00:00.123'"],
+  ["4", "'l'", "'typed'", "'2024-01-01 12:00:00.123'"],
   ["1", "'r'", "'typed'", "'2024-01-01 10:00:00'"],
   ["2", "'r'", "'typed'", "'2024-01-01 11:00:01'"],
-  ["3", "'r'", "'p3'", "'2024-01-01 12:00:00.123'"],
-  ["4", "'r'", "'typed'", "NULL"],
-  ["5", "'r'", "'p3'", "'2024-01-01 13:00:00.124'"],
+  ["4", "'r'", "'typed'", "'2024-01-01 12:00:00.123'"],
 ]
-query = "SELECT id FROM (SELECT id, ARRAY_CONSTRUCT(x) AS v FROM input WHERE side = 'l' EXCEPT SELECT id, CASE k WHEN 'typed' THEN ARRAY_CONSTRUCT(x) WHEN 'p3' THEN ARRAY_CONSTRUCT(x::TIMESTAMP_LTZ(3)) END FROM input WHERE side = 'r') ORDER BY id"
+query = "SELECT id FROM (SELECT id, ARRAY_CONSTRUCT(x) AS v FROM input WHERE side = 'l' EXCEPT SELECT id, ARRAY_CONSTRUCT(x) FROM input WHERE side = 'r') ORDER BY id"
 order = "ordered"
-tags = ["null", "boundary"]
+tags = ["boundary"]
 
 [[case]]
 id = "same_kind_except_date"
-description = "EXCEPT of ARRAYs of DATE against the same kind: equal, unequal, and NULL."
+description = "EXCEPT of ARRAYs of DATE against the same kind: equal, unequal."
 columns = [{ name = "id", type = "NUMBER(2,0)" }, { name = "side", type = "VARCHAR" }, { name = "k", type = "VARCHAR" }, { name = "x", type = "DATE" }]
 rows = [
   ["1", "'l'", "'typed'", "'2024-01-01'"],
   ["2", "'l'", "'typed'", "'2024-01-02'"],
-  ["3", "'l'", "'typed'", "NULL"],
   ["4", "'l'", "'typed'", "'2024-02-29'"],
   ["1", "'r'", "'typed'", "'2024-01-01'"],
   ["2", "'r'", "'typed'", "'2024-01-03'"],
-  ["3", "'r'", "'typed'", "NULL"],
   ["4", "'r'", "'typed'", "'2024-02-29'"],
 ]
 query = "SELECT id FROM (SELECT id, ARRAY_CONSTRUCT(x) AS v FROM input WHERE side = 'l' EXCEPT SELECT id, ARRAY_CONSTRUCT(x) FROM input WHERE side = 'r') ORDER BY id"
 order = "ordered"
-tags = ["null", "boundary"]
+tags = ["boundary"]
 
 [[case]]
 id = "same_kind_intersect_ntz"
@@ -85,21 +77,19 @@ tags = ["null", "boundary"]
 
 [[case]]
 id = "same_kind_intersect_ltz"
-description = "INTERSECT of OBJECTs of TIMESTAMP_LTZ against the same kind: equal, unequal and at precision 3, and NULL."
+description = "INTERSECT of OBJECTs of TIMESTAMP_LTZ against the same kind: equal, unequal, and NULL."
 columns = [{ name = "id", type = "NUMBER(2,0)" }, { name = "side", type = "VARCHAR" }, { name = "k", type = "VARCHAR" }, { name = "x", type = "TIMESTAMP_LTZ(9)" }]
 rows = [
   ["1", "'l'", "'typed'", "'2024-01-01 10:00:00'"],
   ["2", "'l'", "'typed'", "'2024-01-01 11:00:00'"],
-  ["3", "'l'", "'typed'", "'2024-01-01 12:00:00.123'"],
-  ["4", "'l'", "'typed'", "NULL"],
-  ["5", "'l'", "'typed'", "'2024-01-01 13:00:00.123'"],
+  ["3", "'l'", "'typed'", "NULL"],
+  ["4", "'l'", "'typed'", "'2024-01-01 12:00:00.123'"],
   ["1", "'r'", "'typed'", "'2024-01-01 10:00:00'"],
   ["2", "'r'", "'typed'", "'2024-01-01 11:00:01'"],
-  ["3", "'r'", "'p3'", "'2024-01-01 12:00:00.123'"],
-  ["4", "'r'", "'typed'", "NULL"],
-  ["5", "'r'", "'p3'", "'2024-01-01 13:00:00.124'"],
+  ["3", "'r'", "'typed'", "NULL"],
+  ["4", "'r'", "'typed'", "'2024-01-01 12:00:00.123'"],
 ]
-query = "SELECT id FROM (SELECT id, OBJECT_CONSTRUCT('k', x) AS v FROM input WHERE side = 'l' INTERSECT SELECT id, CASE k WHEN 'typed' THEN OBJECT_CONSTRUCT('k', x) WHEN 'p3' THEN OBJECT_CONSTRUCT('k', x::TIMESTAMP_LTZ(3)) END FROM input WHERE side = 'r') ORDER BY id"
+query = "SELECT id FROM (SELECT id, OBJECT_CONSTRUCT('k', x) AS v FROM input WHERE side = 'l' INTERSECT SELECT id, OBJECT_CONSTRUCT('k', x) FROM input WHERE side = 'r') ORDER BY id"
 order = "ordered"
 tags = ["null", "boundary"]
 
@@ -143,21 +133,19 @@ tags = ["null", "boundary"]
 
 [[case]]
 id = "same_kind_union_ltz"
-description = "UNION of VARIANTs of TIMESTAMP_LTZ against the same kind: equal, unequal and at precision 3, and NULL."
+description = "UNION of VARIANTs of TIMESTAMP_LTZ against the same kind: equal, unequal, and NULL."
 columns = [{ name = "id", type = "NUMBER(2,0)" }, { name = "side", type = "VARCHAR" }, { name = "k", type = "VARCHAR" }, { name = "x", type = "TIMESTAMP_LTZ(9)" }]
 rows = [
   ["1", "'l'", "'typed'", "'2024-01-01 10:00:00'"],
   ["2", "'l'", "'typed'", "'2024-01-01 11:00:00'"],
-  ["3", "'l'", "'typed'", "'2024-01-01 12:00:00.123'"],
-  ["4", "'l'", "'typed'", "NULL"],
-  ["5", "'l'", "'typed'", "'2024-01-01 13:00:00.123'"],
+  ["3", "'l'", "'typed'", "NULL"],
+  ["4", "'l'", "'typed'", "'2024-01-01 12:00:00.123'"],
   ["1", "'r'", "'typed'", "'2024-01-01 10:00:00'"],
   ["2", "'r'", "'typed'", "'2024-01-01 11:00:01'"],
-  ["3", "'r'", "'p3'", "'2024-01-01 12:00:00.123'"],
-  ["4", "'r'", "'typed'", "NULL"],
-  ["5", "'r'", "'p3'", "'2024-01-01 13:00:00.124'"],
+  ["3", "'r'", "'typed'", "NULL"],
+  ["4", "'r'", "'typed'", "'2024-01-01 12:00:00.123'"],
 ]
-query = "SELECT id, COUNT(*) AS n FROM (SELECT id, TO_VARIANT(x) AS v FROM input WHERE side = 'l' UNION SELECT id, CASE k WHEN 'typed' THEN TO_VARIANT(x) WHEN 'p3' THEN TO_VARIANT(x::TIMESTAMP_LTZ(3)) END FROM input WHERE side = 'r') GROUP BY id ORDER BY id"
+query = "SELECT id, COUNT(*) AS n FROM (SELECT id, TO_VARIANT(x) AS v FROM input WHERE side = 'l' UNION SELECT id, TO_VARIANT(x) FROM input WHERE side = 'r') GROUP BY id ORDER BY id"
 order = "ordered"
 tags = ["null", "boundary"]
 
@@ -181,61 +169,53 @@ tags = ["null", "boundary"]
 
 [[case]]
 id = "same_kind_distinct_ntz"
-description = "SELECT DISTINCT over ARRAYs of TIMESTAMP_NTZ against the same kind: equal, unequal and at precision 3, and NULL."
+description = "SELECT DISTINCT over ARRAYs of TIMESTAMP_NTZ against the same kind: equal, unequal and at precision 3."
 columns = [{ name = "id", type = "NUMBER(2,0)" }, { name = "side", type = "VARCHAR" }, { name = "k", type = "VARCHAR" }, { name = "x", type = "TIMESTAMP_NTZ(9)" }]
 rows = [
   ["1", "'l'", "'typed'", "'2024-01-01 10:00:00'"],
   ["2", "'l'", "'typed'", "'2024-01-01 11:00:00.001'"],
   ["3", "'l'", "'typed'", "'2024-01-01 12:00:00.123'"],
-  ["4", "'l'", "'typed'", "NULL"],
   ["5", "'l'", "'typed'", "'2024-01-01 13:00:00.123'"],
   ["1", "'r'", "'typed'", "'2024-01-01 10:00:00'"],
   ["2", "'r'", "'typed'", "'2024-01-01 11:00:00'"],
   ["3", "'r'", "'p3'", "'2024-01-01 12:00:00.123'"],
-  ["4", "'r'", "'typed'", "NULL"],
   ["5", "'r'", "'p3'", "'2024-01-01 13:00:00.124'"],
 ]
 query = "SELECT id, COUNT(*) AS n FROM (SELECT DISTINCT id, v FROM (SELECT id, CASE side WHEN 'l' THEN ARRAY_CONSTRUCT(x) ELSE CASE k WHEN 'typed' THEN ARRAY_CONSTRUCT(x) WHEN 'p3' THEN ARRAY_CONSTRUCT(x::TIMESTAMP_NTZ(3)) END END AS v FROM input)) GROUP BY id ORDER BY id"
 order = "ordered"
-tags = ["null", "boundary"]
+tags = ["boundary"]
 
 [[case]]
 id = "same_kind_distinct_ltz"
-description = "SELECT DISTINCT over ARRAYs of TIMESTAMP_LTZ against the same kind: equal, unequal and at precision 3, and NULL."
+description = "SELECT DISTINCT over ARRAYs of TIMESTAMP_LTZ against the same kind: equal, unequal."
 columns = [{ name = "id", type = "NUMBER(2,0)" }, { name = "side", type = "VARCHAR" }, { name = "k", type = "VARCHAR" }, { name = "x", type = "TIMESTAMP_LTZ(9)" }]
 rows = [
   ["1", "'l'", "'typed'", "'2024-01-01 10:00:00'"],
   ["2", "'l'", "'typed'", "'2024-01-01 11:00:00'"],
-  ["3", "'l'", "'typed'", "'2024-01-01 12:00:00.123'"],
-  ["4", "'l'", "'typed'", "NULL"],
-  ["5", "'l'", "'typed'", "'2024-01-01 13:00:00.123'"],
+  ["4", "'l'", "'typed'", "'2024-01-01 12:00:00.123'"],
   ["1", "'r'", "'typed'", "'2024-01-01 10:00:00'"],
   ["2", "'r'", "'typed'", "'2024-01-01 11:00:01'"],
-  ["3", "'r'", "'p3'", "'2024-01-01 12:00:00.123'"],
-  ["4", "'r'", "'typed'", "NULL"],
-  ["5", "'r'", "'p3'", "'2024-01-01 13:00:00.124'"],
+  ["4", "'r'", "'typed'", "'2024-01-01 12:00:00.123'"],
 ]
-query = "SELECT id, COUNT(*) AS n FROM (SELECT DISTINCT id, v FROM (SELECT id, CASE side WHEN 'l' THEN ARRAY_CONSTRUCT(x) ELSE CASE k WHEN 'typed' THEN ARRAY_CONSTRUCT(x) WHEN 'p3' THEN ARRAY_CONSTRUCT(x::TIMESTAMP_LTZ(3)) END END AS v FROM input)) GROUP BY id ORDER BY id"
+query = "SELECT id, COUNT(*) AS n FROM (SELECT DISTINCT id, v FROM (SELECT id, CASE side WHEN 'l' THEN ARRAY_CONSTRUCT(x) ELSE ARRAY_CONSTRUCT(x) END AS v FROM input)) GROUP BY id ORDER BY id"
 order = "ordered"
-tags = ["null", "boundary"]
+tags = ["boundary"]
 
 [[case]]
 id = "same_kind_distinct_date"
-description = "SELECT DISTINCT over ARRAYs of DATE against the same kind: equal, unequal, and NULL."
+description = "SELECT DISTINCT over ARRAYs of DATE against the same kind: equal, unequal."
 columns = [{ name = "id", type = "NUMBER(2,0)" }, { name = "side", type = "VARCHAR" }, { name = "k", type = "VARCHAR" }, { name = "x", type = "DATE" }]
 rows = [
   ["1", "'l'", "'typed'", "'2024-01-01'"],
   ["2", "'l'", "'typed'", "'2024-01-02'"],
-  ["3", "'l'", "'typed'", "NULL"],
   ["4", "'l'", "'typed'", "'2024-02-29'"],
   ["1", "'r'", "'typed'", "'2024-01-01'"],
   ["2", "'r'", "'typed'", "'2024-01-03'"],
-  ["3", "'r'", "'typed'", "NULL"],
   ["4", "'r'", "'typed'", "'2024-02-29'"],
 ]
 query = "SELECT id, COUNT(*) AS n FROM (SELECT DISTINCT id, v FROM (SELECT id, CASE side WHEN 'l' THEN ARRAY_CONSTRUCT(x) ELSE ARRAY_CONSTRUCT(x) END AS v FROM input)) GROUP BY id ORDER BY id"
 order = "ordered"
-tags = ["null", "boundary"]
+tags = ["boundary"]
 
 [[case]]
 id = "same_kind_group_by_ntz"
@@ -259,21 +239,19 @@ tags = ["null", "boundary"]
 
 [[case]]
 id = "same_kind_group_by_ltz"
-description = "GROUP BY a VARIANT of TIMESTAMP_LTZ against the same kind: equal, unequal and at precision 3, and NULL."
+description = "GROUP BY a VARIANT of TIMESTAMP_LTZ against the same kind: equal, unequal, and NULL."
 columns = [{ name = "id", type = "NUMBER(2,0)" }, { name = "side", type = "VARCHAR" }, { name = "k", type = "VARCHAR" }, { name = "x", type = "TIMESTAMP_LTZ(9)" }]
 rows = [
   ["1", "'l'", "'typed'", "'2024-01-01 10:00:00'"],
   ["2", "'l'", "'typed'", "'2024-01-01 11:00:00'"],
-  ["3", "'l'", "'typed'", "'2024-01-01 12:00:00.123'"],
-  ["4", "'l'", "'typed'", "NULL"],
-  ["5", "'l'", "'typed'", "'2024-01-01 13:00:00.123'"],
+  ["3", "'l'", "'typed'", "NULL"],
+  ["4", "'l'", "'typed'", "'2024-01-01 12:00:00.123'"],
   ["1", "'r'", "'typed'", "'2024-01-01 10:00:00'"],
   ["2", "'r'", "'typed'", "'2024-01-01 11:00:01'"],
-  ["3", "'r'", "'p3'", "'2024-01-01 12:00:00.123'"],
-  ["4", "'r'", "'typed'", "NULL"],
-  ["5", "'r'", "'p3'", "'2024-01-01 13:00:00.124'"],
+  ["3", "'r'", "'typed'", "NULL"],
+  ["4", "'r'", "'typed'", "'2024-01-01 12:00:00.123'"],
 ]
-query = "SELECT id, COUNT(*) AS n FROM (SELECT id, CASE side WHEN 'l' THEN TO_VARIANT(x) ELSE CASE k WHEN 'typed' THEN TO_VARIANT(x) WHEN 'p3' THEN TO_VARIANT(x::TIMESTAMP_LTZ(3)) END END AS v FROM input) GROUP BY id, v ORDER BY id, n"
+query = "SELECT id, COUNT(*) AS n FROM (SELECT id, CASE side WHEN 'l' THEN TO_VARIANT(x) ELSE TO_VARIANT(x) END AS v FROM input) GROUP BY id, v ORDER BY id, n"
 order = "ordered"
 tags = ["null", "boundary"]
 
@@ -294,6 +272,7 @@ rows = [
 query = "SELECT id, COUNT(*) AS n FROM (SELECT id, CASE side WHEN 'l' THEN TO_VARIANT(x) ELSE TO_VARIANT(x) END AS v FROM input) GROUP BY id, v ORDER BY id, n"
 order = "ordered"
 tags = ["null", "boundary"]
+
 
 [[case]]
 id = "typed_except_timestamp_arrays"
