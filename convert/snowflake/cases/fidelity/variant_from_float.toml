@@ -15,7 +15,7 @@ rows = [
   ["1e-7"],
   ["'nan'::FLOAT"],
   ["'inf'::FLOAT"],
-  ["-0.0"],
+  ["'-0.0'"],
   ["0"],
   ["-2.25"],
   ["NULL"],
@@ -33,12 +33,25 @@ rows = [
   ["1.5"],
   ["1e20"],
   ["'nan'::FLOAT"],
-  ["-0.0"],
+  ["0.0"],
   ["NULL"],
 ]
 query = "SELECT f, TO_JSON(OBJECT_CONSTRUCT('a', f::VARIANT):a) AS j, OBJECT_CONSTRUCT('a', f::VARIANT):a::FLOAT AS back, TRY_CAST(OBJECT_CONSTRUCT('a', f::VARIANT):a::VARCHAR AS NUMBER(38, 2)) AS n, OBJECT_CONSTRUCT('a', f::VARIANT):a::VARCHAR AS s FROM input"
 order = "bag"
-tags = ["null", "boundary", "nan", "signed-zero"]
+tags = ["null", "boundary", "nan"]
+
+[[case]]
+id = "variant_from_float_paths_negative_zero"
+description = "A negative zero FLOAT made a VARIANT inside an object, read back by path as a VARIANT, a FLOAT, a NUMBER and text."
+expected_divergence = "json_fidelity"
+columns = [{ name = "f", type = "FLOAT" }]
+rows = [
+  ["'-0.0'"],
+  ["1.5"],
+]
+query = "SELECT f, TO_JSON(OBJECT_CONSTRUCT('a', f::VARIANT):a) AS j, OBJECT_CONSTRUCT('a', f::VARIANT):a::FLOAT AS back, TRY_CAST(OBJECT_CONSTRUCT('a', f::VARIANT):a::VARCHAR AS NUMBER(38, 2)) AS n, OBJECT_CONSTRUCT('a', f::VARIANT):a::VARCHAR AS s FROM input"
+order = "bag"
+tags = ["boundary", "signed-zero"]
 
 [[case]]
 id = "variant_from_float_object_agg"
@@ -48,7 +61,7 @@ rows = [
   ["'a'", "'x'", "1.0"],
   ["'a'", "'y'", "1.5"],
   ["'b'", "'x'", "1e20"],
-  ["'b'", "'y'", "-0.0"],
+  ["'b'", "'y'", "'-0.0'"],
   ["'c'", "'x'", "'nan'::FLOAT"],
   ["'c'", "'y'", "NULL"],
 ]
