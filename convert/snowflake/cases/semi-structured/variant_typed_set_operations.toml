@@ -1,4 +1,4 @@
-# Set operations, DISTINCT and GROUP BY over VARIANTs holding typed dates and timestamps,
+# Set operations, DISTINCT and GROUP BY over VARIANTs holding typed dates, times and timestamps,
 # against the same values as text, at other precisions and as other timestamp types.
 category = "semi-structured-typed"
 construct = "node:except"
@@ -88,5 +88,76 @@ rows = [
   ["6", "'typed'", "NULL", "NULL"],
 ]
 query = "SELECT MIN(id) AS first_id, COUNT(*) AS n FROM (SELECT id, CASE k WHEN 'typed' THEN ARRAY_CONSTRUCT(t) WHEN 'text' THEN ARRAY_CONSTRUCT(s) WHEN 'ltz' THEN ARRAY_CONSTRUCT(t::TIMESTAMP_LTZ) WHEN 'ntz3' THEN ARRAY_CONSTRUCT(t::TIMESTAMP_NTZ(3)) END AS v FROM input) GROUP BY v ORDER BY first_id"
+order = "ordered"
+tags = ["null", "boundary"]
+
+[[case]]
+id = "typed_except_time_arrays"
+description = "EXCEPT of ARRAYs of TIME: the same value, its text, the same value at TIME(3), another time, and NULL."
+columns = [{ name = "id", type = "NUMBER(2,0)" }, { name = "side", type = "VARCHAR" }, { name = "k", type = "VARCHAR" }, { name = "x", type = "TIME" }, { name = "s", type = "VARCHAR" }]
+rows = [
+  ["1", "'l'", "'typed'", "'10:00:00'", "NULL"],
+  ["2", "'l'", "'typed'", "'11:00:00'", "NULL"],
+  ["3", "'l'", "'typed'", "'12:00:00.123'", "NULL"],
+  ["4", "'l'", "'typed'", "'13:00:00'", "NULL"],
+  ["5", "'l'", "'typed'", "NULL", "NULL"],
+  ["1", "'r'", "'typed'", "'10:00:00'", "NULL"],
+  ["2", "'r'", "'text'", "NULL", "'11:00:00'"],
+  ["3", "'r'", "'time3'", "'12:00:00.123'", "NULL"],
+  ["4", "'r'", "'typed'", "'13:00:01'", "NULL"],
+  ["5", "'r'", "'typed'", "NULL", "NULL"],
+]
+query = "SELECT id FROM (SELECT id, ARRAY_CONSTRUCT(x) AS v FROM input WHERE side = 'l' EXCEPT SELECT id, CASE k WHEN 'typed' THEN ARRAY_CONSTRUCT(x) WHEN 'text' THEN ARRAY_CONSTRUCT(s) WHEN 'time3' THEN ARRAY_CONSTRUCT(x::TIME(3)) END FROM input WHERE side = 'r') ORDER BY id"
+order = "ordered"
+tags = ["null", "boundary"]
+
+[[case]]
+id = "typed_group_by_time_variants"
+description = "GROUP BY a VARIANT of TIME beside the same value twice, its text, the same value at TIME(0), another time, and NULL."
+columns = [{ name = "id", type = "NUMBER(2,0)" }, { name = "k", type = "VARCHAR" }, { name = "x", type = "TIME" }, { name = "s", type = "VARCHAR" }]
+rows = [
+  ["1", "'typed'", "'10:00:00'", "NULL"],
+  ["2", "'typed'", "'10:00:00'", "NULL"],
+  ["3", "'text'", "NULL", "'10:00:00'"],
+  ["4", "'time0'", "'10:00:00'", "NULL"],
+  ["5", "'typed'", "'10:00:00.5'", "NULL"],
+  ["6", "'typed'", "NULL", "NULL"],
+]
+query = "SELECT MIN(id) AS first_id, COUNT(*) AS n FROM (SELECT id, CASE k WHEN 'typed' THEN TO_VARIANT(x) WHEN 'text' THEN TO_VARIANT(s) WHEN 'time0' THEN TO_VARIANT(x::TIME(0)) END AS v FROM input) GROUP BY v ORDER BY first_id"
+order = "ordered"
+tags = ["null", "boundary"]
+
+[[case]]
+id = "typed_except_tz_arrays"
+description = "EXCEPT of ARRAYs of TIMESTAMP_TZ: the same value, the same instant at another offset, its text, its LTZ and its NTZ."
+columns = [{ name = "id", type = "NUMBER(2,0)" }, { name = "side", type = "VARCHAR" }, { name = "k", type = "VARCHAR" }, { name = "x", type = "TIMESTAMP_TZ(9)" }, { name = "s", type = "VARCHAR" }]
+rows = [
+  ["1", "'l'", "'typed'", "'2024-01-01 10:00:00 +00:00'", "NULL"],
+  ["2", "'l'", "'typed'", "'2024-01-01 10:00:00 +00:00'", "NULL"],
+  ["3", "'l'", "'typed'", "'2024-01-01 10:00:00 +00:00'", "NULL"],
+  ["4", "'l'", "'typed'", "'2024-01-01 10:00:00 +00:00'", "NULL"],
+  ["5", "'l'", "'typed'", "'2024-01-01 10:00:00 +00:00'", "NULL"],
+  ["1", "'r'", "'typed'", "'2024-01-01 10:00:00 +00:00'", "NULL"],
+  ["2", "'r'", "'typed'", "'2024-01-01 11:00:00 +01:00'", "NULL"],
+  ["3", "'r'", "'text'", "NULL", "'2024-01-01 10:00:00.000 Z'"],
+  ["4", "'r'", "'ltz'", "'2024-01-01 10:00:00 +00:00'", "NULL"],
+  ["5", "'r'", "'ntz'", "'2024-01-01 10:00:00 +00:00'", "NULL"],
+]
+query = "SELECT id FROM (SELECT id, ARRAY_CONSTRUCT(x) AS v FROM input WHERE side = 'l' EXCEPT SELECT id, CASE k WHEN 'typed' THEN ARRAY_CONSTRUCT(x) WHEN 'text' THEN ARRAY_CONSTRUCT(s) WHEN 'ltz' THEN ARRAY_CONSTRUCT(x::TIMESTAMP_LTZ) WHEN 'ntz' THEN ARRAY_CONSTRUCT(x::TIMESTAMP_NTZ) END FROM input WHERE side = 'r') ORDER BY id"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "typed_group_by_tz_variants"
+description = "GROUP BY a VARIANT of TIMESTAMP_TZ beside the same value twice, the same instant at another offset, the same wall time at another offset, and NULL."
+columns = [{ name = "id", type = "NUMBER(2,0)" }, { name = "x", type = "TIMESTAMP_TZ(9)" }]
+rows = [
+  ["1", "'2024-01-01 10:00:00 +00:00'"],
+  ["2", "'2024-01-01 10:00:00 +00:00'"],
+  ["3", "'2024-01-01 11:00:00 +01:00'"],
+  ["4", "'2024-01-01 10:00:00 +01:00'"],
+  ["5", "NULL"],
+]
+query = "SELECT MIN(id) AS first_id, COUNT(*) AS n FROM (SELECT id, TO_VARIANT(x) AS v FROM input) GROUP BY v ORDER BY first_id"
 order = "ordered"
 tags = ["null", "boundary"]
