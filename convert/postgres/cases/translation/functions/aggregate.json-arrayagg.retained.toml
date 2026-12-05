@@ -1,4 +1,6 @@
-category = "translation"
+# These cases do not exercise the form this file is named for: an empty call, which PostgreSQL's
+# parser rejects. They are kept because evidence is append-only, and cite nothing.
+category = "retained"
 construct = "pg.functions.aggregate.json-arrayagg"
 session_profile = "pg-default-v1"
 
@@ -12,4 +14,4 @@ rows = [
 query = "SELECT json_arrayagg ( ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 compile_error = true
-tags = ["type-combination"]
+tags = []

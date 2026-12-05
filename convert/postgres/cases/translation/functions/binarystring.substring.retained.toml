@@ -1,0 +1,44 @@
+# These cases do not exercise the form this file is named for: substring with neither FROM nor FOR,
+# which PostgreSQL rejects; the form writes one of them. They are kept because evidence is append-
+# only, and cite nothing.
+category = "retained"
+construct = "pg.functions.binarystring.substring"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "t001_types_1"
+description = "substring with arguments of type bytea."
+columns = [{ name = "x1", type = "bytea" }]
+rows = [
+  ["'\\x0102'"],
+  ["'\\xff00'"],
+  ["'\\x506f737467726553514c'"],
+]
+query = "SELECT substring ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = []
+
+[[case]]
+id = "t002_null_1"
+description = "substring with NULL as argument 1."
+columns = [{ name = "x1", type = "bytea" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT substring ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = []
+
+[[case]]
+id = "t004_wrong_kind"
+description = "substring with a text value where the page documents bytea."
+columns = [{ name = "x1", type = "text" }]
+rows = [
+  ["'x'"],
+]
+query = "SELECT substring ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = []

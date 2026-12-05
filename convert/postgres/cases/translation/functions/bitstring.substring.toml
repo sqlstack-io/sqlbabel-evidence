@@ -3,39 +3,37 @@ construct = "pg.functions.bitstring.substring"
 session_profile = "pg-default-v1"
 
 [[case]]
-id = "t001_types_1"
-description = "substring with arguments of type bit."
-columns = [{ name = "x1", type = "bit(3)" }]
+id = "t004_types_1"
+description = "substring with arguments of type bit(3) and integer, FROM written."
+columns = [{ name = "x1", type = "bit(3)" }, { name = "x2", type = "integer" }]
 rows = [
-  ["B'101'"],
-  ["B'011'"],
-  ["B'000'"],
+  ["B'101'", "2"],
+  ["B'011'", "1"],
+  ["B'110'", "3"],
 ]
-query = "SELECT substring ( x1 ) AS r FROM input ORDER BY ordinal"
+query = "SELECT substring ( x1 FROM x2 ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
-compile_error = true
 tags = ["type-combination"]
 
 [[case]]
-id = "t002_null_1"
-description = "substring with NULL as argument 1."
-columns = [{ name = "x1", type = "bit(3)" }]
+id = "t005_null_1"
+description = "substring with NULL as argument 1, FROM written."
+columns = [{ name = "x1", type = "bit(3)" }, { name = "x2", type = "integer" }]
 rows = [
-  ["NULL"],
+  ["NULL", "2"],
 ]
-query = "SELECT substring ( x1 ) AS r FROM input ORDER BY ordinal"
+query = "SELECT substring ( x1 FROM x2 ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
-compile_error = true
 tags = ["null"]
 
 [[case]]
-id = "t003_wrong_kind"
-description = "substring with a text value where the page documents bit."
-columns = [{ name = "x1", type = "text" }]
+id = "t006_wrong_kind"
+description = "substring with a integer[] value, which no overload of substring takes, FROM written."
+columns = [{ name = "x1", type = "integer[]" }, { name = "x2", type = "integer" }]
 rows = [
-  ["'x'"],
+  ["'{1}'", "2"],
 ]
-query = "SELECT substring ( x1 ) AS r FROM input ORDER BY ordinal"
+query = "SELECT substring ( x1 FROM x2 ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 compile_error = true
 tags = ["error-parity"]
