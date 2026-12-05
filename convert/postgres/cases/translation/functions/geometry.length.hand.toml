@@ -27,3 +27,15 @@ rows = [
 query = "SELECT length(x1) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "length with a integer[] value, which no overload of length takes."
+columns = [{ name = "x1", type = "integer[]" }]
+rows = [
+  ["'{1}'"],
+]
+query = "SELECT length ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["error-parity"]
