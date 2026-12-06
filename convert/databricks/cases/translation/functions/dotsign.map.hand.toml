@@ -1,0 +1,28 @@
+category = "translation"
+construct = "db.functions.dotsign.dot.syntax"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "m001"
+description = "a map value read with a dot by its key. Expected each row's x1: 3, -7 and NULL, from the dot sign page, where `map('three', 3).three` returns 3, the value of the key the identifier names. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["3"],
+  ["-7"],
+  ["NULL"],
+]
+query = "SELECT map('three', x1).three AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "m002"
+description = "a map read with a dot by a key it does not hold. Expected NULL in every row, from the dot sign page, where `map('three', 3).four` returns NULL. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["3"],
+  ["-7"],
+]
+query = "SELECT map('three', x1).four AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
