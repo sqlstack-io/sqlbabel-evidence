@@ -1,0 +1,45 @@
+category = "temporal"
+construct = "node:lt"
+session_profile = "utc-v1"
+
+[[case]]
+id = "far_future_sentinel_beside_nanoseconds"
+description = "A TIMESTAMP_NTZ(9) compared with a far-future sentinel, written as a CAST and as text, by every operator and from either side, at the ends of DuckDB's nanosecond range and NULL."
+columns = [{ name = "n", type = "TIMESTAMP_NTZ(9)" }]
+rows = [
+  ["'2026-10-03 12:00:00.123456789'"],
+  ["'2262-04-10 23:59:59.999999999'"],
+  ["'1677-09-22 00:00:00'"],
+  ["NULL"],
+]
+query = "SELECT n = CAST('3000-01-01 00:00:00' AS TIMESTAMP_NTZ) AS eq, n <> CAST('3000-01-01 00:00:00' AS TIMESTAMP_NTZ) AS ne, n < CAST('3000-01-01 00:00:00' AS TIMESTAMP_NTZ) AS lt, n <= '3000-01-01'::TIMESTAMP_NTZ AS le, n > CAST('3000-01-01 00:00:00' AS TIMESTAMP_NTZ) AS gt, n >= CAST('9999-12-31 23:59:59.999999999' AS TIMESTAMP_NTZ) AS ge, CAST('3000-01-01 00:00:00' AS TIMESTAMP_NTZ) > n AS flipped, n < '3000-01-01' AS text_lt, '3000-01-01 00:00:00' = n AS text_eq FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "boundary"]
+
+[[case]]
+id = "far_past_sentinel_beside_nanoseconds"
+description = "A TIMESTAMP_NTZ(9) compared with a far-past sentinel, written as a CAST and as text, by every operator and from either side."
+columns = [{ name = "n", type = "TIMESTAMP_NTZ(9)" }]
+rows = [
+  ["'2026-10-03 12:00:00.123456789'"],
+  ["'1677-09-22 00:00:00'"],
+  ["NULL"],
+]
+query = "SELECT n = CAST('0001-01-01 00:00:00' AS TIMESTAMP_NTZ) AS eq, n <> CAST('0001-01-01' AS TIMESTAMP_NTZ) AS ne, n < CAST('1000-01-01 00:00:00' AS TIMESTAMP_NTZ) AS lt, n <= CAST('1000-01-01 00:00:00' AS TIMESTAMP_NTZ) AS le, n > CAST('0001-01-01 00:00:00' AS TIMESTAMP_NTZ) AS gt, '1677-09-20 23:59:59' <= n AS text_le FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "boundary"]
+
+[[case]]
+id = "far_future_sentinel_beside_microseconds"
+description = "A TIMESTAMP_NTZ(6) holding values beyond DuckDB's nanosecond range compared with a far-future sentinel cast to TIMESTAMP_NTZ, by every operator: the sentinel reads as the microsecond timestamp it spells."
+columns = [{ name = "m", type = "TIMESTAMP_NTZ(6)" }]
+rows = [
+  ["'3000-01-01 00:00:00'"],
+  ["'2999-12-31 23:59:59.999999'"],
+  ["'3000-01-01 00:00:00.000001'"],
+  ["'2026-10-03 12:00:00'"],
+  ["NULL"],
+]
+query = "SELECT m = CAST('3000-01-01 00:00:00' AS TIMESTAMP_NTZ) AS eq, m <> CAST('3000-01-01 00:00:00' AS TIMESTAMP_NTZ) AS ne, m < CAST('3000-01-01 00:00:00' AS TIMESTAMP_NTZ) AS lt, m <= CAST('3000-01-01 00:00:00.000001' AS TIMESTAMP_NTZ) AS le, CAST('3000-01-01 00:00:00' AS TIMESTAMP_NTZ) < m AS flipped_gt, m >= CAST('3000-01-01 00:00:00' AS TIMESTAMP_NTZ) AS ge FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "boundary"]
