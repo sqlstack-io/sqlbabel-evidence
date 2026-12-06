@@ -1,0 +1,51 @@
+name: Cases fresh
+
+# Fails a pull request whose syntax cases file is not what SQLBabel's builder writes from the receipts
+# beside it, such as a cases file built before its receipts were recorded. It runs on every pull request
+# and passes at once when no syntax/<dialect>/ changes, so as a required check it never holds one up.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cases-fresh:
+    name: Cases match their receipts
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: evidence
+          fetch-depth: 0
+
+      - name: Find the touched dialects and the builder commit
+        id: plan
+        working-directory: evidence
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: python3 .github/scripts/cases_fresh.py plan
+
+      - name: Check out SQLBabel at the builder commit
+        if: steps.plan.outputs.dialects != ''
+        uses: actions/checkout@v4
+        with:
+          repository: sqlstack-io/sqlbabel
+          ref: ${{ steps.plan.outputs.builder }}
+          path: sqlbabel
+          fetch-depth: 0
+
+      - name: Install uv
+        if: steps.plan.outputs.dialects != ''
+        uses: astral-sh/setup-uv@v6
+
+      - name: Rebuild each touched dialect's cases and compare
+        if: steps.plan.outputs.dialects != ''
+        working-directory: sqlbabel
+        env:
+          DIALECTS: ${{ steps.plan.outputs.dialects }}
+          BUILDER: ${{ steps.plan.outputs.builder }}
+          EVIDENCE: ${{ github.workspace }}/evidence
+        run: python3 ../evidence/.github/scripts/cases_fresh.py check
