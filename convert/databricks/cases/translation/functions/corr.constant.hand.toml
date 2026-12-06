@@ -1,0 +1,40 @@
+category = "translation"
+construct = "db.functions.corr"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "c001"
+description = "corr where the first argument never varies. Expected NULL, from Spark's Corr: its result is NULL when either accumulated second moment is exactly zero, where the coefficient's formula divides by zero. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["0.1", "1.0"],
+  ["0.1", "2.0"],
+  ["0.1", "4.0"],
+]
+query = "SELECT CORR ( x1 , x2 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "c002"
+description = "corr where the second argument never varies. Expected NULL, from Spark's Corr: the same zero-moment branch, on the other argument. Hand-written."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["1", "7"],
+  ["2", "7"],
+  ["4", "7"],
+]
+query = "SELECT CORR ( x1 , x2 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "c003"
+description = "corr of a single pair. Expected NULL, from Spark's Corr: a count of one returns its divide-by-zero result, NULL unless spark.sql.legacy.statisticalAggregate is set. Hand-written."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["3", "5"],
+]
+query = "SELECT CORR ( x1 , x2 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

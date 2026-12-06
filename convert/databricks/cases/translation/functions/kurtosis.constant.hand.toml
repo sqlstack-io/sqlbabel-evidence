@@ -1,0 +1,27 @@
+category = "translation"
+construct = "db.functions.kurtosis"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "c001"
+description = "kurtosis of a value that never varies. Expected NULL, from Spark's Kurtosis: a second central moment of exactly zero returns its divide-by-zero result, NULL unless spark.sql.legacy.statisticalAggregate is set. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["0.1"],
+  ["0.1"],
+  ["0.1"],
+]
+query = "SELECT KURTOSIS ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "c002"
+description = "kurtosis of a single value. Expected NULL, from Spark's Kurtosis: one value leaves the second central moment at zero, the same branch. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["5"],
+]
+query = "SELECT KURTOSIS ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
