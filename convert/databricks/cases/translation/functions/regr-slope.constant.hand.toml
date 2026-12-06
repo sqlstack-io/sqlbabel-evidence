@@ -1,0 +1,29 @@
+category = "translation"
+construct = "db.functions.regr-slope"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "c001"
+description = "regr_slope where x never varies. Expected NULL, from Spark's RegrSlope: a population variance of x of exactly zero returns NULL, where the formula divides by zero. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["1.0", "7.0"],
+  ["2.0", "7.0"],
+  ["4.0", "7.0"],
+]
+query = "SELECT REGR_SLOPE ( x1 , x2 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "c002"
+description = "regr_slope where y never varies and x does. Expected 0.0, from the formula: the co-moment of x with a constant y is zero, so the slope is zero over x's nonzero second moment. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["2.5", "1.0"],
+  ["2.5", "2.0"],
+  ["2.5", "4.0"],
+]
+query = "SELECT REGR_SLOPE ( x1 , x2 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
