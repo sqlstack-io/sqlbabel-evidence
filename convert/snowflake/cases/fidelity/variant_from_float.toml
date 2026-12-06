@@ -61,10 +61,23 @@ rows = [
   ["'a'", "'x'", "1.0"],
   ["'a'", "'y'", "1.5"],
   ["'b'", "'x'", "1e20"],
-  ["'b'", "'y'", "'-0.0'"],
+  ["'b'", "'y'", "0.0"],
   ["'c'", "'x'", "'nan'::FLOAT"],
   ["'c'", "'y'", "NULL"],
 ]
 query = "SELECT g, TO_JSON(OBJECT_AGG(k, f::VARIANT)) AS o, OBJECT_AGG(k, f::VARIANT):x::FLOAT AS x FROM input GROUP BY g ORDER BY g"
 order = "ordered"
-tags = ["null", "boundary", "nan", "signed-zero"]
+tags = ["null", "boundary", "nan"]
+
+[[case]]
+id = "variant_from_float_object_agg_negative_zero"
+description = "OBJECT_AGG of a negative zero FLOAT made a VARIANT, written as JSON and read back by key."
+expected_divergence = "json_fidelity"
+columns = [{ name = "g", type = "VARCHAR" }, { name = "k", type = "VARCHAR" }, { name = "f", type = "FLOAT" }]
+rows = [
+  ["'b'", "'x'", "1.5"],
+  ["'b'", "'y'", "'-0.0'"],
+]
+query = "SELECT g, TO_JSON(OBJECT_AGG(k, f::VARIANT)) AS o, OBJECT_AGG(k, f::VARIANT):y::FLOAT AS y FROM input GROUP BY g ORDER BY g"
+order = "ordered"
+tags = ["boundary", "signed-zero"]
