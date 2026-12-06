@@ -1,0 +1,29 @@
+category = "translation"
+construct = "db.functions.regr-r2"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "c001"
+description = "regr_r2 where y never varies and x does. Expected 1.0, from Spark's RegrR2: with the dependent variable's second moment zero and the independent one's not, it returns 1.0. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["2.0", "1.0"],
+  ["2.0", "2.0"],
+  ["2.0", "4.0"],
+]
+query = "SELECT REGR_R2 ( x1 , x2 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "c002"
+description = "regr_r2 where x never varies. Expected NULL, from Spark's RegrR2: with the independent variable's second moment zero it returns NULL. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["1.0", "7.0"],
+  ["2.0", "7.0"],
+  ["4.0", "7.0"],
+]
+query = "SELECT REGR_R2 ( x1 , x2 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
