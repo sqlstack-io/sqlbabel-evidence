@@ -18,4 +18,4 @@ The builder is SQLBabel main's head unless the pull request body names one SQLBa
 Builder: 0123456789abcdef0123456789abcdef01234567
 ```
 
-Name the head of the SQLBabel pull request that pins this evidence when its builder change has not reached main yet. A pull request that changes no `syntax/` directory passes at once.
+Name the head of the SQLBabel pull request that pins this evidence when its builder change has not reached main yet. The commit must be on a SQLBabel branch; one reachable only through a pull request ref fails. A pull request that changes no `syntax/` directory passes at once.

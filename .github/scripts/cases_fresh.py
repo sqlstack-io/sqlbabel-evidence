@@ -5,8 +5,8 @@ usage: cases_fresh.py plan   (in the evidence checkout; writes dialects= and bui
 
 plan lists the dialects whose syntax/<dialect>/ the pull request changes and resolves the SQLBabel
 commit to build with: the full SHA of a `Builder: <sha>` line in the pull request body, or else the head
-of SQLBabel's main. check runs that commit's builder for each dialect with --check against the pull
-request's evidence. The dialects and the Snowflake families come from SQLBabel's Makefile.
+of SQLBabel's main. check requires a SQLBabel branch to contain that commit, then runs its builder for
+each dialect with --check against the pull request's evidence. The dialects and the Snowflake families come from SQLBabel's Makefile.
 """
 
 import os
@@ -48,7 +48,18 @@ def makefile_words(makefile: str, name: str) -> list[str]:
     return found.group(1).split()
 
 
+def on_branch(builder: str) -> None:
+    """Exit unless a branch of SQLBabel contains `builder`: a SHA reachable only through a pull request ref is unreviewed."""
+    listed = subprocess.run(["git", "branch", "-r", "--contains", builder], capture_output=True, text=True)
+    branches = [line.strip() for line in listed.stdout.splitlines() if "->" not in line]
+    if listed.returncode != 0 or not branches:
+        sys.exit(f"cases-fresh: builder {builder} is on no SQLBabel branch; name a commit on main or on the paired pull request's branch")
+    shown = "origin/main" if "origin/main" in branches else branches[0]
+    print(f"cases-fresh: builder {builder} is on {shown} and {len(branches) - 1} other branches", flush=True)
+
+
 def check() -> None:
+    on_branch(os.environ["BUILDER"])
     evidence = Path(os.environ["EVIDENCE"]) / "syntax"
     makefile = Path("Makefile").read_text(encoding="utf-8")
     builders = makefile_words(makefile, "DIALECT_CASE_DIALECTS")

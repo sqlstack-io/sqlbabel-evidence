@@ -35,6 +35,7 @@ jobs:
           repository: sqlstack-io/sqlbabel
           ref: ${{ steps.plan.outputs.builder }}
           path: sqlbabel
+          fetch-depth: 0
 
       - name: Install uv
         if: steps.plan.outputs.dialects != ''
@@ -45,5 +46,6 @@ jobs:
         working-directory: sqlbabel
         env:
           DIALECTS: ${{ steps.plan.outputs.dialects }}
+          BUILDER: ${{ steps.plan.outputs.builder }}
           EVIDENCE: ${{ github.workspace }}/evidence
         run: python3 ../evidence/.github/scripts/cases_fresh.py check
