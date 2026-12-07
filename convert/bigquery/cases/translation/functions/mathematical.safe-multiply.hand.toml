@@ -1,0 +1,14 @@
+category = "translation"
+construct = "bq.functions.mathematical.safe-multiply"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "SAFE_MULTIPLY of NUMERICs: BigQuery gives 308641972530864197252.5; DuckDB's DECIMAL(38,9) product needs 39 digits before rounding and overflows. Receipt of the declared refusal. Hand-written."
+columns = [{ name = "x1", type = "NUMERIC" }, { name = "x2", type = "NUMERIC" }]
+rows = [
+  ["'123456789012345678901'", "'2.5'"],
+]
+query = "SELECT SAFE_MULTIPLY(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

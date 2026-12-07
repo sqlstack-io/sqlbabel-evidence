@@ -1,0 +1,62 @@
+category = "translation"
+construct = "bq.functions.bit.bit-count"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "BIT_COUNT(x1) with arguments of type INT64."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT BIT_COUNT(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "BIT_COUNT(x1) with arguments of type BYTES."
+columns = [{ name = "x1", type = "BYTES" }]
+rows = [
+  ["b'abc'"],
+  ["b'\\xff\\x00'"],
+  ["b'BigQuery'"],
+]
+query = "SELECT BIT_COUNT(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "BIT_COUNT(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT BIT_COUNT(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "BIT_COUNT(x1) with the boundary 9223372036854775807 as argument 1."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["9223372036854775807"],
+]
+query = "SELECT BIT_COUNT(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "BIT_COUNT(x1) with the boundary -9223372036854775808 as argument 1."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["-9223372036854775808"],
+]
+query = "SELECT BIT_COUNT(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

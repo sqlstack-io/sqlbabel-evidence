@@ -1,0 +1,182 @@
+category = "translation"
+construct = "bq.expressions.data-types.int64"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "CAST(x1 AS INT64) of STRING values."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'-7'"],
+  ["'0'"],
+  ["'12'"],
+]
+query = "SELECT CAST(x1 AS INT64) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "CAST(x1 AS INT64) of a NULL STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS INT64) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "CAST(x1 AS INT64) of the boundary '0x1F'."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'0x1F'"],
+]
+query = "SELECT CAST(x1 AS INT64) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_types"
+description = "CAST(x1 AS INT) of STRING values."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'-7'"],
+  ["'0'"],
+  ["'12'"],
+]
+query = "SELECT CAST(x1 AS INT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null"
+description = "CAST(x1 AS INT) of a NULL STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS INT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_types"
+description = "CAST(x1 AS SMALLINT) of STRING values."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'-7'"],
+  ["'0'"],
+  ["'12'"],
+]
+query = "SELECT CAST(x1 AS SMALLINT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t007_null"
+description = "CAST(x1 AS SMALLINT) of a NULL STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS SMALLINT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t008_types"
+description = "CAST(x1 AS INTEGER) of STRING values."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'-7'"],
+  ["'0'"],
+  ["'12'"],
+]
+query = "SELECT CAST(x1 AS INTEGER) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t009_null"
+description = "CAST(x1 AS INTEGER) of a NULL STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS INTEGER) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t010_types"
+description = "CAST(x1 AS BIGINT) of STRING values."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'-7'"],
+  ["'0'"],
+  ["'12'"],
+]
+query = "SELECT CAST(x1 AS BIGINT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t011_null"
+description = "CAST(x1 AS BIGINT) of a NULL STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS BIGINT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t012_types"
+description = "CAST(x1 AS TINYINT) of STRING values."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'-7'"],
+  ["'0'"],
+  ["'12'"],
+]
+query = "SELECT CAST(x1 AS TINYINT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t013_null"
+description = "CAST(x1 AS TINYINT) of a NULL STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS TINYINT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t014_types"
+description = "CAST(x1 AS BYTEINT) of STRING values."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'-7'"],
+  ["'0'"],
+  ["'12'"],
+]
+query = "SELECT CAST(x1 AS BYTEINT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t015_null"
+description = "CAST(x1 AS BYTEINT) of a NULL STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS BYTEINT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

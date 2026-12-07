@@ -1,0 +1,25 @@
+category = "translation"
+construct = "bq.expressions.lexical.block-comment"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_literal"
+description = "The literal 1 /* a comment */ + 2."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT 1 /* a comment */ + 2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_literal"
+description = "The literal /* first */ 3."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT /* first */ 3 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,49 @@
+category = "translation"
+construct = "bq.functions.mathematical.is-inf"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "IS_INF(x1) with arguments of type FLOAT64."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["-2.5"],
+  ["0"],
+  ["0.125"],
+]
+query = "SELECT IS_INF(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "IS_INF(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT IS_INF(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "IS_INF(x1) with the boundary 'NaN' as argument 1."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["'NaN'"],
+]
+query = "SELECT IS_INF(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "IS_INF(x1) with the boundary '-inf' as argument 1."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["'-inf'"],
+]
+query = "SELECT IS_INF(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
