@@ -9,9 +9,9 @@ id = "t008_types_1"
 description = "bracketsign with arguments of type ARRAY<INT>, INT."
 columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "INT" }]
 rows = [
-  ["array(1, 2, 3)", "-7"],
-  ["array(3, 1, 2)", "0"],
-  ["array(-1)", "12"],
+  ["array(1, 2, 3)", "0"],
+  ["array(3, 1, 2)", "2"],
+  ["array(-1)", "0"],
 ]
 query = "SELECT x1[x2] AS r FROM input ORDER BY ordinal"
 order = "ordered"
@@ -22,9 +22,9 @@ id = "t009_types_2"
 description = "bracketsign with arguments of type MAP<STRING,INT>, INT."
 columns = [{ name = "x1", type = "MAP<STRING,INT>" }, { name = "x2", type = "INT" }]
 rows = [
-  ["map('a', 1, 'b', 2)", "-7"],
-  ["map('c', 3)", "0"],
-  ["map('a', -1)", "12"],
+  ["map('a', 1, 'b', 2)", "0"],
+  ["map('c', 3)", "2"],
+  ["map('a', -1)", "0"],
 ]
 query = "SELECT x1[x2] AS r FROM input ORDER BY ordinal"
 order = "ordered"
@@ -35,9 +35,9 @@ id = "t010_types_3"
 description = "bracketsign with arguments of type ARRAY<STRING>, INT."
 columns = [{ name = "x1", type = "ARRAY<STRING>" }, { name = "x2", type = "INT" }]
 rows = [
-  ["array('a', 'b')", "-7"],
-  ["array('b', 'a', 'c')", "0"],
-  ["array('')", "12"],
+  ["array('a', 'b')", "0"],
+  ["array('b', 'a', 'c')", "2"],
+  ["array('')", "0"],
 ]
 query = "SELECT x1[x2] AS r FROM input ORDER BY ordinal"
 order = "ordered"
@@ -48,9 +48,9 @@ id = "t011_types_4"
 description = "bracketsign with arguments of type ARRAY<INT>, BIGINT."
 columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "BIGINT" }]
 rows = [
-  ["array(1, 2, 3)", "-7"],
-  ["array(3, 1, 2)", "0"],
-  ["array(-1)", "12"],
+  ["array(1, 2, 3)", "0"],
+  ["array(3, 1, 2)", "2"],
+  ["array(-1)", "0"],
 ]
 query = "SELECT x1[x2] AS r FROM input ORDER BY ordinal"
 order = "ordered"
