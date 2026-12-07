@@ -2,92 +2,134 @@ category = "translation"
 construct = "db.functions.bracketsign"
 session_profile = "dbx-default-v1"
 
+# Retired case ids, never issued again: t001_types_1, t002_types_2, t003_types_3, t004_null_1, t005_boundary_1, t006_boundary_2, t007_wrong_kind.
+
 [[case]]
-id = "t001_types_1"
-description = "bracketsign with arguments of type ARRAY<INT>."
-columns = [{ name = "x1", type = "ARRAY<INT>" }]
+id = "t008_types_1"
+description = "bracketsign with arguments of type ARRAY<INT>, INT."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "INT" }]
 rows = [
-  ["array(1, 2, 3)"],
-  ["array(3, 1, 2)"],
-  ["array(-1)"],
+  ["array(1, 2, 3)", "0"],
+  ["array(3, 1, 2)", "2"],
+  ["array(-1)", "0"],
 ]
-query = "SELECT x1 \\ AS r FROM input ORDER BY ordinal"
+query = "SELECT x1[x2] AS r FROM input ORDER BY ordinal"
 order = "ordered"
-compile_error = true
 tags = ["type-combination"]
 
 [[case]]
-id = "t002_types_2"
-description = "bracketsign with arguments of type MAP<STRING,INT>."
-columns = [{ name = "x1", type = "MAP<STRING,INT>" }]
+id = "t009_types_2"
+description = "bracketsign with arguments of type MAP<STRING,INT>, INT."
+columns = [{ name = "x1", type = "MAP<STRING,INT>" }, { name = "x2", type = "INT" }]
 rows = [
-  ["map('a', 1, 'b', 2)"],
-  ["map('c', 3)"],
-  ["map('a', -1)"],
+  ["map('a', 1, 'b', 2)", "0"],
+  ["map('c', 3)", "2"],
+  ["map('a', -1)", "0"],
 ]
-query = "SELECT x1 \\ AS r FROM input ORDER BY ordinal"
+query = "SELECT x1[x2] AS r FROM input ORDER BY ordinal"
 order = "ordered"
-compile_error = true
 tags = ["type-combination"]
 
 [[case]]
-id = "t003_types_3"
-description = "bracketsign with arguments of type ARRAY<STRING>."
-columns = [{ name = "x1", type = "ARRAY<STRING>" }]
+id = "t010_types_3"
+description = "bracketsign with arguments of type ARRAY<STRING>, INT."
+columns = [{ name = "x1", type = "ARRAY<STRING>" }, { name = "x2", type = "INT" }]
 rows = [
-  ["array('a', 'b')"],
-  ["array('b', 'a', 'c')"],
-  ["array('')"],
+  ["array('a', 'b')", "0"],
+  ["array('b', 'a', 'c')", "2"],
+  ["array('')", "0"],
 ]
-query = "SELECT x1 \\ AS r FROM input ORDER BY ordinal"
+query = "SELECT x1[x2] AS r FROM input ORDER BY ordinal"
 order = "ordered"
-compile_error = true
 tags = ["type-combination"]
 
 [[case]]
-id = "t004_null_1"
+id = "t011_types_4"
+description = "bracketsign with arguments of type ARRAY<INT>, BIGINT."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["array(1, 2, 3)", "0"],
+  ["array(3, 1, 2)", "2"],
+  ["array(-1)", "0"],
+]
+query = "SELECT x1[x2] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t012_null_1"
 description = "bracketsign with NULL as argument 1."
-columns = [{ name = "x1", type = "ARRAY<INT>" }]
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "INT" }]
 rows = [
-  ["NULL"],
+  ["NULL", "-7"],
 ]
-query = "SELECT x1 \\ AS r FROM input ORDER BY ordinal"
+query = "SELECT x1[x2] AS r FROM input ORDER BY ordinal"
 order = "ordered"
-compile_error = true
 tags = ["null"]
 
 [[case]]
-id = "t005_boundary_1"
+id = "t013_null_2"
+description = "bracketsign with NULL as argument 2."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "INT" }]
+rows = [
+  ["array(1, 2, 3)", "NULL"],
+]
+query = "SELECT x1[x2] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t014_boundary_1"
 description = "bracketsign with the boundary array() as argument 1."
-columns = [{ name = "x1", type = "ARRAY<INT>" }]
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "INT" }]
 rows = [
-  ["array()"],
+  ["array()", "-7"],
 ]
-query = "SELECT x1 \\ AS r FROM input ORDER BY ordinal"
+query = "SELECT x1[x2] AS r FROM input ORDER BY ordinal"
 order = "ordered"
-compile_error = true
 tags = ["boundary"]
 
 [[case]]
-id = "t006_boundary_2"
+id = "t015_boundary_2"
 description = "bracketsign with the boundary array(NULL) as argument 1."
-columns = [{ name = "x1", type = "ARRAY<INT>" }]
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "INT" }]
 rows = [
-  ["array(NULL)"],
+  ["array(NULL)", "-7"],
 ]
-query = "SELECT x1 \\ AS r FROM input ORDER BY ordinal"
+query = "SELECT x1[x2] AS r FROM input ORDER BY ordinal"
 order = "ordered"
-compile_error = true
 tags = ["boundary"]
 
 [[case]]
-id = "t007_wrong_kind"
-description = "bracketsign with a STRING value where the page documents ARRAY<INT>."
-columns = [{ name = "x1", type = "STRING" }]
+id = "t016_boundary_3"
+description = "bracketsign with the boundary 2147483647 as argument 2."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "INT" }]
 rows = [
-  ["'x'"],
+  ["array(1, 2, 3)", "2147483647"],
 ]
-query = "SELECT x1 \\ AS r FROM input ORDER BY ordinal"
+query = "SELECT x1[x2] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t017_boundary_4"
+description = "bracketsign with the boundary -2147483648 as argument 2."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "INT" }]
+rows = [
+  ["array(1, 2, 3)", "-2147483648"],
+]
+query = "SELECT x1[x2] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t018_wrong_kind"
+description = "bracketsign with a STRING value where the page documents ARRAY<INT>."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'x'", "-7"],
+]
+query = "SELECT x1[x2] AS r FROM input ORDER BY ordinal"
 order = "ordered"
 compile_error = true
 tags = ["error-parity"]

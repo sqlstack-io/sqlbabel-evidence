@@ -1,10 +1,10 @@
 category = "translation"
-construct = "db.query.select-join"
+construct = "db.query.select-hints"
 session_profile = "dbx-default-v1"
 
 [[case]]
 id = "p001"
-description = "a comma join. Hand-written for the phase-2 recording."
+description = "a BROADCAST join hint. Hand-written for the phase-2 recording."
 columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }, { name = "x3", type = "INT" }]
 rows = [
   ["5", "'a'", "10"],
@@ -13,6 +13,6 @@ rows = [
   ["5", "NULL", "NULL"],
   ["0", "'c'", "10"],
 ]
-query = "SELECT a.ordinal AS l, b.x2 AS r FROM input AS a, input AS b WHERE a.ordinal + 1 = b.ordinal ORDER BY l"
-order = "ordered"
+query = "SELECT /*+ BROADCAST(b) */ a.ordinal, b.x2 FROM input AS a JOIN input AS b ON a.ordinal = b.ordinal"
+order = "bag"
 tags = ["type-combination", "hand-written"]

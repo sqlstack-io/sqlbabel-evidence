@@ -3,21 +3,6 @@ construct = "db.query.select-hints.join-hint-alias"
 session_profile = "dbx-default-v1"
 
 [[case]]
-id = "p001"
-description = "a BROADCAST join hint. Hand-written for the phase-2 recording."
-columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }, { name = "x3", type = "INT" }]
-rows = [
-  ["5", "'a'", "10"],
-  ["-3", "'b'", "20"],
-  ["NULL", "'a'", "30"],
-  ["5", "NULL", "NULL"],
-  ["0", "'c'", "10"],
-]
-query = "SELECT /*+ BROADCAST(b) */ a.ordinal, b.x2 FROM input AS a JOIN input AS b ON a.ordinal = b.ordinal"
-order = "bag"
-tags = ["type-combination", "hand-written"]
-
-[[case]]
 id = "p002"
 description = "a BROADCASTJOIN join hint, the documented alias of BROADCAST. Hand-written for the session-2 recording."
 columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }, { name = "x3", type = "INT" }]
