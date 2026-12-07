@@ -1,0 +1,25 @@
+category = "translation"
+construct = "bq.functions.mathematical.log"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "LOG of one NUMERIC: BigQuery gives 30.137156; ln over DOUBLE rounds to 30.137156001. Receipt of the declared refusal. Hand-written."
+columns = [{ name = "x1", type = "NUMERIC" }]
+rows = [
+  ["'12257461879579.943483599'"],
+]
+query = "SELECT LOG(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "LOG of a NUMERIC to base 3: BigQuery gives 27.137156; ln(x)/ln(3) over DOUBLE rounds to 27.137156001. Receipt of the declared refusal. Hand-written."
+columns = [{ name = "x1", type = "NUMERIC" }, { name = "x2", type = "NUMERIC" }]
+rows = [
+  ["'8865718149033.127472112'", "'3'"],
+]
+query = "SELECT LOG(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

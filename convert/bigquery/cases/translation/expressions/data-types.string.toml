@@ -1,0 +1,132 @@
+category = "translation"
+construct = "bq.expressions.data-types.string"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "CAST(x1 AS STRING) of INT64 values."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT CAST(x1 AS STRING) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "CAST(x1 AS STRING) of a NULL INT64."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS STRING) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "CAST(x1 AS STRING) of the boundary -9223372036854775808."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["-9223372036854775808"],
+]
+query = "SELECT CAST(x1 AS STRING) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_types"
+description = "CAST(x1 AS STRING) of FLOAT64 values."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["-2.5"],
+  ["1e21"],
+  ["0.1"],
+]
+query = "SELECT CAST(x1 AS STRING) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null"
+description = "CAST(x1 AS STRING) of a NULL FLOAT64."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS STRING) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_boundary"
+description = "CAST(x1 AS STRING) of the boundary 'NaN'."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["'NaN'"],
+]
+query = "SELECT CAST(x1 AS STRING) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary"
+description = "CAST(x1 AS STRING) of the boundary '-inf'."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["'-inf'"],
+]
+query = "SELECT CAST(x1 AS STRING) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_types"
+description = "CAST(x1 AS STRING) of NUMERIC values."
+columns = [{ name = "x1", type = "NUMERIC" }]
+rows = [
+  ["'-2.5'"],
+  ["'0.01'"],
+  ["'3.25'"],
+]
+query = "SELECT CAST(x1 AS STRING) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t009_null"
+description = "CAST(x1 AS STRING) of a NULL NUMERIC."
+columns = [{ name = "x1", type = "NUMERIC" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS STRING) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t010_types"
+description = "CAST(x1 AS STRING) of BOOL values."
+columns = [{ name = "x1", type = "BOOL" }]
+rows = [
+  ["TRUE"],
+  ["FALSE"],
+  ["TRUE"],
+]
+query = "SELECT CAST(x1 AS STRING) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t011_null"
+description = "CAST(x1 AS STRING) of a NULL BOOL."
+columns = [{ name = "x1", type = "BOOL" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS STRING) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

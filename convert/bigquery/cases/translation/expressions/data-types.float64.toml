@@ -1,0 +1,49 @@
+category = "translation"
+construct = "bq.expressions.data-types.float64"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "CAST(x1 AS FLOAT64) of STRING values."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'-2.5'"],
+  ["'1e3'"],
+  ["'0.125'"],
+]
+query = "SELECT CAST(x1 AS FLOAT64) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "CAST(x1 AS FLOAT64) of a NULL STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS FLOAT64) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "CAST(x1 AS FLOAT64) of the boundary 'NaN'."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'NaN'"],
+]
+query = "SELECT CAST(x1 AS FLOAT64) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "CAST(x1 AS FLOAT64) of the boundary '-inf'."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'-inf'"],
+]
+query = "SELECT CAST(x1 AS FLOAT64) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

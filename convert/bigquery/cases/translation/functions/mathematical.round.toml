@@ -1,0 +1,237 @@
+category = "translation"
+construct = "bq.functions.mathematical.round"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "ROUND(x1) with arguments of type INT64."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT ROUND(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "ROUND(x1) with arguments of type NUMERIC."
+columns = [{ name = "x1", type = "NUMERIC" }]
+rows = [
+  ["'-2.5'"],
+  ["'0.01'"],
+  ["'3.25'"],
+]
+query = "SELECT ROUND(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types"
+description = "ROUND(x1) with arguments of type FLOAT64."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["-2.5"],
+  ["0"],
+  ["0.125"],
+]
+query = "SELECT ROUND(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null"
+description = "ROUND(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT ROUND(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary"
+description = "ROUND(x1) with the boundary 9223372036854775807 as argument 1."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["9223372036854775807"],
+]
+query = "SELECT ROUND(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary"
+description = "ROUND(x1) with the boundary -9223372036854775808 as argument 1."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["-9223372036854775808"],
+]
+query = "SELECT ROUND(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_types"
+description = "ROUND(x1, x2) with arguments of type FLOAT64, INT64."
+columns = [{ name = "x1", type = "FLOAT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["-2.5", "1"],
+  ["0", "0"],
+  ["0.125", "-1"],
+]
+query = "SELECT ROUND(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t008_types"
+description = "ROUND(x1, x2) with arguments of type NUMERIC, INT64."
+columns = [{ name = "x1", type = "NUMERIC" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'-2.5'", "1"],
+  ["'0.01'", "0"],
+  ["'3.25'", "-1"],
+]
+query = "SELECT ROUND(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t009_null"
+description = "ROUND(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "FLOAT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "1"],
+]
+query = "SELECT ROUND(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t010_null"
+description = "ROUND(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "FLOAT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["-2.5", "NULL"],
+]
+query = "SELECT ROUND(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t011_boundary"
+description = "ROUND(x1, x2) with the boundary 'NaN' as argument 1."
+columns = [{ name = "x1", type = "FLOAT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'NaN'", "1"],
+]
+query = "SELECT ROUND(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t012_boundary"
+description = "ROUND(x1, x2) with the boundary '-inf' as argument 1."
+columns = [{ name = "x1", type = "FLOAT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'-inf'", "1"],
+]
+query = "SELECT ROUND(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t013_types"
+description = "ROUND(x1, 0, 'ROUND_HALF_EVEN') with arguments of type NUMERIC."
+columns = [{ name = "x1", type = "NUMERIC" }]
+rows = [
+  ["'-2.5'"],
+  ["'0.01'"],
+  ["'3.25'"],
+]
+query = "SELECT ROUND(x1, 0, 'ROUND_HALF_EVEN') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t014_null"
+description = "ROUND(x1, 0, 'ROUND_HALF_EVEN') with NULL as argument 1."
+columns = [{ name = "x1", type = "NUMERIC" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT ROUND(x1, 0, 'ROUND_HALF_EVEN') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t015_boundary"
+description = "ROUND(x1, 0, 'ROUND_HALF_EVEN') with the boundary '99999999999999999999999999999.999999999' as argument 1."
+columns = [{ name = "x1", type = "NUMERIC" }]
+rows = [
+  ["'99999999999999999999999999999.999999999'"],
+]
+query = "SELECT ROUND(x1, 0, 'ROUND_HALF_EVEN') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t016_boundary"
+description = "ROUND(x1, 0, 'ROUND_HALF_EVEN') with the boundary '-0.000000001' as argument 1."
+columns = [{ name = "x1", type = "NUMERIC" }]
+rows = [
+  ["'-0.000000001'"],
+]
+query = "SELECT ROUND(x1, 0, 'ROUND_HALF_EVEN') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t017_types"
+description = "ROUND(x1, 1, 'ROUND_HALF_AWAY_FROM_ZERO') with arguments of type NUMERIC."
+columns = [{ name = "x1", type = "NUMERIC" }]
+rows = [
+  ["'-2.5'"],
+  ["'0.01'"],
+  ["'3.25'"],
+]
+query = "SELECT ROUND(x1, 1, 'ROUND_HALF_AWAY_FROM_ZERO') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t018_null"
+description = "ROUND(x1, 1, 'ROUND_HALF_AWAY_FROM_ZERO') with NULL as argument 1."
+columns = [{ name = "x1", type = "NUMERIC" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT ROUND(x1, 1, 'ROUND_HALF_AWAY_FROM_ZERO') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t019_boundary"
+description = "ROUND(x1, 1, 'ROUND_HALF_AWAY_FROM_ZERO') with the boundary '99999999999999999999999999999.999999999' as argument 1."
+columns = [{ name = "x1", type = "NUMERIC" }]
+rows = [
+  ["'99999999999999999999999999999.999999999'"],
+]
+query = "SELECT ROUND(x1, 1, 'ROUND_HALF_AWAY_FROM_ZERO') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t020_boundary"
+description = "ROUND(x1, 1, 'ROUND_HALF_AWAY_FROM_ZERO') with the boundary '-0.000000001' as argument 1."
+columns = [{ name = "x1", type = "NUMERIC" }]
+rows = [
+  ["'-0.000000001'"],
+]
+query = "SELECT ROUND(x1, 1, 'ROUND_HALF_AWAY_FROM_ZERO') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

@@ -1,0 +1,73 @@
+category = "translation"
+construct = "bq.expressions.data-types.numeric"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "CAST(x1 AS NUMERIC) of STRING values."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'-2.5'"],
+  ["'0.01'"],
+  ["'3.25'"],
+]
+query = "SELECT CAST(x1 AS NUMERIC) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "CAST(x1 AS NUMERIC) of a NULL STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS NUMERIC) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "CAST(x1 AS NUMERIC) of the boundary '1.0000000005'."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'1.0000000005'"],
+]
+query = "SELECT CAST(x1 AS NUMERIC) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "CAST(x1 AS NUMERIC) of the boundary '-1.0000000005'."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'-1.0000000005'"],
+]
+query = "SELECT CAST(x1 AS NUMERIC) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "CAST(x1 AS DECIMAL) of STRING values."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'-2.5'"],
+  ["'0.01'"],
+  ["'3.25'"],
+]
+query = "SELECT CAST(x1 AS DECIMAL) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "CAST(x1 AS DECIMAL) of a NULL STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS DECIMAL) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

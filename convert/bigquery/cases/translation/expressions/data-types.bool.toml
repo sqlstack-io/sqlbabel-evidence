@@ -1,0 +1,62 @@
+category = "translation"
+construct = "bq.expressions.data-types.bool"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "CAST(x1 AS BOOL) of STRING values."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'true'"],
+  ["'FALSE'"],
+  ["'True'"],
+]
+query = "SELECT CAST(x1 AS BOOL) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "CAST(x1 AS BOOL) of a NULL STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS BOOL) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "CAST(x1 AS BOOL) of the boundary '1'."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'1'"],
+]
+query = "SELECT CAST(x1 AS BOOL) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_types"
+description = "CAST(x1 AS BOOLEAN) of STRING values."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'true'"],
+  ["'false'"],
+  ["'TRUE'"],
+]
+query = "SELECT CAST(x1 AS BOOLEAN) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null"
+description = "CAST(x1 AS BOOLEAN) of a NULL STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS BOOLEAN) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

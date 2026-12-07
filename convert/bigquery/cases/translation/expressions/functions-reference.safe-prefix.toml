@@ -1,0 +1,152 @@
+category = "translation"
+construct = "bq.expressions.functions-reference.safe-prefix"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "SAFE.SQRT(x1) with arguments of type FLOAT64."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["-2.5"],
+  ["0"],
+  ["0.125"],
+]
+query = "SELECT SAFE.SQRT(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "SAFE.SQRT(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT SAFE.SQRT(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "SAFE.SQRT(x1) with the boundary 'NaN' as argument 1."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["'NaN'"],
+]
+query = "SELECT SAFE.SQRT(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "SAFE.SQRT(x1) with the boundary '-inf' as argument 1."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["'-inf'"],
+]
+query = "SELECT SAFE.SQRT(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "SAFE.LN(x1) with arguments of type FLOAT64."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["-2.5"],
+  ["0"],
+  ["0.125"],
+]
+query = "SELECT SAFE.LN(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "SAFE.LN(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT SAFE.LN(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "SAFE.LN(x1) with the boundary 'NaN' as argument 1."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["'NaN'"],
+]
+query = "SELECT SAFE.LN(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "SAFE.LN(x1) with the boundary '-inf' as argument 1."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["'-inf'"],
+]
+query = "SELECT SAFE.LN(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t009_types"
+description = "SAFE.DIV(x1, x2) with arguments of type INT64, INT64."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["-7", "-7"],
+  ["0", "0"],
+  ["12", "12"],
+]
+query = "SELECT SAFE.DIV(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t010_null"
+description = "SAFE.DIV(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "-7"],
+]
+query = "SELECT SAFE.DIV(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t011_null"
+description = "SAFE.DIV(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["-7", "NULL"],
+]
+query = "SELECT SAFE.DIV(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t012_boundary"
+description = "SAFE.DIV(x1, x2) with the boundary 9223372036854775807 as argument 1."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["9223372036854775807", "-7"],
+]
+query = "SELECT SAFE.DIV(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t013_boundary"
+description = "SAFE.DIV(x1, x2) with the boundary -9223372036854775808 as argument 1."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["-9223372036854775808", "-7"],
+]
+query = "SELECT SAFE.DIV(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

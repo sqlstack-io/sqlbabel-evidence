@@ -1,0 +1,14 @@
+category = "translation"
+construct = "bq.functions.mathematical.round"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "ROUND of a NUMERIC to a column's digit count: BigQuery gives 12345678901234567890.12345679; DuckDB rounds a DECIMAL only to a constant scale, and round over DOUBLE gives 1.2345678901234567e+19. Receipt of the declared refusal. Hand-written."
+columns = [{ name = "x1", type = "NUMERIC" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'12345678901234567890.123456789'", "8"],
+]
+query = "SELECT ROUND(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

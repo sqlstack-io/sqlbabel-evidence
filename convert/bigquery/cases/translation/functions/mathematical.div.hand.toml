@@ -1,0 +1,14 @@
+category = "translation"
+construct = "bq.functions.mathematical.div"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "DIV of a 29-digit NUMERIC: BigQuery gives 14285714285714285714285714285; truncating a DOUBLE quotient gives 14285714285714284043439551102. Receipt of the declared refusal. Hand-written."
+columns = [{ name = "x1", type = "NUMERIC" }, { name = "x2", type = "NUMERIC" }]
+rows = [
+  ["'99999999999999999999999999999'", "'7'"],
+]
+query = "SELECT DIV(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

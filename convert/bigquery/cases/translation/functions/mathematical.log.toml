@@ -1,0 +1,132 @@
+category = "translation"
+construct = "bq.functions.mathematical.log"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "LOG(x1) with arguments of type FLOAT64."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["0.125"],
+  ["1"],
+  ["12"],
+]
+query = "SELECT LOG(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "LOG(x1) with arguments of type NUMERIC."
+columns = [{ name = "x1", type = "NUMERIC" }]
+rows = [
+  ["'0.5'"],
+  ["'1'"],
+  ["'12.25'"],
+]
+query = "SELECT LOG(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "LOG(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT LOG(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "LOG(x1) with the boundary 'NaN' as argument 1."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["'NaN'"],
+]
+query = "SELECT LOG(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "LOG(x1) with the boundary '-inf' as argument 1."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["'-inf'"],
+]
+query = "SELECT LOG(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_types"
+description = "LOG(x1, x2) with arguments of type FLOAT64, FLOAT64."
+columns = [{ name = "x1", type = "FLOAT64" }, { name = "x2", type = "FLOAT64" }]
+rows = [
+  ["0.125", "2"],
+  ["1", "10"],
+  ["12", "3"],
+]
+query = "SELECT LOG(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t007_types"
+description = "LOG(x1, x2) with arguments of type NUMERIC, NUMERIC."
+columns = [{ name = "x1", type = "NUMERIC" }, { name = "x2", type = "NUMERIC" }]
+rows = [
+  ["'0.5'", "'2'"],
+  ["'1'", "'10'"],
+  ["'12.25'", "'3'"],
+]
+query = "SELECT LOG(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t008_null"
+description = "LOG(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "FLOAT64" }, { name = "x2", type = "FLOAT64" }]
+rows = [
+  ["NULL", "2"],
+]
+query = "SELECT LOG(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t009_null"
+description = "LOG(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "FLOAT64" }, { name = "x2", type = "FLOAT64" }]
+rows = [
+  ["0.125", "NULL"],
+]
+query = "SELECT LOG(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t010_boundary"
+description = "LOG(x1, x2) with the boundary 'NaN' as argument 1."
+columns = [{ name = "x1", type = "FLOAT64" }, { name = "x2", type = "FLOAT64" }]
+rows = [
+  ["'NaN'", "2"],
+]
+query = "SELECT LOG(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t011_boundary"
+description = "LOG(x1, x2) with the boundary '-inf' as argument 1."
+columns = [{ name = "x1", type = "FLOAT64" }, { name = "x2", type = "FLOAT64" }]
+rows = [
+  ["'-inf'", "2"],
+]
+query = "SELECT LOG(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

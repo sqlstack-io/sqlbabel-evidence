@@ -1,0 +1,86 @@
+category = "translation"
+construct = "bq.functions.mathematical.power"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "POWER(x1, x2) with arguments of type INT64, INT64."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["-7", "2"],
+  ["0", "3"],
+  ["12", "1"],
+]
+query = "SELECT POWER(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "POWER(x1, x2) with arguments of type NUMERIC, NUMERIC."
+columns = [{ name = "x1", type = "NUMERIC" }, { name = "x2", type = "NUMERIC" }]
+rows = [
+  ["'-2.5'", "'2'"],
+  ["'0.01'", "'3'"],
+  ["'3.25'", "'1'"],
+]
+query = "SELECT POWER(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types"
+description = "POWER(x1, x2) with arguments of type FLOAT64, FLOAT64."
+columns = [{ name = "x1", type = "FLOAT64" }, { name = "x2", type = "FLOAT64" }]
+rows = [
+  ["-2.5", "2"],
+  ["0", "3"],
+  ["0.125", "-1"],
+]
+query = "SELECT POWER(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null"
+description = "POWER(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "2"],
+]
+query = "SELECT POWER(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_null"
+description = "POWER(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["-7", "NULL"],
+]
+query = "SELECT POWER(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_boundary"
+description = "POWER(x1, x2) with the boundary 9223372036854775807 as argument 1."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["9223372036854775807", "2"],
+]
+query = "SELECT POWER(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary"
+description = "POWER(x1, x2) with the boundary -9223372036854775808 as argument 1."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["-9223372036854775808", "2"],
+]
+query = "SELECT POWER(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

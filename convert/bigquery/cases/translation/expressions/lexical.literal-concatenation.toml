@@ -1,0 +1,36 @@
+category = "translation"
+construct = "bq.expressions.lexical.literal-concatenation"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_literal"
+description = "The literal 'a' 'b'."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT 'a' 'b' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_literal"
+description = "The literal \"a\" 'b' '''c'''."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT \"a\" 'b' '''c''' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_literal"
+description = "The literal b'a' b'b'."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT b'a' b'b' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

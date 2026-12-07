@@ -1,0 +1,108 @@
+category = "translation"
+construct = "bq.expressions.functions-reference.chained-function-calls"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "(x1).ABS() with arguments of type INT64."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT (x1).ABS() AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "(x1).ABS() with arguments of type FLOAT64."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["-2.5"],
+  ["0"],
+  ["0.125"],
+]
+query = "SELECT (x1).ABS() AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "(x1).ABS() with NULL as argument 1."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT (x1).ABS() AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "(x1).ABS() with the boundary 9223372036854775807 as argument 1."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["9223372036854775807"],
+]
+query = "SELECT (x1).ABS() AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "(x1).ABS() with the boundary -9223372036854775808 as argument 1."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["-9223372036854775808"],
+]
+query = "SELECT (x1).ABS() AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_types"
+description = "(x1).ROUND(1) with arguments of type NUMERIC."
+columns = [{ name = "x1", type = "NUMERIC" }]
+rows = [
+  ["'-2.5'"],
+  ["'0.01'"],
+  ["'3.25'"],
+]
+query = "SELECT (x1).ROUND(1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t007_null"
+description = "(x1).ROUND(1) with NULL as argument 1."
+columns = [{ name = "x1", type = "NUMERIC" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT (x1).ROUND(1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t008_boundary"
+description = "(x1).ROUND(1) with the boundary '99999999999999999999999999999.999999999' as argument 1."
+columns = [{ name = "x1", type = "NUMERIC" }]
+rows = [
+  ["'99999999999999999999999999999.999999999'"],
+]
+query = "SELECT (x1).ROUND(1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t009_boundary"
+description = "(x1).ROUND(1) with the boundary '-0.000000001' as argument 1."
+columns = [{ name = "x1", type = "NUMERIC" }]
+rows = [
+  ["'-0.000000001'"],
+]
+query = "SELECT (x1).ROUND(1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

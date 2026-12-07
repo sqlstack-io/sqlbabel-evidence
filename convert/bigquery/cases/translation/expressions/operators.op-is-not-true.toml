@@ -1,0 +1,51 @@
+category = "translation"
+construct = "bq.expressions.operators.op-is-not-true"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "x1 IS TRUE with arguments of type BOOL."
+columns = [{ name = "x1", type = "BOOL" }]
+rows = [
+  ["TRUE"],
+  ["FALSE"],
+  ["TRUE"],
+]
+query = "SELECT x1 IS TRUE AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "x1 IS TRUE with NULL as argument 1."
+columns = [{ name = "x1", type = "BOOL" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT x1 IS TRUE AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_types"
+description = "x1 IS NOT TRUE with arguments of type BOOL."
+columns = [{ name = "x1", type = "BOOL" }]
+rows = [
+  ["TRUE"],
+  ["FALSE"],
+  ["TRUE"],
+]
+query = "SELECT x1 IS NOT TRUE AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null"
+description = "x1 IS NOT TRUE with NULL as argument 1."
+columns = [{ name = "x1", type = "BOOL" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT x1 IS NOT TRUE AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
