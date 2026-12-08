@@ -39,10 +39,10 @@ tags = ["null"]
 
 [[case]]
 id = "t004_boundary"
-description = "x1 - x2 with the boundary TIMESTAMP '0001-01-01 00:00:00+00' as argument 1."
+description = "x1 - x2 with the boundary TIMESTAMP '0001-01-01 00:00:00+00' as argument 1 and TIMESTAMP '0001-01-02 00:00:00+00' as argument 2."
 columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "TIMESTAMP" }]
 rows = [
-  ["TIMESTAMP '0001-01-01 00:00:00+00'", "TIMESTAMP '2016-01-01 23:59:59+00'"],
+  ["TIMESTAMP '0001-01-01 00:00:00+00'", "TIMESTAMP '0001-01-02 00:00:00+00'"],
 ]
 query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
 order = "ordered"
@@ -50,10 +50,10 @@ tags = ["boundary"]
 
 [[case]]
 id = "t005_boundary"
-description = "x1 - x2 with the boundary TIMESTAMP '9999-12-31 23:59:59.999999+00' as argument 1."
+description = "x1 - x2 with the boundary TIMESTAMP '9999-12-31 23:59:59.999999+00' as argument 1 and TIMESTAMP '9999-12-30 23:59:59.999999+00' as argument 2."
 columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "TIMESTAMP" }]
 rows = [
-  ["TIMESTAMP '9999-12-31 23:59:59.999999+00'", "TIMESTAMP '2016-01-01 23:59:59+00'"],
+  ["TIMESTAMP '9999-12-31 23:59:59.999999+00'", "TIMESTAMP '9999-12-30 23:59:59.999999+00'"],
 ]
 query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
 order = "ordered"
