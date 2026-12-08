@@ -1,0 +1,16 @@
+category = "translation"
+construct = "bq.expressions.format-elements.format-bytes-as-string"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "CAST of ASCII-only BYTES to STRING FORMAT 'ASCII'. Hand-written."
+columns = [{ name = "x1", type = "BYTES" }]
+rows = [
+  ["b'ac'"],
+  ["b'By'"],
+  ["b''"],
+]
+query = "SELECT CAST(x1 AS STRING FORMAT 'ASCII') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

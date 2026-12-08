@@ -11,4 +11,16 @@ rows = [
 ]
 query = "SELECT TRANSLATE(x1, x2, x3) AS r FROM input ORDER BY ordinal"
 order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "TRANSLATE maps a multi-byte character and deletes source characters past the target's end. Hand-written."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["'héllo'", "'éol'", "'E'"],
+  ["'abc'", "''", "'x'"],
+]
+query = "SELECT TRANSLATE(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
 tags = ["type-combination", "hand-written"]
