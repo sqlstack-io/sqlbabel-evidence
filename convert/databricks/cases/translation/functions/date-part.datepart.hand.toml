@@ -1,0 +1,61 @@
+category = "translation"
+construct = "db.functions.date-part.datepart"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "t001_date"
+description = "datepart of a date column. Hand-written."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE'2016-07-30'"],
+  ["DATE'2024-02-29'"],
+]
+query = "SELECT concat_ws ( ',' , DATEPART ( 'YEAR' , x1 ) , DATEPART ( 'MONTH' , x1 ) , DATEPART ( 'DAY' , x1 ) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t002_timestamp"
+description = "datepart of a timestamp column. Hand-written."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["TIMESTAMP'2016-07-30 12:34:56.789'"],
+  ["TIMESTAMP'2024-02-29 00:00:00'"],
+]
+query = "SELECT concat_ws ( ',' , DATEPART ( 'HOUR' , x1 ) , DATEPART ( 'DOW' , x1 ) , DATEPART ( 'SECOND' , x1 ) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t003_interval"
+description = "datepart of a day interval. Hand-written."
+columns = [{ name = "x1", type = "INTERVAL DAY" }]
+rows = [
+  ["INTERVAL '3' DAY"],
+  ["INTERVAL '-1' DAY"],
+]
+query = "SELECT DATEPART ( 'DAY' , x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "t004_null"
+description = "datepart of NULL. Hand-written."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT DATEPART ( 'MONTH' , x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "t005_wrong_field"
+description = "datepart with a field name it does not know raises. Hand-written."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["TIMESTAMP'2016-07-30 12:34:56'"],
+]
+query = "SELECT DATEPART ( 'FORTNIGHT' , x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["wrong-kind", "hand-written"]
