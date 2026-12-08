@@ -1,0 +1,15 @@
+category = "translation"
+construct = "bq.functions.timestamp.string"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "STRING of a TIMESTAMP in a zone east of UTC that moves the last hour of year 9999 into year 10000. Hand-written."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["TIMESTAMP '9999-12-31 23:00:00+00'", "'Asia/Tokyo'"],
+  ["TIMESTAMP '9999-12-31 14:59:59.999999+00'", "'Asia/Tokyo'"],
+]
+query = "SELECT STRING(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary", "hand-written"]
