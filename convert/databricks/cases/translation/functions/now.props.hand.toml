@@ -17,7 +17,7 @@ tags = ["type-combination", "hand-written"]
 
 [[case]]
 id = "q002"
-description = "now gives one value for the whole statement, in either spelling. Hand-written."
+description = "now with a seconds precision of 3: Databricks takes a precision only from 7 to 9, so it rejects the statement. Hand-written."
 columns = [{ name = "x1", type = "INT" }]
 rows = [
   ["1"],
@@ -26,7 +26,8 @@ rows = [
 ]
 query = "SELECT now ( ) = now ( 3 ) AS same FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["type-combination", "hand-written"]
+compile_error = true
+tags = ["error-parity", "hand-written"]
 
 [[case]]
 id = "q003"
