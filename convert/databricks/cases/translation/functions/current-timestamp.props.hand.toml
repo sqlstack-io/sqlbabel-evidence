@@ -41,3 +41,16 @@ rows = [
 query = "SELECT current_timestamp BETWEEN TIMESTAMP '2026-01-01 00:00:00' AND TIMESTAMP '2100-01-01 00:00:00' AS in_range FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "q004"
+description = "current_timestamp at a seconds precision of 6 reads the same instant as current_timestamp within one statement. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT current_timestamp = current_timestamp ( 6 ) AS same FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
