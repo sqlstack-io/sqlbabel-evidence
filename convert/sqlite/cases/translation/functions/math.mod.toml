@@ -91,3 +91,16 @@ rows = [
 query = "SELECT MOD ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "t008_distinct"
+description = "Mod with different arguments. Each row gives its arguments different values."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["7", "3"],
+  ["-7", "2"],
+  ["42", "5"],
+]
+query = "SELECT MOD ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "distinct-arguments"]

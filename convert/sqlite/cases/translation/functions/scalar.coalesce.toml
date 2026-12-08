@@ -91,3 +91,15 @@ rows = [
 query = "SELECT COALESCE ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "t008_distinct"
+description = "Coalesce of different values, the first NULL in one row. Each row gives its arguments different values."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["1", "2"],
+  ["NULL", "3"],
+]
+query = "SELECT COALESCE ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "distinct-arguments"]

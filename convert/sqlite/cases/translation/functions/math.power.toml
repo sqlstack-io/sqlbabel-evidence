@@ -91,3 +91,16 @@ rows = [
 query = "SELECT POWER ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "t008_distinct"
+description = "Power with different arguments. Each row gives its arguments different values."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["2", "3"],
+  ["3", "2"],
+  ["-2", "5"],
+]
+query = "SELECT POWER ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "distinct-arguments"]

@@ -29,3 +29,29 @@ rows = [
 query = "SELECT x1 NOT BETWEEN x2 AND x3 AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination"]
+
+[[case]]
+id = "t003_distinct"
+description = "BETWEEN with a value, a lower and an upper bound that differ. Each row gives its arguments different values."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }, { name = "x3", type = "integer" }]
+rows = [
+  ["5", "1", "10"],
+  ["0", "1", "10"],
+  ["10", "1", "5"],
+]
+query = "SELECT x1 BETWEEN x2 AND x3 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "distinct-arguments"]
+
+[[case]]
+id = "t004_distinct"
+description = "NOT BETWEEN over different texts. Each row gives its arguments different values."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }, { name = "x3", type = "text" }]
+rows = [
+  ["'b'", "'a'", "'c'"],
+  ["'a'", "'b'", "'c'"],
+  ["'c'", "'a'", "'b'"],
+]
+query = "SELECT x1 NOT BETWEEN x2 AND x3 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "distinct-arguments"]

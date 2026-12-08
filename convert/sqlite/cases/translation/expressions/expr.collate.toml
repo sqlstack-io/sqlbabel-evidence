@@ -29,3 +29,27 @@ rows = [
 query = "SELECT x1 = x2 COLLATE RTRIM AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination"]
+
+[[case]]
+id = "t003_distinct"
+description = "COLLATE NOCASE comparing texts that differ in case or letter. Each row gives its arguments different values."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'abc'", "'ABC'"],
+  ["'abc'", "'abd'"],
+]
+query = "SELECT x1 = x2 COLLATE NOCASE AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "distinct-arguments"]
+
+[[case]]
+id = "t004_distinct"
+description = "COLLATE RTRIM comparing texts that differ in trailing or leading spaces. Each row gives its arguments different values."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'abc  '", "'abc'"],
+  ["'abc'", "' abc'"],
+]
+query = "SELECT x1 = x2 COLLATE RTRIM AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "distinct-arguments"]

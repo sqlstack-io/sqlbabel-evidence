@@ -1,0 +1,17 @@
+category = "translation"
+construct = "bq.expressions.operators.op-and"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "x1 AND x2 where TRUE meets FALSE and each meets NULL. Each row gives its arguments different values. Hand-written."
+columns = [{ name = "x1", type = "BOOL" }, { name = "x2", type = "BOOL" }]
+rows = [
+  ["TRUE", "FALSE"],
+  ["FALSE", "TRUE"],
+  ["TRUE", "NULL"],
+  ["NULL", "FALSE"],
+]
+query = "SELECT x1 AND x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "distinct-arguments", "hand-written"]
