@@ -1,0 +1,27 @@
+category = "translation"
+construct = "dd.expressions.data-types.uuid"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "CAST(x1 AS UUID) of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11'"],
+  ["'00000000-0000-0000-0000-000000000000'"],
+  ["'A0EEBC99-9C0B-4EF8-BB6D-6BB9BD380A11'"],
+]
+query = "SELECT CAST(x1 AS UUID) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "CAST(x1 AS UUID) of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS UUID) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

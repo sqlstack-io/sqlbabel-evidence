@@ -1,0 +1,38 @@
+category = "translation"
+construct = "dd.expressions.data-types.uinteger"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "CAST(x1 AS UINTEGER) of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'0'"],
+  ["'7'"],
+  ["'12'"],
+]
+query = "SELECT CAST(x1 AS UINTEGER) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "CAST(x1 AS UINTEGER) of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS UINTEGER) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "CAST(x1 AS UINTEGER) of the boundary '4294967295'."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'4294967295'"],
+]
+query = "SELECT CAST(x1 AS UINTEGER) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

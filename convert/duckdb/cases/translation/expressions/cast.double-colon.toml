@@ -1,0 +1,97 @@
+category = "translation"
+construct = "dd.expressions.cast.double-colon"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "x1::BIGINT of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'-7'"],
+  ["'0'"],
+  ["'12'"],
+]
+query = "SELECT x1::BIGINT AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "x1::BIGINT of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT x1::BIGINT AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "x1::BIGINT of the boundary '9223372036854775808'."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'9223372036854775808'"],
+]
+query = "SELECT x1::BIGINT AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_types"
+description = "x1::DOUBLE of INTEGER values."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT x1::DOUBLE AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null"
+description = "x1::DOUBLE of a NULL INTEGER."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT x1::DOUBLE AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_types"
+description = "x1::VARCHAR of DOUBLE values."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["-2.5"],
+  ["1e21"],
+  ["0.1"],
+]
+query = "SELECT x1::VARCHAR AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t007_null"
+description = "x1::VARCHAR of a NULL DOUBLE."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT x1::VARCHAR AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t008_boundary"
+description = "x1::VARCHAR of the boundary 'NaN'."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["'NaN'"],
+]
+query = "SELECT x1::VARCHAR AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

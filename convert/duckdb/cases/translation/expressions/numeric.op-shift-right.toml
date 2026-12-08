@@ -1,0 +1,73 @@
+category = "translation"
+construct = "dd.expressions.numeric.op-shift-right"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "x1 >> x2 with arguments of type BIGINT, BIGINT."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["-7", "1"],
+  ["0", "3"],
+  ["12", "0"],
+]
+query = "SELECT x1 >> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "x1 >> x2 with arguments of type INTEGER, INTEGER."
+columns = [{ name = "x1", type = "INTEGER" }, { name = "x2", type = "INTEGER" }]
+rows = [
+  ["-7", "1"],
+  ["0", "3"],
+  ["12", "0"],
+]
+query = "SELECT x1 >> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "x1 >> x2 with NULL as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["NULL", "1"],
+]
+query = "SELECT x1 >> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_null"
+description = "x1 >> x2 with NULL as argument 2."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["-7", "NULL"],
+]
+query = "SELECT x1 >> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary"
+description = "x1 >> x2 with the boundary 9223372036854775807 as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["9223372036854775807", "1"],
+]
+query = "SELECT x1 >> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary"
+description = "x1 >> x2 with the boundary -9223372036854775808 as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["-9223372036854775808", "1"],
+]
+query = "SELECT x1 >> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

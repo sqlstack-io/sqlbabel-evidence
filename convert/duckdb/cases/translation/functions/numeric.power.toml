@@ -1,0 +1,73 @@
+category = "translation"
+construct = "dd.functions.numeric.power"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "power(x1, x2) with arguments of type DOUBLE, DOUBLE."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["-2.5", "2"],
+  ["0", "3"],
+  ["0.125", "-1"],
+]
+query = "SELECT power(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "power(x1, x2) with arguments of type BIGINT, BIGINT."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["-7", "2"],
+  ["0", "3"],
+  ["12", "1"],
+]
+query = "SELECT power(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "power(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["NULL", "2"],
+]
+query = "SELECT power(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_null"
+description = "power(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["-2.5", "NULL"],
+]
+query = "SELECT power(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary"
+description = "power(x1, x2) with the boundary 'NaN' as argument 1."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["'NaN'", "2"],
+]
+query = "SELECT power(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary"
+description = "power(x1, x2) with the boundary '-inf' as argument 1."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["'-inf'", "2"],
+]
+query = "SELECT power(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

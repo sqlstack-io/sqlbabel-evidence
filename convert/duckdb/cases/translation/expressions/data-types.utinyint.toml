@@ -1,0 +1,38 @@
+category = "translation"
+construct = "dd.expressions.data-types.utinyint"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "CAST(x1 AS UTINYINT) of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'0'"],
+  ["'7'"],
+  ["'12'"],
+]
+query = "SELECT CAST(x1 AS UTINYINT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "CAST(x1 AS UTINYINT) of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS UTINYINT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "CAST(x1 AS UTINYINT) of the boundary '255'."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'255'"],
+]
+query = "SELECT CAST(x1 AS UTINYINT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

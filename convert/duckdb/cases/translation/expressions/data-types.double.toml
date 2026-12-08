@@ -1,0 +1,73 @@
+category = "translation"
+construct = "dd.expressions.data-types.double"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "CAST(x1 AS DOUBLE) of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'-2.5'"],
+  ["'0.125'"],
+  ["'12'"],
+]
+query = "SELECT CAST(x1 AS DOUBLE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "CAST(x1 AS DOUBLE) of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS DOUBLE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "CAST(x1 AS DOUBLE) of the boundary 'NaN'."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'NaN'"],
+]
+query = "SELECT CAST(x1 AS DOUBLE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "CAST(x1 AS DOUBLE) of the boundary '-inf'."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'-inf'"],
+]
+query = "SELECT CAST(x1 AS DOUBLE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "CAST(x1 AS FLOAT8) of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'-2.5'"],
+  ["'0.125'"],
+  ["'12'"],
+]
+query = "SELECT CAST(x1 AS FLOAT8) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "CAST(x1 AS FLOAT8) of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS FLOAT8) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

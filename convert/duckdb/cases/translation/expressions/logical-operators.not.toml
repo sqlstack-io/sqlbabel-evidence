@@ -1,0 +1,27 @@
+category = "translation"
+construct = "dd.expressions.logical-operators.not"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "NOT x1 with arguments of type BOOLEAN."
+columns = [{ name = "x1", type = "BOOLEAN" }]
+rows = [
+  ["TRUE"],
+  ["FALSE"],
+  ["TRUE"],
+]
+query = "SELECT NOT x1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "NOT x1 with NULL as argument 1."
+columns = [{ name = "x1", type = "BOOLEAN" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT NOT x1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
