@@ -1,0 +1,27 @@
+category = "translation"
+construct = "bq.functions.geography.st-astext"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "ST_ASTEXT(x1) with arguments of type GEOGRAPHY."
+columns = [{ name = "x1", type = "GEOGRAPHY" }]
+rows = [
+  ["ST_GEOGPOINT(1, 2)"],
+  ["ST_GEOGPOINT(-122.35, 47.62)"],
+  ["ST_GEOGPOINT(0, 0)"],
+]
+query = "SELECT ST_ASTEXT(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "ST_ASTEXT(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "GEOGRAPHY" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT ST_ASTEXT(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

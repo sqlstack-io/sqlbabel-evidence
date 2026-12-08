@@ -1,0 +1,141 @@
+category = "translation"
+construct = "bq.functions.date.parse-date"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "PARSE_DATE('%Y-%m-%d', x1) with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'2016-07-30'"],
+  ["'2000-02-29'"],
+  ["'1969-12-31'"],
+]
+query = "SELECT PARSE_DATE('%Y-%m-%d', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "PARSE_DATE('%Y-%m-%d', x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT PARSE_DATE('%Y-%m-%d', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "PARSE_DATE('%Y-%m-%d', x1) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT PARSE_DATE('%Y-%m-%d', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "PARSE_DATE('%Y-%m-%d', x1) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT PARSE_DATE('%Y-%m-%d', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "PARSE_DATE('%Y%m%d', x1) with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'20160730'"],
+  ["'20000229'"],
+  ["'19691231'"],
+]
+query = "SELECT PARSE_DATE('%Y%m%d', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "PARSE_DATE('%Y%m%d', x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT PARSE_DATE('%Y%m%d', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "PARSE_DATE('%Y%m%d', x1) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT PARSE_DATE('%Y%m%d', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "PARSE_DATE('%Y%m%d', x1) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT PARSE_DATE('%Y%m%d', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t009_types"
+description = "PARSE_DATE('%A %b %e %Y', x1) with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'Saturday Jul 30 2016'"],
+  ["'Tuesday Feb 29 2000'"],
+  ["'Wednesday Dec 31 1969'"],
+]
+query = "SELECT PARSE_DATE('%A %b %e %Y', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t010_null"
+description = "PARSE_DATE('%A %b %e %Y', x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT PARSE_DATE('%A %b %e %Y', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t011_boundary"
+description = "PARSE_DATE('%A %b %e %Y', x1) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT PARSE_DATE('%A %b %e %Y', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t012_boundary"
+description = "PARSE_DATE('%A %b %e %Y', x1) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT PARSE_DATE('%A %b %e %Y', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

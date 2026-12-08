@@ -1,0 +1,60 @@
+category = "translation"
+construct = "bq.expressions.operators.interval-arithmetic-operators"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "x1 + x2 with arguments of type DATE, INTERVAL."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["DATE '2016-07-30'", "INTERVAL '1-2 3 4:5:6.789' YEAR TO SECOND"],
+  ["DATE '2000-02-29'", "INTERVAL 30 DAY"],
+  ["DATE '1969-12-31'", "INTERVAL -90 MINUTE"],
+]
+query = "SELECT x1 + x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "x1 + x2 with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["NULL", "INTERVAL '1-2 3 4:5:6.789' YEAR TO SECOND"],
+]
+query = "SELECT x1 + x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null"
+description = "x1 + x2 with NULL as argument 2."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["DATE '2016-07-30'", "NULL"],
+]
+query = "SELECT x1 + x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "x1 + x2 with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["DATE '0001-01-01'", "INTERVAL '1-2 3 4:5:6.789' YEAR TO SECOND"],
+]
+query = "SELECT x1 + x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "x1 + x2 with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["DATE '9999-12-31'", "INTERVAL '1-2 3 4:5:6.789' YEAR TO SECOND"],
+]
+query = "SELECT x1 + x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

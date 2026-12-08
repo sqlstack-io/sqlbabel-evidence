@@ -1,0 +1,279 @@
+category = "translation"
+construct = "bq.functions.date.format-date"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "FORMAT_DATE('%Y-%m-%d', x1) with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '2016-07-30'"],
+  ["DATE '2000-02-29'"],
+  ["DATE '1969-12-31'"],
+]
+query = "SELECT FORMAT_DATE('%Y-%m-%d', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "FORMAT_DATE('%Y-%m-%d', x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT FORMAT_DATE('%Y-%m-%d', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "FORMAT_DATE('%Y-%m-%d', x1) with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '0001-01-01'"],
+]
+query = "SELECT FORMAT_DATE('%Y-%m-%d', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "FORMAT_DATE('%Y-%m-%d', x1) with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '9999-12-31'"],
+]
+query = "SELECT FORMAT_DATE('%Y-%m-%d', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "FORMAT_DATE('%A %d %B %Y', x1) with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '2016-07-30'"],
+  ["DATE '2000-02-29'"],
+  ["DATE '1969-12-31'"],
+]
+query = "SELECT FORMAT_DATE('%A %d %B %Y', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "FORMAT_DATE('%A %d %B %Y', x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT FORMAT_DATE('%A %d %B %Y', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "FORMAT_DATE('%A %d %B %Y', x1) with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '0001-01-01'"],
+]
+query = "SELECT FORMAT_DATE('%A %d %B %Y', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "FORMAT_DATE('%A %d %B %Y', x1) with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '9999-12-31'"],
+]
+query = "SELECT FORMAT_DATE('%A %d %B %Y', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t009_types"
+description = "FORMAT_DATE('%j %U %W %u %w', x1) with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '2016-07-30'"],
+  ["DATE '2000-02-29'"],
+  ["DATE '1969-12-31'"],
+]
+query = "SELECT FORMAT_DATE('%j %U %W %u %w', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t010_null"
+description = "FORMAT_DATE('%j %U %W %u %w', x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT FORMAT_DATE('%j %U %W %u %w', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t011_boundary"
+description = "FORMAT_DATE('%j %U %W %u %w', x1) with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '0001-01-01'"],
+]
+query = "SELECT FORMAT_DATE('%j %U %W %u %w', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t012_boundary"
+description = "FORMAT_DATE('%j %U %W %u %w', x1) with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '9999-12-31'"],
+]
+query = "SELECT FORMAT_DATE('%j %U %W %u %w', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t013_types"
+description = "FORMAT_DATE('%x', x1) with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '2016-07-30'"],
+  ["DATE '2000-02-29'"],
+  ["DATE '1969-12-31'"],
+]
+query = "SELECT FORMAT_DATE('%x', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t014_null"
+description = "FORMAT_DATE('%x', x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT FORMAT_DATE('%x', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t015_boundary"
+description = "FORMAT_DATE('%x', x1) with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '0001-01-01'"],
+]
+query = "SELECT FORMAT_DATE('%x', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t016_boundary"
+description = "FORMAT_DATE('%x', x1) with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '9999-12-31'"],
+]
+query = "SELECT FORMAT_DATE('%x', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t017_types"
+description = "FORMAT_DATE('%G-W%V', x1) with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '2016-07-30'"],
+  ["DATE '2000-02-29'"],
+  ["DATE '1969-12-31'"],
+]
+query = "SELECT FORMAT_DATE('%G-W%V', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t018_null"
+description = "FORMAT_DATE('%G-W%V', x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT FORMAT_DATE('%G-W%V', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t019_boundary"
+description = "FORMAT_DATE('%G-W%V', x1) with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '0001-01-01'"],
+]
+query = "SELECT FORMAT_DATE('%G-W%V', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t020_boundary"
+description = "FORMAT_DATE('%G-W%V', x1) with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '9999-12-31'"],
+]
+query = "SELECT FORMAT_DATE('%G-W%V', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t021_types"
+description = "FORMAT_DATE('%b %e %y', x1) with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '2016-07-30'"],
+  ["DATE '2000-02-29'"],
+  ["DATE '1969-12-31'"],
+]
+query = "SELECT FORMAT_DATE('%b %e %y', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t022_null"
+description = "FORMAT_DATE('%b %e %y', x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT FORMAT_DATE('%b %e %y', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t023_boundary"
+description = "FORMAT_DATE('%b %e %y', x1) with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '0001-01-01'"],
+]
+query = "SELECT FORMAT_DATE('%b %e %y', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t024_boundary"
+description = "FORMAT_DATE('%b %e %y', x1) with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '9999-12-31'"],
+]
+query = "SELECT FORMAT_DATE('%b %e %y', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

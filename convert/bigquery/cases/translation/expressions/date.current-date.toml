@@ -1,0 +1,29 @@
+category = "translation"
+construct = "bq.expressions.date.current-date"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "SELECT CURRENT_DATE = CURRENT_DATE() AS r FROM input ORDER BY ordinal over INT64."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT CURRENT_DATE = CURRENT_DATE() AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "SELECT CURRENT_DATE > DATE '2026-01-01' AS r FROM input ORDER BY ordinal over INT64."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT CURRENT_DATE > DATE '2026-01-01' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

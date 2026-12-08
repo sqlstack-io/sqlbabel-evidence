@@ -1,0 +1,128 @@
+category = "translation"
+construct = "bq.functions.time-series.datetime-bucket"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "DATETIME_BUCKET(x1, x2) with arguments of type DATETIME, INTERVAL."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["DATETIME '2016-07-30 12:34:56.123456'", "INTERVAL 6 HOUR"],
+  ["DATETIME '2000-02-29 00:00:00'", "INTERVAL 90 MINUTE"],
+  ["DATETIME '1969-12-31 23:59:59.999999'", "INTERVAL 2 DAY"],
+]
+query = "SELECT DATETIME_BUCKET(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "DATETIME_BUCKET(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["NULL", "INTERVAL 6 HOUR"],
+]
+query = "SELECT DATETIME_BUCKET(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null"
+description = "DATETIME_BUCKET(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["DATETIME '2016-07-30 12:34:56.123456'", "NULL"],
+]
+query = "SELECT DATETIME_BUCKET(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "DATETIME_BUCKET(x1, x2) with the boundary DATETIME '0001-01-01 00:00:00' as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["DATETIME '0001-01-01 00:00:00'", "INTERVAL 6 HOUR"],
+]
+query = "SELECT DATETIME_BUCKET(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "DATETIME_BUCKET(x1, x2) with the boundary DATETIME '9999-12-31 23:59:59.999999' as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["DATETIME '9999-12-31 23:59:59.999999'", "INTERVAL 6 HOUR"],
+]
+query = "SELECT DATETIME_BUCKET(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_types"
+description = "DATETIME_BUCKET(x1, x2, x3) with arguments of type DATETIME, INTERVAL, DATETIME."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INTERVAL" }, { name = "x3", type = "DATETIME" }]
+rows = [
+  ["DATETIME '2016-07-30 12:34:56.123456'", "INTERVAL 6 HOUR", "DATETIME '2016-01-01 23:59:59'"],
+  ["DATETIME '2000-02-29 00:00:00'", "INTERVAL 90 MINUTE", "DATETIME '2000-02-28 00:00:00.000001'"],
+  ["DATETIME '1969-12-31 23:59:59.999999'", "INTERVAL 2 DAY", "DATETIME '1970-01-01 00:00:00'"],
+]
+query = "SELECT DATETIME_BUCKET(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t007_null"
+description = "DATETIME_BUCKET(x1, x2, x3) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INTERVAL" }, { name = "x3", type = "DATETIME" }]
+rows = [
+  ["NULL", "INTERVAL 6 HOUR", "DATETIME '2016-01-01 23:59:59'"],
+]
+query = "SELECT DATETIME_BUCKET(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t008_null"
+description = "DATETIME_BUCKET(x1, x2, x3) with NULL as argument 2."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INTERVAL" }, { name = "x3", type = "DATETIME" }]
+rows = [
+  ["DATETIME '2016-07-30 12:34:56.123456'", "NULL", "DATETIME '2016-01-01 23:59:59'"],
+]
+query = "SELECT DATETIME_BUCKET(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t009_null"
+description = "DATETIME_BUCKET(x1, x2, x3) with NULL as argument 3."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INTERVAL" }, { name = "x3", type = "DATETIME" }]
+rows = [
+  ["DATETIME '2016-07-30 12:34:56.123456'", "INTERVAL 6 HOUR", "NULL"],
+]
+query = "SELECT DATETIME_BUCKET(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t010_boundary"
+description = "DATETIME_BUCKET(x1, x2, x3) with the boundary DATETIME '0001-01-01 00:00:00' as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INTERVAL" }, { name = "x3", type = "DATETIME" }]
+rows = [
+  ["DATETIME '0001-01-01 00:00:00'", "INTERVAL 6 HOUR", "DATETIME '2016-01-01 23:59:59'"],
+]
+query = "SELECT DATETIME_BUCKET(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t011_boundary"
+description = "DATETIME_BUCKET(x1, x2, x3) with the boundary DATETIME '9999-12-31 23:59:59.999999' as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INTERVAL" }, { name = "x3", type = "DATETIME" }]
+rows = [
+  ["DATETIME '9999-12-31 23:59:59.999999'", "INTERVAL 6 HOUR", "DATETIME '2016-01-01 23:59:59'"],
+]
+query = "SELECT DATETIME_BUCKET(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

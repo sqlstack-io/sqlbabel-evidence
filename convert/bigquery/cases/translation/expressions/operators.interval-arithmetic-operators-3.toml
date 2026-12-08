@@ -1,0 +1,60 @@
+category = "translation"
+construct = "bq.expressions.operators.interval-arithmetic-operators-3"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "x1 - x2 with arguments of type TIMESTAMP, INTERVAL."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["TIMESTAMP '2016-07-30 12:34:56.123456+00'", "INTERVAL 30 DAY"],
+  ["TIMESTAMP '2000-02-29 00:00:00-08'", "INTERVAL -90 MINUTE"],
+  ["TIMESTAMP '1969-12-31 23:59:59.999999+00'", "INTERVAL '0-0 1 2:3:4.5' YEAR TO SECOND"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "x1 - x2 with NULL as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["NULL", "INTERVAL 30 DAY"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null"
+description = "x1 - x2 with NULL as argument 2."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["TIMESTAMP '2016-07-30 12:34:56.123456+00'", "NULL"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "x1 - x2 with the boundary TIMESTAMP '0001-01-01 00:00:00+00' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["TIMESTAMP '0001-01-01 00:00:00+00'", "INTERVAL 30 DAY"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "x1 - x2 with the boundary TIMESTAMP '9999-12-31 23:59:59.999999+00' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["TIMESTAMP '9999-12-31 23:59:59.999999+00'", "INTERVAL 30 DAY"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

@@ -1,0 +1,57 @@
+category = "translation"
+construct = "bq.functions.range.range-end"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_boundary"
+description = "RANGE_END of half-open, unbounded and NULL date ranges."
+columns = [{ name = "x1", type = "RANGE<DATE>" }]
+rows = [
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'"],
+  ["RANGE<DATE> '[UNBOUNDED, 2020-02-01)'"],
+  ["RANGE<DATE> '[2020-01-01, UNBOUNDED)'"],
+  ["RANGE<DATE> '[UNBOUNDED, UNBOUNDED)'"],
+  ["NULL"],
+]
+query = "SELECT RANGE_END(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t002_boundary"
+description = "RANGE_END of timestamp ranges with offsets and UNBOUNDED."
+columns = [{ name = "x1", type = "RANGE<TIMESTAMP>" }]
+rows = [
+  ["RANGE<TIMESTAMP> '[2020-01-01 00:00:00.000001+00, 2020-01-02 00:00:00+00)'"],
+  ["RANGE<TIMESTAMP> '[UNBOUNDED, 2020-01-02 00:00:00-08)'"],
+  ["RANGE<TIMESTAMP> '[2020-01-01 00:00:00+05:30, UNBOUNDED)'"],
+  ["NULL"],
+]
+query = "SELECT RANGE_END(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t003_boundary"
+description = "RANGE_END of datetime ranges with microseconds and UNBOUNDED."
+columns = [{ name = "x1", type = "RANGE<DATETIME>" }]
+rows = [
+  ["RANGE<DATETIME> '[2020-01-01 00:00:00, 2020-01-01 12:00:00.5)'"],
+  ["RANGE<DATETIME> '[UNBOUNDED, 2020-01-01 00:00:00)'"],
+  ["RANGE<DATETIME> '[2019-12-31 23:59:59.999999, UNBOUNDED)'"],
+  ["NULL"],
+]
+query = "SELECT RANGE_END(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_type"
+description = "RANGE_END of a range literal."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT RANGE_END(RANGE<DATE> '[2020-01-01, UNBOUNDED)') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

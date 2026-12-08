@@ -1,0 +1,49 @@
+category = "translation"
+construct = "bq.functions.range.range-overlaps"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_boundary"
+description = "RANGE_OVERLAPS of date ranges: adjacent, crossing by a day, unbounded on either side, disjoint, NULL."
+columns = [{ name = "x1", type = "RANGE<DATE>" }, { name = "x2", type = "RANGE<DATE>" }]
+rows = [
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "RANGE<DATE> '[2020-02-01, 2020-03-01)'"],
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "RANGE<DATE> '[2020-01-31, 2020-03-01)'"],
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "RANGE<DATE> '[UNBOUNDED, 2020-01-01)'"],
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "RANGE<DATE> '[UNBOUNDED, 2020-01-02)'"],
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "RANGE<DATE> '[2020-02-01, UNBOUNDED)'"],
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "RANGE<DATE> '[2020-01-15, UNBOUNDED)'"],
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "RANGE<DATE> '[2019-01-01, 2019-06-01)'"],
+  ["RANGE<DATE> '[UNBOUNDED, UNBOUNDED)'", "RANGE<DATE> '[UNBOUNDED, 2020-01-01)'"],
+  ["NULL", "RANGE<DATE> '[2020-01-01, 2020-02-01)'"],
+]
+query = "SELECT RANGE_OVERLAPS(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t002_type"
+description = "RANGE_OVERLAPS of date ranges against a range literal."
+columns = [{ name = "x1", type = "RANGE<DATE>" }]
+rows = [
+  ["RANGE<DATE> '[2020-02-01, UNBOUNDED)'"],
+  ["RANGE<DATE> '[2020-01-31, UNBOUNDED)'"],
+  ["RANGE<DATE> '[UNBOUNDED, 2020-01-01)'"],
+  ["NULL"],
+]
+query = "SELECT RANGE_OVERLAPS(x1, RANGE<DATE> '[2020-01-01, 2020-02-01)') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_boundary"
+description = "RANGE_OVERLAPS of timestamp ranges a microsecond apart and in different offsets."
+columns = [{ name = "x1", type = "RANGE<TIMESTAMP>" }, { name = "x2", type = "RANGE<TIMESTAMP>" }]
+rows = [
+  ["RANGE<TIMESTAMP> '[2020-01-01 00:00:00+00, 2020-01-02 00:00:00+00)'", "RANGE<TIMESTAMP> '[2020-01-02 00:00:00+00, UNBOUNDED)'"],
+  ["RANGE<TIMESTAMP> '[2020-01-01 00:00:00+00, 2020-01-02 00:00:00+00)'", "RANGE<TIMESTAMP> '[2020-01-01 23:59:59.999999+00, UNBOUNDED)'"],
+  ["RANGE<TIMESTAMP> '[UNBOUNDED, 2020-01-01 00:00:00+00)'", "RANGE<TIMESTAMP> '[2019-12-31 16:00:00-08, 2020-01-03 00:00:00+00)'"],
+]
+query = "SELECT RANGE_OVERLAPS(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

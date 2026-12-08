@@ -1,0 +1,49 @@
+category = "translation"
+construct = "bq.functions.timestamp.timestamp-millis"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "TIMESTAMP_MILLIS(x1) with arguments of type INT64."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["1469882096123"],
+  ["0"],
+  ["-1"],
+]
+query = "SELECT TIMESTAMP_MILLIS(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "TIMESTAMP_MILLIS(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT TIMESTAMP_MILLIS(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "TIMESTAMP_MILLIS(x1) with the boundary 9223372036854775807 as argument 1."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["9223372036854775807"],
+]
+query = "SELECT TIMESTAMP_MILLIS(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "TIMESTAMP_MILLIS(x1) with the boundary -9223372036854775808 as argument 1."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["-9223372036854775808"],
+]
+query = "SELECT TIMESTAMP_MILLIS(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

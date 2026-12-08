@@ -1,0 +1,73 @@
+category = "translation"
+construct = "bq.functions.json.json-strip-nulls"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "JSON_STRIP_NULLS(x1) with arguments of type JSON."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["JSON '{\"a\": 1, \"b\": [10, 20], \"c\": {\"d\": \"x\"}}'"],
+  ["JSON '[1, \"two\", null, true]'"],
+  ["JSON '{\"a\": -2.5, \"b\": [], \"c\": null}'"],
+]
+query = "SELECT JSON_STRIP_NULLS(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "JSON_STRIP_NULLS(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT JSON_STRIP_NULLS(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "JSON_STRIP_NULLS(x1) with the boundary JSON 'null' as argument 1."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["JSON 'null'"],
+]
+query = "SELECT JSON_STRIP_NULLS(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_types"
+description = "JSON_STRIP_NULLS(x1, include_arrays => FALSE, remove_empty => TRUE) with arguments of type JSON."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["JSON '{\"a\": 1, \"b\": [10, 20], \"c\": {\"d\": \"x\"}}'"],
+  ["JSON '[1, \"two\", null, true]'"],
+  ["JSON '{\"a\": -2.5, \"b\": [], \"c\": null}'"],
+]
+query = "SELECT JSON_STRIP_NULLS(x1, include_arrays => FALSE, remove_empty => TRUE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null"
+description = "JSON_STRIP_NULLS(x1, include_arrays => FALSE, remove_empty => TRUE) with NULL as argument 1."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT JSON_STRIP_NULLS(x1, include_arrays => FALSE, remove_empty => TRUE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_boundary"
+description = "JSON_STRIP_NULLS(x1, include_arrays => FALSE, remove_empty => TRUE) with the boundary JSON 'null' as argument 1."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["JSON 'null'"],
+]
+query = "SELECT JSON_STRIP_NULLS(x1, include_arrays => FALSE, remove_empty => TRUE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

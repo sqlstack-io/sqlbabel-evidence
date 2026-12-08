@@ -1,0 +1,92 @@
+category = "translation"
+construct = "bq.functions.range.range-contains"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_boundary"
+description = "RANGE_CONTAINS of a date on both sides of each bound of half-open, unbounded and NULL ranges."
+columns = [{ name = "x1", type = "RANGE<DATE>" }, { name = "x2", type = "DATE" }]
+rows = [
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "DATE '2019-12-31'"],
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "DATE '2020-01-01'"],
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "DATE '2020-01-31'"],
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "DATE '2020-02-01'"],
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "DATE '2020-02-02'"],
+  ["RANGE<DATE> '[UNBOUNDED, 2020-02-01)'", "DATE '0001-01-01'"],
+  ["RANGE<DATE> '[UNBOUNDED, 2020-02-01)'", "DATE '2020-01-31'"],
+  ["RANGE<DATE> '[UNBOUNDED, 2020-02-01)'", "DATE '2020-02-01'"],
+  ["RANGE<DATE> '[2020-01-01, UNBOUNDED)'", "DATE '2019-12-31'"],
+  ["RANGE<DATE> '[2020-01-01, UNBOUNDED)'", "DATE '2020-01-01'"],
+  ["RANGE<DATE> '[2020-01-01, UNBOUNDED)'", "DATE '9999-12-31'"],
+  ["RANGE<DATE> '[UNBOUNDED, UNBOUNDED)'", "DATE '2020-01-01'"],
+  ["NULL", "DATE '2020-01-01'"],
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "NULL"],
+]
+query = "SELECT RANGE_CONTAINS(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t002_boundary"
+description = "RANGE_CONTAINS of one date range in another: equal, sharing a bound, crossing a bound, unbounded, adjacent."
+columns = [{ name = "x1", type = "RANGE<DATE>" }, { name = "x2", type = "RANGE<DATE>" }]
+rows = [
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "RANGE<DATE> '[2020-01-01, 2020-02-01)'"],
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "RANGE<DATE> '[2020-01-01, 2020-01-02)'"],
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "RANGE<DATE> '[2020-01-15, 2020-02-02)'"],
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "RANGE<DATE> '[2019-12-31, 2020-01-15)'"],
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "RANGE<DATE> '[UNBOUNDED, 2020-01-15)'"],
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "RANGE<DATE> '[2020-02-01, 2020-03-01)'"],
+  ["RANGE<DATE> '[UNBOUNDED, 2020-02-01)'", "RANGE<DATE> '[UNBOUNDED, 2020-01-15)'"],
+  ["RANGE<DATE> '[UNBOUNDED, UNBOUNDED)'", "RANGE<DATE> '[2020-01-01, UNBOUNDED)'"],
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "NULL"],
+]
+query = "SELECT RANGE_CONTAINS(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t003_type"
+description = "RANGE_CONTAINS of a range literal and dates around its bounds."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '2019-12-31'"],
+  ["DATE '2020-01-01'"],
+  ["DATE '2020-02-01'"],
+  ["NULL"],
+]
+query = "SELECT RANGE_CONTAINS(RANGE<DATE> '[2020-01-01, 2020-02-01)', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_boundary"
+description = "RANGE_CONTAINS of timestamps a microsecond either side of each bound."
+columns = [{ name = "x1", type = "RANGE<TIMESTAMP>" }, { name = "x2", type = "TIMESTAMP" }]
+rows = [
+  ["RANGE<TIMESTAMP> '[2020-01-01 00:00:00+00, 2020-01-02 00:00:00+00)'", "TIMESTAMP '2019-12-31 23:59:59.999999+00'"],
+  ["RANGE<TIMESTAMP> '[2020-01-01 00:00:00+00, 2020-01-02 00:00:00+00)'", "TIMESTAMP '2020-01-01 00:00:00+00'"],
+  ["RANGE<TIMESTAMP> '[2020-01-01 00:00:00+00, 2020-01-02 00:00:00+00)'", "TIMESTAMP '2020-01-01 23:59:59.999999+00'"],
+  ["RANGE<TIMESTAMP> '[2020-01-01 00:00:00+00, 2020-01-02 00:00:00+00)'", "TIMESTAMP '2020-01-02 00:00:00+00'"],
+  ["RANGE<TIMESTAMP> '[UNBOUNDED, 2020-01-02 00:00:00+00)'", "TIMESTAMP '2020-01-01 23:59:59.999999+00'"],
+  ["RANGE<TIMESTAMP> '[2020-01-01 00:00:00+00, UNBOUNDED)'", "TIMESTAMP '2019-12-31 23:59:59.999999+00'"],
+]
+query = "SELECT RANGE_CONTAINS(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "RANGE_CONTAINS of datetimes a microsecond either side of each bound."
+columns = [{ name = "x1", type = "RANGE<DATETIME>" }, { name = "x2", type = "DATETIME" }]
+rows = [
+  ["RANGE<DATETIME> '[2020-01-01 00:00:00, 2020-01-01 12:00:00)'", "DATETIME '2019-12-31 23:59:59.999999'"],
+  ["RANGE<DATETIME> '[2020-01-01 00:00:00, 2020-01-01 12:00:00)'", "DATETIME '2020-01-01 00:00:00'"],
+  ["RANGE<DATETIME> '[2020-01-01 00:00:00, 2020-01-01 12:00:00)'", "DATETIME '2020-01-01 11:59:59.999999'"],
+  ["RANGE<DATETIME> '[2020-01-01 00:00:00, 2020-01-01 12:00:00)'", "DATETIME '2020-01-01 12:00:00'"],
+  ["RANGE<DATETIME> '[UNBOUNDED, 2020-01-01 12:00:00)'", "DATETIME '2020-01-01 11:59:59.999999'"],
+  ["RANGE<DATETIME> '[2020-01-01 00:00:00, UNBOUNDED)'", "DATETIME '2019-12-31 23:59:59.999999'"],
+]
+query = "SELECT RANGE_CONTAINS(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

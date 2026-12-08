@@ -1,0 +1,95 @@
+category = "translation"
+construct = "bq.functions.time.parse-time"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "PARSE_TIME('%H:%M:%S', x1) with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'12:34:56'"],
+  ["'00:00:00'"],
+  ["'23:59:59'"],
+]
+query = "SELECT PARSE_TIME('%H:%M:%S', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "PARSE_TIME('%H:%M:%S', x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT PARSE_TIME('%H:%M:%S', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "PARSE_TIME('%H:%M:%S', x1) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT PARSE_TIME('%H:%M:%S', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "PARSE_TIME('%H:%M:%S', x1) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT PARSE_TIME('%H:%M:%S', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "PARSE_TIME('%I:%M %p', x1) with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'01:30 PM'"],
+  ["'12:00 AM'"],
+  ["'11:59 PM'"],
+]
+query = "SELECT PARSE_TIME('%I:%M %p', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "PARSE_TIME('%I:%M %p', x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT PARSE_TIME('%I:%M %p', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "PARSE_TIME('%I:%M %p', x1) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT PARSE_TIME('%I:%M %p', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "PARSE_TIME('%I:%M %p', x1) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT PARSE_TIME('%I:%M %p', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

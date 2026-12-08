@@ -1,0 +1,345 @@
+category = "translation"
+construct = "bq.functions.timestamp.timestamp-sub"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 MICROSECOND) with arguments of type TIMESTAMP, INT64."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '2016-07-30 12:34:56.123456+00'", "3"],
+  ["TIMESTAMP '2000-02-29 00:00:00-08'", "-1"],
+  ["TIMESTAMP '1969-12-31 23:59:59.999999+00'", "0"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 MICROSECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 MICROSECOND) with NULL as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "3"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 MICROSECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 MICROSECOND) with NULL as argument 2."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '2016-07-30 12:34:56.123456+00'", "NULL"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 MICROSECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 MICROSECOND) with the boundary TIMESTAMP '0001-01-01 00:00:00+00' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '0001-01-01 00:00:00+00'", "3"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 MICROSECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 MICROSECOND) with the boundary TIMESTAMP '9999-12-31 23:59:59.999999+00' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '9999-12-31 23:59:59.999999+00'", "3"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 MICROSECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_types"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 MILLISECOND) with arguments of type TIMESTAMP, INT64."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '2016-07-30 12:34:56.123456+00'", "3"],
+  ["TIMESTAMP '2000-02-29 00:00:00-08'", "-1"],
+  ["TIMESTAMP '1969-12-31 23:59:59.999999+00'", "0"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 MILLISECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t007_null"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 MILLISECOND) with NULL as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "3"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 MILLISECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t008_null"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 MILLISECOND) with NULL as argument 2."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '2016-07-30 12:34:56.123456+00'", "NULL"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 MILLISECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t009_boundary"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 MILLISECOND) with the boundary TIMESTAMP '0001-01-01 00:00:00+00' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '0001-01-01 00:00:00+00'", "3"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 MILLISECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t010_boundary"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 MILLISECOND) with the boundary TIMESTAMP '9999-12-31 23:59:59.999999+00' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '9999-12-31 23:59:59.999999+00'", "3"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 MILLISECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t011_types"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 SECOND) with arguments of type TIMESTAMP, INT64."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '2016-07-30 12:34:56.123456+00'", "3"],
+  ["TIMESTAMP '2000-02-29 00:00:00-08'", "-1"],
+  ["TIMESTAMP '1969-12-31 23:59:59.999999+00'", "0"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 SECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t012_null"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 SECOND) with NULL as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "3"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 SECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t013_null"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 SECOND) with NULL as argument 2."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '2016-07-30 12:34:56.123456+00'", "NULL"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 SECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t014_boundary"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 SECOND) with the boundary TIMESTAMP '0001-01-01 00:00:00+00' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '0001-01-01 00:00:00+00'", "3"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 SECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t015_boundary"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 SECOND) with the boundary TIMESTAMP '9999-12-31 23:59:59.999999+00' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '9999-12-31 23:59:59.999999+00'", "3"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 SECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t016_types"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 MINUTE) with arguments of type TIMESTAMP, INT64."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '2016-07-30 12:34:56.123456+00'", "3"],
+  ["TIMESTAMP '2000-02-29 00:00:00-08'", "-1"],
+  ["TIMESTAMP '1969-12-31 23:59:59.999999+00'", "0"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 MINUTE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t017_null"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 MINUTE) with NULL as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "3"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 MINUTE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t018_null"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 MINUTE) with NULL as argument 2."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '2016-07-30 12:34:56.123456+00'", "NULL"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 MINUTE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t019_boundary"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 MINUTE) with the boundary TIMESTAMP '0001-01-01 00:00:00+00' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '0001-01-01 00:00:00+00'", "3"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 MINUTE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t020_boundary"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 MINUTE) with the boundary TIMESTAMP '9999-12-31 23:59:59.999999+00' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '9999-12-31 23:59:59.999999+00'", "3"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 MINUTE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t021_types"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 HOUR) with arguments of type TIMESTAMP, INT64."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '2016-07-30 12:34:56.123456+00'", "3"],
+  ["TIMESTAMP '2000-02-29 00:00:00-08'", "-1"],
+  ["TIMESTAMP '1969-12-31 23:59:59.999999+00'", "0"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 HOUR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t022_null"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 HOUR) with NULL as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "3"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 HOUR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t023_null"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 HOUR) with NULL as argument 2."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '2016-07-30 12:34:56.123456+00'", "NULL"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 HOUR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t024_boundary"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 HOUR) with the boundary TIMESTAMP '0001-01-01 00:00:00+00' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '0001-01-01 00:00:00+00'", "3"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 HOUR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t025_boundary"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 HOUR) with the boundary TIMESTAMP '9999-12-31 23:59:59.999999+00' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '9999-12-31 23:59:59.999999+00'", "3"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 HOUR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t026_types"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 DAY) with arguments of type TIMESTAMP, INT64."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '2016-07-30 12:34:56.123456+00'", "3"],
+  ["TIMESTAMP '2000-02-29 00:00:00-08'", "-1"],
+  ["TIMESTAMP '1969-12-31 23:59:59.999999+00'", "0"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 DAY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t027_null"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 DAY) with NULL as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "3"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 DAY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t028_null"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 DAY) with NULL as argument 2."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '2016-07-30 12:34:56.123456+00'", "NULL"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 DAY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t029_boundary"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 DAY) with the boundary TIMESTAMP '0001-01-01 00:00:00+00' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '0001-01-01 00:00:00+00'", "3"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 DAY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t030_boundary"
+description = "TIMESTAMP_SUB(x1, INTERVAL x2 DAY) with the boundary TIMESTAMP '9999-12-31 23:59:59.999999+00' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '9999-12-31 23:59:59.999999+00'", "3"],
+]
+query = "SELECT TIMESTAMP_SUB(x1, INTERVAL x2 DAY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

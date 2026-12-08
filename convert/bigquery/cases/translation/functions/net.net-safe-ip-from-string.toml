@@ -1,0 +1,49 @@
+category = "translation"
+construct = "bq.functions.net.net-safe-ip-from-string"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "NET.SAFE_IP_FROM_STRING(x1) with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'192.0.2.1'"],
+  ["'2001:db8::1'"],
+  ["'10.0.0.255'"],
+]
+query = "SELECT NET.SAFE_IP_FROM_STRING(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "NET.SAFE_IP_FROM_STRING(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT NET.SAFE_IP_FROM_STRING(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "NET.SAFE_IP_FROM_STRING(x1) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT NET.SAFE_IP_FROM_STRING(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "NET.SAFE_IP_FROM_STRING(x1) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT NET.SAFE_IP_FROM_STRING(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

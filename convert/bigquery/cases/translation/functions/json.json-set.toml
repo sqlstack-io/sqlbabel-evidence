@@ -1,0 +1,130 @@
+category = "translation"
+construct = "bq.functions.json.json-set"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "JSON_SET(x1, '$.a', x2) with arguments of type JSON, INT64."
+columns = [{ name = "x1", type = "JSON" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["JSON '{\"a\": 1, \"b\": [10, 20], \"c\": {\"d\": \"x\"}}'", "-7"],
+  ["JSON '[1, \"two\", null, true]'", "0"],
+  ["JSON '{\"a\": -2.5, \"b\": [], \"c\": null}'", "12"],
+]
+query = "SELECT JSON_SET(x1, '$.a', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "JSON_SET(x1, '$.a', x2) with arguments of type JSON, STRING."
+columns = [{ name = "x1", type = "JSON" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["JSON '{\"a\": 1, \"b\": [10, 20], \"c\": {\"d\": \"x\"}}'", "'BigQuery'"],
+  ["JSON '[1, \"two\", null, true]'", "'a,b,c'"],
+  ["JSON '{\"a\": -2.5, \"b\": [], \"c\": null}'", "'2016-07-30'"],
+]
+query = "SELECT JSON_SET(x1, '$.a', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "JSON_SET(x1, '$.a', x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "JSON" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "-7"],
+]
+query = "SELECT JSON_SET(x1, '$.a', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_null"
+description = "JSON_SET(x1, '$.a', x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "JSON" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["JSON '{\"a\": 1, \"b\": [10, 20], \"c\": {\"d\": \"x\"}}'", "NULL"],
+]
+query = "SELECT JSON_SET(x1, '$.a', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary"
+description = "JSON_SET(x1, '$.a', x2) with the boundary JSON 'null' as argument 1."
+columns = [{ name = "x1", type = "JSON" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["JSON 'null'", "-7"],
+]
+query = "SELECT JSON_SET(x1, '$.a', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary"
+description = "JSON_SET(x1, '$.a', x2) with the boundary 9223372036854775807 as argument 2."
+columns = [{ name = "x1", type = "JSON" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["JSON '{\"a\": 1, \"b\": [10, 20], \"c\": {\"d\": \"x\"}}'", "9223372036854775807"],
+]
+query = "SELECT JSON_SET(x1, '$.a', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_types"
+description = "JSON_SET(x1, '$.z.y', x2, create_if_missing => FALSE) with arguments of type JSON, INT64."
+columns = [{ name = "x1", type = "JSON" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["JSON '{\"a\": 1, \"b\": [10, 20], \"c\": {\"d\": \"x\"}}'", "-7"],
+  ["JSON '[1, \"two\", null, true]'", "0"],
+  ["JSON '{\"a\": -2.5, \"b\": [], \"c\": null}'", "12"],
+]
+query = "SELECT JSON_SET(x1, '$.z.y', x2, create_if_missing => FALSE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t008_null"
+description = "JSON_SET(x1, '$.z.y', x2, create_if_missing => FALSE) with NULL as argument 1."
+columns = [{ name = "x1", type = "JSON" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "-7"],
+]
+query = "SELECT JSON_SET(x1, '$.z.y', x2, create_if_missing => FALSE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t009_null"
+description = "JSON_SET(x1, '$.z.y', x2, create_if_missing => FALSE) with NULL as argument 2."
+columns = [{ name = "x1", type = "JSON" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["JSON '{\"a\": 1, \"b\": [10, 20], \"c\": {\"d\": \"x\"}}'", "NULL"],
+]
+query = "SELECT JSON_SET(x1, '$.z.y', x2, create_if_missing => FALSE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t010_boundary"
+description = "JSON_SET(x1, '$.z.y', x2, create_if_missing => FALSE) with the boundary JSON 'null' as argument 1."
+columns = [{ name = "x1", type = "JSON" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["JSON 'null'", "-7"],
+]
+query = "SELECT JSON_SET(x1, '$.z.y', x2, create_if_missing => FALSE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t011_boundary"
+description = "JSON_SET(x1, '$.z.y', x2, create_if_missing => FALSE) with the boundary 9223372036854775807 as argument 2."
+columns = [{ name = "x1", type = "JSON" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["JSON '{\"a\": 1, \"b\": [10, 20], \"c\": {\"d\": \"x\"}}'", "9223372036854775807"],
+]
+query = "SELECT JSON_SET(x1, '$.z.y', x2, create_if_missing => FALSE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

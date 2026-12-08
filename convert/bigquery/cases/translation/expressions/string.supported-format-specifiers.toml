@@ -1,0 +1,187 @@
+category = "translation"
+construct = "bq.expressions.string.supported-format-specifiers"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "FORMAT('%d|%5d|%-5d|%05d', x1, x1, x1, x1) with arguments of type INT64."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT FORMAT('%d|%5d|%-5d|%05d', x1, x1, x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "FORMAT('%d|%5d|%-5d|%05d', x1, x1, x1, x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT FORMAT('%d|%5d|%-5d|%05d', x1, x1, x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "FORMAT('%d|%5d|%-5d|%05d', x1, x1, x1, x1) with the boundary 9223372036854775807 as argument 1."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["9223372036854775807"],
+]
+query = "SELECT FORMAT('%d|%5d|%-5d|%05d', x1, x1, x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "FORMAT('%d|%5d|%-5d|%05d', x1, x1, x1, x1) with the boundary -9223372036854775808 as argument 1."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["-9223372036854775808"],
+]
+query = "SELECT FORMAT('%d|%5d|%-5d|%05d', x1, x1, x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "FORMAT('%f|%.2f|%e|%g|%E|%G', x1, x1, x1, x1, x1, x1) with arguments of type FLOAT64."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["-2.5"],
+  ["0"],
+  ["0.125"],
+]
+query = "SELECT FORMAT('%f|%.2f|%e|%g|%E|%G', x1, x1, x1, x1, x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "FORMAT('%f|%.2f|%e|%g|%E|%G', x1, x1, x1, x1, x1, x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT FORMAT('%f|%.2f|%e|%g|%E|%G', x1, x1, x1, x1, x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "FORMAT('%f|%.2f|%e|%g|%E|%G', x1, x1, x1, x1, x1, x1) with the boundary 'NaN' as argument 1."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["'NaN'"],
+]
+query = "SELECT FORMAT('%f|%.2f|%e|%g|%E|%G', x1, x1, x1, x1, x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "FORMAT('%f|%.2f|%e|%g|%E|%G', x1, x1, x1, x1, x1, x1) with the boundary '-inf' as argument 1."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["'-inf'"],
+]
+query = "SELECT FORMAT('%f|%.2f|%e|%g|%E|%G', x1, x1, x1, x1, x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t009_types"
+description = "FORMAT('%s|%10s|%-10s|%t|%T', x1, x1, x1, x1, x1) with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'BigQuery'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT FORMAT('%s|%10s|%-10s|%t|%T', x1, x1, x1, x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t010_null"
+description = "FORMAT('%s|%10s|%-10s|%t|%T', x1, x1, x1, x1, x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT FORMAT('%s|%10s|%-10s|%t|%T', x1, x1, x1, x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t011_boundary"
+description = "FORMAT('%s|%10s|%-10s|%t|%T', x1, x1, x1, x1, x1) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT FORMAT('%s|%10s|%-10s|%t|%T', x1, x1, x1, x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t012_boundary"
+description = "FORMAT('%s|%10s|%-10s|%t|%T', x1, x1, x1, x1, x1) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT FORMAT('%s|%10s|%-10s|%t|%T', x1, x1, x1, x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t013_types"
+description = "FORMAT('%x|%X|%o|%i', x1, x1, x1, x1) with arguments of type INT64."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["65"],
+  ["233"],
+  ["128512"],
+]
+query = "SELECT FORMAT('%x|%X|%o|%i', x1, x1, x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t014_null"
+description = "FORMAT('%x|%X|%o|%i', x1, x1, x1, x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT FORMAT('%x|%X|%o|%i', x1, x1, x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t015_boundary"
+description = "FORMAT('%x|%X|%o|%i', x1, x1, x1, x1) with the boundary 9223372036854775807 as argument 1."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["9223372036854775807"],
+]
+query = "SELECT FORMAT('%x|%X|%o|%i', x1, x1, x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t016_boundary"
+description = "FORMAT('%x|%X|%o|%i', x1, x1, x1, x1) with the boundary -9223372036854775808 as argument 1."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["-9223372036854775808"],
+]
+query = "SELECT FORMAT('%x|%X|%o|%i', x1, x1, x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

@@ -1,0 +1,95 @@
+category = "translation"
+construct = "bq.functions.text-analysis.text-analyze"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "TEXT_ANALYZE(x1) with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'BigQuery'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT TEXT_ANALYZE(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "TEXT_ANALYZE(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT TEXT_ANALYZE(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "TEXT_ANALYZE(x1) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT TEXT_ANALYZE(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "TEXT_ANALYZE(x1) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT TEXT_ANALYZE(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "TEXT_ANALYZE(x1, analyzer => 'NO_OP_ANALYZER') with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'BigQuery'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT TEXT_ANALYZE(x1, analyzer => 'NO_OP_ANALYZER') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "TEXT_ANALYZE(x1, analyzer => 'NO_OP_ANALYZER') with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT TEXT_ANALYZE(x1, analyzer => 'NO_OP_ANALYZER') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "TEXT_ANALYZE(x1, analyzer => 'NO_OP_ANALYZER') with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT TEXT_ANALYZE(x1, analyzer => 'NO_OP_ANALYZER') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "TEXT_ANALYZE(x1, analyzer => 'NO_OP_ANALYZER') with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT TEXT_ANALYZE(x1, analyzer => 'NO_OP_ANALYZER') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

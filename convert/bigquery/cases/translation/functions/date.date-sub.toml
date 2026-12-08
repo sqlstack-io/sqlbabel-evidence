@@ -1,0 +1,288 @@
+category = "translation"
+construct = "bq.functions.date.date-sub"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "DATE_SUB(x1, INTERVAL x2 DAY) with arguments of type DATE, INT64."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATE '2016-07-30'", "3"],
+  ["DATE '2000-02-29'", "-1"],
+  ["DATE '1969-12-31'", "0"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 DAY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "DATE_SUB(x1, INTERVAL x2 DAY) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "3"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 DAY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null"
+description = "DATE_SUB(x1, INTERVAL x2 DAY) with NULL as argument 2."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATE '2016-07-30'", "NULL"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 DAY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "DATE_SUB(x1, INTERVAL x2 DAY) with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATE '0001-01-01'", "3"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 DAY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "DATE_SUB(x1, INTERVAL x2 DAY) with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATE '9999-12-31'", "3"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 DAY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_types"
+description = "DATE_SUB(x1, INTERVAL x2 WEEK) with arguments of type DATE, INT64."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATE '2016-07-30'", "3"],
+  ["DATE '2000-02-29'", "-1"],
+  ["DATE '1969-12-31'", "0"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 WEEK) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t007_null"
+description = "DATE_SUB(x1, INTERVAL x2 WEEK) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "3"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 WEEK) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t008_null"
+description = "DATE_SUB(x1, INTERVAL x2 WEEK) with NULL as argument 2."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATE '2016-07-30'", "NULL"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 WEEK) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t009_boundary"
+description = "DATE_SUB(x1, INTERVAL x2 WEEK) with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATE '0001-01-01'", "3"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 WEEK) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t010_boundary"
+description = "DATE_SUB(x1, INTERVAL x2 WEEK) with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATE '9999-12-31'", "3"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 WEEK) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t011_types"
+description = "DATE_SUB(x1, INTERVAL x2 MONTH) with arguments of type DATE, INT64."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATE '2016-07-30'", "3"],
+  ["DATE '2000-02-29'", "-1"],
+  ["DATE '1969-12-31'", "0"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 MONTH) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t012_null"
+description = "DATE_SUB(x1, INTERVAL x2 MONTH) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "3"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 MONTH) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t013_null"
+description = "DATE_SUB(x1, INTERVAL x2 MONTH) with NULL as argument 2."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATE '2016-07-30'", "NULL"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 MONTH) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t014_boundary"
+description = "DATE_SUB(x1, INTERVAL x2 MONTH) with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATE '0001-01-01'", "3"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 MONTH) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t015_boundary"
+description = "DATE_SUB(x1, INTERVAL x2 MONTH) with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATE '9999-12-31'", "3"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 MONTH) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t016_types"
+description = "DATE_SUB(x1, INTERVAL x2 QUARTER) with arguments of type DATE, INT64."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATE '2016-07-30'", "3"],
+  ["DATE '2000-02-29'", "-1"],
+  ["DATE '1969-12-31'", "0"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 QUARTER) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t017_null"
+description = "DATE_SUB(x1, INTERVAL x2 QUARTER) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "3"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 QUARTER) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t018_null"
+description = "DATE_SUB(x1, INTERVAL x2 QUARTER) with NULL as argument 2."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATE '2016-07-30'", "NULL"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 QUARTER) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t019_boundary"
+description = "DATE_SUB(x1, INTERVAL x2 QUARTER) with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATE '0001-01-01'", "3"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 QUARTER) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t020_boundary"
+description = "DATE_SUB(x1, INTERVAL x2 QUARTER) with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATE '9999-12-31'", "3"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 QUARTER) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t021_types"
+description = "DATE_SUB(x1, INTERVAL x2 YEAR) with arguments of type DATE, INT64."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATE '2016-07-30'", "3"],
+  ["DATE '2000-02-29'", "-1"],
+  ["DATE '1969-12-31'", "0"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 YEAR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t022_null"
+description = "DATE_SUB(x1, INTERVAL x2 YEAR) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "3"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 YEAR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t023_null"
+description = "DATE_SUB(x1, INTERVAL x2 YEAR) with NULL as argument 2."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATE '2016-07-30'", "NULL"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 YEAR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t024_boundary"
+description = "DATE_SUB(x1, INTERVAL x2 YEAR) with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATE '0001-01-01'", "3"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 YEAR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t025_boundary"
+description = "DATE_SUB(x1, INTERVAL x2 YEAR) with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATE '9999-12-31'", "3"],
+]
+query = "SELECT DATE_SUB(x1, INTERVAL x2 YEAR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

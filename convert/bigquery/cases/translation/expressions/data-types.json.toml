@@ -1,0 +1,38 @@
+category = "translation"
+construct = "bq.expressions.data-types.json"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "CAST(x1 AS JSON) of JSON values."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["JSON '{\"a\": 1, \"b\": [10, 20], \"c\": {\"d\": \"x\"}}'"],
+  ["JSON '[1, \"two\", null, true]'"],
+  ["JSON '{\"a\": -2.5, \"b\": [], \"c\": null}'"],
+]
+query = "SELECT CAST(x1 AS JSON) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "CAST(x1 AS JSON) of a NULL JSON."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS JSON) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "CAST(x1 AS JSON) of the boundary JSON 'null'."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["JSON 'null'"],
+]
+query = "SELECT CAST(x1 AS JSON) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

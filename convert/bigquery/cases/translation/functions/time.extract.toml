@@ -1,0 +1,178 @@
+category = "translation"
+construct = "bq.functions.time.extract"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "EXTRACT(MICROSECOND FROM x1) with arguments of type TIME."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["TIME '12:34:56.123456'"],
+  ["TIME '00:00:00'"],
+  ["TIME '23:59:59.999999'"],
+]
+query = "SELECT EXTRACT(MICROSECOND FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "EXTRACT(MICROSECOND FROM x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT EXTRACT(MICROSECOND FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "EXTRACT(MICROSECOND FROM x1) with the boundary TIME '00:00:00.000001' as argument 1."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["TIME '00:00:00.000001'"],
+]
+query = "SELECT EXTRACT(MICROSECOND FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_types"
+description = "EXTRACT(MILLISECOND FROM x1) with arguments of type TIME."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["TIME '12:34:56.123456'"],
+  ["TIME '00:00:00'"],
+  ["TIME '23:59:59.999999'"],
+]
+query = "SELECT EXTRACT(MILLISECOND FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null"
+description = "EXTRACT(MILLISECOND FROM x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT EXTRACT(MILLISECOND FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_boundary"
+description = "EXTRACT(MILLISECOND FROM x1) with the boundary TIME '00:00:00.000001' as argument 1."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["TIME '00:00:00.000001'"],
+]
+query = "SELECT EXTRACT(MILLISECOND FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_types"
+description = "EXTRACT(SECOND FROM x1) with arguments of type TIME."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["TIME '12:34:56.123456'"],
+  ["TIME '00:00:00'"],
+  ["TIME '23:59:59.999999'"],
+]
+query = "SELECT EXTRACT(SECOND FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t008_null"
+description = "EXTRACT(SECOND FROM x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT EXTRACT(SECOND FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t009_boundary"
+description = "EXTRACT(SECOND FROM x1) with the boundary TIME '00:00:00.000001' as argument 1."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["TIME '00:00:00.000001'"],
+]
+query = "SELECT EXTRACT(SECOND FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t010_types"
+description = "EXTRACT(MINUTE FROM x1) with arguments of type TIME."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["TIME '12:34:56.123456'"],
+  ["TIME '00:00:00'"],
+  ["TIME '23:59:59.999999'"],
+]
+query = "SELECT EXTRACT(MINUTE FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t011_null"
+description = "EXTRACT(MINUTE FROM x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT EXTRACT(MINUTE FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t012_boundary"
+description = "EXTRACT(MINUTE FROM x1) with the boundary TIME '00:00:00.000001' as argument 1."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["TIME '00:00:00.000001'"],
+]
+query = "SELECT EXTRACT(MINUTE FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t013_types"
+description = "EXTRACT(HOUR FROM x1) with arguments of type TIME."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["TIME '12:34:56.123456'"],
+  ["TIME '00:00:00'"],
+  ["TIME '23:59:59.999999'"],
+]
+query = "SELECT EXTRACT(HOUR FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t014_null"
+description = "EXTRACT(HOUR FROM x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT EXTRACT(HOUR FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t015_boundary"
+description = "EXTRACT(HOUR FROM x1) with the boundary TIME '00:00:00.000001' as argument 1."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["TIME '00:00:00.000001'"],
+]
+query = "SELECT EXTRACT(HOUR FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

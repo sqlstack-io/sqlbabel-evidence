@@ -1,0 +1,38 @@
+category = "translation"
+construct = "bq.functions.json.lax-string"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "LAX_STRING(x1) with arguments of type JSON."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["JSON '\"10\"'"],
+  ["JSON 'true'"],
+  ["JSON '-2.5'"],
+]
+query = "SELECT LAX_STRING(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "LAX_STRING(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT LAX_STRING(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "LAX_STRING(x1) with the boundary JSON 'null' as argument 1."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["JSON 'null'"],
+]
+query = "SELECT LAX_STRING(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
