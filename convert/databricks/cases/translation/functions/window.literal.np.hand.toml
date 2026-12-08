@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.window"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "window of a TIMESTAMP_NTZ column with a literal ten-minute duration, including a boundary instant and NULL. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "TIMESTAMP_NTZ" }]
+rows = [
+  ["TIMESTAMP_NTZ'2016-07-30 12:34:56'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:40:00'"],
+  ["NULL"],
+]
+query = "SELECT WINDOW ( x1 , '10 minutes' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

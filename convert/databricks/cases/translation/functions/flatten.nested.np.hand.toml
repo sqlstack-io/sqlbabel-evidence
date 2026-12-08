@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.flatten"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "flatten of an array of arrays, with an empty inner array, a NULL element and a NULL inner array. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "ARRAY<ARRAY<INT>>" }]
+rows = [
+  ["array(array(1, 2), array(), array(3, NULL))"],
+  ["array(array(4), CAST(NULL AS ARRAY<INT>))"],
+  ["array()"],
+  ["NULL"],
+]
+query = "SELECT FLATTEN ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

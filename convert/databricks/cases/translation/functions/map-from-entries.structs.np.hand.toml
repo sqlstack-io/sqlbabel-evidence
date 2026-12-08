@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.map-from-entries"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "map_from_entries of an array of key-value structs, with a NULL value and an empty array. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "ARRAY<STRUCT<k:STRING,v:INT>>" }]
+rows = [
+  ["array(named_struct('k', 'b', 'v', 2), named_struct('k', 'a', 'v', NULL))"],
+  ["array()"],
+  ["NULL"],
+]
+query = "SELECT MAP_FROM_ENTRIES ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
