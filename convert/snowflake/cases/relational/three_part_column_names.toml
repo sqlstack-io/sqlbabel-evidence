@@ -1,0 +1,35 @@
+# What a three-part column name reads when its first part names both the schema of a table in FROM
+# and an alias in the same FROM. Snowflake reads no struct field by a dot, so the name is
+# schema.table.column.
+category = "relational"
+construct = "node:column"
+session_profile = "utc-v1"
+
+[[case]]
+id = "schema_table_column_beside_an_alias_named_like_the_schema"
+description = "A three-part name reads the column of the schema-qualified table, not a field of a column of the alias."
+columns = [{ name = "k", type = "NUMBER(10,0)" }]
+rows = [["1"]]
+setup = [
+  "CREATE TABLE t (c NUMBER(10,0))",
+  "INSERT INTO t VALUES (10), (10), (NULL)",
+  "CREATE TABLE u (t VARCHAR)",
+  "INSERT INTO u VALUES ('u')",
+]
+query = "SELECT {{run_schema}}.t.c AS v FROM {{run_schema}}.t, u AS {{run_schema}}"
+order = "bag"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "schema_table_column_of_an_empty_table_beside_an_alias"
+description = "The same reading over an empty table returns no rows, where the alias's table has one."
+columns = [{ name = "k", type = "NUMBER(10,0)" }]
+rows = [["1"]]
+setup = [
+  "CREATE TABLE t (c NUMBER(10,0))",
+  "CREATE TABLE u (t VARCHAR)",
+  "INSERT INTO u VALUES ('u')",
+]
+query = "SELECT {{run_schema}}.t.c AS v FROM {{run_schema}}.t, u AS {{run_schema}}"
+order = "bag"
+tags = ["empty-input"]
