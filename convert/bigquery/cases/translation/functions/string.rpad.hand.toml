@@ -1,0 +1,25 @@
+category = "translation"
+construct = "bq.functions.string.rpad"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "RPAD to exactly the 1 MB output limit. Hand-written."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'a'", "1048576"],
+]
+query = "SELECT LENGTH(RPAD(x1, x2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "RPAD to one character past the 1 MB output limit. Hand-written."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'a'", "1048577"],
+]
+query = "SELECT LENGTH(RPAD(x1, x2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

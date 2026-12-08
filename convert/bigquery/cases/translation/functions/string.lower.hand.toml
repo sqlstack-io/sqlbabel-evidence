@@ -1,0 +1,16 @@
+category = "translation"
+construct = "bq.functions.string.lower"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "LOWER of a dotted capital I and a final sigma: receipt of special_casing. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'İ'"],
+  ["'ΑΣ'"],
+]
+query = "SELECT LOWER(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "special_casing"
+tags = ["type-combination", "hand-written"]

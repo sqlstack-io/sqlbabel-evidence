@@ -1,0 +1,62 @@
+category = "translation"
+construct = "bq.functions.string.lower"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "LOWER(x1) with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'BigQuery'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT LOWER(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "LOWER(x1) with arguments of type BYTES."
+columns = [{ name = "x1", type = "BYTES" }]
+rows = [
+  ["b'abc'"],
+  ["b'\\xff\\x00'"],
+  ["b'BigQuery'"],
+]
+query = "SELECT LOWER(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "LOWER(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT LOWER(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "LOWER(x1) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT LOWER(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "LOWER(x1) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT LOWER(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

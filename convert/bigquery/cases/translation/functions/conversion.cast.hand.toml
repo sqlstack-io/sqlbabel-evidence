@@ -1,0 +1,18 @@
+category = "translation"
+construct = "bq.functions.conversion.cast"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "FLOAT64 to STRING where %.15g does not read back, for negative zero, below 1e-4, at 1e15 and for a subnormal. Hand-written."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["0.30000000000000004"],
+  ["-0.0"],
+  ["1e-05"],
+  ["1e15"],
+  ["5e-324"],
+]
+query = "SELECT CAST(x1 AS STRING) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

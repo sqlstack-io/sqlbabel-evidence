@@ -1,0 +1,27 @@
+category = "translation"
+construct = "bq.functions.string.regexp-contains"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "REGEXP_CONTAINS of BYTES, where . matches one byte. Hand-written."
+columns = [{ name = "x1", type = "BYTES" }, { name = "x2", type = "BYTES" }]
+rows = [
+  ["b'\\xffb'", "b'^.b$'"],
+  ["b'\\xc3\\xa9'", "b'^.$'"],
+]
+query = "SELECT REGEXP_CONTAINS(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "REGEXP_CONTAINS of BYTES with the i flag, which folds ASCII letters only: receipt of bytes_case_folding. Hand-written."
+columns = [{ name = "x1", type = "BYTES" }, { name = "x2", type = "BYTES" }]
+rows = [
+  ["b'\\xe9'", "b'(?i)\\xc9'"],
+]
+query = "SELECT REGEXP_CONTAINS(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "bytes_case_folding"
+tags = ["type-combination", "hand-written"]

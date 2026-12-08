@@ -1,0 +1,16 @@
+category = "translation"
+construct = "bq.functions.string.upper"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "UPPER of characters whose full mapping BigQuery applies and DuckDB's simple tables do not: receipt of special_casing. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'ß'"],
+  ["'ﬁx'"],
+]
+query = "SELECT UPPER(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "special_casing"
+tags = ["type-combination", "hand-written"]

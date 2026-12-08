@@ -1,0 +1,26 @@
+category = "translation"
+construct = "bq.expressions.operators.op-bitwise-or"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "| of BYTES with unequal operands of equal length, and of empty BYTES. Hand-written."
+columns = [{ name = "x1", type = "BYTES" }, { name = "x2", type = "BYTES" }]
+rows = [
+  ["b'\\x0f\\xf0'", "b'\\xff\\x0f'"],
+  ["b''", "b''"],
+]
+query = "SELECT x1 | x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "| of BYTES of unequal lengths raises. Hand-written."
+columns = [{ name = "x1", type = "BYTES" }, { name = "x2", type = "BYTES" }]
+rows = [
+  ["b'ab'", "b'a'"],
+]
+query = "SELECT x1 | x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

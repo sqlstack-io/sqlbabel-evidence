@@ -1,0 +1,95 @@
+category = "translation"
+construct = "bq.functions.string.contains-substr"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "CONTAINS_SUBSTR(x1, 'big') with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'BigQuery'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT CONTAINS_SUBSTR(x1, 'big') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "CONTAINS_SUBSTR(x1, 'big') with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CONTAINS_SUBSTR(x1, 'big') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "CONTAINS_SUBSTR(x1, 'big') with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT CONTAINS_SUBSTR(x1, 'big') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "CONTAINS_SUBSTR(x1, 'big') with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT CONTAINS_SUBSTR(x1, 'big') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "CONTAINS_SUBSTR(x1, ',B') with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'BigQuery'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT CONTAINS_SUBSTR(x1, ',B') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "CONTAINS_SUBSTR(x1, ',B') with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CONTAINS_SUBSTR(x1, ',B') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "CONTAINS_SUBSTR(x1, ',B') with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT CONTAINS_SUBSTR(x1, ',B') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "CONTAINS_SUBSTR(x1, ',B') with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT CONTAINS_SUBSTR(x1, ',B') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

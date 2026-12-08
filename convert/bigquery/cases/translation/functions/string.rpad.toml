@@ -1,0 +1,154 @@
+category = "translation"
+construct = "bq.functions.string.rpad"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "RPAD(x1, x2) with arguments of type STRING, INT64."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'BigQuery'", "2"],
+  ["'a,b,c'", "1"],
+  ["'2016-07-30'", "3"],
+]
+query = "SELECT RPAD(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "RPAD(x1, x2) with arguments of type BYTES, INT64."
+columns = [{ name = "x1", type = "BYTES" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["b'abc'", "2"],
+  ["b'\\xff\\x00'", "1"],
+  ["b'BigQuery'", "3"],
+]
+query = "SELECT RPAD(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "RPAD(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "2"],
+]
+query = "SELECT RPAD(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_null"
+description = "RPAD(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'BigQuery'", "NULL"],
+]
+query = "SELECT RPAD(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary"
+description = "RPAD(x1, x2) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["''", "2"],
+]
+query = "SELECT RPAD(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary"
+description = "RPAD(x1, x2) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'é😀 ü'", "2"],
+]
+query = "SELECT RPAD(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_types"
+description = "RPAD(x1, x2, x3) with arguments of type STRING, INT64, STRING."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["'BigQuery'", "3", "'*'"],
+  ["'a,b,c'", "1", "'ab'"],
+  ["'2016-07-30'", "19", "'-'"],
+]
+query = "SELECT RPAD(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t008_types"
+description = "RPAD(x1, x2, x3) with arguments of type BYTES, INT64, BYTES."
+columns = [{ name = "x1", type = "BYTES" }, { name = "x2", type = "INT64" }, { name = "x3", type = "BYTES" }]
+rows = [
+  ["b'abc'", "3", "b'*'"],
+  ["b'\\xff\\x00'", "1", "b'ab'"],
+  ["b'BigQuery'", "19", "b'-'"],
+]
+query = "SELECT RPAD(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t009_null"
+description = "RPAD(x1, x2, x3) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["NULL", "3", "'*'"],
+]
+query = "SELECT RPAD(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t010_null"
+description = "RPAD(x1, x2, x3) with NULL as argument 2."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["'BigQuery'", "NULL", "'*'"],
+]
+query = "SELECT RPAD(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t011_null"
+description = "RPAD(x1, x2, x3) with NULL as argument 3."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["'BigQuery'", "3", "NULL"],
+]
+query = "SELECT RPAD(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t012_boundary"
+description = "RPAD(x1, x2, x3) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["''", "3", "'*'"],
+]
+query = "SELECT RPAD(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t013_boundary"
+description = "RPAD(x1, x2, x3) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["'é😀 ü'", "3", "'*'"],
+]
+query = "SELECT RPAD(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

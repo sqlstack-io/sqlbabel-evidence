@@ -1,0 +1,41 @@
+category = "translation"
+construct = "bq.functions.string.instr"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "INSTR searching backwards, for an empty value and overlapping occurrences, and NULL before the position error. Hand-written."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }, { name = "x3", type = "INT64" }, { name = "x4", type = "INT64" }]
+rows = [
+  ["'abc'", "''", "-2", "1"],
+  ["'abc'", "''", "-1", "2"],
+  ["''", "''", "-1", "1"],
+  ["'banana'", "'an'", "-1", "2"],
+  ["'aaa'", "'aa'", "1", "2"],
+  ["'abc'", "'b'", "0", "NULL"],
+]
+query = "SELECT INSTR(x1, x2, x3, x4) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "INSTR raises for position 0. Hand-written."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }, { name = "x3", type = "INT64" }, { name = "x4", type = "INT64" }]
+rows = [
+  ["'abc'", "'b'", "0", "1"],
+]
+query = "SELECT INSTR(x1, x2, x3, x4) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "INSTR raises for occurrence 0. Hand-written."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }, { name = "x3", type = "INT64" }, { name = "x4", type = "INT64" }]
+rows = [
+  ["'abc'", "'b'", "1", "0"],
+]
+query = "SELECT INSTR(x1, x2, x3, x4) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
