@@ -15,3 +15,16 @@ rows = [
 query = "SELECT (x1 < x2 COLLATE BINARY) + 2 * (x1 < x2 COLLATE NOCASE) + 4 * (x1 = x2 COLLATE RTRIM) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination"]
+
+[[case]]
+id = "t002_distinct"
+description = "The three built-in collations comparing different texts. Each row gives its arguments different values."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'abc'", "'ABD'"],
+  ["'B'", "'a'"],
+  ["'x  '", "'x'"],
+]
+query = "SELECT (x1 < x2 COLLATE BINARY) + 2 * (x1 < x2 COLLATE NOCASE) + 4 * (x1 = x2 COLLATE RTRIM) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "distinct-arguments"]

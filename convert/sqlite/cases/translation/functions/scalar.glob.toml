@@ -91,3 +91,16 @@ rows = [
 query = "SELECT GLOB ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "t008_distinct"
+description = "Glob with a pattern first and a text second. Each row gives its arguments different values."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'a*'", "'abc'"],
+  ["'abc'", "'a*'"],
+  ["'?b*'", "'xbc'"],
+]
+query = "SELECT GLOB ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "distinct-arguments"]

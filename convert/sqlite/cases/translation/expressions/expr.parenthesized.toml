@@ -15,3 +15,15 @@ rows = [
 query = "SELECT (x1 + x2) * 2 AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination"]
+
+[[case]]
+id = "t002_distinct"
+description = "A parenthesized sum of different values, which x1 + x2 * 2 would not give. Each row gives its arguments different values."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["1", "2"],
+  ["-7", "3"],
+]
+query = "SELECT (x1 + x2) * 2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "distinct-arguments"]
