@@ -1,0 +1,38 @@
+category = "translation"
+construct = "bq.functions.json.bool"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "BOOL(x1) with arguments of type JSON."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["JSON 'true'"],
+  ["JSON 'false'"],
+  ["JSON 'true'"],
+]
+query = "SELECT BOOL(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "BOOL(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT BOOL(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "BOOL(x1) with the boundary JSON 'null' as argument 1."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["JSON 'null'"],
+]
+query = "SELECT BOOL(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

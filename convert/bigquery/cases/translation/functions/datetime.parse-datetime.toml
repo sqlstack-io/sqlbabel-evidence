@@ -1,0 +1,141 @@
+category = "translation"
+construct = "bq.functions.datetime.parse-datetime"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "PARSE_DATETIME('%Y-%m-%d %H:%M:%S', x1) with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'2016-07-30 12:34:56'"],
+  ["'2000-02-29 00:00:00'"],
+  ["'1969-12-31 23:59:59'"],
+]
+query = "SELECT PARSE_DATETIME('%Y-%m-%d %H:%M:%S', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "PARSE_DATETIME('%Y-%m-%d %H:%M:%S', x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT PARSE_DATETIME('%Y-%m-%d %H:%M:%S', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "PARSE_DATETIME('%Y-%m-%d %H:%M:%S', x1) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT PARSE_DATETIME('%Y-%m-%d %H:%M:%S', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "PARSE_DATETIME('%Y-%m-%d %H:%M:%S', x1) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT PARSE_DATETIME('%Y-%m-%d %H:%M:%S', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "PARSE_DATETIME('%Y-%m-%d %H:%M:%E*S', x1) with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'2016-07-30 12:34:56.123456'"],
+  ["'2000-02-29 00:00:00'"],
+  ["'1969-12-31 23:59:59.9'"],
+]
+query = "SELECT PARSE_DATETIME('%Y-%m-%d %H:%M:%E*S', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "PARSE_DATETIME('%Y-%m-%d %H:%M:%E*S', x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT PARSE_DATETIME('%Y-%m-%d %H:%M:%E*S', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "PARSE_DATETIME('%Y-%m-%d %H:%M:%E*S', x1) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT PARSE_DATETIME('%Y-%m-%d %H:%M:%E*S', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "PARSE_DATETIME('%Y-%m-%d %H:%M:%E*S', x1) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT PARSE_DATETIME('%Y-%m-%d %H:%M:%E*S', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t009_types"
+description = "PARSE_DATETIME('%Y%m%d', x1) with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'20160730'"],
+  ["'20000229'"],
+  ["'19691231'"],
+]
+query = "SELECT PARSE_DATETIME('%Y%m%d', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t010_null"
+description = "PARSE_DATETIME('%Y%m%d', x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT PARSE_DATETIME('%Y%m%d', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t011_boundary"
+description = "PARSE_DATETIME('%Y%m%d', x1) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT PARSE_DATETIME('%Y%m%d', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t012_boundary"
+description = "PARSE_DATETIME('%Y%m%d', x1) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT PARSE_DATETIME('%Y%m%d', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

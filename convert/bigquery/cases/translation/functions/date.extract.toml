@@ -1,0 +1,463 @@
+category = "translation"
+construct = "bq.functions.date.extract"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "EXTRACT(DAYOFWEEK FROM x1) with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '2016-07-30'"],
+  ["DATE '2000-02-29'"],
+  ["DATE '1969-12-31'"],
+]
+query = "SELECT EXTRACT(DAYOFWEEK FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "EXTRACT(DAYOFWEEK FROM x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT EXTRACT(DAYOFWEEK FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "EXTRACT(DAYOFWEEK FROM x1) with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '0001-01-01'"],
+]
+query = "SELECT EXTRACT(DAYOFWEEK FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "EXTRACT(DAYOFWEEK FROM x1) with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '9999-12-31'"],
+]
+query = "SELECT EXTRACT(DAYOFWEEK FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "EXTRACT(DAY FROM x1) with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '2016-07-30'"],
+  ["DATE '2000-02-29'"],
+  ["DATE '1969-12-31'"],
+]
+query = "SELECT EXTRACT(DAY FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "EXTRACT(DAY FROM x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT EXTRACT(DAY FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "EXTRACT(DAY FROM x1) with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '0001-01-01'"],
+]
+query = "SELECT EXTRACT(DAY FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "EXTRACT(DAY FROM x1) with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '9999-12-31'"],
+]
+query = "SELECT EXTRACT(DAY FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t009_types"
+description = "EXTRACT(DAYOFYEAR FROM x1) with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '2016-07-30'"],
+  ["DATE '2000-02-29'"],
+  ["DATE '1969-12-31'"],
+]
+query = "SELECT EXTRACT(DAYOFYEAR FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t010_null"
+description = "EXTRACT(DAYOFYEAR FROM x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT EXTRACT(DAYOFYEAR FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t011_boundary"
+description = "EXTRACT(DAYOFYEAR FROM x1) with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '0001-01-01'"],
+]
+query = "SELECT EXTRACT(DAYOFYEAR FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t012_boundary"
+description = "EXTRACT(DAYOFYEAR FROM x1) with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '9999-12-31'"],
+]
+query = "SELECT EXTRACT(DAYOFYEAR FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t013_types"
+description = "EXTRACT(WEEK FROM x1) with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '2016-07-30'"],
+  ["DATE '2000-02-29'"],
+  ["DATE '1969-12-31'"],
+]
+query = "SELECT EXTRACT(WEEK FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t014_null"
+description = "EXTRACT(WEEK FROM x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT EXTRACT(WEEK FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t015_boundary"
+description = "EXTRACT(WEEK FROM x1) with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '0001-01-01'"],
+]
+query = "SELECT EXTRACT(WEEK FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t016_boundary"
+description = "EXTRACT(WEEK FROM x1) with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '9999-12-31'"],
+]
+query = "SELECT EXTRACT(WEEK FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t017_types"
+description = "EXTRACT(WEEK(MONDAY) FROM x1) with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '2016-07-30'"],
+  ["DATE '2000-02-29'"],
+  ["DATE '1969-12-31'"],
+]
+query = "SELECT EXTRACT(WEEK(MONDAY) FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t018_null"
+description = "EXTRACT(WEEK(MONDAY) FROM x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT EXTRACT(WEEK(MONDAY) FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t019_boundary"
+description = "EXTRACT(WEEK(MONDAY) FROM x1) with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '0001-01-01'"],
+]
+query = "SELECT EXTRACT(WEEK(MONDAY) FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t020_boundary"
+description = "EXTRACT(WEEK(MONDAY) FROM x1) with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '9999-12-31'"],
+]
+query = "SELECT EXTRACT(WEEK(MONDAY) FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t021_types"
+description = "EXTRACT(ISOWEEK FROM x1) with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '2016-07-30'"],
+  ["DATE '2000-02-29'"],
+  ["DATE '1969-12-31'"],
+]
+query = "SELECT EXTRACT(ISOWEEK FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t022_null"
+description = "EXTRACT(ISOWEEK FROM x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT EXTRACT(ISOWEEK FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t023_boundary"
+description = "EXTRACT(ISOWEEK FROM x1) with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '0001-01-01'"],
+]
+query = "SELECT EXTRACT(ISOWEEK FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t024_boundary"
+description = "EXTRACT(ISOWEEK FROM x1) with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '9999-12-31'"],
+]
+query = "SELECT EXTRACT(ISOWEEK FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t025_types"
+description = "EXTRACT(MONTH FROM x1) with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '2016-07-30'"],
+  ["DATE '2000-02-29'"],
+  ["DATE '1969-12-31'"],
+]
+query = "SELECT EXTRACT(MONTH FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t026_null"
+description = "EXTRACT(MONTH FROM x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT EXTRACT(MONTH FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t027_boundary"
+description = "EXTRACT(MONTH FROM x1) with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '0001-01-01'"],
+]
+query = "SELECT EXTRACT(MONTH FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t028_boundary"
+description = "EXTRACT(MONTH FROM x1) with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '9999-12-31'"],
+]
+query = "SELECT EXTRACT(MONTH FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t029_types"
+description = "EXTRACT(QUARTER FROM x1) with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '2016-07-30'"],
+  ["DATE '2000-02-29'"],
+  ["DATE '1969-12-31'"],
+]
+query = "SELECT EXTRACT(QUARTER FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t030_null"
+description = "EXTRACT(QUARTER FROM x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT EXTRACT(QUARTER FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t031_boundary"
+description = "EXTRACT(QUARTER FROM x1) with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '0001-01-01'"],
+]
+query = "SELECT EXTRACT(QUARTER FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t032_boundary"
+description = "EXTRACT(QUARTER FROM x1) with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '9999-12-31'"],
+]
+query = "SELECT EXTRACT(QUARTER FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t033_types"
+description = "EXTRACT(YEAR FROM x1) with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '2016-07-30'"],
+  ["DATE '2000-02-29'"],
+  ["DATE '1969-12-31'"],
+]
+query = "SELECT EXTRACT(YEAR FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t034_null"
+description = "EXTRACT(YEAR FROM x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT EXTRACT(YEAR FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t035_boundary"
+description = "EXTRACT(YEAR FROM x1) with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '0001-01-01'"],
+]
+query = "SELECT EXTRACT(YEAR FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t036_boundary"
+description = "EXTRACT(YEAR FROM x1) with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '9999-12-31'"],
+]
+query = "SELECT EXTRACT(YEAR FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t037_types"
+description = "EXTRACT(ISOYEAR FROM x1) with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '2016-07-30'"],
+  ["DATE '2000-02-29'"],
+  ["DATE '1969-12-31'"],
+]
+query = "SELECT EXTRACT(ISOYEAR FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t038_null"
+description = "EXTRACT(ISOYEAR FROM x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT EXTRACT(ISOYEAR FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t039_boundary"
+description = "EXTRACT(ISOYEAR FROM x1) with the boundary DATE '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '0001-01-01'"],
+]
+query = "SELECT EXTRACT(ISOYEAR FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t040_boundary"
+description = "EXTRACT(ISOYEAR FROM x1) with the boundary DATE '9999-12-31' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["DATE '9999-12-31'"],
+]
+query = "SELECT EXTRACT(ISOYEAR FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

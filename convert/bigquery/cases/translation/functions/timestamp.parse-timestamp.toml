@@ -1,0 +1,152 @@
+category = "translation"
+construct = "bq.functions.timestamp.parse-timestamp"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "PARSE_TIMESTAMP('%Y-%m-%d %H:%M:%S%Ez', x1) with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'2016-07-30 12:34:56+00:00'"],
+  ["'2000-02-29 00:00:00-08:00'"],
+  ["'1969-12-31 23:59:59+05:30'"],
+]
+query = "SELECT PARSE_TIMESTAMP('%Y-%m-%d %H:%M:%S%Ez', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "PARSE_TIMESTAMP('%Y-%m-%d %H:%M:%S%Ez', x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT PARSE_TIMESTAMP('%Y-%m-%d %H:%M:%S%Ez', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "PARSE_TIMESTAMP('%Y-%m-%d %H:%M:%S%Ez', x1) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT PARSE_TIMESTAMP('%Y-%m-%d %H:%M:%S%Ez', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "PARSE_TIMESTAMP('%Y-%m-%d %H:%M:%S%Ez', x1) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT PARSE_TIMESTAMP('%Y-%m-%d %H:%M:%S%Ez', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "PARSE_TIMESTAMP('%Y-%m-%d %H:%M:%S', x1, x2) with arguments of type STRING, STRING."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'2016-07-30 12:34:56'", "'America/Los_Angeles'"],
+  ["'2000-02-29 00:00:00'", "'UTC'"],
+  ["'1969-12-31 23:59:59'", "'+05:30'"],
+]
+query = "SELECT PARSE_TIMESTAMP('%Y-%m-%d %H:%M:%S', x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "PARSE_TIMESTAMP('%Y-%m-%d %H:%M:%S', x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["NULL", "'America/Los_Angeles'"],
+]
+query = "SELECT PARSE_TIMESTAMP('%Y-%m-%d %H:%M:%S', x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_null"
+description = "PARSE_TIMESTAMP('%Y-%m-%d %H:%M:%S', x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'2016-07-30 12:34:56'", "NULL"],
+]
+query = "SELECT PARSE_TIMESTAMP('%Y-%m-%d %H:%M:%S', x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t008_boundary"
+description = "PARSE_TIMESTAMP('%Y-%m-%d %H:%M:%S', x1, x2) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["''", "'America/Los_Angeles'"],
+]
+query = "SELECT PARSE_TIMESTAMP('%Y-%m-%d %H:%M:%S', x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t009_boundary"
+description = "PARSE_TIMESTAMP('%Y-%m-%d %H:%M:%S', x1, x2) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'é😀 ü'", "'America/Los_Angeles'"],
+]
+query = "SELECT PARSE_TIMESTAMP('%Y-%m-%d %H:%M:%S', x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t010_types"
+description = "PARSE_TIMESTAMP('%s', x1) with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'1469882096'"],
+  ["'0'"],
+  ["'-1'"],
+]
+query = "SELECT PARSE_TIMESTAMP('%s', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t011_null"
+description = "PARSE_TIMESTAMP('%s', x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT PARSE_TIMESTAMP('%s', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t012_boundary"
+description = "PARSE_TIMESTAMP('%s', x1) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT PARSE_TIMESTAMP('%s', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t013_boundary"
+description = "PARSE_TIMESTAMP('%s', x1) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT PARSE_TIMESTAMP('%s', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

@@ -1,0 +1,38 @@
+category = "translation"
+construct = "bq.functions.net.net-ip-to-string"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "NET.IP_TO_STRING(x1) with arguments of type BYTES."
+columns = [{ name = "x1", type = "BYTES" }]
+rows = [
+  ["b'\\xc0\\x00\\x02\\x01'"],
+  ["b'\\x20\\x01\\x0d\\xb8\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x01'"],
+  ["b'\\x0a\\x00\\x00\\xff'"],
+]
+query = "SELECT NET.IP_TO_STRING(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "NET.IP_TO_STRING(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "BYTES" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT NET.IP_TO_STRING(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "NET.IP_TO_STRING(x1) with the boundary b'' as argument 1."
+columns = [{ name = "x1", type = "BYTES" }]
+rows = [
+  ["b''"],
+]
+query = "SELECT NET.IP_TO_STRING(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

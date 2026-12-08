@@ -1,0 +1,38 @@
+category = "translation"
+construct = "bq.functions.net.net-ipv4-to-int64"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "NET.IPV4_TO_INT64(x1) with arguments of type BYTES."
+columns = [{ name = "x1", type = "BYTES" }]
+rows = [
+  ["b'\\xc0\\x00\\x02\\x01'"],
+  ["b'\\x00\\x00\\x00\\x00'"],
+  ["b'\\xff\\xff\\xff\\xff'"],
+]
+query = "SELECT NET.IPV4_TO_INT64(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "NET.IPV4_TO_INT64(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "BYTES" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT NET.IPV4_TO_INT64(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "NET.IPV4_TO_INT64(x1) with the boundary b'' as argument 1."
+columns = [{ name = "x1", type = "BYTES" }]
+rows = [
+  ["b''"],
+]
+query = "SELECT NET.IPV4_TO_INT64(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

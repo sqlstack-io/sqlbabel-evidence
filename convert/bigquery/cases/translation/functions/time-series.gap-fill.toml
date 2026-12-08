@@ -1,0 +1,29 @@
+category = "translation"
+construct = "bq.functions.time-series.gap-fill"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "GAP_FILL of hourly datetimes with a gap, carrying the last value forward."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '2020-01-01 00:00:00'", "1"],
+  ["DATETIME '2020-01-01 03:00:00'", "4"],
+  ["DATETIME '2020-01-01 04:30:00'", "NULL"],
+]
+query = "SELECT * FROM GAP_FILL(TABLE input, 'x1', INTERVAL 1 HOUR, value_columns => [('x2', 'locf')]) ORDER BY x1"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "GAP_FILL of daily timestamps interpolating linearly."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIMESTAMP '2020-01-01 00:00:00+00'", "10"],
+  ["TIMESTAMP '2020-01-04 00:00:00+00'", "40"],
+  ["TIMESTAMP '2020-01-05 00:00:00+00'", "45"],
+]
+query = "SELECT * FROM GAP_FILL(TABLE input, 'x1', INTERVAL 1 DAY, value_columns => [('x2', 'linear')]) ORDER BY x1"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,16 @@
+category = "translation"
+construct = "bq.expressions.data-types.geography"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "A GEOGRAPHY column read without returning a GEOGRAPHY value, which no DuckDB type holds."
+columns = [{ name = "x1", type = "GEOGRAPHY" }]
+rows = [
+  ["ST_GEOGPOINT(1, 2)"],
+  ["ST_GEOGPOINT(-122.35, 47.62)"],
+  ["NULL"],
+]
+query = "SELECT x1 IS NULL AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

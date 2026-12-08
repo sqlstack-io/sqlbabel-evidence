@@ -1,0 +1,132 @@
+category = "translation"
+construct = "bq.functions.json.json-object"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "JSON_OBJECT('k', x1) with arguments of type INT64."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT JSON_OBJECT('k', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "JSON_OBJECT('k', x1) with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'BigQuery'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT JSON_OBJECT('k', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types"
+description = "JSON_OBJECT('k', x1) with arguments of type JSON."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["JSON '{\"a\": 1, \"b\": [10, 20], \"c\": {\"d\": \"x\"}}'"],
+  ["JSON '[1, \"two\", null, true]'"],
+  ["JSON '{\"a\": -2.5, \"b\": [], \"c\": null}'"],
+]
+query = "SELECT JSON_OBJECT('k', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null"
+description = "JSON_OBJECT('k', x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT JSON_OBJECT('k', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary"
+description = "JSON_OBJECT('k', x1) with the boundary 9223372036854775807 as argument 1."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["9223372036854775807"],
+]
+query = "SELECT JSON_OBJECT('k', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary"
+description = "JSON_OBJECT('k', x1) with the boundary -9223372036854775808 as argument 1."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["-9223372036854775808"],
+]
+query = "SELECT JSON_OBJECT('k', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_types"
+description = "JSON_OBJECT(x1, x2) with arguments of type STRING, INT64."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'BigQuery'", "-7"],
+  ["'bigquery'", "0"],
+  ["'BIGQUERY'", "12"],
+]
+query = "SELECT JSON_OBJECT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t008_null"
+description = "JSON_OBJECT(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "-7"],
+]
+query = "SELECT JSON_OBJECT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t009_null"
+description = "JSON_OBJECT(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'BigQuery'", "NULL"],
+]
+query = "SELECT JSON_OBJECT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t010_boundary"
+description = "JSON_OBJECT(x1, x2) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["''", "-7"],
+]
+query = "SELECT JSON_OBJECT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t011_boundary"
+description = "JSON_OBJECT(x1, x2) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'é😀 ü'", "-7"],
+]
+query = "SELECT JSON_OBJECT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

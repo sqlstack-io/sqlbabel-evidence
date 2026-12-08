@@ -1,0 +1,49 @@
+category = "translation"
+construct = "bq.expressions.operators.interval-arithmetic-operators"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "DATETIME plus intervals whose months and days differ in sign, every step within range. Hand-written."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["DATETIME '9999-11-30 00:00:00'", "INTERVAL '0-1 -40' YEAR TO DAY"],
+  ["DATETIME '2020-01-31 00:00:00'", "INTERVAL '0-1 -1' YEAR TO DAY"],
+  ["DATETIME '0001-02-15 00:00:00'", "INTERVAL '-0-1 40' YEAR TO DAY"],
+]
+query = "SELECT x1 + x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "DATETIME plus an interval whose month passes year 9999 before its negative days bring it back. Hand-written."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["DATETIME '9999-12-31 00:00:00'", "INTERVAL '0-1 -40' YEAR TO DAY"],
+]
+query = "SELECT x1 + x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "TIMESTAMP plus an interval whose day passes year 9999 before its negative hours bring it back. Hand-written."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["TIMESTAMP '9999-12-31 00:00:00+00'", "INTERVAL '1 -24' DAY TO HOUR"],
+]
+query = "SELECT x1 + x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "DATETIME minus an interval whose negated months pass year 1 before its days bring it back. Hand-written."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["DATETIME '0001-01-15 00:00:00'", "INTERVAL '0-1 -40' YEAR TO DAY"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]

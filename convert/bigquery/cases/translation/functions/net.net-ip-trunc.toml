@@ -1,0 +1,60 @@
+category = "translation"
+construct = "bq.functions.net.net-ip-trunc"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "NET.IP_TRUNC(x1, x2) with arguments of type BYTES, INT64."
+columns = [{ name = "x1", type = "BYTES" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["b'\\xc0\\x00\\x02\\x01'", "24"],
+  ["b'\\x00\\x00\\x00\\x00'", "8"],
+  ["b'\\xff\\xff\\xff\\xff'", "32"],
+]
+query = "SELECT NET.IP_TRUNC(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "NET.IP_TRUNC(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "BYTES" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "24"],
+]
+query = "SELECT NET.IP_TRUNC(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null"
+description = "NET.IP_TRUNC(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "BYTES" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["b'\\xc0\\x00\\x02\\x01'", "NULL"],
+]
+query = "SELECT NET.IP_TRUNC(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "NET.IP_TRUNC(x1, x2) with the boundary b'' as argument 1."
+columns = [{ name = "x1", type = "BYTES" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["b''", "24"],
+]
+query = "SELECT NET.IP_TRUNC(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "NET.IP_TRUNC(x1, x2) with the boundary 9223372036854775807 as argument 2."
+columns = [{ name = "x1", type = "BYTES" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["b'\\xc0\\x00\\x02\\x01'", "9223372036854775807"],
+]
+query = "SELECT NET.IP_TRUNC(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

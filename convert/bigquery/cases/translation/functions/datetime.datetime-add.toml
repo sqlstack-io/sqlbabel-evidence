@@ -1,0 +1,345 @@
+category = "translation"
+construct = "bq.functions.datetime.datetime-add"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "DATETIME_ADD(x1, INTERVAL x2 MICROSECOND) with arguments of type DATETIME, INT64."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '2016-07-30 12:34:56.123456'", "3"],
+  ["DATETIME '2000-02-29 00:00:00'", "-1"],
+  ["DATETIME '1969-12-31 23:59:59.999999'", "0"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 MICROSECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "DATETIME_ADD(x1, INTERVAL x2 MICROSECOND) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "3"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 MICROSECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null"
+description = "DATETIME_ADD(x1, INTERVAL x2 MICROSECOND) with NULL as argument 2."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '2016-07-30 12:34:56.123456'", "NULL"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 MICROSECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "DATETIME_ADD(x1, INTERVAL x2 MICROSECOND) with the boundary DATETIME '0001-01-01 00:00:00' as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '0001-01-01 00:00:00'", "3"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 MICROSECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "DATETIME_ADD(x1, INTERVAL x2 MICROSECOND) with the boundary DATETIME '9999-12-31 23:59:59.999999' as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '9999-12-31 23:59:59.999999'", "3"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 MICROSECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_types"
+description = "DATETIME_ADD(x1, INTERVAL x2 SECOND) with arguments of type DATETIME, INT64."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '2016-07-30 12:34:56.123456'", "3"],
+  ["DATETIME '2000-02-29 00:00:00'", "-1"],
+  ["DATETIME '1969-12-31 23:59:59.999999'", "0"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 SECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t007_null"
+description = "DATETIME_ADD(x1, INTERVAL x2 SECOND) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "3"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 SECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t008_null"
+description = "DATETIME_ADD(x1, INTERVAL x2 SECOND) with NULL as argument 2."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '2016-07-30 12:34:56.123456'", "NULL"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 SECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t009_boundary"
+description = "DATETIME_ADD(x1, INTERVAL x2 SECOND) with the boundary DATETIME '0001-01-01 00:00:00' as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '0001-01-01 00:00:00'", "3"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 SECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t010_boundary"
+description = "DATETIME_ADD(x1, INTERVAL x2 SECOND) with the boundary DATETIME '9999-12-31 23:59:59.999999' as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '9999-12-31 23:59:59.999999'", "3"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 SECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t011_types"
+description = "DATETIME_ADD(x1, INTERVAL x2 HOUR) with arguments of type DATETIME, INT64."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '2016-07-30 12:34:56.123456'", "3"],
+  ["DATETIME '2000-02-29 00:00:00'", "-1"],
+  ["DATETIME '1969-12-31 23:59:59.999999'", "0"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 HOUR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t012_null"
+description = "DATETIME_ADD(x1, INTERVAL x2 HOUR) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "3"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 HOUR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t013_null"
+description = "DATETIME_ADD(x1, INTERVAL x2 HOUR) with NULL as argument 2."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '2016-07-30 12:34:56.123456'", "NULL"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 HOUR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t014_boundary"
+description = "DATETIME_ADD(x1, INTERVAL x2 HOUR) with the boundary DATETIME '0001-01-01 00:00:00' as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '0001-01-01 00:00:00'", "3"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 HOUR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t015_boundary"
+description = "DATETIME_ADD(x1, INTERVAL x2 HOUR) with the boundary DATETIME '9999-12-31 23:59:59.999999' as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '9999-12-31 23:59:59.999999'", "3"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 HOUR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t016_types"
+description = "DATETIME_ADD(x1, INTERVAL x2 DAY) with arguments of type DATETIME, INT64."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '2016-07-30 12:34:56.123456'", "3"],
+  ["DATETIME '2000-02-29 00:00:00'", "-1"],
+  ["DATETIME '1969-12-31 23:59:59.999999'", "0"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 DAY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t017_null"
+description = "DATETIME_ADD(x1, INTERVAL x2 DAY) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "3"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 DAY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t018_null"
+description = "DATETIME_ADD(x1, INTERVAL x2 DAY) with NULL as argument 2."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '2016-07-30 12:34:56.123456'", "NULL"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 DAY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t019_boundary"
+description = "DATETIME_ADD(x1, INTERVAL x2 DAY) with the boundary DATETIME '0001-01-01 00:00:00' as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '0001-01-01 00:00:00'", "3"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 DAY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t020_boundary"
+description = "DATETIME_ADD(x1, INTERVAL x2 DAY) with the boundary DATETIME '9999-12-31 23:59:59.999999' as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '9999-12-31 23:59:59.999999'", "3"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 DAY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t021_types"
+description = "DATETIME_ADD(x1, INTERVAL x2 MONTH) with arguments of type DATETIME, INT64."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '2016-07-30 12:34:56.123456'", "3"],
+  ["DATETIME '2000-02-29 00:00:00'", "-1"],
+  ["DATETIME '1969-12-31 23:59:59.999999'", "0"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 MONTH) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t022_null"
+description = "DATETIME_ADD(x1, INTERVAL x2 MONTH) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "3"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 MONTH) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t023_null"
+description = "DATETIME_ADD(x1, INTERVAL x2 MONTH) with NULL as argument 2."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '2016-07-30 12:34:56.123456'", "NULL"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 MONTH) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t024_boundary"
+description = "DATETIME_ADD(x1, INTERVAL x2 MONTH) with the boundary DATETIME '0001-01-01 00:00:00' as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '0001-01-01 00:00:00'", "3"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 MONTH) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t025_boundary"
+description = "DATETIME_ADD(x1, INTERVAL x2 MONTH) with the boundary DATETIME '9999-12-31 23:59:59.999999' as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '9999-12-31 23:59:59.999999'", "3"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 MONTH) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t026_types"
+description = "DATETIME_ADD(x1, INTERVAL x2 YEAR) with arguments of type DATETIME, INT64."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '2016-07-30 12:34:56.123456'", "3"],
+  ["DATETIME '2000-02-29 00:00:00'", "-1"],
+  ["DATETIME '1969-12-31 23:59:59.999999'", "0"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 YEAR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t027_null"
+description = "DATETIME_ADD(x1, INTERVAL x2 YEAR) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "3"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 YEAR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t028_null"
+description = "DATETIME_ADD(x1, INTERVAL x2 YEAR) with NULL as argument 2."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '2016-07-30 12:34:56.123456'", "NULL"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 YEAR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t029_boundary"
+description = "DATETIME_ADD(x1, INTERVAL x2 YEAR) with the boundary DATETIME '0001-01-01 00:00:00' as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '0001-01-01 00:00:00'", "3"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 YEAR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t030_boundary"
+description = "DATETIME_ADD(x1, INTERVAL x2 YEAR) with the boundary DATETIME '9999-12-31 23:59:59.999999' as argument 1."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '9999-12-31 23:59:59.999999'", "3"],
+]
+query = "SELECT DATETIME_ADD(x1, INTERVAL x2 YEAR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

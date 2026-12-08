@@ -1,0 +1,231 @@
+category = "translation"
+construct = "bq.functions.time.time-add"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "TIME_ADD(x1, INTERVAL x2 MICROSECOND) with arguments of type TIME, INT64."
+columns = [{ name = "x1", type = "TIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIME '12:34:56.123456'", "25"],
+  ["TIME '00:00:00'", "-1441"],
+  ["TIME '23:59:59.999999'", "100000"],
+]
+query = "SELECT TIME_ADD(x1, INTERVAL x2 MICROSECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "TIME_ADD(x1, INTERVAL x2 MICROSECOND) with NULL as argument 1."
+columns = [{ name = "x1", type = "TIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "25"],
+]
+query = "SELECT TIME_ADD(x1, INTERVAL x2 MICROSECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null"
+description = "TIME_ADD(x1, INTERVAL x2 MICROSECOND) with NULL as argument 2."
+columns = [{ name = "x1", type = "TIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIME '12:34:56.123456'", "NULL"],
+]
+query = "SELECT TIME_ADD(x1, INTERVAL x2 MICROSECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "TIME_ADD(x1, INTERVAL x2 MICROSECOND) with the boundary TIME '00:00:00.000001' as argument 1."
+columns = [{ name = "x1", type = "TIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIME '00:00:00.000001'", "25"],
+]
+query = "SELECT TIME_ADD(x1, INTERVAL x2 MICROSECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "TIME_ADD(x1, INTERVAL x2 MICROSECOND) with the boundary 9223372036854775807 as argument 2."
+columns = [{ name = "x1", type = "TIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIME '12:34:56.123456'", "9223372036854775807"],
+]
+query = "SELECT TIME_ADD(x1, INTERVAL x2 MICROSECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_types"
+description = "TIME_ADD(x1, INTERVAL x2 SECOND) with arguments of type TIME, INT64."
+columns = [{ name = "x1", type = "TIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIME '12:34:56.123456'", "25"],
+  ["TIME '00:00:00'", "-1441"],
+  ["TIME '23:59:59.999999'", "100000"],
+]
+query = "SELECT TIME_ADD(x1, INTERVAL x2 SECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t007_null"
+description = "TIME_ADD(x1, INTERVAL x2 SECOND) with NULL as argument 1."
+columns = [{ name = "x1", type = "TIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "25"],
+]
+query = "SELECT TIME_ADD(x1, INTERVAL x2 SECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t008_null"
+description = "TIME_ADD(x1, INTERVAL x2 SECOND) with NULL as argument 2."
+columns = [{ name = "x1", type = "TIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIME '12:34:56.123456'", "NULL"],
+]
+query = "SELECT TIME_ADD(x1, INTERVAL x2 SECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t009_boundary"
+description = "TIME_ADD(x1, INTERVAL x2 SECOND) with the boundary TIME '00:00:00.000001' as argument 1."
+columns = [{ name = "x1", type = "TIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIME '00:00:00.000001'", "25"],
+]
+query = "SELECT TIME_ADD(x1, INTERVAL x2 SECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t010_boundary"
+description = "TIME_ADD(x1, INTERVAL x2 SECOND) with the boundary 9223372036854775807 as argument 2."
+columns = [{ name = "x1", type = "TIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIME '12:34:56.123456'", "9223372036854775807"],
+]
+query = "SELECT TIME_ADD(x1, INTERVAL x2 SECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t011_types"
+description = "TIME_ADD(x1, INTERVAL x2 MINUTE) with arguments of type TIME, INT64."
+columns = [{ name = "x1", type = "TIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIME '12:34:56.123456'", "25"],
+  ["TIME '00:00:00'", "-1441"],
+  ["TIME '23:59:59.999999'", "100000"],
+]
+query = "SELECT TIME_ADD(x1, INTERVAL x2 MINUTE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t012_null"
+description = "TIME_ADD(x1, INTERVAL x2 MINUTE) with NULL as argument 1."
+columns = [{ name = "x1", type = "TIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "25"],
+]
+query = "SELECT TIME_ADD(x1, INTERVAL x2 MINUTE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t013_null"
+description = "TIME_ADD(x1, INTERVAL x2 MINUTE) with NULL as argument 2."
+columns = [{ name = "x1", type = "TIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIME '12:34:56.123456'", "NULL"],
+]
+query = "SELECT TIME_ADD(x1, INTERVAL x2 MINUTE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t014_boundary"
+description = "TIME_ADD(x1, INTERVAL x2 MINUTE) with the boundary TIME '00:00:00.000001' as argument 1."
+columns = [{ name = "x1", type = "TIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIME '00:00:00.000001'", "25"],
+]
+query = "SELECT TIME_ADD(x1, INTERVAL x2 MINUTE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t015_boundary"
+description = "TIME_ADD(x1, INTERVAL x2 MINUTE) with the boundary 9223372036854775807 as argument 2."
+columns = [{ name = "x1", type = "TIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIME '12:34:56.123456'", "9223372036854775807"],
+]
+query = "SELECT TIME_ADD(x1, INTERVAL x2 MINUTE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t016_types"
+description = "TIME_ADD(x1, INTERVAL x2 HOUR) with arguments of type TIME, INT64."
+columns = [{ name = "x1", type = "TIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIME '12:34:56.123456'", "25"],
+  ["TIME '00:00:00'", "-1441"],
+  ["TIME '23:59:59.999999'", "100000"],
+]
+query = "SELECT TIME_ADD(x1, INTERVAL x2 HOUR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t017_null"
+description = "TIME_ADD(x1, INTERVAL x2 HOUR) with NULL as argument 1."
+columns = [{ name = "x1", type = "TIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "25"],
+]
+query = "SELECT TIME_ADD(x1, INTERVAL x2 HOUR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t018_null"
+description = "TIME_ADD(x1, INTERVAL x2 HOUR) with NULL as argument 2."
+columns = [{ name = "x1", type = "TIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIME '12:34:56.123456'", "NULL"],
+]
+query = "SELECT TIME_ADD(x1, INTERVAL x2 HOUR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t019_boundary"
+description = "TIME_ADD(x1, INTERVAL x2 HOUR) with the boundary TIME '00:00:00.000001' as argument 1."
+columns = [{ name = "x1", type = "TIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIME '00:00:00.000001'", "25"],
+]
+query = "SELECT TIME_ADD(x1, INTERVAL x2 HOUR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t020_boundary"
+description = "TIME_ADD(x1, INTERVAL x2 HOUR) with the boundary 9223372036854775807 as argument 2."
+columns = [{ name = "x1", type = "TIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["TIME '12:34:56.123456'", "9223372036854775807"],
+]
+query = "SELECT TIME_ADD(x1, INTERVAL x2 HOUR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

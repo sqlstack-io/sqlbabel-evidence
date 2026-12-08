@@ -1,0 +1,49 @@
+category = "translation"
+construct = "bq.functions.geography.st-geogfromtext"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "ST_ASTEXT(ST_GEOGFROMTEXT(x1)) with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'POINT(1 2)'"],
+  ["'LINESTRING(0 0, 1 1)'"],
+  ["'POINT(-122.35 47.62)'"],
+]
+query = "SELECT ST_ASTEXT(ST_GEOGFROMTEXT(x1)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "ST_ASTEXT(ST_GEOGFROMTEXT(x1)) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT ST_ASTEXT(ST_GEOGFROMTEXT(x1)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "ST_ASTEXT(ST_GEOGFROMTEXT(x1)) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT ST_ASTEXT(ST_GEOGFROMTEXT(x1)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "ST_ASTEXT(ST_GEOGFROMTEXT(x1)) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT ST_ASTEXT(ST_GEOGFROMTEXT(x1)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

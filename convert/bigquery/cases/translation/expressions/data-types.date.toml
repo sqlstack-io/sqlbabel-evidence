@@ -1,0 +1,97 @@
+category = "translation"
+construct = "bq.expressions.data-types.date"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "CAST(x1 AS DATE) of STRING values."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'2016-07-30'"],
+  ["'2000-2-9'"],
+  ["'1969-12-31'"],
+]
+query = "SELECT CAST(x1 AS DATE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "CAST(x1 AS DATE) of a NULL STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS DATE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "CAST(x1 AS DATE) of the boundary '0001-01-01'."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'0001-01-01'"],
+]
+query = "SELECT CAST(x1 AS DATE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "CAST(x1 AS DATE) of the boundary '9999-12-31'."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'9999-12-31'"],
+]
+query = "SELECT CAST(x1 AS DATE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "CAST(x1 AS DATE) of DATETIME values."
+columns = [{ name = "x1", type = "DATETIME" }]
+rows = [
+  ["DATETIME '2016-07-30 12:34:56.123456'"],
+  ["DATETIME '2000-02-29 00:00:00'"],
+  ["DATETIME '1969-12-31 23:59:59.999999'"],
+]
+query = "SELECT CAST(x1 AS DATE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "CAST(x1 AS DATE) of a NULL DATETIME."
+columns = [{ name = "x1", type = "DATETIME" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS DATE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_types"
+description = "CAST(x1 AS DATE) of TIMESTAMP values."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["TIMESTAMP '2016-07-30 12:34:56.123456+00'"],
+  ["TIMESTAMP '2000-02-29 00:00:00-08'"],
+  ["TIMESTAMP '1969-12-31 23:59:59.999999+00'"],
+]
+query = "SELECT CAST(x1 AS DATE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t008_null"
+description = "CAST(x1 AS DATE) of a NULL TIMESTAMP."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS DATE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
