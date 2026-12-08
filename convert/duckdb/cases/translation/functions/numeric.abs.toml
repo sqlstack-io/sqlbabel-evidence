@@ -1,0 +1,88 @@
+category = "translation"
+construct = "dd.functions.numeric.abs"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "abs(x1) with arguments of type BIGINT."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT abs(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "abs(x1) with arguments of type DOUBLE."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["-2.5"],
+  ["0"],
+  ["0.125"],
+]
+query = "SELECT abs(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types"
+description = "abs(x1) with arguments of type DECIMAL(18,3)."
+columns = [{ name = "x1", type = "DECIMAL(18,3)" }]
+rows = [
+  ["-2.5"],
+  ["0.01"],
+  ["3.25"],
+]
+query = "SELECT abs(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_types"
+description = "abs(x1) with arguments of type INTEGER."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT abs(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null"
+description = "abs(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT abs(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_boundary"
+description = "abs(x1) with the boundary 9223372036854775807 as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["9223372036854775807"],
+]
+query = "SELECT abs(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary"
+description = "abs(x1) with the boundary -9223372036854775808 as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["-9223372036854775808"],
+]
+query = "SELECT abs(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

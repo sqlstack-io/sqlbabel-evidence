@@ -1,0 +1,73 @@
+category = "translation"
+construct = "dd.expressions.logical-operators.and-or"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "x1 AND x2 with arguments of type BOOLEAN, BOOLEAN."
+columns = [{ name = "x1", type = "BOOLEAN" }, { name = "x2", type = "BOOLEAN" }]
+rows = [
+  ["TRUE", "FALSE"],
+  ["FALSE", "TRUE"],
+  ["TRUE", "TRUE"],
+]
+query = "SELECT x1 AND x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "x1 AND x2 with NULL as argument 1."
+columns = [{ name = "x1", type = "BOOLEAN" }, { name = "x2", type = "BOOLEAN" }]
+rows = [
+  ["NULL", "TRUE"],
+]
+query = "SELECT x1 AND x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null"
+description = "x1 AND x2 with NULL as argument 2."
+columns = [{ name = "x1", type = "BOOLEAN" }, { name = "x2", type = "BOOLEAN" }]
+rows = [
+  ["TRUE", "NULL"],
+]
+query = "SELECT x1 AND x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_types"
+description = "x1 OR x2 with arguments of type BOOLEAN, BOOLEAN."
+columns = [{ name = "x1", type = "BOOLEAN" }, { name = "x2", type = "BOOLEAN" }]
+rows = [
+  ["TRUE", "FALSE"],
+  ["FALSE", "TRUE"],
+  ["TRUE", "TRUE"],
+]
+query = "SELECT x1 OR x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null"
+description = "x1 OR x2 with NULL as argument 1."
+columns = [{ name = "x1", type = "BOOLEAN" }, { name = "x2", type = "BOOLEAN" }]
+rows = [
+  ["NULL", "TRUE"],
+]
+query = "SELECT x1 OR x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_null"
+description = "x1 OR x2 with NULL as argument 2."
+columns = [{ name = "x1", type = "BOOLEAN" }, { name = "x2", type = "BOOLEAN" }]
+rows = [
+  ["TRUE", "NULL"],
+]
+query = "SELECT x1 OR x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

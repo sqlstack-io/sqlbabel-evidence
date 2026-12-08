@@ -1,0 +1,97 @@
+category = "translation"
+construct = "dd.functions.utility.if"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "if(x1, x2, x3) with arguments of type BOOLEAN, BIGINT, BIGINT."
+columns = [{ name = "x1", type = "BOOLEAN" }, { name = "x2", type = "BIGINT" }, { name = "x3", type = "BIGINT" }]
+rows = [
+  ["TRUE", "-7", "-7"],
+  ["FALSE", "0", "1"],
+  ["TRUE", "12", "5"],
+]
+query = "SELECT if(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "if(x1, x2, x3) with arguments of type BOOLEAN, VARCHAR, VARCHAR."
+columns = [{ name = "x1", type = "BOOLEAN" }, { name = "x2", type = "VARCHAR" }, { name = "x3", type = "VARCHAR" }]
+rows = [
+  ["TRUE", "'DuckDB'", "'DuckDB'"],
+  ["FALSE", "'a,b,c'", "'x'"],
+  ["TRUE", "'2016-07-30'", "'2016'"],
+]
+query = "SELECT if(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types"
+description = "if(x1, x2, x3) with arguments of type BOOLEAN, DOUBLE, DOUBLE."
+columns = [{ name = "x1", type = "BOOLEAN" }, { name = "x2", type = "DOUBLE" }, { name = "x3", type = "DOUBLE" }]
+rows = [
+  ["TRUE", "-2.5", "-2.5"],
+  ["FALSE", "0", "1"],
+  ["TRUE", "0.125", "0.25"],
+]
+query = "SELECT if(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null"
+description = "if(x1, x2, x3) with NULL as argument 1."
+columns = [{ name = "x1", type = "BOOLEAN" }, { name = "x2", type = "BIGINT" }, { name = "x3", type = "BIGINT" }]
+rows = [
+  ["NULL", "-7", "-7"],
+]
+query = "SELECT if(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_null"
+description = "if(x1, x2, x3) with NULL as argument 2."
+columns = [{ name = "x1", type = "BOOLEAN" }, { name = "x2", type = "BIGINT" }, { name = "x3", type = "BIGINT" }]
+rows = [
+  ["TRUE", "NULL", "-7"],
+]
+query = "SELECT if(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_null"
+description = "if(x1, x2, x3) with NULL as argument 3."
+columns = [{ name = "x1", type = "BOOLEAN" }, { name = "x2", type = "BIGINT" }, { name = "x3", type = "BIGINT" }]
+rows = [
+  ["TRUE", "-7", "NULL"],
+]
+query = "SELECT if(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "if(x1, x2, x3) with the boundary 9223372036854775807 as argument 2."
+columns = [{ name = "x1", type = "BOOLEAN" }, { name = "x2", type = "BIGINT" }, { name = "x3", type = "BIGINT" }]
+rows = [
+  ["TRUE", "9223372036854775807", "-7"],
+]
+query = "SELECT if(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "if(x1, x2, x3) with the boundary -9223372036854775808 as argument 2."
+columns = [{ name = "x1", type = "BOOLEAN" }, { name = "x2", type = "BIGINT" }, { name = "x3", type = "BIGINT" }]
+rows = [
+  ["TRUE", "-9223372036854775808", "-7"],
+]
+query = "SELECT if(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

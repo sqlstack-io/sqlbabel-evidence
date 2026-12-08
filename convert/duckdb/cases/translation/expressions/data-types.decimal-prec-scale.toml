@@ -1,0 +1,62 @@
+category = "translation"
+construct = "dd.expressions.data-types.decimal-prec-scale"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "CAST(x1 AS DECIMAL(10, 2)) of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'-2.5'"],
+  ["'0.125'"],
+  ["'12'"],
+]
+query = "SELECT CAST(x1 AS DECIMAL(10, 2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "CAST(x1 AS DECIMAL(10, 2)) of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS DECIMAL(10, 2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "CAST(x1 AS DECIMAL(10, 2)) of the boundary '1.005'."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'1.005'"],
+]
+query = "SELECT CAST(x1 AS DECIMAL(10, 2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_types"
+description = "CAST(x1 AS NUMERIC(10, 2)) of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'-2.5'"],
+  ["'0.125'"],
+  ["'12'"],
+]
+query = "SELECT CAST(x1 AS NUMERIC(10, 2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null"
+description = "CAST(x1 AS NUMERIC(10, 2)) of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS NUMERIC(10, 2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

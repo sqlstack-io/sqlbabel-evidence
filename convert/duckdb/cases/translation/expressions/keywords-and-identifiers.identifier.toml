@@ -1,0 +1,29 @@
+category = "translation"
+construct = "dd.expressions.keywords-and-identifiers.identifier"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "SELECT x1 + 1 AS r FROM input ORDER BY ordinal over BIGINT."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT x1 + 1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "SELECT X1 * 2 AS Result FROM input ORDER BY ordinal over BIGINT."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT X1 * 2 AS Result FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,60 @@
+category = "translation"
+construct = "dd.functions.numeric.binom"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "binom(x1, x2) with arguments of type INTEGER, INTEGER."
+columns = [{ name = "x1", type = "INTEGER" }, { name = "x2", type = "INTEGER" }]
+rows = [
+  ["0", "3"],
+  ["3", "5"],
+  ["5", "0"],
+]
+query = "SELECT binom(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "binom(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "INTEGER" }, { name = "x2", type = "INTEGER" }]
+rows = [
+  ["NULL", "0"],
+]
+query = "SELECT binom(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null"
+description = "binom(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "INTEGER" }, { name = "x2", type = "INTEGER" }]
+rows = [
+  ["0", "NULL"],
+]
+query = "SELECT binom(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "binom(x1, x2) with the boundary 2147483647 as argument 1."
+columns = [{ name = "x1", type = "INTEGER" }, { name = "x2", type = "INTEGER" }]
+rows = [
+  ["2147483647", "0"],
+]
+query = "SELECT binom(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "binom(x1, x2) with the boundary -2147483648 as argument 1."
+columns = [{ name = "x1", type = "INTEGER" }, { name = "x2", type = "INTEGER" }]
+rows = [
+  ["-2147483648", "0"],
+]
+query = "SELECT binom(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

@@ -1,0 +1,60 @@
+category = "translation"
+construct = "dd.functions.numeric.decimal-division"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "decimal_division(x1, x2) with arguments of type DECIMAL(9,2), DECIMAL(9,2)."
+columns = [{ name = "x1", type = "DECIMAL(9,2)" }, { name = "x2", type = "DECIMAL(9,2)" }]
+rows = [
+  ["-2.5", "2"],
+  ["0.01", "-0.5"],
+  ["3.25", "4"],
+]
+query = "SELECT decimal_division(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "decimal_division(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "DECIMAL(9,2)" }, { name = "x2", type = "DECIMAL(9,2)" }]
+rows = [
+  ["NULL", "2"],
+]
+query = "SELECT decimal_division(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null"
+description = "decimal_division(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "DECIMAL(9,2)" }, { name = "x2", type = "DECIMAL(9,2)" }]
+rows = [
+  ["-2.5", "NULL"],
+]
+query = "SELECT decimal_division(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "decimal_division(x1, x2) with the boundary 9999999.99 as argument 1."
+columns = [{ name = "x1", type = "DECIMAL(9,2)" }, { name = "x2", type = "DECIMAL(9,2)" }]
+rows = [
+  ["9999999.99", "2"],
+]
+query = "SELECT decimal_division(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "decimal_division(x1, x2) with the boundary 9999999.99 as argument 2."
+columns = [{ name = "x1", type = "DECIMAL(9,2)" }, { name = "x2", type = "DECIMAL(9,2)" }]
+rows = [
+  ["-2.5", "9999999.99"],
+]
+query = "SELECT decimal_division(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

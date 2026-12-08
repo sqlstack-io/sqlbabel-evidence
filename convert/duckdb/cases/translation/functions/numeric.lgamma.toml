@@ -1,0 +1,49 @@
+category = "translation"
+construct = "dd.functions.numeric.lgamma"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "lgamma(x1) with arguments of type DOUBLE."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["0.125"],
+  ["1"],
+  ["12"],
+]
+query = "SELECT lgamma(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "lgamma(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT lgamma(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "lgamma(x1) with the boundary 'NaN' as argument 1."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["'NaN'"],
+]
+query = "SELECT lgamma(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "lgamma(x1) with the boundary '-inf' as argument 1."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["'-inf'"],
+]
+query = "SELECT lgamma(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
