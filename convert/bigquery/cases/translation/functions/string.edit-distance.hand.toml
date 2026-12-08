@@ -1,0 +1,26 @@
+category = "translation"
+construct = "bq.functions.string.edit-distance"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "EDIT_DISTANCE counts characters of a STRING. Hand-written."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'é😀'", "'ab'"],
+  ["'kitten'", "'sitting'"],
+]
+query = "SELECT EDIT_DISTANCE(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "EDIT_DISTANCE counts bytes of BYTES. Hand-written."
+columns = [{ name = "x1", type = "BYTES" }, { name = "x2", type = "BYTES" }]
+rows = [
+  ["b'\\xc3\\xa9'", "b'e'"],
+]
+query = "SELECT EDIT_DISTANCE(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

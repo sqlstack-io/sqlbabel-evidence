@@ -1,0 +1,28 @@
+category = "translation"
+construct = "bq.functions.string.initcap"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "INITCAP leaves delimiters as they are, matches them by case, and with no delimiters capitalises only the first character. Hand-written."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'BigQuery'", "'Big'"],
+  ["'aBc dEF'", "'b'"],
+  ["'a b'", "''"],
+]
+query = "SELECT INITCAP(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "INITCAP's default delimiters. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'hello-WORLD a_b'"],
+  ["'x(y)z'"],
+]
+query = "SELECT INITCAP(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

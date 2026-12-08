@@ -1,0 +1,28 @@
+category = "translation"
+construct = "bq.expressions.operators.like-operator"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "LIKE with BigQuery's backslash escape, and _ matching a newline. Hand-written."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'a%'", "'a\\\\%'"],
+  ["'ab'", "'a\\\\%'"],
+  ["'a\\nb'", "'a_b'"],
+]
+query = "SELECT x1 LIKE x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "LIKE of BYTES, where _ matches one byte. Hand-written."
+columns = [{ name = "x1", type = "BYTES" }, { name = "x2", type = "BYTES" }]
+rows = [
+  ["b'\\xff'", "b'_'"],
+  ["b'\\xc3\\xa9'", "b'_'"],
+]
+query = "SELECT x1 LIKE x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

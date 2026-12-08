@@ -1,0 +1,73 @@
+category = "translation"
+construct = "bq.functions.string.left"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "LEFT(x1, x2) with arguments of type STRING, INT64."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'BigQuery'", "2"],
+  ["'a,b,c'", "0"],
+  ["'2016-07-30'", "5"],
+]
+query = "SELECT LEFT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "LEFT(x1, x2) with arguments of type BYTES, INT64."
+columns = [{ name = "x1", type = "BYTES" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["b'abc'", "2"],
+  ["b'\\xff\\x00'", "0"],
+  ["b'BigQuery'", "5"],
+]
+query = "SELECT LEFT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "LEFT(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "2"],
+]
+query = "SELECT LEFT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_null"
+description = "LEFT(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'BigQuery'", "NULL"],
+]
+query = "SELECT LEFT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary"
+description = "LEFT(x1, x2) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["''", "2"],
+]
+query = "SELECT LEFT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary"
+description = "LEFT(x1, x2) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'é😀 ü'", "2"],
+]
+query = "SELECT LEFT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

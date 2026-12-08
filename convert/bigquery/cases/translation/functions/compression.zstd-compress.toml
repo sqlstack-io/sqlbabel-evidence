@@ -1,0 +1,95 @@
+category = "translation"
+construct = "bq.functions.compression.zstd-compress"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "ZSTD_DECOMPRESS_TO_BYTES(ZSTD_COMPRESS(x1)) with arguments of type BYTES."
+columns = [{ name = "x1", type = "BYTES" }]
+rows = [
+  ["b'abc'"],
+  ["b'\\xff\\x00'"],
+  ["b'BigQuery'"],
+]
+query = "SELECT ZSTD_DECOMPRESS_TO_BYTES(ZSTD_COMPRESS(x1)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "ZSTD_DECOMPRESS_TO_BYTES(ZSTD_COMPRESS(x1)) with NULL as argument 1."
+columns = [{ name = "x1", type = "BYTES" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT ZSTD_DECOMPRESS_TO_BYTES(ZSTD_COMPRESS(x1)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "ZSTD_DECOMPRESS_TO_BYTES(ZSTD_COMPRESS(x1)) with the boundary b'' as argument 1."
+columns = [{ name = "x1", type = "BYTES" }]
+rows = [
+  ["b''"],
+]
+query = "SELECT ZSTD_DECOMPRESS_TO_BYTES(ZSTD_COMPRESS(x1)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_types"
+description = "ZSTD_DECOMPRESS_TO_STRING(ZSTD_COMPRESS(x1, level => x2)) with arguments of type STRING, INT64."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'BigQuery'", "3"],
+  ["'a,b,c'", "1"],
+  ["'2016-07-30'", "19"],
+]
+query = "SELECT ZSTD_DECOMPRESS_TO_STRING(ZSTD_COMPRESS(x1, level => x2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null"
+description = "ZSTD_DECOMPRESS_TO_STRING(ZSTD_COMPRESS(x1, level => x2)) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "3"],
+]
+query = "SELECT ZSTD_DECOMPRESS_TO_STRING(ZSTD_COMPRESS(x1, level => x2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_null"
+description = "ZSTD_DECOMPRESS_TO_STRING(ZSTD_COMPRESS(x1, level => x2)) with NULL as argument 2."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'BigQuery'", "NULL"],
+]
+query = "SELECT ZSTD_DECOMPRESS_TO_STRING(ZSTD_COMPRESS(x1, level => x2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "ZSTD_DECOMPRESS_TO_STRING(ZSTD_COMPRESS(x1, level => x2)) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["''", "3"],
+]
+query = "SELECT ZSTD_DECOMPRESS_TO_STRING(ZSTD_COMPRESS(x1, level => x2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "ZSTD_DECOMPRESS_TO_STRING(ZSTD_COMPRESS(x1, level => x2)) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'é😀 ü'", "3"],
+]
+query = "SELECT ZSTD_DECOMPRESS_TO_STRING(ZSTD_COMPRESS(x1, level => x2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

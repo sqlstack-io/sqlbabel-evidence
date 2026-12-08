@@ -1,0 +1,130 @@
+category = "translation"
+construct = "bq.functions.string.regexp-extract"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "REGEXP_EXTRACT(x1, x2) with arguments of type STRING, STRING."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'BigQuery'", "'[a-z]+'"],
+  ["'a,b,c'", "','"],
+  ["'2016-07-30'", "'([0-9]+)-'"],
+]
+query = "SELECT REGEXP_EXTRACT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "REGEXP_EXTRACT(x1, x2) with arguments of type BYTES, BYTES."
+columns = [{ name = "x1", type = "BYTES" }, { name = "x2", type = "BYTES" }]
+rows = [
+  ["b'abc'", "b'[a-c]+'"],
+  ["b'\\xff\\x00'", "b'\\x00'"],
+  ["b'BigQuery'", "b'Q.e'"],
+]
+query = "SELECT REGEXP_EXTRACT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "REGEXP_EXTRACT(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["NULL", "'[a-z]+'"],
+]
+query = "SELECT REGEXP_EXTRACT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_null"
+description = "REGEXP_EXTRACT(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'BigQuery'", "NULL"],
+]
+query = "SELECT REGEXP_EXTRACT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary"
+description = "REGEXP_EXTRACT(x1, x2) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["''", "'[a-z]+'"],
+]
+query = "SELECT REGEXP_EXTRACT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary"
+description = "REGEXP_EXTRACT(x1, x2) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'é😀 ü'", "'[a-z]+'"],
+]
+query = "SELECT REGEXP_EXTRACT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_types"
+description = "REGEXP_EXTRACT(x1, x2) with arguments of type STRING, STRING."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'BigQuery'", "'(B)ig'"],
+  ["'a,b,c'", "'(,)'"],
+  ["'2016-07-30'", "'([0-9]+)'"],
+]
+query = "SELECT REGEXP_EXTRACT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t008_null"
+description = "REGEXP_EXTRACT(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["NULL", "'(B)ig'"],
+]
+query = "SELECT REGEXP_EXTRACT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t009_null"
+description = "REGEXP_EXTRACT(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'BigQuery'", "NULL"],
+]
+query = "SELECT REGEXP_EXTRACT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t010_boundary"
+description = "REGEXP_EXTRACT(x1, x2) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["''", "'(B)ig'"],
+]
+query = "SELECT REGEXP_EXTRACT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t011_boundary"
+description = "REGEXP_EXTRACT(x1, x2) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'é😀 ü'", "'(B)ig'"],
+]
+query = "SELECT REGEXP_EXTRACT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

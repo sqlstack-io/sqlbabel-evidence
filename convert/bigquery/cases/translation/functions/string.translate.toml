@@ -1,0 +1,84 @@
+category = "translation"
+construct = "bq.functions.string.translate"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "TRANSLATE(x1, x2, x3) with arguments of type STRING, STRING, STRING."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["'BigQuery'", "'Byq'", "'X'"],
+  ["'a,b,c'", "'a,'", "''"],
+  ["'2016-07-30'", "'20'", "'-'"],
+]
+query = "SELECT TRANSLATE(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "TRANSLATE(x1, x2, x3) with arguments of type BYTES, BYTES, BYTES."
+columns = [{ name = "x1", type = "BYTES" }, { name = "x2", type = "BYTES" }, { name = "x3", type = "BYTES" }]
+rows = [
+  ["b'abc'", "b'ac'", "b'X'"],
+  ["b'\\xff\\x00'", "b'\\xff'", "b''"],
+  ["b'BigQuery'", "b'By'", "b'-'"],
+]
+query = "SELECT TRANSLATE(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "TRANSLATE(x1, x2, x3) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["NULL", "'Byq'", "'X'"],
+]
+query = "SELECT TRANSLATE(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_null"
+description = "TRANSLATE(x1, x2, x3) with NULL as argument 2."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["'BigQuery'", "NULL", "'X'"],
+]
+query = "SELECT TRANSLATE(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_null"
+description = "TRANSLATE(x1, x2, x3) with NULL as argument 3."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["'BigQuery'", "'Byq'", "NULL"],
+]
+query = "SELECT TRANSLATE(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_boundary"
+description = "TRANSLATE(x1, x2, x3) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["''", "'Byq'", "'X'"],
+]
+query = "SELECT TRANSLATE(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary"
+description = "TRANSLATE(x1, x2, x3) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["'é😀 ü'", "'Byq'", "'X'"],
+]
+query = "SELECT TRANSLATE(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

@@ -1,0 +1,141 @@
+category = "translation"
+construct = "bq.expressions.format-elements.format-string-as-bytes"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "CAST(x1 AS BYTES FORMAT 'HEX') with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'616263'"],
+  ["'ff00'"],
+  ["'0A'"],
+]
+query = "SELECT CAST(x1 AS BYTES FORMAT 'HEX') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "CAST(x1 AS BYTES FORMAT 'HEX') with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS BYTES FORMAT 'HEX') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "CAST(x1 AS BYTES FORMAT 'HEX') with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT CAST(x1 AS BYTES FORMAT 'HEX') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "CAST(x1 AS BYTES FORMAT 'HEX') with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT CAST(x1 AS BYTES FORMAT 'HEX') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "CAST(x1 AS BYTES FORMAT 'BASE64') with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'QmlnUXVlcnk='"],
+  ["'/+8='"],
+  ["'YWJj'"],
+]
+query = "SELECT CAST(x1 AS BYTES FORMAT 'BASE64') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "CAST(x1 AS BYTES FORMAT 'BASE64') with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS BYTES FORMAT 'BASE64') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "CAST(x1 AS BYTES FORMAT 'BASE64') with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT CAST(x1 AS BYTES FORMAT 'BASE64') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "CAST(x1 AS BYTES FORMAT 'BASE64') with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT CAST(x1 AS BYTES FORMAT 'BASE64') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t009_types"
+description = "CAST(x1 AS BYTES FORMAT 'UTF-8') with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'BigQuery'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT CAST(x1 AS BYTES FORMAT 'UTF-8') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t010_null"
+description = "CAST(x1 AS BYTES FORMAT 'UTF-8') with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS BYTES FORMAT 'UTF-8') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t011_boundary"
+description = "CAST(x1 AS BYTES FORMAT 'UTF-8') with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT CAST(x1 AS BYTES FORMAT 'UTF-8') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t012_boundary"
+description = "CAST(x1 AS BYTES FORMAT 'UTF-8') with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT CAST(x1 AS BYTES FORMAT 'UTF-8') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

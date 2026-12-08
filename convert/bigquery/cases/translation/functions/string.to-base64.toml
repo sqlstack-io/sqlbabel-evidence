@@ -1,0 +1,38 @@
+category = "translation"
+construct = "bq.functions.string.to-base64"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "TO_BASE64(x1) with arguments of type BYTES."
+columns = [{ name = "x1", type = "BYTES" }]
+rows = [
+  ["b'abc'"],
+  ["b'\\xff\\x00'"],
+  ["b'BigQuery'"],
+]
+query = "SELECT TO_BASE64(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "TO_BASE64(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "BYTES" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT TO_BASE64(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "TO_BASE64(x1) with the boundary b'' as argument 1."
+columns = [{ name = "x1", type = "BYTES" }]
+rows = [
+  ["b''"],
+]
+query = "SELECT TO_BASE64(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

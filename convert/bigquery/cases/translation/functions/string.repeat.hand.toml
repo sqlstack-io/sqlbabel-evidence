@@ -1,0 +1,37 @@
+category = "translation"
+construct = "bq.functions.string.repeat"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "REPEAT to exactly the 1 MB output limit, and an empty value repeated any number of times. Hand-written."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'ab'", "524288"],
+  ["''", "9223372036854775807"],
+]
+query = "SELECT LENGTH(REPEAT(x1, x2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "REPEAT to two bytes past the 1 MB output limit. Hand-written."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'ab'", "524289"],
+]
+query = "SELECT LENGTH(REPEAT(x1, x2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "REPEAT of BYTES past the 1 MB output limit. Hand-written."
+columns = [{ name = "x1", type = "BYTES" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["b'ab'", "524289"],
+]
+query = "SELECT OCTET_LENGTH(REPEAT(x1, x2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

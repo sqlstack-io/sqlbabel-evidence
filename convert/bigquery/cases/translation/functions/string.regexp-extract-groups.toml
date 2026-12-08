@@ -1,0 +1,84 @@
+category = "translation"
+construct = "bq.functions.string.regexp-extract-groups"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "REGEXP_EXTRACT_GROUPS(x1, '(B)(i)g') with arguments of type STRING."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'BigQuery'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT REGEXP_EXTRACT_GROUPS(x1, '(B)(i)g') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "REGEXP_EXTRACT_GROUPS(x1, '(B)(i)g') with NULL as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT REGEXP_EXTRACT_GROUPS(x1, '(B)(i)g') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "REGEXP_EXTRACT_GROUPS(x1, '(B)(i)g') with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["''"],
+]
+query = "SELECT REGEXP_EXTRACT_GROUPS(x1, '(B)(i)g') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "REGEXP_EXTRACT_GROUPS(x1, '(B)(i)g') with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT REGEXP_EXTRACT_GROUPS(x1, '(B)(i)g') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "REGEXP_EXTRACT_GROUPS(x1, b'(a)(b)') with arguments of type BYTES."
+columns = [{ name = "x1", type = "BYTES" }]
+rows = [
+  ["b'abc'"],
+  ["b'\\xff\\x00'"],
+  ["b'BigQuery'"],
+]
+query = "SELECT REGEXP_EXTRACT_GROUPS(x1, b'(a)(b)') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "REGEXP_EXTRACT_GROUPS(x1, b'(a)(b)') with NULL as argument 1."
+columns = [{ name = "x1", type = "BYTES" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT REGEXP_EXTRACT_GROUPS(x1, b'(a)(b)') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "REGEXP_EXTRACT_GROUPS(x1, b'(a)(b)') with the boundary b'' as argument 1."
+columns = [{ name = "x1", type = "BYTES" }]
+rows = [
+  ["b''"],
+]
+query = "SELECT REGEXP_EXTRACT_GROUPS(x1, b'(a)(b)') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
