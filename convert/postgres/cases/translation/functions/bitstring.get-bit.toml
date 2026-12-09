@@ -13,7 +13,19 @@ rows = [
 ]
 query = "SELECT get_bit ( x1, x2 ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["type-combination"]
+tags = ["error-parity"]
+
+[[case]]
+id = "t005_rows"
+description = "get_bit with arguments of type bit(3), integer, on values PostgreSQL returns rows for, in place of t001_types_1, which raises. Hand-written."
+columns = [{ name = "x1", type = "bit(3)" }, { name = "x2", type = "integer" }]
+rows = [
+  ["B'101'", "2"],
+  ["B'011'", "1"],
+]
+query = "SELECT get_bit ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
 
 [[case]]
 id = "t002_null_1"

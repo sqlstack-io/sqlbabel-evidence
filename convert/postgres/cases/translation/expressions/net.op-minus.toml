@@ -13,7 +13,19 @@ rows = [
 ]
 query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["type-combination"]
+tags = ["error-parity"]
+
+[[case]]
+id = "t007_rows"
+description = "op-minus with arguments of type inet, bigint, on values PostgreSQL returns rows for, in place of t001_types_1, which raises. Hand-written."
+columns = [{ name = "x1", type = "inet" }, { name = "x2", type = "bigint" }]
+rows = [
+  ["'192.168.1.5/24'", "-7"],
+  ["'10.0.0.1'", "0"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
 
 [[case]]
 id = "t002_null_1"

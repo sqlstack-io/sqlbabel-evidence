@@ -1,0 +1,16 @@
+category = "translation"
+construct = "dd.functions.json-functions.json-group-structure"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "SELECT json_group_structure(x1) AS r FROM input over JSON."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["'{\"a\": 1, \"b\": [1, 2]}'"],
+  ["'{\"a\": \"x\", \"b\": [3]}'"],
+  ["'[1, 2, 3]'"],
+]
+query = "SELECT json_group_structure(x1) AS r FROM input"
+order = "bag"
+tags = ["type-combination"]

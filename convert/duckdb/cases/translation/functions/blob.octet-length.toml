@@ -1,0 +1,38 @@
+category = "translation"
+construct = "dd.functions.blob.octet-length"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "octet_length(x1) with arguments of type BLOB."
+columns = [{ name = "x1", type = "BLOB" }]
+rows = [
+  ["'abc'"],
+  ["'\\xFF\\x00'"],
+  ["'DuckDB'"],
+]
+query = "SELECT octet_length(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "octet_length(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "BLOB" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT octet_length(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "octet_length(x1) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "BLOB" }]
+rows = [
+  ["''"],
+]
+query = "SELECT octet_length(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

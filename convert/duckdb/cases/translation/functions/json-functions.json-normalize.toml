@@ -1,0 +1,49 @@
+category = "translation"
+construct = "dd.functions.json-functions.json-normalize"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "json_normalize(x1) with arguments of type JSON."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["'{\"a\": 1, \"b\": [1, 2]}'"],
+  ["'{\"a\": \"x\", \"b\": [3]}'"],
+  ["'[1, 2, 3]'"],
+]
+query = "SELECT json_normalize(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "json_normalize(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT json_normalize(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "json_normalize(x1) with the boundary 'null' as argument 1."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["'null'"],
+]
+query = "SELECT json_normalize(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "json_normalize(x1) with the boundary '{}' as argument 1."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["'{}'"],
+]
+query = "SELECT json_normalize(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

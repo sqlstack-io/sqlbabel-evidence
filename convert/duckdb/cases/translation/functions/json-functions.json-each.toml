@@ -1,0 +1,42 @@
+category = "translation"
+construct = "dd.functions.json-functions.json-each"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "SELECT e.key, e.value FROM input, json_each(x1) AS e over JSON."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["'{\"a\": 1, \"b\": [1, 2]}'"],
+  ["'{\"a\": \"x\", \"b\": [3]}'"],
+  ["'[1, 2, 3]'"],
+]
+query = "SELECT e.key, e.value FROM input, json_each(x1) AS e"
+order = "bag"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "SELECT e.key, e.value FROM input, json_each(x1, '$.b') AS e over JSON."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["'{\"a\": 1, \"b\": [1, 2]}'"],
+  ["'{\"a\": \"x\", \"b\": [3]}'"],
+  ["'[1, 2, 3]'"],
+]
+query = "SELECT e.key, e.value FROM input, json_each(x1, '$.b') AS e"
+order = "bag"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types"
+description = "SELECT e.path, e.type FROM input, json_tree(x1) AS e over JSON."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["'{\"a\": 1, \"b\": [1, 2]}'"],
+  ["'{\"a\": \"x\", \"b\": [3]}'"],
+  ["'[1, 2, 3]'"],
+]
+query = "SELECT e.path, e.type FROM input, json_tree(x1) AS e"
+order = "bag"
+tags = ["type-combination"]

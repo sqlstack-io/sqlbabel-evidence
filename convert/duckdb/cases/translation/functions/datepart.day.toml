@@ -1,0 +1,63 @@
+category = "translation"
+construct = "dd.functions.datepart.day"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "day(x1) with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["'2016-07-30'"],
+  ["'1992-02-29'"],
+  ["'2024-12-31'"],
+]
+query = "SELECT day(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "day(x1) with arguments of type TIMESTAMP."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["'2016-07-30 12:34:56.789'"],
+  ["'1992-02-29 00:00:00'"],
+  ["'2024-12-31 23:59:59.999999'"],
+]
+query = "SELECT day(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "day(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT day(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "day(x1) with the boundary '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["'0001-01-01'"],
+]
+query = "SELECT day(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "day(x1) with the boundary 'infinity' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["'infinity'"],
+]
+query = "SELECT day(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+expected_divergence = "temporal_range_raise"
