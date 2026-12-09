@@ -1,0 +1,18 @@
+category = "translation"
+construct = "db.functions.st-setsrid"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "st_setsrid of a geometry to 4326, 3857 and 0, and of a NULL geometry or NULL SRID. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'POINT(1 2)'", "4326"],
+  ["'LINESTRING(0 0, 1 1)'", "3857"],
+  ["'POINT(1 2)'", "0"],
+  ["NULL", "4326"],
+  ["'POINT(1 2)'", "NULL"],
+]
+query = "SELECT st_srid(st_setsrid(st_geomfromtext(x1), x2)) AS s, st_astext(st_setsrid(st_geomfromtext(x1), x2)) AS t FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null"]
