@@ -1,0 +1,25 @@
+category = "translation"
+construct = "dd.functions.sql-to-and-from-json.json-serialize-sql"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_literal"
+description = "The literal json_serialize_sql('SELECT 1 + 2')."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT json_serialize_sql('SELECT 1 + 2') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_literal"
+description = "The literal json_serialize_sql('SELECT 1', skip_null := true)."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT json_serialize_sql('SELECT 1', skip_null := true) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

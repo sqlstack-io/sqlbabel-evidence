@@ -1,0 +1,118 @@
+category = "translation"
+construct = "dd.functions.json-functions.json-valid"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "json_valid(x1) with arguments of type VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'{\"a\": 1}'"],
+  ["' [1,2] '"],
+  ["'\"x\"'"],
+]
+query = "SELECT json_valid(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "json_valid(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT json_valid(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "json_valid(x1) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["''"],
+]
+query = "SELECT json_valid(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "json_valid(x1) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT json_valid(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "json_valid(x1) with arguments of type VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'DuckDB'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT json_valid(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "json_valid(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT json_valid(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "json_valid(x1) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["''"],
+]
+query = "SELECT json_valid(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "json_valid(x1) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT json_valid(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t009_boundary"
+description = "json_valid(x1) of '[1 2]'."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'[1 2]'"],
+]
+query = "SELECT json_valid(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t010_boundary"
+description = "json_valid(x1) of '{\"a\": Infinity}'."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'{\"a\": Infinity}'"],
+]
+query = "SELECT json_valid(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+expected_divergence = "json_syntax_raise"

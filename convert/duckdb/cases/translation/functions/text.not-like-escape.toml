@@ -1,0 +1,141 @@
+category = "translation"
+construct = "dd.functions.text.not-like-escape"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "not_like_escape(x1, 'd%', '$') with arguments of type VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'DuckDB'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT not_like_escape(x1, 'd%', '$') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "not_like_escape(x1, 'd%', '$') with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT not_like_escape(x1, 'd%', '$') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "not_like_escape(x1, 'd%', '$') with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["''"],
+]
+query = "SELECT not_like_escape(x1, 'd%', '$') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "not_like_escape(x1, 'd%', '$') with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT not_like_escape(x1, 'd%', '$') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "not_like_escape(x1, 'a$,%', '$') with arguments of type VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'DuckDB'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT not_like_escape(x1, 'a$,%', '$') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "not_like_escape(x1, 'a$,%', '$') with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT not_like_escape(x1, 'a$,%', '$') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "not_like_escape(x1, 'a$,%', '$') with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["''"],
+]
+query = "SELECT not_like_escape(x1, 'a$,%', '$') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "not_like_escape(x1, 'a$,%', '$') with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT not_like_escape(x1, 'a$,%', '$') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t009_types"
+description = "not_like_escape(x1, '%$-%', '$') with arguments of type VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'DuckDB'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT not_like_escape(x1, '%$-%', '$') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t010_null"
+description = "not_like_escape(x1, '%$-%', '$') with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT not_like_escape(x1, '%$-%', '$') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t011_boundary"
+description = "not_like_escape(x1, '%$-%', '$') with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["''"],
+]
+query = "SELECT not_like_escape(x1, '%$-%', '$') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t012_boundary"
+description = "not_like_escape(x1, '%$-%', '$') with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT not_like_escape(x1, '%$-%', '$') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

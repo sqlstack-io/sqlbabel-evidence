@@ -1,0 +1,152 @@
+category = "translation"
+construct = "dd.functions.text.to-base"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "to_base(x1, 2) with arguments of type BIGINT."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["0"],
+  ["5"],
+  ["255"],
+]
+query = "SELECT to_base(x1, 2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "to_base(x1, 2) with NULL as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT to_base(x1, 2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "to_base(x1, 2) with the boundary 9223372036854775807 as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["9223372036854775807"],
+]
+query = "SELECT to_base(x1, 2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "to_base(x1, 2) with the boundary -9223372036854775808 as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["-9223372036854775808"],
+]
+query = "SELECT to_base(x1, 2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "to_base(x1, 16, 4) with arguments of type BIGINT."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["0"],
+  ["5"],
+  ["255"],
+]
+query = "SELECT to_base(x1, 16, 4) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "to_base(x1, 16, 4) with NULL as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT to_base(x1, 16, 4) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "to_base(x1, 16, 4) with the boundary 9223372036854775807 as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["9223372036854775807"],
+]
+query = "SELECT to_base(x1, 16, 4) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "to_base(x1, 16, 4) with the boundary -9223372036854775808 as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["-9223372036854775808"],
+]
+query = "SELECT to_base(x1, 16, 4) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t009_types"
+description = "to_base(x1, x2) with arguments of type BIGINT, INTEGER."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "INTEGER" }]
+rows = [
+  ["0", "2"],
+  ["5", "16"],
+  ["255", "36"],
+]
+query = "SELECT to_base(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t010_null"
+description = "to_base(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "INTEGER" }]
+rows = [
+  ["NULL", "2"],
+]
+query = "SELECT to_base(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t011_null"
+description = "to_base(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "INTEGER" }]
+rows = [
+  ["0", "NULL"],
+]
+query = "SELECT to_base(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t012_boundary"
+description = "to_base(x1, x2) with the boundary 9223372036854775807 as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "INTEGER" }]
+rows = [
+  ["9223372036854775807", "2"],
+]
+query = "SELECT to_base(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t013_boundary"
+description = "to_base(x1, x2) with the boundary -9223372036854775808 as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "INTEGER" }]
+rows = [
+  ["-9223372036854775808", "2"],
+]
+query = "SELECT to_base(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
