@@ -14,3 +14,14 @@ rows = [
 query = "SELECT variant_get(x1, '$', 'DECIMAL(5,2)') AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p002"
+description = "variant_get of a number too large for DECIMAL(5,2), which raises. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('123456.7')"],
+]
+query = "SELECT variant_get(x1, '$', 'DECIMAL(5,2)') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity"]
