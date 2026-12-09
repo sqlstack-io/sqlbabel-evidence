@@ -1,0 +1,65 @@
+category = "translation"
+construct = "db.functions.session-window"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "session_window of a TIMESTAMP_NTZ column with a literal ten-minute gap in the select list, outside any aggregation, including milliseconds and NULL. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "TIMESTAMP_NTZ" }]
+rows = [
+  ["TIMESTAMP_NTZ'2016-07-30 12:34:56'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:40:00.123'"],
+  ["NULL"],
+]
+query = "SELECT SESSION_WINDOW ( x1 , '10 minutes' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "session_window with a gap of days and hours, over a leap day and the epoch. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "TIMESTAMP_NTZ" }]
+rows = [
+  ["TIMESTAMP_NTZ'2024-02-28 23:30:00'"],
+  ["TIMESTAMP_NTZ'1970-01-01 00:00:00'"],
+]
+query = "SELECT SESSION_WINDOW ( x1 , '1 day 2 hours' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "p003"
+description = "session_window grouping: rows closer than the gap share one session, the start of its first row and the end of its last row plus the gap. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "TIMESTAMP_NTZ" }, { name = "x2", type = "INT" }]
+rows = [
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "1"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:04:00'", "2"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:09:59'", "3"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:20:00'", "4"],
+  ["NULL", "5"],
+]
+query = "SELECT session_window.start AS s, session_window.end AS e, count(*) AS n, sum(x2) AS t FROM input GROUP BY SESSION_WINDOW ( x1 , '10 minutes' ) ORDER BY s"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "p004"
+description = "session_window with a zero gap, which keeps no row. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "TIMESTAMP_NTZ" }]
+rows = [
+  ["TIMESTAMP_NTZ'2016-07-30 12:34:56'"],
+]
+query = "SELECT SESSION_WINDOW ( x1 , '0 seconds' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "p005"
+description = "session_window of a TIMESTAMP_NTZ with microseconds, which the struct's text may write to the millisecond or not. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "TIMESTAMP_NTZ" }]
+rows = [
+  ["TIMESTAMP_NTZ'2016-07-30 12:40:00.123456'"],
+]
+query = "SELECT SESSION_WINDOW ( x1 , '10 minutes' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
