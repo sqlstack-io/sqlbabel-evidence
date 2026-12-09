@@ -1,0 +1,49 @@
+category = "translation"
+construct = "dd.functions.timestamptz.strptime"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "strptime(x1, '%Y-%m-%d %H:%M:%S%z') with arguments of type VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'2016-07-30 12:34:56+0200'"],
+  ["'1992-02-29 00:00:00-0800'"],
+  ["'2024-12-31 23:59:59+0530'"],
+]
+query = "SELECT strptime(x1, '%Y-%m-%d %H:%M:%S%z') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "strptime(x1, '%Y-%m-%d %H:%M:%S%z') with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT strptime(x1, '%Y-%m-%d %H:%M:%S%z') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "strptime(x1, '%Y-%m-%d %H:%M:%S%z') with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["''"],
+]
+query = "SELECT strptime(x1, '%Y-%m-%d %H:%M:%S%z') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "strptime(x1, '%Y-%m-%d %H:%M:%S%z') with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT strptime(x1, '%Y-%m-%d %H:%M:%S%z') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

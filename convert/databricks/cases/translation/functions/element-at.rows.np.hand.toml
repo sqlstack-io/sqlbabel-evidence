@@ -1,0 +1,29 @@
+category = "translation"
+construct = "db.functions.element-at"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "element-at with arguments of type ARRAY<STRING>, INT on values it accepts, so a recorded case returns rows for the ARRAY<STRING>, INT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "ARRAY<STRING>" }, { name = "x2", type = "INT" }]
+rows = [
+  ["array('a', 'b')", "1"],
+  ["array('b', 'a', 'c')", "-1"],
+  ["array('')", "1"],
+]
+query = "SELECT ELEMENT_AT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "element-at with arguments of type ARRAY<INT>, SMALLINT on values it accepts, so a recorded case returns rows for the ARRAY<INT>, SMALLINT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "SMALLINT" }]
+rows = [
+  ["array(1, 2, 3)", "2"],
+  ["array(3, 1, 2)", "-3"],
+  ["array(-1)", "1"],
+]
+query = "SELECT ELEMENT_AT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

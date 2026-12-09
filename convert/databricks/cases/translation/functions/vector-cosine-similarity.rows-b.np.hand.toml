@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.vector-cosine-similarity"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "vector-cosine-similarity with arguments of type ARRAY<FLOAT>, ARRAY<FLOAT> on values it accepts, so a recorded case returns rows for the ARRAY<FLOAT>, ARRAY<FLOAT> type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "ARRAY<FLOAT>" }, { name = "x2", type = "ARRAY<FLOAT>" }]
+rows = [
+  ["array(CAST(1 AS FLOAT), CAST(2 AS FLOAT))", "array(CAST(2 AS FLOAT), CAST(1 AS FLOAT))"],
+  ["array(CAST(1 AS FLOAT))", "array(CAST(3 AS FLOAT))"],
+]
+query = "SELECT VECTOR_COSINE_SIMILARITY ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

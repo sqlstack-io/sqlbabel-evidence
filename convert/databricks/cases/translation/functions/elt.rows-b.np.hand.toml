@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.elt"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "elt with arguments of type INT, STRING, STRING on values it accepts, so a recorded case returns rows for the INT, STRING, STRING type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "'a'", "'b'"],
+  ["2", "'a'", "'b'"],
+  ["NULL", "'a'", "'b'"],
+]
+query = "SELECT ELT ( x1 , x2 , x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

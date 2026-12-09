@@ -1,0 +1,33 @@
+category = "translation"
+construct = "db.functions.st-geomfromtext"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "st_geomfromtext of valid WKT of each kind, an empty point, a Z point and NULL, read back as text, GeoJSON and SRID. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'POINT(1 2)'"],
+  ["'LINESTRING(0 0, 1.5 1, 2 -1)'"],
+  ["'POLYGON((0 0, 4 0, 4 4, 0 0), (1 1, 2 1, 2 2, 1 1))'"],
+  ["'MULTIPOINT((1 2), (3 4))'"],
+  ["'GEOMETRYCOLLECTION(POINT(1 2), LINESTRING(0 0, 1 1))'"],
+  ["'POINT EMPTY'"],
+  ["'POINT Z (1 2 3)'"],
+  ["NULL"],
+]
+query = "SELECT st_astext(st_geomfromtext(x1)) AS t, st_asgeojson(st_geomfromtext(x1)) AS j, st_srid(st_geomfromtext(x1)) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "boundary"]
+
+[[case]]
+id = "p002"
+description = "st_geomfromtext with an SRID argument, and lower-case WKT with extra spaces. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'point ( 1   2 )'"],
+  ["'LINESTRING(0 0,1 1)'"],
+]
+query = "SELECT st_astext(st_geomfromtext(x1, 4326)) AS t, st_srid(st_geomfromtext(x1, 4326)) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]

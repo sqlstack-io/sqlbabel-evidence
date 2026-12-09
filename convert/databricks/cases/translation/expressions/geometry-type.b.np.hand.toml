@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.expressions.geometry-type"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "geometry-type: a query-level cast to GEOMETRY(0). Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'POINT(1 2)'"],
+]
+query = "SELECT ST_ASTEXT ( CAST ( ST_GEOMFROMTEXT ( x1 ) AS GEOMETRY(0) ) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,29 @@
+category = "translation"
+construct = "db.functions.rpad"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "rpad with arguments of type INT on values it accepts, so a recorded case returns rows for the INT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["5"],
+  ["0"],
+  ["3"],
+]
+query = "SELECT length(rpad('Spark SQL', x1, ' ')) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "rpad with arguments of type INT on values it accepts, so a recorded case returns rows for the INT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["5"],
+  ["0"],
+  ["3"],
+]
+query = "SELECT length(rpad('x', x1, 'é')) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

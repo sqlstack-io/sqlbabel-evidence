@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.nullif"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "nullif with arguments of type INT, STRING on values it accepts, so a recorded case returns rows for the INT, STRING type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["5", "'5'"],
+  ["5", "'6'"],
+  ["NULL", "'1'"],
+]
+query = "SELECT NULLIF ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

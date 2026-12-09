@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.pmod"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "pmod with arguments of type INT, INT on values it accepts, so a recorded case returns rows for the INT, INT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["-7", "2"],
+  ["0", "5"],
+  ["12", "-5"],
+]
+query = "SELECT PMOD ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

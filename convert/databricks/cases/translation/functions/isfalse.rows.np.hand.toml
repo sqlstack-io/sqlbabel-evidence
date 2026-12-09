@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.isfalse"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "isfalse with arguments of type STRING on values it accepts, so a recorded case returns rows for the STRING type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'true'"],
+  ["'false'"],
+  ["'0'"],
+]
+query = "SELECT x1 IS FALSE AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,95 @@
+category = "translation"
+construct = "dd.functions.timestamp.try-strptime"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "try_strptime(x1, '%Y-%m-%d %H:%M:%S') with arguments of type VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'2016-07-30 12:34:56'"],
+  ["'not a date'"],
+  ["'2024-02-30 00:00:00'"],
+]
+query = "SELECT try_strptime(x1, '%Y-%m-%d %H:%M:%S') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "try_strptime(x1, '%Y-%m-%d %H:%M:%S') with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT try_strptime(x1, '%Y-%m-%d %H:%M:%S') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "try_strptime(x1, '%Y-%m-%d %H:%M:%S') with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["''"],
+]
+query = "SELECT try_strptime(x1, '%Y-%m-%d %H:%M:%S') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "try_strptime(x1, '%Y-%m-%d %H:%M:%S') with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT try_strptime(x1, '%Y-%m-%d %H:%M:%S') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "try_strptime(x1, ['%d/%m/%Y', '%Y-%m-%d']) with arguments of type VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'30/07/2016'"],
+  ["'1992-02-29'"],
+  ["'31/12/2024'"],
+]
+query = "SELECT try_strptime(x1, ['%d/%m/%Y', '%Y-%m-%d']) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "try_strptime(x1, ['%d/%m/%Y', '%Y-%m-%d']) with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT try_strptime(x1, ['%d/%m/%Y', '%Y-%m-%d']) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "try_strptime(x1, ['%d/%m/%Y', '%Y-%m-%d']) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["''"],
+]
+query = "SELECT try_strptime(x1, ['%d/%m/%Y', '%Y-%m-%d']) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "try_strptime(x1, ['%d/%m/%Y', '%Y-%m-%d']) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT try_strptime(x1, ['%d/%m/%Y', '%Y-%m-%d']) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

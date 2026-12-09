@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.ip-network-first"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "ip-network-first with arguments of type BINARY on values it accepts, so a recorded case returns rows for the BINARY type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "BINARY" }]
+rows = [
+  ["X'C0A8016418'"],
+  ["X'0A01020308'"],
+  ["X'20010DB800000000000000000000000140'"],
+]
+query = "SELECT IP_NETWORK_FIRST ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

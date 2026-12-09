@@ -1,0 +1,26 @@
+category = "translation"
+construct = "db.functions.to-geography"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "to-geography with arguments of type STRING on values it accepts, so a recorded case returns rows for the STRING type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'POINT(1 2)'"],
+  ["'SRID=4326;POINT(1 2)'"],
+]
+query = "SELECT TO_GEOGRAPHY ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "to-geography with arguments of type BINARY on values it accepts, so a recorded case returns rows for the BINARY type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "BINARY" }]
+rows = [
+  ["X'0101000000000000000000F03F0000000000000040'"],
+]
+query = "SELECT TO_GEOGRAPHY ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

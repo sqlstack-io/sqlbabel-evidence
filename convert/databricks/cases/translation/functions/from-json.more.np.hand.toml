@@ -1,0 +1,73 @@
+category = "translation"
+construct = "db.functions.from-json"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "from_json into nested array, map and struct fields, with a key in another case, an extra key, a fraction for an INT, a quoted number, a top-level array and empty text. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'{\"a\":1,\"b\":[1,null,3],\"c\":{\"k\":2},\"d\":{\"e\":\"x\"}}'"],
+  ["'{\"A\":2,\"extra\":1}'"],
+  ["'{\"a\":1.5}'"],
+  ["'{\"a\":\"2\"}'"],
+  ["'[1]'"],
+  ["''"],
+  ["NULL"],
+]
+query = "SELECT from_json(x1, 'a INT, b ARRAY<INT>, c MAP<STRING, INT>, d STRUCT<e: STRING>') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "boundary"]
+
+[[case]]
+id = "p002"
+description = "from_json into DOUBLE, BOOLEAN, DATE and TIMESTAMP fields, with an overflowing exponent, NaN text and negative zero. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'{\"x\":1e400,\"y\":true,\"z\":\"2024-02-29\",\"t\":\"2024-02-29T12:00:00\"}'"],
+  ["'{\"x\":\"NaN\",\"y\":\"true\"}'"],
+  ["'{\"x\":-0.0,\"y\":1,\"z\":\"2024-2-29\",\"t\":\"2024-02-29 12:00:00.123456\"}'"],
+]
+query = "SELECT from_json(x1, 'x DOUBLE, y BOOLEAN, z DATE, t TIMESTAMP') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p003"
+description = "from_json into a top-level ARRAY<INT> and a MAP<STRING, INT>, with NULL elements, an empty array, a repeated key and JSON null. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'[1,2,null]'"],
+  ["'[]'"],
+  ["'{\"a\":1}'"],
+  ["'null'"],
+  ["'{\"b\":1,\"a\":2,\"a\":3}'"],
+]
+query = "SELECT from_json(x1, 'ARRAY<INT>') AS r, from_json(x1, 'MAP<STRING, INT>') AS m FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "duplicates"]
+
+[[case]]
+id = "p004"
+description = "from_json into a STRING field of an object, an array, a decimal with a trailing zero and a boolean. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'{\"a\":{\"b\":1}}'"],
+  ["'{\"a\":[1, 2]}'"],
+  ["'{\"a\":1.50}'"],
+  ["'{\"a\":true}'"],
+]
+query = "SELECT from_json(x1, 'a STRING') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p005"
+description = "from_json with mode FAILFAST over a record that does not parse. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'{\"a\":\"x\"}'"],
+]
+query = "SELECT from_json(x1, 'a INT', map('mode', 'FAILFAST')) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

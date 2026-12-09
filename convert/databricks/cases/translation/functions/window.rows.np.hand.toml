@@ -1,0 +1,29 @@
+category = "translation"
+construct = "db.functions.window"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "window with arguments of type TIMESTAMP, STRING in a valid query, since the cited one raises by construction (the duration must be a literal). Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["TIMESTAMP'2016-07-30 12:34:56'", "'a'"],
+  ["TIMESTAMP'2024-02-29 00:00:00'", "'b'"],
+  ["TIMESTAMP'1999-12-31 23:59:59.999999'", "'c'"],
+]
+query = "SELECT WINDOW ( x1 , '10 minutes' ) AS r , x2 AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "window with arguments of type TIMESTAMP_NTZ, STRING in a valid query, since the cited one raises by construction (the duration must be a literal). Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "TIMESTAMP_NTZ" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["TIMESTAMP_NTZ'2016-07-30 12:34:56'", "'a'"],
+  ["TIMESTAMP_NTZ'2024-02-29 00:00:00'", "'b'"],
+  ["TIMESTAMP_NTZ'1999-12-31 23:59:59.999999'", "'c'"],
+]
+query = "SELECT WINDOW ( x1 , '10 minutes' ) AS r , x2 AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

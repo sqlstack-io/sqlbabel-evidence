@@ -1,0 +1,16 @@
+category = "translation"
+construct = "dd.functions.timestamptz.current-localtime"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "SELECT current_localtime() = CAST(CAST(now() AS TIMESTAMP) AS TIME) AS r FROM input ORDER BY ordinal over BIGINT."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT current_localtime() = CAST(CAST(now() AS TIMESTAMP) AS TIME) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

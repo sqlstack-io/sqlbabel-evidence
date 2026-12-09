@@ -1,0 +1,42 @@
+category = "translation"
+construct = "db.functions.slice"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "slice with arguments of type ARRAY<STRING>, INT, INT on values it accepts, so a recorded case returns rows for the ARRAY<STRING>, INT, INT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "ARRAY<STRING>" }, { name = "x2", type = "INT" }, { name = "x3", type = "INT" }]
+rows = [
+  ["array('a', 'b')", "1", "1"],
+  ["array('b', 'a', 'c')", "-2", "2"],
+  ["array('')", "5", "1"],
+]
+query = "SELECT SLICE ( x1 , x2 , x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "slice with arguments of type ARRAY<INT>, BIGINT, INT on values it accepts, so a recorded case returns rows for the ARRAY<INT>, BIGINT, INT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "BIGINT" }, { name = "x3", type = "INT" }]
+rows = [
+  ["array(1, 2, 3)", "1", "2"],
+  ["array(3, 1, 2)", "-2", "2"],
+  ["array(-1)", "5", "1"],
+]
+query = "SELECT SLICE ( x1 , x2 , x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p003"
+description = "slice with arguments of type ARRAY<INT>, SMALLINT, INT on values it accepts, so a recorded case returns rows for the ARRAY<INT>, SMALLINT, INT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "SMALLINT" }, { name = "x3", type = "INT" }]
+rows = [
+  ["array(1, 2, 3)", "1", "2"],
+  ["array(3, 1, 2)", "-2", "2"],
+  ["array(-1)", "5", "1"],
+]
+query = "SELECT SLICE ( x1 , x2 , x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

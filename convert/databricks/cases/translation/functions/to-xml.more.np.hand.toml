@@ -1,0 +1,39 @@
+category = "translation"
+construct = "db.functions.to-xml"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "to_xml of a struct whose string needs escaping, with a NULL field and a DOUBLE. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["concat('<a&b>', chr(34), chr(39))", "1.5D"],
+  ["NULL", "NULL"],
+  ["''", "-0.0D"],
+]
+query = "SELECT to_xml(named_struct('s', x1, 'd', x2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "boundary"]
+
+[[case]]
+id = "p002"
+description = "to_xml of a nested struct and an array field, and with a rowTag option. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["NULL"],
+]
+query = "SELECT to_xml(named_struct('arr', array(x1, 2), 's', named_struct('c', x1))) AS r, to_xml(named_struct('a', x1), map('rowTag', 'item')) AS t FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null"]
+
+[[case]]
+id = "p003"
+description = "to_xml of a field named with the attribute prefix, a DATE and a TIMESTAMP. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "TIMESTAMP" }]
+rows = [
+  ["DATE'2024-02-29'", "TIMESTAMP'2024-02-29 12:34:56.789'"],
+]
+query = "SELECT to_xml(named_struct('_id', 7, 'v', 'x', 'dt', x1, 'ts', x2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]

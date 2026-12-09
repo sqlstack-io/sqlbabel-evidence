@@ -1,0 +1,29 @@
+category = "translation"
+construct = "db.functions.map-from-arrays"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "map-from-arrays with arguments of type ARRAY<STRING>, ARRAY<INT> on values it accepts, so a recorded case returns rows for the ARRAY<STRING>, ARRAY<INT> type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "ARRAY<STRING>" }, { name = "x2", type = "ARRAY<INT>" }]
+rows = [
+  ["array('a', 'b')", "array(1, 2)"],
+  ["array('b', 'a', 'c')", "array(3, 1, 2)"],
+  ["array('')", "array(-1)"],
+]
+query = "SELECT MAP_FROM_ARRAYS ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "map-from-arrays with arguments of type ARRAY<INT>, ARRAY<STRING> on values it accepts, so a recorded case returns rows for the ARRAY<INT>, ARRAY<STRING> type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "ARRAY<STRING>" }]
+rows = [
+  ["array(1, 2, 3)", "array('a', 'b', 'c')"],
+  ["array(3, 1, 2)", "array('b', 'a', 'c')"],
+  ["array(-1)", "array('')"],
+]
+query = "SELECT MAP_FROM_ARRAYS ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

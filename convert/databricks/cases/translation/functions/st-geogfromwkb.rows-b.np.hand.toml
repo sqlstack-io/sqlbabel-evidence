@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.functions.st-geogfromwkb"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "st-geogfromwkb with arguments of type BINARY on values it accepts, so a recorded case returns rows for the BINARY type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "BINARY" }]
+rows = [
+  ["X'0101000000000000000000F03F0000000000000040'"],
+]
+query = "SELECT ST_GEOGFROMWKB ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

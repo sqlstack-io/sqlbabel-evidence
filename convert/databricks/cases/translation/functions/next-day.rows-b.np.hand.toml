@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.next-day"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "next-day with arguments of type DATE, STRING on values it accepts, so a recorded case returns rows for the DATE, STRING type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["DATE'2016-07-30'", "'Mon'"],
+  ["DATE'2024-02-29'", "'TU'"],
+  ["DATE'1999-12-31'", "'Friday'"],
+]
+query = "SELECT NEXT_DAY ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

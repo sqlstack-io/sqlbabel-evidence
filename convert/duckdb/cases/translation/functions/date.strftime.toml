@@ -1,0 +1,144 @@
+category = "translation"
+construct = "dd.functions.date.strftime"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "strftime(x1, '%Y-%m-%d') with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["'2016-07-30'"],
+  ["'1992-02-29'"],
+  ["'2024-12-31'"],
+]
+query = "SELECT strftime(x1, '%Y-%m-%d') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "strftime(x1, '%Y-%m-%d') with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT strftime(x1, '%Y-%m-%d') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "strftime(x1, '%Y-%m-%d') with the boundary '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["'0001-01-01'"],
+]
+query = "SELECT strftime(x1, '%Y-%m-%d') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "strftime(x1, '%Y-%m-%d') with the boundary 'infinity' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["'infinity'"],
+]
+query = "SELECT strftime(x1, '%Y-%m-%d') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+expected_divergence = "temporal_range_raise"
+
+[[case]]
+id = "t005_types"
+description = "strftime(x1, '%A %d %B %Y') with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["'2016-07-30'"],
+  ["'1992-02-29'"],
+  ["'2024-12-31'"],
+]
+query = "SELECT strftime(x1, '%A %d %B %Y') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "strftime(x1, '%A %d %B %Y') with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT strftime(x1, '%A %d %B %Y') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "strftime(x1, '%A %d %B %Y') with the boundary '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["'0001-01-01'"],
+]
+query = "SELECT strftime(x1, '%A %d %B %Y') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "strftime(x1, '%A %d %B %Y') with the boundary 'infinity' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["'infinity'"],
+]
+query = "SELECT strftime(x1, '%A %d %B %Y') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+expected_divergence = "temporal_range_raise"
+
+[[case]]
+id = "t009_types"
+description = "strftime(x1, '%j|%U|%W|%u|%w') with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["'2016-07-30'"],
+  ["'1992-02-29'"],
+  ["'2024-12-31'"],
+]
+query = "SELECT strftime(x1, '%j|%U|%W|%u|%w') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t010_null"
+description = "strftime(x1, '%j|%U|%W|%u|%w') with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT strftime(x1, '%j|%U|%W|%u|%w') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t011_boundary"
+description = "strftime(x1, '%j|%U|%W|%u|%w') with the boundary '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["'0001-01-01'"],
+]
+query = "SELECT strftime(x1, '%j|%U|%W|%u|%w') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t012_boundary"
+description = "strftime(x1, '%j|%U|%W|%u|%w') with the boundary 'infinity' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["'infinity'"],
+]
+query = "SELECT strftime(x1, '%j|%U|%W|%u|%w') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+expected_divergence = "temporal_range_raise"

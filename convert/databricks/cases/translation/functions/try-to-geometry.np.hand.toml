@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.try-to-geometry"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "try_to_geometry of valid WKT and EWKT beside text that does not parse. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'POINT(1 2)'"],
+  ["'SRID=3857;POINT(5 6)'"],
+  ["'POINT(1'"],
+  ["NULL"],
+]
+query = "SELECT st_astext(try_to_geometry(x1)) AS t, st_srid(try_to_geometry(x1)) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "boundary"]

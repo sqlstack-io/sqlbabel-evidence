@@ -1,0 +1,29 @@
+category = "translation"
+construct = "db.functions.ip-cidr-contains"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "ip-cidr-contains with arguments of type BINARY, STRING on values it accepts, so a recorded case returns rows for the BINARY, STRING type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "BINARY" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["X'C0A8010018'", "'192.168.1.77'"],
+  ["X'C0A8010018'", "'10.0.0.1'"],
+  ["X'20010DB800000000000000000000000020'", "'2001:db8::1'"],
+]
+query = "SELECT IP_CIDR_CONTAINS ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "ip-cidr-contains with arguments of type STRING, BINARY on values it accepts, so a recorded case returns rows for the STRING, BINARY type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "BINARY" }]
+rows = [
+  ["'192.168.1.0/24'", "X'C0A8014D'"],
+  ["'10.0.0.0/8'", "X'C0A80101'"],
+  ["'2001:db8::/32'", "X'20010DB8000000000000000000000001'"],
+]
+query = "SELECT IP_CIDR_CONTAINS ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
