@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.assert-true"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "assert-true with arguments of type BOOLEAN on values it accepts, so a recorded case returns rows for the BOOLEAN type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "BOOLEAN" }]
+rows = [
+  ["true"],
+  ["true"],
+]
+query = "SELECT ASSERT_TRUE ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

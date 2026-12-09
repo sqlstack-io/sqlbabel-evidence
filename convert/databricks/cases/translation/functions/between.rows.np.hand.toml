@@ -1,0 +1,43 @@
+category = "translation"
+construct = "db.functions.between"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "between with arguments of type STRING, INT, INT on values it accepts, so a recorded case returns rows for the STRING, INT, INT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }, { name = "x3", type = "INT" }]
+rows = [
+  ["'5'", "1", "10"],
+  ["'12'", "3", "20"],
+  ["'-7'", "0", "0"],
+  ["NULL", "1", "2"],
+]
+query = "SELECT x1 BETWEEN x2 AND x3 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "between with arguments of type INT, STRING, INT on values it accepts, so a recorded case returns rows for the INT, STRING, INT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }, { name = "x3", type = "INT" }]
+rows = [
+  ["5", "'1'", "10"],
+  ["12", "'3'", "20"],
+  ["-7", "'0'", "0"],
+]
+query = "SELECT x1 BETWEEN x2 AND x3 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p003"
+description = "between with arguments of type INT, INT, STRING on values it accepts, so a recorded case returns rows for the INT, INT, STRING type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "INT" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["5", "1", "'10'"],
+  ["12", "3", "'20'"],
+  ["-7", "0", "'0'"],
+]
+query = "SELECT x1 BETWEEN x2 AND x3 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

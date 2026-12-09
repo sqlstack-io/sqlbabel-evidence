@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.lpad"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "lpad with arguments of type STRING, STRING on values it accepts, so a recorded case returns rows for the STRING, STRING type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'abc'", "'5'"],
+  ["'abc'", "'2'"],
+  ["''", "'3'"],
+  ["'x'", "'0'"],
+]
+query = "SELECT LPAD ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

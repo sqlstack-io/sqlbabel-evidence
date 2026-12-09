@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.bitmap-construct-agg"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "bitmap-construct-agg with arguments of type SMALLINT on values it accepts, so a recorded case returns rows for the SMALLINT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "SMALLINT" }]
+rows = [
+  ["0"],
+  ["12"],
+  ["9"],
+  ["NULL"],
+]
+query = "SELECT BITMAP_CONSTRUCT_AGG ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination"]
