@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.functions.current-path"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "current-path: current-path in a query over a one-row input. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT CURRENT_PATH ( ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

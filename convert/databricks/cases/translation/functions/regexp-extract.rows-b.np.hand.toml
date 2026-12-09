@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.regexp-extract"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "regexp-extract with arguments of type STRING, STRING on values it accepts, so a recorded case returns rows for the STRING, STRING type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'abc123'", "'([0-9]+)'"],
+  ["'aXb'", "'(X)'"],
+]
+query = "SELECT REGEXP_EXTRACT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
