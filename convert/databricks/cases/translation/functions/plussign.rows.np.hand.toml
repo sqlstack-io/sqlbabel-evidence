@@ -1,0 +1,51 @@
+category = "translation"
+construct = "db.functions.plussign"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "plussign with arguments of type STRING on values it accepts, so a recorded case returns rows for the STRING type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "s", type = "STRING" }]
+rows = [
+  ["'5'"],
+  ["'7'"],
+]
+query = "SELECT b.v + CAST(NULL AS INT) AS r FROM input AS a JOIN (SELECT ordinal, CAST(s AS INT) AS v FROM input) AS b ON a.ordinal = b.ordinal ORDER BY a.ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "plussign with arguments of type INT on values it accepts, so a recorded case returns rows for the INT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["-5"],
+]
+query = "SELECT (x1 + 1) + CAST(NULL AS INT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p003"
+description = "plussign with arguments of type STRING on values it accepts, so a recorded case returns rows for the STRING type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'5'"],
+  ["'-3'"],
+]
+query = "SELECT CAST(x1 AS INT) + CAST(NULL AS INT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p004"
+description = "plussign with arguments of type INT on values it accepts, so a recorded case returns rows for the INT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["2"],
+  ["-4"],
+]
+query = "SELECT (1 / x1) + CAST(NULL AS DOUBLE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

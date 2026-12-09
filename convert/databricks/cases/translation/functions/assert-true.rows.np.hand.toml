@@ -13,3 +13,15 @@ rows = [
 query = "SELECT ASSERT_TRUE ( x1 ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "assert-true with arguments of type INT on values it accepts, so a recorded case returns rows for the INT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["5"],
+]
+query = "SELECT ASSERT_TRUE ( x1 > 0 , 'not positive' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

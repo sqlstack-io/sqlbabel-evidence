@@ -15,3 +15,31 @@ rows = [
 query = "SELECT BITMAP_CONSTRUCT_AGG ( x1 ) AS r FROM input"
 order = "bag"
 tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "bitmap-construct-agg with arguments of type INT on values it accepts, so a recorded case returns rows for the INT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["0"],
+  ["12"],
+  ["9"],
+  ["NULL"],
+]
+query = "SELECT BITMAP_CONSTRUCT_AGG ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination"]
+
+[[case]]
+id = "p003"
+description = "bitmap-construct-agg with arguments of type BIGINT on values it accepts, so a recorded case returns rows for the BIGINT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["0"],
+  ["12"],
+  ["32767"],
+  ["NULL"],
+]
+query = "SELECT BITMAP_CONSTRUCT_AGG ( x1 ) AS r FROM input"
+order = "bag"
+tags = ["type-combination"]

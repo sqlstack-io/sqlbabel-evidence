@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.variant-get"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "variant-get with arguments of type VARIANT on values it accepts, so a recorded case returns rows for the VARIANT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('{\"a\":1}')"],
+  ["parse_json('{\"a\":-7}')"],
+  ["parse_json('{\"b\":1}')"],
+]
+query = "SELECT variant_get(x1, '$.a', 'INT') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
