@@ -1,0 +1,95 @@
+category = "translation"
+construct = "dd.functions.interval.date-part"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "date_part('day', x1) with arguments of type INTERVAL."
+columns = [{ name = "x1", type = "INTERVAL" }]
+rows = [
+  ["'1 day'"],
+  ["'2 months 3 days 04:05:06.5'"],
+  ["'-1 year 2 hours'"],
+]
+query = "SELECT date_part('day', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "date_part('day', x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "INTERVAL" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT date_part('day', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "date_part('day', x1) with the boundary '40 days 30:00:00' as argument 1."
+columns = [{ name = "x1", type = "INTERVAL" }]
+rows = [
+  ["'40 days 30:00:00'"],
+]
+query = "SELECT date_part('day', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "date_part('day', x1) with the boundary '-0.000001 seconds' as argument 1."
+columns = [{ name = "x1", type = "INTERVAL" }]
+rows = [
+  ["'-0.000001 seconds'"],
+]
+query = "SELECT date_part('day', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "date_part('epoch', x1) with arguments of type INTERVAL."
+columns = [{ name = "x1", type = "INTERVAL" }]
+rows = [
+  ["'1 day'"],
+  ["'2 months 3 days 04:05:06.5'"],
+  ["'-1 year 2 hours'"],
+]
+query = "SELECT date_part('epoch', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "date_part('epoch', x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "INTERVAL" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT date_part('epoch', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "date_part('epoch', x1) with the boundary '40 days 30:00:00' as argument 1."
+columns = [{ name = "x1", type = "INTERVAL" }]
+rows = [
+  ["'40 days 30:00:00'"],
+]
+query = "SELECT date_part('epoch', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "date_part('epoch', x1) with the boundary '-0.000001 seconds' as argument 1."
+columns = [{ name = "x1", type = "INTERVAL" }]
+rows = [
+  ["'-0.000001 seconds'"],
+]
+query = "SELECT date_part('epoch', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

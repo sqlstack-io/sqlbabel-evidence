@@ -1,0 +1,71 @@
+category = "translation"
+construct = "dd.expressions.timestamp.timestamp-literal"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_literal"
+description = "The literal TIMESTAMP '2016-07-30 12:34:56.789'."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT TIMESTAMP '2016-07-30 12:34:56.789' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_literal"
+description = "The literal TIMESTAMP_NS '2016-07-30 12:34:56.123456789'."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT TIMESTAMP_NS '2016-07-30 12:34:56.123456789' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+expected_divergence = "temporal_range_raise"
+
+[[case]]
+id = "t003_literal"
+description = "The literal TIMESTAMP_MS '2016-07-30 12:34:56.789'."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT TIMESTAMP_MS '2016-07-30 12:34:56.789' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_literal"
+description = "The literal TIMESTAMP_S '2016-07-30 12:34:56'."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT TIMESTAMP_S '2016-07-30 12:34:56' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_literal"
+description = "The literal TIMESTAMPTZ '2016-07-30 12:34:56+02'."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT TIMESTAMPTZ '2016-07-30 12:34:56+02' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_literal"
+description = "The literal TIMESTAMPTZ_NS '2016-07-30 12:34:56.123456789+02'."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT TIMESTAMPTZ_NS '2016-07-30 12:34:56.123456789+02' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+expected_divergence = "temporal_range_raise"

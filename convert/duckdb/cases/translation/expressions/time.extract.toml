@@ -1,0 +1,75 @@
+category = "translation"
+construct = "dd.expressions.time.extract"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "extract(hour FROM x1) with arguments of type TIME."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["'12:34:56.789'"],
+  ["'00:00:00'"],
+  ["'23:59:59.999999'"],
+]
+query = "SELECT extract(hour FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "extract(hour FROM x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT extract(hour FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "extract(hour FROM x1) with the boundary '24:00:00' as argument 1."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["'24:00:00'"],
+]
+query = "SELECT extract(hour FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+expected_divergence = "temporal_range_raise"
+
+[[case]]
+id = "t004_types"
+description = "extract(microseconds FROM x1) with arguments of type TIME."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["'12:34:56.789'"],
+  ["'00:00:00'"],
+  ["'23:59:59.999999'"],
+]
+query = "SELECT extract(microseconds FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null"
+description = "extract(microseconds FROM x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT extract(microseconds FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_boundary"
+description = "extract(microseconds FROM x1) with the boundary '24:00:00' as argument 1."
+columns = [{ name = "x1", type = "TIME" }]
+rows = [
+  ["'24:00:00'"],
+]
+query = "SELECT extract(microseconds FROM x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+expected_divergence = "temporal_range_raise"
