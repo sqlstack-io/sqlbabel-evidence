@@ -26,7 +26,19 @@ rows = [
 ]
 query = "SELECT sqrt ( x1 ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["type-combination"]
+tags = ["error-parity"]
+
+[[case]]
+id = "t007_rows"
+description = "sqrt with arguments of type double precision, on values PostgreSQL returns rows for, in place of t002_types_2, which raises. Hand-written."
+columns = [{ name = "x1", type = "double precision" }]
+rows = [
+  ["0"],
+  ["1e-300"],
+]
+query = "SELECT sqrt ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
 
 [[case]]
 id = "t003_null_1"

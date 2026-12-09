@@ -13,7 +13,20 @@ rows = [
 ]
 query = "SELECT substring(x1, x2, x3) AS r FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["type-combination"]
+tags = ["error-parity"]
+
+[[case]]
+id = "t010_rows"
+description = "substring with arguments of type text, text, text, on values PostgreSQL returns rows for, in place of t001_types_1, which raises. Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }, { name = "x3", type = "text" }]
+rows = [
+  ["'foobar'", "'%ob%'", "'#'"],
+  ["'Thomas'", "'T_o%'", "'!'"],
+  ["'a,b,c'", "'a,b,c'", "'$'"],
+]
+query = "SELECT substring(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
 
 [[case]]
 id = "t002_null_1"
