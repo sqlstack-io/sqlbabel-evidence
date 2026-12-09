@@ -1,0 +1,31 @@
+category = "translation"
+construct = "db.functions.regexp-extract"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "regexp-extract with an argument of type STRING and the default group 1 of a pattern with one group, so a recorded case returns rows for the STRING type obligation; the cited case's pattern has no group, so group 1 raises for every input. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'baa'"],
+  ["'xyz'"],
+  ["''"],
+  ["NULL"],
+]
+query = "SELECT REGEXP_EXTRACT ( x1 , '(a+)' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "regexp-extract with an argument of type STRING and group indexes 0 and 1, so a recorded case returns rows for the STRING type obligation; the cited case's group -1 raises for every input. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'a'"],
+  ["'bab'"],
+  ["'xyz'"],
+  ["NULL"],
+]
+query = "SELECT REGEXP_EXTRACT ( x1 , '(a)' , 0 ) AS w , REGEXP_EXTRACT ( x1 , '(a)' , 1 ) AS g FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
