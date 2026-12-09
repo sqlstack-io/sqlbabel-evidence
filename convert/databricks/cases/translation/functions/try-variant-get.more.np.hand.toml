@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.try-variant-get"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "try_variant_get where variant_get would raise: a fraction as INT, text as INT, a decimal overflow, plus a nested path and an array. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('{\"a\":1,\"b\":{\"c\":[10,\"x\",null]},\"d\":1.5,\"s\":\"12\",\"t\":true,\"z\":null}')"],
+  ["parse_json('123456.7')"],
+  ["NULL"],
+]
+query = "SELECT try_variant_get(x1, '$.d', 'INT') AS d, try_variant_get(x1, '$.b.c[1]', 'INT') AS c1, try_variant_get(x1, '$', 'DECIMAL(5,2)') AS n, try_variant_get(x1, '$.b.c', 'ARRAY<INT>') AS arr, try_variant_get(x1, '$.s', 'BIGINT') AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "boundary"]

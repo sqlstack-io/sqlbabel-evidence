@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.variant-explode-outer"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "variant_explode_outer of each row's value through LATERAL: an array, an empty object, a scalar and NULL. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('[1,null]')"],
+  ["parse_json('{}')"],
+  ["parse_json('\"s\"')"],
+  ["NULL"],
+]
+query = "SELECT ordinal, pos, key, to_json(value) AS v FROM input, LATERAL variant_explode_outer(x1) ORDER BY ordinal, pos"
+order = "ordered"
+tags = ["type-combination", "null", "empty-input"]

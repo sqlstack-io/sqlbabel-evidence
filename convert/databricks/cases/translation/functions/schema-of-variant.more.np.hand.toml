@@ -1,0 +1,20 @@
+category = "translation"
+construct = "db.functions.schema-of-variant"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "schema_of_variant of a decimal, a large integer, an exponent, a boolean, JSON null and a mixed array. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('1.50')"],
+  ["parse_json('12345678901234567890')"],
+  ["parse_json('1e5')"],
+  ["parse_json('true')"],
+  ["parse_json('null')"],
+  ["parse_json('{\"a\":[1,\"x\"],\"b\":{},\"c\":[1,2.5]}')"],
+  ["parse_json('[]')"],
+]
+query = "SELECT schema_of_variant(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "boundary"]

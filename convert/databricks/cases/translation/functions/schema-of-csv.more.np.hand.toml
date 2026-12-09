@@ -1,0 +1,14 @@
+category = "translation"
+construct = "db.functions.schema-of-csv"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "schema_of_csv of numbers, booleans, dates, timestamps, quoted fields, empty fields and NaN. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT schema_of_csv('1,2.5,true,abc') AS a, schema_of_csv('') AS b, schema_of_csv('\"1\",2024-02-29') AS c, schema_of_csv('12345678901234567890,1e5') AS d, schema_of_csv('2024-02-29 12:00:00,,NaN') AS e"
+order = "bag"
+tags = ["type-combination", "boundary"]

@@ -1,0 +1,36 @@
+category = "translation"
+construct = "db.functions.schema-of-json"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "schema_of_json of an object of every JSON kind, nested. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT schema_of_json('{\"a\":1,\"b\":1.5,\"c\":\"x\",\"d\":true,\"e\":null,\"f\":[1,2],\"g\":{\"h\":1}}') AS r"
+order = "bag"
+tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "schema_of_json merging the elements of an array: different keys, an integer beside a fraction, an empty array. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT schema_of_json('[{\"a\":1},{\"b\":\"x\",\"a\":2.5}]') AS a, schema_of_json('[1, 2.5]') AS b, schema_of_json('[]') AS c, schema_of_json('{}') AS d, schema_of_json('[1, \"x\"]') AS e"
+order = "bag"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p003"
+description = "schema_of_json of scalars: a large integer, a decimal, an exponent, a date-like string and null. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT schema_of_json('12345678901234567890') AS a, schema_of_json('1.50') AS b, schema_of_json('1e10') AS c, schema_of_json('\"2024-02-29\"') AS d, schema_of_json('null') AS e, schema_of_json('true') AS f"
+order = "bag"
+tags = ["type-combination", "boundary"]

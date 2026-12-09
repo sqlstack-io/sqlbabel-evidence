@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.to-variant-object"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "to_variant_object of a struct with a NULL field, a nested struct, an array, a DOUBLE, a DECIMAL and a DATE. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "DOUBLE" }, { name = "x3", type = "DECIMAL(5,2)" }, { name = "x4", type = "DATE" }]
+rows = [
+  ["1", "1.5D", "1.50", "DATE'2024-02-29'"],
+  ["NULL", "-0.0D", "NULL", "NULL"],
+]
+query = "SELECT to_json(to_variant_object(named_struct('a', x1, 's', named_struct('d', x2), 'arr', array(x1, 2), 'n', x3, 'dt', x4))) AS r, schema_of_variant(to_variant_object(named_struct('n', x3, 'dt', x4))) AS t FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null"]
