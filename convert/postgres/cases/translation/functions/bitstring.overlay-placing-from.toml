@@ -13,7 +13,18 @@ rows = [
 ]
 query = "SELECT overlay ( x1 PLACING x2 FROM x3 ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["type-combination"]
+tags = ["error-parity"]
+
+[[case]]
+id = "t008_rows"
+description = "overlay with arguments of type bit(3), bit(3), integer, on values PostgreSQL returns rows for, in place of t001_types_1, which raises. Hand-written."
+columns = [{ name = "x1", type = "bit(3)" }, { name = "x2", type = "bit(3)" }, { name = "x3", type = "integer" }]
+rows = [
+  ["B'000'", "B'000'", "12"],
+]
+query = "SELECT overlay ( x1 PLACING x2 FROM x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
 
 [[case]]
 id = "t002_null_1"

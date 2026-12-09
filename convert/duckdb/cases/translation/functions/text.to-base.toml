@@ -150,3 +150,47 @@ rows = [
 query = "SELECT to_base(x1, x2) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "t014_null"
+description = "to_base(x1, 1) of NULL, a NULL beside an argument out of range."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT to_base(x1, 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t015_null"
+description = "to_base(5, 1, x1) of NULL, a NULL beside an argument out of range."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT to_base(5, 1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t016_null"
+description = "to_base(x1, x2) of -3, NULL, a NULL beside an argument out of range."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "INTEGER" }]
+rows = [
+  ["-3", "NULL"],
+]
+query = "SELECT to_base(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t017_null"
+description = "to_base(x1, x2, 70) of NULL, 1, a NULL beside an argument out of range."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "INTEGER" }]
+rows = [
+  ["NULL", "1"],
+]
+query = "SELECT to_base(x1, x2, 70) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

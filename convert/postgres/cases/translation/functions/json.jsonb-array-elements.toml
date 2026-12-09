@@ -13,7 +13,18 @@ rows = [
 ]
 query = "SELECT jsonb_array_elements ( x1 ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["type-combination"]
+tags = ["error-parity"]
+
+[[case]]
+id = "t005_rows"
+description = "jsonb_array_elements with arguments of type jsonb, on values PostgreSQL returns rows for, in place of t001_types_1, which raises. Hand-written."
+columns = [{ name = "x1", type = "jsonb" }]
+rows = [
+  ["'[1,2]'"],
+]
+query = "SELECT jsonb_array_elements ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "bag"
+tags = ["type-combination", "hand-written"]
 
 [[case]]
 id = "t002_null_1"
