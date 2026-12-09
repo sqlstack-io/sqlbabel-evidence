@@ -1,0 +1,144 @@
+category = "translation"
+construct = "dd.functions.timestamp.strftime"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "strftime(x1, '%Y-%m-%d %H:%M:%S.%f') with arguments of type TIMESTAMP."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["'2016-07-30 12:34:56.789'"],
+  ["'1992-02-29 00:00:00'"],
+  ["'2024-12-31 23:59:59.999999'"],
+]
+query = "SELECT strftime(x1, '%Y-%m-%d %H:%M:%S.%f') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "strftime(x1, '%Y-%m-%d %H:%M:%S.%f') with NULL as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT strftime(x1, '%Y-%m-%d %H:%M:%S.%f') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "strftime(x1, '%Y-%m-%d %H:%M:%S.%f') with the boundary '1969-12-31 23:59:59.5' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["'1969-12-31 23:59:59.5'"],
+]
+query = "SELECT strftime(x1, '%Y-%m-%d %H:%M:%S.%f') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "strftime(x1, '%Y-%m-%d %H:%M:%S.%f') with the boundary 'infinity' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["'infinity'"],
+]
+query = "SELECT strftime(x1, '%Y-%m-%d %H:%M:%S.%f') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+expected_divergence = "temporal_range_raise"
+
+[[case]]
+id = "t005_types"
+description = "strftime(x1, '%I:%M %p') with arguments of type TIMESTAMP."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["'2016-07-30 12:34:56.789'"],
+  ["'1992-02-29 00:00:00'"],
+  ["'2024-12-31 23:59:59.999999'"],
+]
+query = "SELECT strftime(x1, '%I:%M %p') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "strftime(x1, '%I:%M %p') with NULL as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT strftime(x1, '%I:%M %p') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "strftime(x1, '%I:%M %p') with the boundary '1969-12-31 23:59:59.5' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["'1969-12-31 23:59:59.5'"],
+]
+query = "SELECT strftime(x1, '%I:%M %p') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "strftime(x1, '%I:%M %p') with the boundary 'infinity' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["'infinity'"],
+]
+query = "SELECT strftime(x1, '%I:%M %p') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+expected_divergence = "temporal_range_raise"
+
+[[case]]
+id = "t009_types"
+description = "strftime(x1, '%a %b %d %y %G') with arguments of type TIMESTAMP."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["'2016-07-30 12:34:56.789'"],
+  ["'1992-02-29 00:00:00'"],
+  ["'2024-12-31 23:59:59.999999'"],
+]
+query = "SELECT strftime(x1, '%a %b %d %y %G') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t010_null"
+description = "strftime(x1, '%a %b %d %y %G') with NULL as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT strftime(x1, '%a %b %d %y %G') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t011_boundary"
+description = "strftime(x1, '%a %b %d %y %G') with the boundary '1969-12-31 23:59:59.5' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["'1969-12-31 23:59:59.5'"],
+]
+query = "SELECT strftime(x1, '%a %b %d %y %G') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t012_boundary"
+description = "strftime(x1, '%a %b %d %y %G') with the boundary 'infinity' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMP" }]
+rows = [
+  ["'infinity'"],
+]
+query = "SELECT strftime(x1, '%a %b %d %y %G') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+expected_divergence = "temporal_range_raise"
