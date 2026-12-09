@@ -1,0 +1,27 @@
+category = "translation"
+construct = "dd.functions.utility.uuid-extract-timestamp"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "uuid_extract_timestamp(x1) with arguments of type UUID."
+columns = [{ name = "x1", type = "UUID" }]
+rows = [
+  ["'01890a5d-ac96-774b-bcce-b302099a8057'"],
+  ["'0192f6c1-7d00-7abc-8def-0123456789ab'"],
+  ["'00000000-0000-7000-8000-000000000000'"],
+]
+query = "SELECT uuid_extract_timestamp(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "uuid_extract_timestamp(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "UUID" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT uuid_extract_timestamp(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

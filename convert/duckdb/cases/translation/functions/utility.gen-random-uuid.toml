@@ -1,0 +1,16 @@
+category = "translation"
+construct = "dd.functions.utility.gen-random-uuid"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "SELECT CAST(gen_random_uuid() AS VARCHAR) LIKE '________-____-4___-____-____________' AS r FROM input ORDER BY ordinal over BIGINT."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT CAST(gen_random_uuid() AS VARCHAR) LIKE '________-____-4___-____-____________' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

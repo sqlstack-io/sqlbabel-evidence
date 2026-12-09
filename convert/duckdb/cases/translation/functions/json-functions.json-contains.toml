@@ -1,0 +1,60 @@
+category = "translation"
+construct = "dd.functions.json-functions.json-contains"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "json_contains(x1, x2) with arguments of type JSON, JSON."
+columns = [{ name = "x1", type = "JSON" }, { name = "x2", type = "JSON" }]
+rows = [
+  ["'{\"a\": 1, \"b\": [1, 2]}'", "'1'"],
+  ["'{\"a\": \"x\", \"b\": [3]}'", "'\"x\"'"],
+  ["'[1, 2, 3]'", "'2'"],
+]
+query = "SELECT json_contains(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "json_contains(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "JSON" }, { name = "x2", type = "JSON" }]
+rows = [
+  ["NULL", "'1'"],
+]
+query = "SELECT json_contains(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null"
+description = "json_contains(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "JSON" }, { name = "x2", type = "JSON" }]
+rows = [
+  ["'{\"a\": 1, \"b\": [1, 2]}'", "NULL"],
+]
+query = "SELECT json_contains(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "json_contains(x1, x2) with the boundary 'null' as argument 1."
+columns = [{ name = "x1", type = "JSON" }, { name = "x2", type = "JSON" }]
+rows = [
+  ["'null'", "'1'"],
+]
+query = "SELECT json_contains(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "json_contains(x1, x2) with the boundary '{}' as argument 1."
+columns = [{ name = "x1", type = "JSON" }, { name = "x2", type = "JSON" }]
+rows = [
+  ["'{}'", "'1'"],
+]
+query = "SELECT json_contains(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
