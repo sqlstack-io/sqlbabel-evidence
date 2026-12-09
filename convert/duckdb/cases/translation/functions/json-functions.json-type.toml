@@ -193,3 +193,27 @@ rows = [
 query = "SELECT json_type(x1) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "t018_boundary"
+description = "json_type(x1, '$.a') of numbers written 1.0, 1E2 and -0.0."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'{\"a\": 1.0}'"],
+  ["'{\"a\": 1E2}'"],
+  ["'{\"a\": -0.0}'"],
+]
+query = "SELECT json_type(x1, '$.a') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t019_boundary"
+description = "json_type(x1, '$.a') of an object with the key a twice."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'{\"a\": 1, \"a\": \"x\"}'"],
+]
+query = "SELECT json_type(x1, '$.a') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

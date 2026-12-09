@@ -115,3 +115,15 @@ rows = [
 query = "SELECT strpos(x1, x2) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "t011_boundary"
+description = "strpos(x1, x2) of an empty search string."
+columns = [{ name = "x1", type = "VARCHAR" }, { name = "x2", type = "VARCHAR" }]
+rows = [
+  ["'abc'", "''"],
+  ["''", "''"],
+]
+query = "SELECT strpos(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

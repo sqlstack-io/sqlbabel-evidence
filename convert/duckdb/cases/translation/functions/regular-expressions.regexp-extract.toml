@@ -185,3 +185,26 @@ rows = [
 query = "SELECT regexp_extract(x1, 'D(UCK)', 1, 'i') AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "t017_boundary"
+description = "regexp_extract(x1, '[[:alpha:]]+') with a named class in a bracket expression."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'ab1'"],
+  ["'9'"],
+]
+query = "SELECT regexp_extract(x1, '[[:alpha:]]+') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t018_boundary"
+description = "regexp_extract(x1, '[[:alpha:]()]', 1), whose parentheses stand in a bracket expression."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'abc'"],
+]
+query = "SELECT regexp_extract(x1, '[[:alpha:]()]', 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
