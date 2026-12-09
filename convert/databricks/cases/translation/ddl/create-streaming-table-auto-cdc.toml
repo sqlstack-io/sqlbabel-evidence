@@ -1,0 +1,15 @@
+category = "effect"
+construct = "db.ddl.create-streaming-table-auto-cdc"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "A streaming table FLOW AUTO CDC keeps each key's row with the highest sequence."
+columns = []
+rows = []
+setup = ["CREATE TABLE src (a INT, b STRING, s INT)", "INSERT INTO src VALUES (1, 'x', 1), (2, 'y', 1), (1, 'z', 2)", "CREATE TABLE log (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE STREAMING TABLE st FLOW AUTO CDC FROM STREAM(src) KEYS (a) SEQUENCE BY s", "INSERT INTO log SELECT a, b FROM st"]
+state = [{ table = "log" }]

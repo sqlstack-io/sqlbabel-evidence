@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "case_hash": "2b8c74ebc271abfe57406feaf5d32e88375661f2e4e5760bd796eb08bd0c41a0",
+  "statements_sha256": "589d084103f03c3bd504f8c1b96484cf6a69a7b9a09712b93c2d1c8814518ed1",
+  "setup_sha256": "2fe7ad218e143cd70ed2d320f17bab64feee4b9549fdeb892454422c7a0886a2",
+  "state_sha256": "3cfc696b92340dbfe97314d5377312694c2711302c8062750a96093d61ff9b50",
+  "parameters_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "outcomes": [
+    {
+      "outcome": "done",
+      "command": "CREATE VOLUME"
+    },
+    {
+      "outcome": "error",
+      "error": {
+        "errno": null,
+        "sqlstate": "42000",
+        "message": "[VOLUME_ALREADY_EXISTS] Cannot create volume `<home_catalog>`.`<case_schema>`.`v1` because it already exists.\nChoose a different name, drop or replace the existing object, or add the IF NOT EXISTS clause to tolerate pre-existing objects. SQLSTATE: 42000"
+      }
+    },
+    {
+      "outcome": "done",
+      "affected_rows": 3,
+      "command": "INSERT"
+    }
+  ],
+  "probes": [
+    {
+      "before": {
+        "columns": [
+          {
+            "name": "a",
+            "type_code": null,
+            "type_name": "INT",
+            "precision": null,
+            "scale": null,
+            "internal_size": null,
+            "nullable": null
+          },
+          {
+            "name": "b",
+            "type_code": null,
+            "type_name": "STRING",
+            "precision": null,
+            "scale": null,
+            "internal_size": null,
+            "nullable": null
+          }
+        ],
+        "row_count": 0,
+        "arrow_sha256": "bd99960cdb2c7ba7c1312e71580be1f42cbaf1d1ad11606e66a1cdbcc5ffd3f1"
+      },
+      "after": {
+        "columns": [
+          {
+            "name": "a",
+            "type_code": null,
+            "type_name": "INT",
+            "precision": null,
+            "scale": null,
+            "internal_size": null,
+            "nullable": null
+          },
+          {
+            "name": "b",
+            "type_code": null,
+            "type_name": "STRING",
+            "precision": null,
+            "scale": null,
+            "internal_size": null,
+            "nullable": null
+          }
+        ],
+        "row_count": 3,
+        "arrow_sha256": "4f5212602e25c01a16be77790dc40e3fd1905f9dcf989029fe96f8f329d91f35"
+      }
+    }
+  ]
+}

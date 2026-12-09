@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.transaction_session.conf-mgmt-set-path"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "SET PATH = SYSTEM_PATH, CURRENT_SCHEMA still resolves the current schema's function without a qualifier."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE FUNCTION f1(x INT) RETURNS INT RETURN x + 10"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SET PATH = SYSTEM_PATH, CURRENT_SCHEMA", "INSERT INTO log SELECT f1(a), b FROM t"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e002"
+description = "SET PATH = SYSTEM_PATH leaves the current schema's functions out, so an unqualified call fails; DEFAULT_PATH brings it back."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE FUNCTION f1(x INT) RETURNS INT RETURN x + 10"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SET PATH = SYSTEM_PATH", "INSERT INTO log SELECT f1(a), b FROM t", "SET PATH = DEFAULT_PATH", "INSERT INTO log SELECT f1(a), b FROM t"]
+state = [{ table = "log" }]

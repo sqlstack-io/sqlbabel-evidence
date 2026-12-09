@@ -1,0 +1,16 @@
+category = "effect"
+construct = "db.ddl.alter-table-manage-partition.partition-set-location"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER TABLE PARTITION SET LOCATION is refused for a Delta table."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, p INT) PARTITIONED BY (p)", "INSERT INTO t VALUES (1, 1), (2, 2)", "CREATE VOLUME v1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t PARTITION (p = 1) SET LOCATION '/Volumes/<home_catalog>/<case_schema>/v1/l1'"]
+unchanged = true
+state = [{ table = "t" }]

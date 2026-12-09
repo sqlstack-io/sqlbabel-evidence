@@ -1,0 +1,29 @@
+category = "effect"
+construct = "db.utility.describe-volume"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "DESCRIBE VOLUME of the case's volume succeeds and changes nothing."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE VOLUME v1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DESCRIBE VOLUME v1"]
+unchanged = true
+state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "e002"
+description = "DESCRIBE VOLUME of a missing volume fails."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DESCRIBE VOLUME v9"]
+unchanged = true
+state = [{ catalogue = "tables" }]

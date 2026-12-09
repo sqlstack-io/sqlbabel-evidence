@@ -1,0 +1,16 @@
+category = "effect"
+construct = "db.dml.load"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "LOAD DATA INPATH into a table is refused on a SQL warehouse."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE VOLUME v1", "INSERT OVERWRITE DIRECTORY '/Volumes/<home_catalog>/<case_schema>/v1/d1' USING CSV SELECT a, b FROM t"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["LOAD DATA INPATH '/Volumes/<home_catalog>/<case_schema>/v1/d1' INTO TABLE log"]
+unchanged = true
+state = [{ table = "log" }]

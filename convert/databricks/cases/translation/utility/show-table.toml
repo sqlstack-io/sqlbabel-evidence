@@ -1,0 +1,29 @@
+category = "effect"
+construct = "db.utility.show-table"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e002"
+description = "SHOW TABLE EXTENDED LIKE a table succeeds and changes nothing."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SHOW TABLE EXTENDED LIKE 't'"]
+unchanged = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "SHOW TABLE EXTENDED LIKE a name no table has."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SHOW TABLE EXTENDED LIKE 'zz'"]
+unchanged = true
+state = [{ table = "t" }]

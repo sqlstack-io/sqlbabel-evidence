@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.utility.connector-put-into"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "PUT INTO a volume uploads the staged rows of table t, read back with read_files."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE VOLUME v1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["PUT '<staging>/t.csv' INTO '/Volumes/<home_catalog>/<case_schema>/v1/u/t.csv'", "INSERT INTO log SELECT a, b FROM read_files('/Volumes/<home_catalog>/<case_schema>/v1/u', format => 'csv', schema => 'a INT, b STRING')"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e002"
+description = "PUT INTO an existing file fails without OVERWRITE and replaces it with OVERWRITE."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE VOLUME v1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["PUT '<staging>/t.csv' INTO '/Volumes/<home_catalog>/<case_schema>/v1/u/t.csv'", "PUT '<staging>/t.csv' INTO '/Volumes/<home_catalog>/<case_schema>/v1/u/t.csv'", "PUT '<staging>/t.csv' INTO '/Volumes/<home_catalog>/<case_schema>/v1/u/t.csv' OVERWRITE", "INSERT INTO log SELECT a, b FROM read_files('/Volumes/<home_catalog>/<case_schema>/v1/u', format => 'csv', schema => 'a INT, b STRING')"]
+state = [{ table = "log" }]
