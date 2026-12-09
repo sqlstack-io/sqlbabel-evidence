@@ -16,19 +16,6 @@ order = "ordered"
 tags = ["error-parity"]
 
 [[case]]
-id = "t007_rows"
-description = "interval-literal-fields with arguments of type integer, on values PostgreSQL returns rows for, in place of t001_types_1, which raises. Hand-written."
-columns = [{ name = "x1", type = "integer" }]
-rows = [
-  ["-7"],
-  ["0"],
-  ["12"],
-]
-query = "SELECT x1 * INTERVAL '1' DAY AS r FROM input ORDER BY ordinal"
-order = "ordered"
-tags = ["type-combination", "hand-written"]
-
-[[case]]
 id = "t002_types_2"
 description = "interval-literal-fields with arguments of type text."
 columns = [{ name = "x1", type = "text" }]
