@@ -28,15 +28,20 @@ def plan() -> None:
     base = os.environ["BASE_SHA"]
     changed = run("git", "diff", "--name-only", f"{base}...HEAD").splitlines()
     dialects = sorted({path.split("/")[1] for path in changed if path.startswith("syntax/") and path.count("/") >= 2})
+    write_plan("cases-fresh", dialects)
+
+
+def write_plan(check: str, dialects: list[str]) -> None:
+    """Write `dialects` and the SQLBabel commit to build with to GITHUB_OUTPUT: a `Builder: <sha>` line's full SHA, or main's head."""
     named = BUILDER_LINE.findall(os.environ.get("PR_BODY") or "")
     if len(named) > 1:
-        sys.exit(f"cases-fresh: the body names {len(named)} Builder lines; name one")
+        sys.exit(f"{check}: the body names {len(named)} Builder lines; name one")
     if named and not FULL_SHA.fullmatch(named[0]):
-        sys.exit(f"cases-fresh: Builder must be a full 40-character SQLBabel commit SHA, not {named[0]!r}")
+        sys.exit(f"{check}: Builder must be a full 40-character SQLBabel commit SHA, not {named[0]!r}")
     builder = named[0] if named else run("git", "ls-remote", SQLBABEL, "refs/heads/main").split()[0]
     source = "the Builder line" if named else "SQLBabel main's head"
-    print(f"cases-fresh: dialects touched: {' '.join(dialects) or 'none'}", file=sys.stderr)
-    print(f"cases-fresh: builder {builder}, from {source}", file=sys.stderr)
+    print(f"{check}: dialects touched: {' '.join(dialects) or 'none'}", file=sys.stderr)
+    print(f"{check}: builder {builder}, from {source}", file=sys.stderr)
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         output.write(f"dialects={' '.join(dialects)}\nbuilder={builder}\n")
 
@@ -48,14 +53,14 @@ def makefile_words(makefile: str, name: str) -> list[str]:
     return found.group(1).split()
 
 
-def on_branch(builder: str) -> None:
+def on_branch(builder: str, check: str = "cases-fresh") -> None:
     """Exit unless a branch of SQLBabel contains `builder`: a SHA reachable only through a pull request ref is unreviewed."""
     listed = subprocess.run(["git", "branch", "-r", "--contains", builder], capture_output=True, text=True)
     branches = [line.strip() for line in listed.stdout.splitlines() if "->" not in line]
     if listed.returncode != 0 or not branches:
-        sys.exit(f"cases-fresh: builder {builder} is on no SQLBabel branch; name a commit on main or on the paired pull request's branch")
+        sys.exit(f"{check}: builder {builder} is on no SQLBabel branch; name a commit on main or on the paired pull request's branch")
     shown = "origin/main" if "origin/main" in branches else branches[0]
-    print(f"cases-fresh: builder {builder} is on {shown} and {len(branches) - 1} other branches", flush=True)
+    print(f"{check}: builder {builder} is on {shown} and {len(branches) - 1} other branches", flush=True)
 
 
 def check() -> None:
