@@ -3,7 +3,8 @@ name: Cases load
 # Fails a pull request whose translation cases SQLBabel cannot load, such as a case file missing a
 # required input or expecting a divergence its dialect's policy does not declare. It runs on every pull
 # request and passes at once when no convert/<dialect>/cases/ changes, so as a required check it never
-# holds one up. Pushes to main build the command line so every pull request can restore its caches.
+# holds one up. Pushes to main build the command line to keep the Rust dependency cache warm, which
+# pull requests restore but never save.
 on:
   pull_request:
   push:
@@ -33,7 +34,7 @@ jobs:
         run: python3 .github/scripts/cases_load.py plan
 
       - name: Check out SQLBabel at the builder commit
-        if: steps.plan.outputs.dialects != ''
+        if: steps.plan.outputs.dialects != '' || github.event_name == 'push'
         uses: actions/checkout@v4
         with:
           repository: sqlstack-io/sqlbabel
@@ -41,28 +42,30 @@ jobs:
           path: sqlbabel
           fetch-depth: 0
 
-      # The command line and DuckDB library built at the builder commit, once per commit.
+      # The command line and DuckDB library built at the builder commit, reused by later runs at that commit.
       - name: Restore the command line built at the builder commit
         id: cli
-        if: steps.plan.outputs.dialects != ''
+        if: steps.plan.outputs.dialects != '' || github.event_name == 'push'
         uses: actions/cache@v4
         with:
           path: cli
           key: sqlbabel-cli-${{ steps.plan.outputs.builder }}
 
       - name: Install the pinned Rust toolchain
-        if: steps.plan.outputs.dialects != '' && steps.cli.outputs.cache-hit != 'true'
+        if: (steps.plan.outputs.dialects != '' || github.event_name == 'push') && steps.cli.outputs.cache-hit != 'true'
         working-directory: sqlbabel
         run: rustup toolchain install
 
       - uses: Swatinem/rust-cache@v2
-        if: steps.plan.outputs.dialects != '' && steps.cli.outputs.cache-hit != 'true'
+        if: (steps.plan.outputs.dialects != '' || github.event_name == 'push') && steps.cli.outputs.cache-hit != 'true'
         with:
           workspaces: sqlbabel
           shared-key: cases-load
+          # Pull request saves are scoped to their own ref, so only main's pushes save.
+          save-if: ${{ github.event_name == 'push' }}
 
       - name: Build the command line
-        if: steps.plan.outputs.dialects != '' && steps.cli.outputs.cache-hit != 'true'
+        if: (steps.plan.outputs.dialects != '' || github.event_name == 'push') && steps.cli.outputs.cache-hit != 'true'
         working-directory: sqlbabel
         run: |
           scripts/refetch_duckdb_library.sh

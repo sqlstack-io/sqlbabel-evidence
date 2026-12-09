@@ -46,7 +46,7 @@ def check() -> None:
             if subprocess.run(arguments, env=environment).returncode != 0:
                 failed.append(dialect)
     if failed:
-        sys.exit(f"cases-load: SQLBabel cannot load the cases of {' '.join(failed)}; fix them, or name the paired SQLBabel commit in a Builder line")
+        sys.exit(f"cases-load: SQLBabel cannot load the cases of {' '.join(failed)}, which may include cases already on main; fix them, or name the paired SQLBabel commit in a Builder line")
     print("cases-load: SQLBabel loads every touched cases folder")
 
 
