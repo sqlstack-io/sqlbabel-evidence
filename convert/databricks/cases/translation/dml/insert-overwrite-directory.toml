@@ -1,0 +1,39 @@
+category = "effect"
+construct = "db.dml.insert-overwrite-directory"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "INSERT OVERWRITE DIRECTORY USING CSV writes a query's rows as files read back with read_files."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE VOLUME v1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT OVERWRITE DIRECTORY '/Volumes/<home_catalog>/<case_schema>/v1/d1' USING CSV SELECT a, b FROM t", "INSERT INTO log SELECT a, b FROM read_files('/Volumes/<home_catalog>/<case_schema>/v1/d1', format => 'csv', schema => 'a INT, b STRING')"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e002"
+description = "A second INSERT OVERWRITE DIRECTORY replaces the first one's files."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE VOLUME v1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT OVERWRITE DIRECTORY '/Volumes/<home_catalog>/<case_schema>/v1/d1' USING CSV SELECT a, b FROM t", "INSERT OVERWRITE DIRECTORY '/Volumes/<home_catalog>/<case_schema>/v1/d1' USING CSV SELECT a, b FROM t WHERE a > 1", "INSERT INTO log SELECT a, b FROM read_files('/Volumes/<home_catalog>/<case_schema>/v1/d1', format => 'csv', schema => 'a INT, b STRING')"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e003"
+description = "INSERT OVERWRITE DIRECTORY USING PARQUET with VALUES."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE VOLUME v1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT OVERWRITE DIRECTORY '/Volumes/<home_catalog>/<case_schema>/v1/p1' USING PARQUET VALUES (7, 'q'), (8, NULL)", "INSERT INTO log SELECT col1, col2 FROM read_files('/Volumes/<home_catalog>/<case_schema>/v1/p1', format => 'parquet')"]
+state = [{ table = "log" }]

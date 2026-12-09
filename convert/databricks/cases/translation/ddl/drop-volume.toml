@@ -1,0 +1,28 @@
+category = "effect"
+construct = "db.ddl.drop-volume"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP VOLUME removes the volume, so reading its files fails."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE VOLUME v1", "INSERT OVERWRITE DIRECTORY '/Volumes/<home_catalog>/<case_schema>/v1/d1' USING CSV SELECT a, b FROM t"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP VOLUME v1", "INSERT INTO log SELECT a, b FROM read_files('/Volumes/<home_catalog>/<case_schema>/v1/d1', format => 'csv', schema => 'a INT, b STRING')"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e002"
+description = "DROP VOLUME IF EXISTS of a missing volume succeeds; without IF EXISTS it fails."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP VOLUME IF EXISTS v9", "DROP VOLUME v9"]
+unchanged = true
+state = [{ catalogue = "tables" }]

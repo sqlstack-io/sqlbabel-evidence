@@ -1,0 +1,30 @@
+category = "effect"
+construct = "db.utility.show-policies"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "SHOW POLICIES ON TABLE of a table with none returns no rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SHOW POLICIES ON TABLE t"]
+unchanged = true
+returning = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "SHOW POLICIES ON TABLE of a masked table changes nothing."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE FUNCTION f1(b STRING) RETURNS STRING RETURN '***'", "ALTER TABLE t ALTER COLUMN b SET MASK f1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SHOW POLICIES ON TABLE t"]
+unchanged = true
+state = [{ table = "t" }]

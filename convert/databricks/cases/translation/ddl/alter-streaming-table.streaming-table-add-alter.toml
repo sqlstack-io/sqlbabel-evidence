@@ -1,0 +1,15 @@
+category = "effect"
+construct = "db.ddl.alter-streaming-table.streaming-table-add-alter"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER STREAMING TABLE ADD SCHEDULE then ALTER SCHEDULE leaves its rows as they were."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE STREAMING TABLE st AS SELECT a, b FROM STREAM(t)", "ALTER STREAMING TABLE st ADD SCHEDULE EVERY 1 WEEK", "ALTER STREAMING TABLE st ALTER SCHEDULE EVERY 2 WEEKS", "INSERT INTO log SELECT a, b FROM st"]
+state = [{ table = "log" }]

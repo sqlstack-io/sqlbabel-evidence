@@ -1,0 +1,15 @@
+category = "effect"
+construct = "db.utility.show-volumes-dropped"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "SHOW VOLUMES DROPPED after DROP VOLUME succeeds; its rows name owners and ids, so only the outcome is recorded."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE VOLUME v1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP VOLUME v1", "SHOW VOLUMES DROPPED"]
+state = [{ catalogue = "tables" }]

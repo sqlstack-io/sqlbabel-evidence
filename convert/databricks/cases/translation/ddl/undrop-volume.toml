@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.ddl.undrop-volume"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "UNDROP VOLUME WITH ID of an id no dropped volume has fails."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE VOLUME v1"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP VOLUME v1", "UNDROP VOLUME WITH ID '00000000-0000-0000-0000-000000000000'"]
+state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "e002"
+description = "UNDROP VOLUME by name, which the page does not document, after DROP VOLUME."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE VOLUME v1", "INSERT OVERWRITE DIRECTORY '/Volumes/<home_catalog>/<case_schema>/v1/d1' USING CSV SELECT a, b FROM t"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP VOLUME v1", "UNDROP VOLUME v1", "INSERT INTO log SELECT a, b FROM read_files('/Volumes/<home_catalog>/<case_schema>/v1/d1', format => 'csv', schema => 'a INT, b STRING')"]
+state = [{ table = "log" }]

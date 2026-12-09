@@ -1,0 +1,31 @@
+category = "effect"
+construct = "db.utility.show-volumes"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "SHOW VOLUMES lists the case's volumes."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE VOLUME v1", "CREATE VOLUME v2"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SHOW VOLUMES"]
+unchanged = true
+returning = true
+state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "e002"
+description = "SHOW VOLUMES LIKE a pattern lists the volumes it matches."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE VOLUME v1", "CREATE VOLUME v2"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SHOW VOLUMES LIKE 'v1'", "SHOW VOLUMES LIKE 'v*'"]
+unchanged = true
+returning = true
+state = [{ catalogue = "tables" }]

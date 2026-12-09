@@ -1,0 +1,40 @@
+category = "effect"
+construct = "db.dml.copy-into"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "COPY INTO from a SELECT over CSV files loads them; a second COPY INTO skips the files already loaded."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE VOLUME v1", "INSERT OVERWRITE DIRECTORY '/Volumes/<home_catalog>/<case_schema>/v1/d1' USING CSV SELECT a, b FROM t"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["COPY INTO log FROM (SELECT _c0::INT AS a, _c1 AS b FROM '/Volumes/<home_catalog>/<case_schema>/v1/d1') FILEFORMAT = CSV", "COPY INTO log FROM (SELECT _c0::INT AS a, _c1 AS b FROM '/Volumes/<home_catalog>/<case_schema>/v1/d1') FILEFORMAT = CSV"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e002"
+description = "COPY INTO with COPY_OPTIONS ('force' = 'true') loads the same files again."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE VOLUME v1", "INSERT OVERWRITE DIRECTORY '/Volumes/<home_catalog>/<case_schema>/v1/d1' USING CSV SELECT a, b FROM t"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["COPY INTO log FROM (SELECT _c0::INT AS a, _c1 AS b FROM '/Volumes/<home_catalog>/<case_schema>/v1/d1') FILEFORMAT = CSV", "COPY INTO log FROM (SELECT _c0::INT AS a, _c1 AS b FROM '/Volumes/<home_catalog>/<case_schema>/v1/d1') FILEFORMAT = CSV COPY_OPTIONS ('force' = 'true')"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e003"
+description = "COPY INTO of CSV files into a table whose columns the inferred schema does not match fails."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE VOLUME v1", "INSERT OVERWRITE DIRECTORY '/Volumes/<home_catalog>/<case_schema>/v1/d1' USING CSV SELECT a, b FROM t"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["COPY INTO log FROM '/Volumes/<home_catalog>/<case_schema>/v1/d1' FILEFORMAT = CSV FORMAT_OPTIONS ('inferSchema' = 'true')"]
+unchanged = true
+state = [{ table = "log" }]

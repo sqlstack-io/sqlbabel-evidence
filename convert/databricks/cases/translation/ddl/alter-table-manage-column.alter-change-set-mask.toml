@@ -1,0 +1,27 @@
+category = "effect"
+construct = "db.ddl.alter-table-manage-column.alter-change-set-mask"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER COLUMN SET MASK makes reads of the column return the mask function's value."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE FUNCTION f1(b STRING) RETURNS STRING RETURN '***'"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ALTER COLUMN b SET MASK f1", "INSERT INTO log SELECT a, b FROM t"]
+state = [{ table = "log" }]
+
+[[case]]
+id = "e002"
+description = "ALTER COLUMN DROP MASK after SET MASK returns the column's own values again."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE FUNCTION f1(b STRING) RETURNS STRING RETURN '***'"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ALTER COLUMN b SET MASK f1", "ALTER TABLE t ALTER COLUMN b DROP MASK", "INSERT INTO log SELECT a, b FROM t"]
+state = [{ table = "log" }]
