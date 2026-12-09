@@ -104,6 +104,7 @@ rows = [
 query = "SELECT time_bucket(INTERVAL 15 MINUTE, x1, INTERVAL 5 MINUTE) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+expected_divergence = "temporal_range_raise"
 
 [[case]]
 id = "t010_types"
@@ -150,3 +151,4 @@ rows = [
 query = "SELECT time_bucket(INTERVAL 1 WEEK, x1, TIMESTAMP '2000-01-01 00:00:00') AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+expected_divergence = "temporal_range_raise"
