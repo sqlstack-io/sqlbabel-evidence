@@ -1,0 +1,49 @@
+category = "translation"
+construct = "dd.expressions.pattern-matching.op-tilde-tilde-star"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "x1 ~~* '%DB' with arguments of type VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'DuckDB'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT x1 ~~* '%DB' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "x1 ~~* '%DB' with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT x1 ~~* '%DB' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "x1 ~~* '%DB' with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["''"],
+]
+query = "SELECT x1 ~~* '%DB' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "x1 ~~* '%DB' with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT x1 ~~* '%DB' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

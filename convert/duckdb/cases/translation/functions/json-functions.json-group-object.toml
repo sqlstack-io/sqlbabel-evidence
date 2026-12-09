@@ -1,0 +1,16 @@
+category = "translation"
+construct = "dd.functions.json-functions.json-group-object"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "SELECT ordinal, json_group_object(x1, x2) AS r FROM input GROUP BY ordinal over VARCHAR, BIGINT."
+columns = [{ name = "x1", type = "VARCHAR" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["'DuckDB'", "-7"],
+  ["'a,b,c'", "0"],
+  ["'2016-07-30'", "12"],
+]
+query = "SELECT ordinal, json_group_object(x1, x2) AS r FROM input GROUP BY ordinal"
+order = "bag"
+tags = ["type-combination"]

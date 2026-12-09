@@ -1,0 +1,60 @@
+category = "translation"
+construct = "dd.functions.json-functions.json-insert"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "json_insert(x1, '$.c', x2) with arguments of type JSON, BIGINT."
+columns = [{ name = "x1", type = "JSON" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["'{\"a\": 1, \"b\": [1, 2]}'", "-7"],
+  ["'{\"a\": \"x\", \"b\": [3]}'", "0"],
+  ["'[1, 2, 3]'", "12"],
+]
+query = "SELECT json_insert(x1, '$.c', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "json_insert(x1, '$.c', x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "JSON" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["NULL", "-7"],
+]
+query = "SELECT json_insert(x1, '$.c', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null"
+description = "json_insert(x1, '$.c', x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "JSON" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["'{\"a\": 1, \"b\": [1, 2]}'", "NULL"],
+]
+query = "SELECT json_insert(x1, '$.c', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "json_insert(x1, '$.c', x2) with the boundary 'null' as argument 1."
+columns = [{ name = "x1", type = "JSON" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["'null'", "-7"],
+]
+query = "SELECT json_insert(x1, '$.c', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "json_insert(x1, '$.c', x2) with the boundary '{}' as argument 1."
+columns = [{ name = "x1", type = "JSON" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["'{}'", "-7"],
+]
+query = "SELECT json_insert(x1, '$.c', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

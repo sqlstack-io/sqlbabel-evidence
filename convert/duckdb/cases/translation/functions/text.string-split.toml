@@ -1,0 +1,233 @@
+category = "translation"
+construct = "dd.functions.text.string-split"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "string_split(x1, ',') with arguments of type VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'DuckDB'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT string_split(x1, ',') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "string_split(x1, ',') with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT string_split(x1, ',') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "string_split(x1, ',') with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["''"],
+]
+query = "SELECT string_split(x1, ',') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "string_split(x1, ',') with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT string_split(x1, ',') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "split(x1, ',') with arguments of type VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'DuckDB'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT split(x1, ',') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "split(x1, ',') with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT split(x1, ',') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "split(x1, ',') with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["''"],
+]
+query = "SELECT split(x1, ',') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "split(x1, ',') with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT split(x1, ',') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t009_types"
+description = "str_split(x1, ',') with arguments of type VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'DuckDB'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT str_split(x1, ',') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t010_null"
+description = "str_split(x1, ',') with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT str_split(x1, ',') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t011_boundary"
+description = "str_split(x1, ',') with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["''"],
+]
+query = "SELECT str_split(x1, ',') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t012_boundary"
+description = "str_split(x1, ',') with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT str_split(x1, ',') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t013_types"
+description = "string_to_array(x1, ',') with arguments of type VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'DuckDB'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT string_to_array(x1, ',') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t014_null"
+description = "string_to_array(x1, ',') with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT string_to_array(x1, ',') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t015_boundary"
+description = "string_to_array(x1, ',') with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["''"],
+]
+query = "SELECT string_to_array(x1, ',') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t016_boundary"
+description = "string_to_array(x1, ',') with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT string_to_array(x1, ',') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t017_types"
+description = "string_split(x1, '') with arguments of type VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'DuckDB'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT string_split(x1, '') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t018_null"
+description = "string_split(x1, '') with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT string_split(x1, '') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t019_boundary"
+description = "string_split(x1, '') with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["''"],
+]
+query = "SELECT string_split(x1, '') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t020_boundary"
+description = "string_split(x1, '') with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT string_split(x1, '') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

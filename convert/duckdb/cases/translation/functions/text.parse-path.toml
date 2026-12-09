@@ -1,0 +1,95 @@
+category = "translation"
+construct = "dd.functions.text.parse-path"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "parse_path(x1) with arguments of type VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'/usr/local/bin/duckdb'"],
+  ["'dir/file.tar.gz'"],
+  ["'C:\\data\\x.csv'"],
+]
+query = "SELECT parse_path(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "parse_path(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT parse_path(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "parse_path(x1) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["''"],
+]
+query = "SELECT parse_path(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "parse_path(x1) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT parse_path(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "parse_path(x1, 'forward_slash') with arguments of type VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'/usr/local/bin/duckdb'"],
+  ["'dir/file.tar.gz'"],
+  ["'C:\\data\\x.csv'"],
+]
+query = "SELECT parse_path(x1, 'forward_slash') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "parse_path(x1, 'forward_slash') with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT parse_path(x1, 'forward_slash') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "parse_path(x1, 'forward_slash') with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["''"],
+]
+query = "SELECT parse_path(x1, 'forward_slash') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "parse_path(x1, 'forward_slash') with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT parse_path(x1, 'forward_slash') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

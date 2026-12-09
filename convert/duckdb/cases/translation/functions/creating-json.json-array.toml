@@ -1,0 +1,128 @@
+category = "translation"
+construct = "dd.functions.creating-json.json-array"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "json_array(x1, x2) with arguments of type BIGINT, VARCHAR."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "VARCHAR" }]
+rows = [
+  ["-7", "'DuckDB'"],
+  ["0", "'a,b,c'"],
+  ["12", "'2016-07-30'"],
+]
+query = "SELECT json_array(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "json_array(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "VARCHAR" }]
+rows = [
+  ["NULL", "'DuckDB'"],
+]
+query = "SELECT json_array(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null"
+description = "json_array(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "VARCHAR" }]
+rows = [
+  ["-7", "NULL"],
+]
+query = "SELECT json_array(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "json_array(x1, x2) with the boundary 9223372036854775807 as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "VARCHAR" }]
+rows = [
+  ["9223372036854775807", "'DuckDB'"],
+]
+query = "SELECT json_array(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "json_array(x1, x2) with the boundary -9223372036854775808 as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "VARCHAR" }]
+rows = [
+  ["-9223372036854775808", "'DuckDB'"],
+]
+query = "SELECT json_array(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_types"
+description = "json_array(x1, x2, x3) with arguments of type BIGINT, VARCHAR, DOUBLE."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "VARCHAR" }, { name = "x3", type = "DOUBLE" }]
+rows = [
+  ["-7", "'DuckDB'", "-2.5"],
+  ["0", "'a,b,c'", "0"],
+  ["12", "'2016-07-30'", "0.125"],
+]
+query = "SELECT json_array(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t007_null"
+description = "json_array(x1, x2, x3) with NULL as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "VARCHAR" }, { name = "x3", type = "DOUBLE" }]
+rows = [
+  ["NULL", "'DuckDB'", "-2.5"],
+]
+query = "SELECT json_array(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t008_null"
+description = "json_array(x1, x2, x3) with NULL as argument 2."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "VARCHAR" }, { name = "x3", type = "DOUBLE" }]
+rows = [
+  ["-7", "NULL", "-2.5"],
+]
+query = "SELECT json_array(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t009_null"
+description = "json_array(x1, x2, x3) with NULL as argument 3."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "VARCHAR" }, { name = "x3", type = "DOUBLE" }]
+rows = [
+  ["-7", "'DuckDB'", "NULL"],
+]
+query = "SELECT json_array(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t010_boundary"
+description = "json_array(x1, x2, x3) with the boundary 9223372036854775807 as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "VARCHAR" }, { name = "x3", type = "DOUBLE" }]
+rows = [
+  ["9223372036854775807", "'DuckDB'", "-2.5"],
+]
+query = "SELECT json_array(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t011_boundary"
+description = "json_array(x1, x2, x3) with the boundary -9223372036854775808 as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "VARCHAR" }, { name = "x3", type = "DOUBLE" }]
+rows = [
+  ["-9223372036854775808", "'DuckDB'", "-2.5"],
+]
+query = "SELECT json_array(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

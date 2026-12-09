@@ -1,0 +1,95 @@
+category = "translation"
+construct = "dd.functions.json-functions.json-value"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "json_value(x1, '$.a') with arguments of type JSON."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["'{\"a\": 1, \"b\": [1, 2]}'"],
+  ["'{\"a\": \"x\", \"b\": [3]}'"],
+  ["'[1, 2, 3]'"],
+]
+query = "SELECT json_value(x1, '$.a') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "json_value(x1, '$.a') with NULL as argument 1."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT json_value(x1, '$.a') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "json_value(x1, '$.a') with the boundary 'null' as argument 1."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["'null'"],
+]
+query = "SELECT json_value(x1, '$.a') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "json_value(x1, '$.a') with the boundary '{}' as argument 1."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["'{}'"],
+]
+query = "SELECT json_value(x1, '$.a') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "json_value(x1, '$.b') with arguments of type JSON."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["'{\"a\": 1, \"b\": [1, 2]}'"],
+  ["'{\"a\": \"x\", \"b\": [3]}'"],
+  ["'[1, 2, 3]'"],
+]
+query = "SELECT json_value(x1, '$.b') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "json_value(x1, '$.b') with NULL as argument 1."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT json_value(x1, '$.b') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "json_value(x1, '$.b') with the boundary 'null' as argument 1."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["'null'"],
+]
+query = "SELECT json_value(x1, '$.b') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "json_value(x1, '$.b') with the boundary '{}' as argument 1."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["'{}'"],
+]
+query = "SELECT json_value(x1, '$.b') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

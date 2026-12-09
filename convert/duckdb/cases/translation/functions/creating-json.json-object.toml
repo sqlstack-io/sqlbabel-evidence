@@ -1,0 +1,60 @@
+category = "translation"
+construct = "dd.functions.creating-json.json-object"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "json_object('k', x1, 'v', x2) with arguments of type BIGINT, VARCHAR."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "VARCHAR" }]
+rows = [
+  ["-7", "'DuckDB'"],
+  ["0", "'a,b,c'"],
+  ["12", "'2016-07-30'"],
+]
+query = "SELECT json_object('k', x1, 'v', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "json_object('k', x1, 'v', x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "VARCHAR" }]
+rows = [
+  ["NULL", "'DuckDB'"],
+]
+query = "SELECT json_object('k', x1, 'v', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null"
+description = "json_object('k', x1, 'v', x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "VARCHAR" }]
+rows = [
+  ["-7", "NULL"],
+]
+query = "SELECT json_object('k', x1, 'v', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "json_object('k', x1, 'v', x2) with the boundary 9223372036854775807 as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "VARCHAR" }]
+rows = [
+  ["9223372036854775807", "'DuckDB'"],
+]
+query = "SELECT json_object('k', x1, 'v', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "json_object('k', x1, 'v', x2) with the boundary -9223372036854775808 as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "VARCHAR" }]
+rows = [
+  ["-9223372036854775808", "'DuckDB'"],
+]
+query = "SELECT json_object('k', x1, 'v', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

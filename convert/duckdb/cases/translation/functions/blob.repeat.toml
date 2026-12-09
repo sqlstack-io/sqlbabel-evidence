@@ -1,0 +1,60 @@
+category = "translation"
+construct = "dd.functions.blob.repeat"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "repeat(x1, x2) with arguments of type BLOB, BIGINT."
+columns = [{ name = "x1", type = "BLOB" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["'abc'", "0"],
+  ["'\\xFF\\x00'", "3"],
+  ["'DuckDB'", "5"],
+]
+query = "SELECT repeat(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "repeat(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "BLOB" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["NULL", "0"],
+]
+query = "SELECT repeat(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null"
+description = "repeat(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "BLOB" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["'abc'", "NULL"],
+]
+query = "SELECT repeat(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "repeat(x1, x2) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "BLOB" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["''", "0"],
+]
+query = "SELECT repeat(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "repeat(x1, x2) with the boundary 9223372036854775807 as argument 2."
+columns = [{ name = "x1", type = "BLOB" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["'abc'", "9223372036854775807"],
+]
+query = "SELECT repeat(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
