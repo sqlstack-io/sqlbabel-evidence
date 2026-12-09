@@ -1,0 +1,27 @@
+category = "translation"
+construct = "db.functions.variant-get"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "variant_get of numbers that fit DECIMAL(5,2), one rounded to its scale. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('1.5')"],
+  ["parse_json('-999.99')"],
+  ["parse_json('12.345')"],
+]
+query = "SELECT variant_get(x1, '$', 'DECIMAL(5,2)') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p002"
+description = "variant_get of a number too large for DECIMAL(5,2), which raises. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('123456.7')"],
+]
+query = "SELECT variant_get(x1, '$', 'DECIMAL(5,2)') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity"]

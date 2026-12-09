@@ -1,0 +1,58 @@
+category = "translation"
+construct = "db.functions.schema-of-csv"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "schema_of_csv of numbers, a boolean and text, one call per case. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT schema_of_csv('1,2.5,true,abc') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p002"
+description = "schema_of_csv of an empty record, one call per case. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT schema_of_csv('') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p003"
+description = "schema_of_csv of a quoted number and a date, one call per case. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT schema_of_csv('\"1\",2024-02-29') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p004"
+description = "schema_of_csv of an integer past BIGINT and an exponent, one call per case. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT schema_of_csv('12345678901234567890,1e5') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p005"
+description = "schema_of_csv of a timestamp, an empty field and NaN, one call per case. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT schema_of_csv('2024-02-29 12:00:00,,NaN') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
