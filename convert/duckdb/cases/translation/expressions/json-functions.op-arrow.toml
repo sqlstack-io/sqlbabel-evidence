@@ -328,3 +328,31 @@ query = "SELECT x1 -> '$.o' AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
 expected_divergence = "json_number_raise"
+
+[[case]]
+id = "t014_boundary"
+description = "x1 -> '$.o' of JSON keeping key order and duplicate keys, with raw non-ASCII text, an escaped solidus, U+2028 and control characters."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["'{\"o\": {\"z\": 1, \"b\": 2, \"m\": [3, 1]}, \"s\": \"x\"}'"],
+  ["'{\"o\": {\"a\": 1, \"a\": 2}, \"s\": \"x\", \"s\": \"y\"}'"],
+  ["'{\"o\": {\"k\": \"é \\u00fc\"}, \"s\": \"é \\u00fc\"}'"],
+  ["'{\"o\": {\"k\": \"a\\/b\"}, \"s\": \"a\\/b\"}'"],
+  ["'{\"o\": {\"k\": \"a\\u2028b c\\u2029\"}, \"s\": \"a\\u2028b\"}'"],
+  ["'{\"o\": {\"k\": \"\\u000b\\u001F\\t\\u0001\"}, \"s\": \"\\u000e\"}'"],
+]
+query = "SELECT x1 -> '$.o' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t015_boundary"
+description = "x1 -> '$.o' of JSON escaping a surrogate pair, which BigQuery reads as replacement characters."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["'{\"o\": {\"k\": \"\\ud83d\\ude00\"}, \"s\": \"\\ud83d\\ude00\"}'"],
+]
+query = "SELECT x1 -> '$.o' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+expected_divergence = "json_syntax_raise"
