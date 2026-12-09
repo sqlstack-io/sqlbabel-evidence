@@ -1,0 +1,84 @@
+name: Cases load
+
+# Fails a pull request whose translation cases SQLBabel cannot load, such as a case file missing a
+# required input or expecting a divergence its dialect's policy does not declare. It runs on every pull
+# request and passes at once when no convert/<dialect>/cases/ changes, so as a required check it never
+# holds one up. Pushes to main build the command line so every pull request can restore its caches.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  cases-load:
+    name: Cases load in SQLBabel
+    runs-on: ubuntu-24.04
+    # A cold build of SQLBabel's command line takes most of this; the cached builds cut it.
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: evidence
+          fetch-depth: 0
+
+      - name: Find the touched dialects and the builder commit
+        id: plan
+        working-directory: evidence
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: python3 .github/scripts/cases_load.py plan
+
+      - name: Check out SQLBabel at the builder commit
+        if: steps.plan.outputs.dialects != ''
+        uses: actions/checkout@v4
+        with:
+          repository: sqlstack-io/sqlbabel
+          ref: ${{ steps.plan.outputs.builder }}
+          path: sqlbabel
+          fetch-depth: 0
+
+      # The command line and DuckDB library built at the builder commit, once per commit.
+      - name: Restore the command line built at the builder commit
+        id: cli
+        if: steps.plan.outputs.dialects != ''
+        uses: actions/cache@v4
+        with:
+          path: cli
+          key: sqlbabel-cli-${{ steps.plan.outputs.builder }}
+
+      - name: Install the pinned Rust toolchain
+        if: steps.plan.outputs.dialects != '' && steps.cli.outputs.cache-hit != 'true'
+        working-directory: sqlbabel
+        run: rustup toolchain install
+
+      - uses: Swatinem/rust-cache@v2
+        if: steps.plan.outputs.dialects != '' && steps.cli.outputs.cache-hit != 'true'
+        with:
+          workspaces: sqlbabel
+          shared-key: cases-load
+
+      - name: Build the command line
+        if: steps.plan.outputs.dialects != '' && steps.cli.outputs.cache-hit != 'true'
+        working-directory: sqlbabel
+        run: |
+          scripts/refetch_duckdb_library.sh
+          cargo build --locked -p sqlbabel
+          mkdir -p ../cli
+          cp target/debug/sqlbabel ../cli/
+          cp "$(ls target/duckdb-download/*/*/libduckdb.so | head -1)" ../cli/
+
+      # A push to main only keeps the caches warm: evidence can land on main before the SQLBabel change it
+      # pairs with, which pull requests name in a Builder line.
+      - name: Load each touched dialect's cases
+        if: steps.plan.outputs.dialects != '' && github.event_name == 'pull_request'
+        working-directory: sqlbabel
+        env:
+          DIALECTS: ${{ steps.plan.outputs.dialects }}
+          BUILDER: ${{ steps.plan.outputs.builder }}
+          EVIDENCE: ${{ github.workspace }}/evidence
+          CLI: ${{ github.workspace }}/cli
+        run: python3 ../evidence/.github/scripts/cases_load.py check
