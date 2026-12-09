@@ -1,0 +1,152 @@
+category = "translation"
+construct = "dd.functions.date.time-bucket"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "time_bucket(x1, x2) with arguments of type INTERVAL, DATE."
+columns = [{ name = "x1", type = "INTERVAL" }, { name = "x2", type = "DATE" }]
+rows = [
+  ["'1 day'", "'2016-07-30'"],
+  ["'7 days'", "'1992-02-29'"],
+  ["'1 month'", "'2024-12-31'"],
+]
+query = "SELECT time_bucket(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "time_bucket(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "INTERVAL" }, { name = "x2", type = "DATE" }]
+rows = [
+  ["NULL", "'2016-07-30'"],
+]
+query = "SELECT time_bucket(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null"
+description = "time_bucket(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "INTERVAL" }, { name = "x2", type = "DATE" }]
+rows = [
+  ["'1 day'", "NULL"],
+]
+query = "SELECT time_bucket(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "time_bucket(x1, x2) with the boundary '40 days 30:00:00' as argument 1."
+columns = [{ name = "x1", type = "INTERVAL" }, { name = "x2", type = "DATE" }]
+rows = [
+  ["'40 days 30:00:00'", "'2016-07-30'"],
+]
+query = "SELECT time_bucket(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "time_bucket(x1, x2) with the boundary '-0.000001 seconds' as argument 1."
+columns = [{ name = "x1", type = "INTERVAL" }, { name = "x2", type = "DATE" }]
+rows = [
+  ["'-0.000001 seconds'", "'2016-07-30'"],
+]
+query = "SELECT time_bucket(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_types"
+description = "time_bucket(INTERVAL 7 DAY, x1, DATE '2000-01-03') with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["'2016-07-30'"],
+  ["'1992-02-29'"],
+  ["'2024-12-31'"],
+]
+query = "SELECT time_bucket(INTERVAL 7 DAY, x1, DATE '2000-01-03') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t007_null"
+description = "time_bucket(INTERVAL 7 DAY, x1, DATE '2000-01-03') with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT time_bucket(INTERVAL 7 DAY, x1, DATE '2000-01-03') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t008_boundary"
+description = "time_bucket(INTERVAL 7 DAY, x1, DATE '2000-01-03') with the boundary '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["'0001-01-01'"],
+]
+query = "SELECT time_bucket(INTERVAL 7 DAY, x1, DATE '2000-01-03') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t009_boundary"
+description = "time_bucket(INTERVAL 7 DAY, x1, DATE '2000-01-03') with the boundary 'infinity' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["'infinity'"],
+]
+query = "SELECT time_bucket(INTERVAL 7 DAY, x1, DATE '2000-01-03') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t010_types"
+description = "time_bucket(INTERVAL 1 MONTH, x1, INTERVAL 3 DAY) with arguments of type DATE."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["'2016-07-30'"],
+  ["'1992-02-29'"],
+  ["'2024-12-31'"],
+]
+query = "SELECT time_bucket(INTERVAL 1 MONTH, x1, INTERVAL 3 DAY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t011_null"
+description = "time_bucket(INTERVAL 1 MONTH, x1, INTERVAL 3 DAY) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT time_bucket(INTERVAL 1 MONTH, x1, INTERVAL 3 DAY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t012_boundary"
+description = "time_bucket(INTERVAL 1 MONTH, x1, INTERVAL 3 DAY) with the boundary '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["'0001-01-01'"],
+]
+query = "SELECT time_bucket(INTERVAL 1 MONTH, x1, INTERVAL 3 DAY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t013_boundary"
+description = "time_bucket(INTERVAL 1 MONTH, x1, INTERVAL 3 DAY) with the boundary 'infinity' as argument 1."
+columns = [{ name = "x1", type = "DATE" }]
+rows = [
+  ["'infinity'"],
+]
+query = "SELECT time_bucket(INTERVAL 1 MONTH, x1, INTERVAL 3 DAY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

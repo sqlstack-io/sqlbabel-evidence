@@ -1,0 +1,60 @@
+category = "translation"
+construct = "dd.functions.date.greatest"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "greatest(x1, x2) with arguments of type DATE, DATE."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "DATE" }]
+rows = [
+  ["'2016-07-30'", "'2016-01-01'"],
+  ["'1992-02-29'", "'1992-03-01'"],
+  ["'2024-12-31'", "'2025-01-01'"],
+]
+query = "SELECT greatest(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "greatest(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "DATE" }]
+rows = [
+  ["NULL", "'2016-01-01'"],
+]
+query = "SELECT greatest(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null"
+description = "greatest(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "DATE" }]
+rows = [
+  ["'2016-07-30'", "NULL"],
+]
+query = "SELECT greatest(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "greatest(x1, x2) with the boundary '0001-01-01' as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "DATE" }]
+rows = [
+  ["'0001-01-01'", "'2016-01-01'"],
+]
+query = "SELECT greatest(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "greatest(x1, x2) with the boundary 'infinity' as argument 1."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "DATE" }]
+rows = [
+  ["'infinity'", "'2016-01-01'"],
+]
+query = "SELECT greatest(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

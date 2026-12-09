@@ -1,0 +1,50 @@
+category = "translation"
+construct = "dd.functions.timestamptz.epoch-ns"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "epoch_ns(x1) with arguments of type TIMESTAMPTZ."
+columns = [{ name = "x1", type = "TIMESTAMPTZ" }]
+rows = [
+  ["'2016-07-30 12:34:56.789+00'"],
+  ["'1992-02-29 00:00:00-08'"],
+  ["'2024-12-31 23:59:59.999999+05:30'"],
+]
+query = "SELECT epoch_ns(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "epoch_ns(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMPTZ" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT epoch_ns(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "epoch_ns(x1) with the boundary '-infinity' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMPTZ" }]
+rows = [
+  ["'-infinity'"],
+]
+query = "SELECT epoch_ns(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+expected_divergence = "temporal_range_raise"
+
+[[case]]
+id = "t004_boundary"
+description = "epoch_ns(x1) with the boundary '0001-01-01 00:00:00+00' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMPTZ" }]
+rows = [
+  ["'0001-01-01 00:00:00+00'"],
+]
+query = "SELECT epoch_ns(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
