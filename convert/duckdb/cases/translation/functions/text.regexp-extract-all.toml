@@ -1,0 +1,187 @@
+category = "translation"
+construct = "dd.functions.text.regexp-extract-all"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "regexp_extract_all(x1, '[a-z]+') with arguments of type VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'DuckDB'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT regexp_extract_all(x1, '[a-z]+') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "regexp_extract_all(x1, '[a-z]+') with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT regexp_extract_all(x1, '[a-z]+') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "regexp_extract_all(x1, '[a-z]+') with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["''"],
+]
+query = "SELECT regexp_extract_all(x1, '[a-z]+') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "regexp_extract_all(x1, '[a-z]+') with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT regexp_extract_all(x1, '[a-z]+') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "regexp_extract_all(x1, '([a-z])([a-z]*)', 2) with arguments of type VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'DuckDB'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT regexp_extract_all(x1, '([a-z])([a-z]*)', 2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "regexp_extract_all(x1, '([a-z])([a-z]*)', 2) with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT regexp_extract_all(x1, '([a-z])([a-z]*)', 2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "regexp_extract_all(x1, '([a-z])([a-z]*)', 2) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["''"],
+]
+query = "SELECT regexp_extract_all(x1, '([a-z])([a-z]*)', 2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "regexp_extract_all(x1, '([a-z])([a-z]*)', 2) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT regexp_extract_all(x1, '([a-z])([a-z]*)', 2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t009_types"
+description = "regexp_extract_all(x1, '([0-9])([0-9])', ['p', 'q']) with arguments of type VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'DuckDB'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT regexp_extract_all(x1, '([0-9])([0-9])', ['p', 'q']) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t010_null"
+description = "regexp_extract_all(x1, '([0-9])([0-9])', ['p', 'q']) with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT regexp_extract_all(x1, '([0-9])([0-9])', ['p', 'q']) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t011_boundary"
+description = "regexp_extract_all(x1, '([0-9])([0-9])', ['p', 'q']) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["''"],
+]
+query = "SELECT regexp_extract_all(x1, '([0-9])([0-9])', ['p', 'q']) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t012_boundary"
+description = "regexp_extract_all(x1, '([0-9])([0-9])', ['p', 'q']) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT regexp_extract_all(x1, '([0-9])([0-9])', ['p', 'q']) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t013_types"
+description = "regexp_extract_all(x1, 'd', 0, 'i') with arguments of type VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'DuckDB'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT regexp_extract_all(x1, 'd', 0, 'i') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t014_null"
+description = "regexp_extract_all(x1, 'd', 0, 'i') with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT regexp_extract_all(x1, 'd', 0, 'i') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t015_boundary"
+description = "regexp_extract_all(x1, 'd', 0, 'i') with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["''"],
+]
+query = "SELECT regexp_extract_all(x1, 'd', 0, 'i') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t016_boundary"
+description = "regexp_extract_all(x1, 'd', 0, 'i') with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT regexp_extract_all(x1, 'd', 0, 'i') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

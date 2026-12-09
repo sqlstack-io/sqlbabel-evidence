@@ -1,0 +1,118 @@
+category = "translation"
+construct = "dd.expressions.timestamptz.op-minus"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "x1 - x2 with arguments of type TIMESTAMPTZ, TIMESTAMPTZ."
+columns = [{ name = "x1", type = "TIMESTAMPTZ" }, { name = "x2", type = "TIMESTAMPTZ" }]
+rows = [
+  ["'2016-07-30 12:34:56.789+00'", "'2016-07-01 00:00:00+00'"],
+  ["'1992-02-29 00:00:00-08'", "'1992-03-01 12:00:00+01'"],
+  ["'2024-12-31 23:59:59.999999+05:30'", "'2025-01-01 00:00:00+00'"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "x1 - x2 with NULL as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMPTZ" }, { name = "x2", type = "TIMESTAMPTZ" }]
+rows = [
+  ["NULL", "'2016-07-01 00:00:00+00'"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null"
+description = "x1 - x2 with NULL as argument 2."
+columns = [{ name = "x1", type = "TIMESTAMPTZ" }, { name = "x2", type = "TIMESTAMPTZ" }]
+rows = [
+  ["'2016-07-30 12:34:56.789+00'", "NULL"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "x1 - x2 with the boundary '-infinity' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMPTZ" }, { name = "x2", type = "TIMESTAMPTZ" }]
+rows = [
+  ["'-infinity'", "'2016-07-01 00:00:00+00'"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "x1 - x2 with the boundary '0001-01-01 00:00:00+00' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMPTZ" }, { name = "x2", type = "TIMESTAMPTZ" }]
+rows = [
+  ["'0001-01-01 00:00:00+00'", "'2016-07-01 00:00:00+00'"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_types"
+description = "x1 - x2 with arguments of type TIMESTAMPTZ, INTERVAL."
+columns = [{ name = "x1", type = "TIMESTAMPTZ" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["'2016-07-30 12:34:56.789+00'", "'1 day'"],
+  ["'1992-02-29 00:00:00-08'", "'2 months 3 days 04:05:06.5'"],
+  ["'2024-12-31 23:59:59.999999+05:30'", "'-1 year 2 hours'"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t007_null"
+description = "x1 - x2 with NULL as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMPTZ" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["NULL", "'1 day'"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t008_null"
+description = "x1 - x2 with NULL as argument 2."
+columns = [{ name = "x1", type = "TIMESTAMPTZ" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["'2016-07-30 12:34:56.789+00'", "NULL"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t009_boundary"
+description = "x1 - x2 with the boundary '-infinity' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMPTZ" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["'-infinity'", "'1 day'"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+expected_divergence = "temporal_range_raise"
+
+[[case]]
+id = "t010_boundary"
+description = "x1 - x2 with the boundary '0001-01-01 00:00:00+00' as argument 1."
+columns = [{ name = "x1", type = "TIMESTAMPTZ" }, { name = "x2", type = "INTERVAL" }]
+rows = [
+  ["'0001-01-01 00:00:00+00'", "'1 day'"],
+]
+query = "SELECT x1 - x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

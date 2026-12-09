@@ -1,0 +1,16 @@
+category = "translation"
+construct = "dd.functions.utility.error"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "SELECT if(x1 IS NULL, error('missing'), x1) AS r FROM input ORDER BY ordinal over BIGINT."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT if(x1 IS NULL, error('missing'), x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

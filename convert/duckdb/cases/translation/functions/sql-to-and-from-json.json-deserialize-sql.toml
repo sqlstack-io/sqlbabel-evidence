@@ -1,0 +1,14 @@
+category = "translation"
+construct = "dd.functions.sql-to-and-from-json.json-deserialize-sql"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_literal"
+description = "The literal json_deserialize_sql(json_serialize_sql('SELECT 1 + 2'))."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT json_deserialize_sql(json_serialize_sql('SELECT 1 + 2')) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

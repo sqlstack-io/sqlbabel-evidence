@@ -1,0 +1,49 @@
+category = "translation"
+construct = "dd.expressions.numeric.op-bang"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "x1! with arguments of type INTEGER."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [
+  ["0"],
+  ["3"],
+  ["5"],
+]
+query = "SELECT x1! AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "x1! with NULL as argument 1."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT x1! AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "x1! with the boundary 2147483647 as argument 1."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [
+  ["2147483647"],
+]
+query = "SELECT x1! AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "x1! with the boundary -2147483648 as argument 1."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [
+  ["-2147483648"],
+]
+query = "SELECT x1! AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

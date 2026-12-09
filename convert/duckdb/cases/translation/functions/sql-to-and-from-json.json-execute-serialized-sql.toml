@@ -1,0 +1,16 @@
+category = "translation"
+construct = "dd.functions.sql-to-and-from-json.json-execute-serialized-sql"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "SELECT * FROM json_execute_serialized_sql(json_serialize_sql('SELECT 1 AS r')) over BIGINT."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT * FROM json_execute_serialized_sql(json_serialize_sql('SELECT 1 AS r'))"
+order = "bag"
+tags = ["type-combination"]

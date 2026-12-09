@@ -1,0 +1,49 @@
+category = "translation"
+construct = "dd.functions.interval.normalized-interval"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "normalized_interval(x1) with arguments of type INTERVAL."
+columns = [{ name = "x1", type = "INTERVAL" }]
+rows = [
+  ["'40 days 30:00:00'"],
+  ["'13 months'"],
+  ["'-1 day 25:00:00'"],
+]
+query = "SELECT normalized_interval(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "normalized_interval(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "INTERVAL" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT normalized_interval(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "normalized_interval(x1) with the boundary '40 days 30:00:00' as argument 1."
+columns = [{ name = "x1", type = "INTERVAL" }]
+rows = [
+  ["'40 days 30:00:00'"],
+]
+query = "SELECT normalized_interval(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "normalized_interval(x1) with the boundary '-0.000001 seconds' as argument 1."
+columns = [{ name = "x1", type = "INTERVAL" }]
+rows = [
+  ["'-0.000001 seconds'"],
+]
+query = "SELECT normalized_interval(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

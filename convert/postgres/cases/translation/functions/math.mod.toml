@@ -39,7 +39,19 @@ rows = [
 ]
 query = "SELECT mod ( x1, x2 ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["type-combination"]
+tags = ["error-parity"]
+
+[[case]]
+id = "t011_rows"
+description = "mod with arguments of type bigint, bigint, on values PostgreSQL returns rows for, in place of t003_types_3, which raises. Hand-written."
+columns = [{ name = "x1", type = "bigint" }, { name = "x2", type = "bigint" }]
+rows = [
+  ["-7", "-7"],
+  ["12", "12"],
+]
+query = "SELECT mod ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
 
 [[case]]
 id = "t004_null_1"

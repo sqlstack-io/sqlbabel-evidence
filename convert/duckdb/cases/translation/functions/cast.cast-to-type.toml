@@ -1,0 +1,95 @@
+category = "translation"
+construct = "dd.functions.cast.cast-to-type"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "cast_to_type(x1, NULL::INTEGER) with arguments of type VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'-7'"],
+  ["'0'"],
+  ["' 12 '"],
+]
+query = "SELECT cast_to_type(x1, NULL::INTEGER) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "cast_to_type(x1, NULL::INTEGER) with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT cast_to_type(x1, NULL::INTEGER) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "cast_to_type(x1, NULL::INTEGER) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["''"],
+]
+query = "SELECT cast_to_type(x1, NULL::INTEGER) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "cast_to_type(x1, NULL::INTEGER) with the boundary 'é😀 ü' as argument 1."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT cast_to_type(x1, NULL::INTEGER) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_types"
+description = "cast_to_type(x1, 1.5::DOUBLE) with arguments of type BIGINT."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT cast_to_type(x1, 1.5::DOUBLE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "cast_to_type(x1, 1.5::DOUBLE) with NULL as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT cast_to_type(x1, 1.5::DOUBLE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "cast_to_type(x1, 1.5::DOUBLE) with the boundary 9223372036854775807 as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["9223372036854775807"],
+]
+query = "SELECT cast_to_type(x1, 1.5::DOUBLE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary"
+description = "cast_to_type(x1, 1.5::DOUBLE) with the boundary -9223372036854775808 as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["-9223372036854775808"],
+]
+query = "SELECT cast_to_type(x1, 1.5::DOUBLE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

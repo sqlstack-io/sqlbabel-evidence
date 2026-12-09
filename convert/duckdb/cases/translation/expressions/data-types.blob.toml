@@ -1,0 +1,99 @@
+category = "translation"
+construct = "dd.expressions.data-types.blob"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "CAST(x1 AS BLOB) of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'abc'"],
+  ["'\\xFF'"],
+  ["''"],
+]
+query = "SELECT CAST(x1 AS BLOB) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "CAST(x1 AS BLOB) of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS BLOB) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_types"
+description = "CAST(x1 AS BYTEA) of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'abc'"],
+  ["'\\xFF'"],
+  ["''"],
+]
+query = "SELECT CAST(x1 AS BYTEA) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null"
+description = "CAST(x1 AS BYTEA) of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS BYTEA) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_types"
+description = "CAST(x1 AS BINARY) of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'abc'"],
+  ["'\\xFF'"],
+  ["''"],
+]
+query = "SELECT CAST(x1 AS BINARY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "CAST(x1 AS BINARY) of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS BINARY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_types"
+description = "CAST(x1 AS VARBINARY) of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'abc'"],
+  ["'\\xFF'"],
+  ["''"],
+]
+query = "SELECT CAST(x1 AS VARBINARY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t008_null"
+description = "CAST(x1 AS VARBINARY) of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS VARBINARY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

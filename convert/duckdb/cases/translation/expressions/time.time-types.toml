@@ -1,0 +1,134 @@
+category = "translation"
+construct = "dd.expressions.time.time-types"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "CAST(x1 AS TIME) of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'12:34:56.789'"],
+  ["'00:00:00'"],
+  ["'23:59:59.999999'"],
+]
+query = "SELECT CAST(x1 AS TIME) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "CAST(x1 AS TIME) of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS TIME) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "CAST(x1 AS TIME) of the boundary '24:00:00'."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'24:00:00'"],
+]
+query = "SELECT CAST(x1 AS TIME) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_types"
+description = "CAST(x1 AS TIME_NS) of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'12:34:56.789'"],
+  ["'00:00:00'"],
+  ["'23:59:59.999999'"],
+]
+query = "SELECT CAST(x1 AS TIME_NS) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null"
+description = "CAST(x1 AS TIME_NS) of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS TIME_NS) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_types"
+description = "CAST(x1 AS TIME WITHOUT TIME ZONE) of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'12:34:56.789'"],
+  ["'00:00:00'"],
+  ["'23:59:59.999999'"],
+]
+query = "SELECT CAST(x1 AS TIME WITHOUT TIME ZONE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t007_null"
+description = "CAST(x1 AS TIME WITHOUT TIME ZONE) of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS TIME WITHOUT TIME ZONE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t008_types"
+description = "CAST(x1 AS TIMETZ) of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'12:34:56+02'"],
+  ["'00:00:00-08'"],
+  ["'23:59:59.5+05:30'"],
+]
+query = "SELECT CAST(x1 AS TIMETZ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t009_null"
+description = "CAST(x1 AS TIMETZ) of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS TIMETZ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t010_types"
+description = "CAST(x1 AS TIME WITH TIME ZONE) of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'12:34:56+02'"],
+  ["'00:00:00-08'"],
+  ["'23:59:59.5+05:30'"],
+]
+query = "SELECT CAST(x1 AS TIME WITH TIME ZONE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t011_null"
+description = "CAST(x1 AS TIME WITH TIME ZONE) of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS TIME WITH TIME ZONE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

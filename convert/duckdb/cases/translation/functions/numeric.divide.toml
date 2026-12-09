@@ -1,0 +1,73 @@
+category = "translation"
+construct = "dd.functions.numeric.divide"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "divide(x1, x2) with arguments of type BIGINT, BIGINT."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["-7", "2"],
+  ["0", "-3"],
+  ["12", "5"],
+]
+query = "SELECT divide(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "divide(x1, x2) with arguments of type INTEGER, INTEGER."
+columns = [{ name = "x1", type = "INTEGER" }, { name = "x2", type = "INTEGER" }]
+rows = [
+  ["-7", "2"],
+  ["0", "-3"],
+  ["12", "5"],
+]
+query = "SELECT divide(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "divide(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["NULL", "2"],
+]
+query = "SELECT divide(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_null"
+description = "divide(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["-7", "NULL"],
+]
+query = "SELECT divide(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary"
+description = "divide(x1, x2) with the boundary 9223372036854775807 as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["9223372036854775807", "2"],
+]
+query = "SELECT divide(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary"
+description = "divide(x1, x2) with the boundary -9223372036854775808 as argument 1."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["-9223372036854775808", "2"],
+]
+query = "SELECT divide(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

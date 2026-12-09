@@ -1,0 +1,123 @@
+category = "translation"
+construct = "dd.expressions.timestamp.timestamp-types"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "CAST(x1 AS TIMESTAMP_NS) of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'2016-07-30 12:34:56.123456789'"],
+  ["'1992-02-29 00:00:00'"],
+  ["'2024-12-31 23:59:59.999999999'"],
+]
+query = "SELECT CAST(x1 AS TIMESTAMP_NS) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "CAST(x1 AS TIMESTAMP_NS) of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS TIMESTAMP_NS) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_types"
+description = "CAST(x1 AS TIMESTAMP_MS) of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'2016-07-30 12:34:56.123456789'"],
+  ["'1992-02-29 00:00:00'"],
+  ["'2024-12-31 23:59:59.999999999'"],
+]
+query = "SELECT CAST(x1 AS TIMESTAMP_MS) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null"
+description = "CAST(x1 AS TIMESTAMP_MS) of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS TIMESTAMP_MS) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_types"
+description = "CAST(x1 AS TIMESTAMP_S) of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'2016-07-30 12:34:56.123456789'"],
+  ["'1992-02-29 00:00:00'"],
+  ["'2024-12-31 23:59:59.999999999'"],
+]
+query = "SELECT CAST(x1 AS TIMESTAMP_S) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "CAST(x1 AS TIMESTAMP_S) of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS TIMESTAMP_S) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_types"
+description = "CAST(x1 AS TIMESTAMP WITHOUT TIME ZONE) of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'2016-07-30 12:34:56.123456789'"],
+  ["'1992-02-29 00:00:00'"],
+  ["'2024-12-31 23:59:59.999999999'"],
+]
+query = "SELECT CAST(x1 AS TIMESTAMP WITHOUT TIME ZONE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t008_null"
+description = "CAST(x1 AS TIMESTAMP WITHOUT TIME ZONE) of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS TIMESTAMP WITHOUT TIME ZONE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t009_types"
+description = "CAST(x1 AS TIMESTAMPTZ_NS) of VARCHAR values."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'2016-07-30 12:34:56+0200'"],
+  ["'1992-02-29 00:00:00-0800'"],
+  ["'2024-12-31 23:59:59+0530'"],
+]
+query = "SELECT CAST(x1 AS TIMESTAMPTZ_NS) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t010_null"
+description = "CAST(x1 AS TIMESTAMPTZ_NS) of a NULL VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT CAST(x1 AS TIMESTAMPTZ_NS) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

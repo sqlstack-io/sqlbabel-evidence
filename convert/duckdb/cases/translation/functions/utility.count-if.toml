@@ -1,0 +1,16 @@
+category = "translation"
+construct = "dd.functions.utility.count-if"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "SELECT count_if(x1) AS r FROM input over BOOLEAN."
+columns = [{ name = "x1", type = "BOOLEAN" }]
+rows = [
+  ["TRUE"],
+  ["FALSE"],
+  ["TRUE"],
+]
+query = "SELECT count_if(x1) AS r FROM input"
+order = "bag"
+tags = ["type-combination"]

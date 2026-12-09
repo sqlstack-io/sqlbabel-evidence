@@ -1,0 +1,16 @@
+category = "translation"
+construct = "dd.functions.text.regexp-split-to-table"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "SELECT regexp_split_to_table(x1, ',') AS r FROM input over VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'DuckDB'"],
+  ["'a,b,c'"],
+  ["'2016-07-30'"],
+]
+query = "SELECT regexp_split_to_table(x1, ',') AS r FROM input"
+order = "bag"
+tags = ["type-combination"]

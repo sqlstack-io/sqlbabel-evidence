@@ -1,0 +1,37 @@
+category = "translation"
+construct = "dd.expressions.date.date-literal"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_literal"
+description = "The literal DATE '2016-07-30'."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT DATE '2016-07-30' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_literal"
+description = "The literal DATE '1992-02-29'."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT DATE '1992-02-29' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_literal"
+description = "The literal DATE 'infinity'."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT DATE 'infinity' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+expected_divergence = "temporal_range_raise"

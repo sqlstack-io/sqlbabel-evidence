@@ -1,0 +1,27 @@
+category = "translation"
+construct = "dd.functions.utility.uuid-extract-version"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "uuid_extract_version(x1) with arguments of type UUID."
+columns = [{ name = "x1", type = "UUID" }]
+rows = [
+  ["'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11'"],
+  ["'01890a5d-ac96-774b-bcce-b302099a8057'"],
+  ["'6ba7b810-9dad-11d1-80b4-00c04fd430c8'"],
+]
+query = "SELECT uuid_extract_version(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "uuid_extract_version(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "UUID" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT uuid_extract_version(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
