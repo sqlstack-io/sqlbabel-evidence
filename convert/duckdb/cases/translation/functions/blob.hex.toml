@@ -1,0 +1,73 @@
+category = "translation"
+construct = "dd.functions.blob.hex"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "hex(x1) with arguments of type BLOB."
+columns = [{ name = "x1", type = "BLOB" }]
+rows = [
+  ["'abc'"],
+  ["'\\xFF\\x00'"],
+  ["'DuckDB'"],
+]
+query = "SELECT hex(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "hex(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "BLOB" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT hex(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "hex(x1) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "BLOB" }]
+rows = [
+  ["''"],
+]
+query = "SELECT hex(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_types"
+description = "to_hex(x1) with arguments of type BLOB."
+columns = [{ name = "x1", type = "BLOB" }]
+rows = [
+  ["'abc'"],
+  ["'\\xFF\\x00'"],
+  ["'DuckDB'"],
+]
+query = "SELECT to_hex(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null"
+description = "to_hex(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "BLOB" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT to_hex(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_boundary"
+description = "to_hex(x1) with the boundary '' as argument 1."
+columns = [{ name = "x1", type = "BLOB" }]
+rows = [
+  ["''"],
+]
+query = "SELECT to_hex(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

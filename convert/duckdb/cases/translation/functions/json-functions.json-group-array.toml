@@ -1,0 +1,16 @@
+category = "translation"
+construct = "dd.functions.json-functions.json-group-array"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "SELECT ordinal, json_group_array(x1) AS r FROM input GROUP BY ordinal over BIGINT."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+]
+query = "SELECT ordinal, json_group_array(x1) AS r FROM input GROUP BY ordinal"
+order = "bag"
+tags = ["type-combination"]

@@ -1,0 +1,49 @@
+category = "translation"
+construct = "dd.functions.text.chr"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "chr(x1) with arguments of type INTEGER."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [
+  ["65"],
+  ["233"],
+  ["128512"],
+]
+query = "SELECT chr(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "chr(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT chr(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "chr(x1) with the boundary 2147483647 as argument 1."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [
+  ["2147483647"],
+]
+query = "SELECT chr(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "chr(x1) with the boundary -2147483648 as argument 1."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [
+  ["-2147483648"],
+]
+query = "SELECT chr(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
