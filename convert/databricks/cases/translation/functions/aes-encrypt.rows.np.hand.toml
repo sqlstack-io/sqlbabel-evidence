@@ -10,6 +10,6 @@ rows = [
   ["X'537061726B'", "X'000102030405060708090A0B0C0D0E0F'"],
   ["X''", "X'0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F'"],
 ]
-query = "SELECT AES_DECRYPT ( AES_ENCRYPT ( x1 , x2 ) , x2 ) AS r FROM input ORDER BY ordinal"
+query = "SELECT AES_DECRYPT ( AES_ENCRYPT ( x1 , x2 ) , x2 ) AS r , typeof ( AES_ENCRYPT ( x1 , x2 ) ) AS t , length ( AES_ENCRYPT ( x1 , x2 ) ) AS n FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination"]
