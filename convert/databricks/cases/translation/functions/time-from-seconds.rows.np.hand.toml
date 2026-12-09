@@ -1,0 +1,42 @@
+category = "translation"
+construct = "db.functions.time-from-seconds"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "time-from-seconds with arguments of type DECIMAL(10,2) on values it accepts, so a recorded case returns rows for the DECIMAL(10,2) type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "DECIMAL(10,2)" }]
+rows = [
+  ["0.01"],
+  ["3.25"],
+  ["86399.99"],
+]
+query = "SELECT TIME_FROM_SECONDS ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "time-from-seconds with arguments of type DOUBLE on values it accepts, so a recorded case returns rows for the DOUBLE type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["0.0"],
+  ["3.25"],
+  ["86399.5"],
+]
+query = "SELECT TIME_FROM_SECONDS ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p003"
+description = "time-from-seconds with arguments of type INT on values it accepts, so a recorded case returns rows for the INT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["0"],
+  ["12"],
+  ["86399"],
+]
+query = "SELECT TIME_FROM_SECONDS ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

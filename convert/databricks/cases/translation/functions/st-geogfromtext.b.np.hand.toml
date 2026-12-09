@@ -1,0 +1,36 @@
+category = "translation"
+construct = "db.functions.st-geogfromtext"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "st-geogfromtext: st-geogfromtext of 'POINT(181 0)', at or past longitude 180 or latitude 90. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'POINT(181 0)'"],
+]
+query = "SELECT ST_ASTEXT ( ST_GEOGFROMTEXT ( x1 ) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity"]
+
+[[case]]
+id = "p002"
+description = "st-geogfromtext: st-geogfromtext of 'POINT(0 91)', at or past longitude 180 or latitude 90. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'POINT(0 91)'"],
+]
+query = "SELECT ST_ASTEXT ( ST_GEOGFROMTEXT ( x1 ) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity"]
+
+[[case]]
+id = "p003"
+description = "st-geogfromtext: st-geogfromtext of 'POINT(-180 -90)', at or past longitude 180 or latitude 90. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'POINT(-180 -90)'"],
+]
+query = "SELECT ST_ASTEXT ( ST_GEOGFROMTEXT ( x1 ) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.zstd-decompress"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "zstd-decompress with arguments of type BINARY on values it accepts, so a recorded case returns rows for the BINARY type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "BINARY" }]
+rows = [
+  ["X'28B52FFD0058490000537061726B2053514C'"],
+  ["X'28B52FFD2000010000'"],
+]
+query = "SELECT ZSTD_DECOMPRESS ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

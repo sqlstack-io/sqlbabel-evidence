@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.minute"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "minute with arguments of type STRING on values it accepts, so a recorded case returns rows for the STRING type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'2016-07-30 12:34:56'"],
+  ["'2024-02-29T23:59:59'"],
+]
+query = "SELECT MINUTE ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

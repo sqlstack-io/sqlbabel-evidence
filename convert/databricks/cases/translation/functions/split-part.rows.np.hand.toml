@@ -1,0 +1,29 @@
+category = "translation"
+construct = "db.functions.split-part"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "split-part with arguments of type STRING, STRING, BIGINT on values it accepts, so a recorded case returns rows for the STRING, STRING, BIGINT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }, { name = "x3", type = "BIGINT" }]
+rows = [
+  ["'a,b,c'", "','", "2"],
+  ["'a,b,c'", "','", "-1"],
+  ["'2016-07-30'", "'-'", "5"],
+]
+query = "SELECT SPLIT_PART ( x1 , x2 , x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "split-part with arguments of type STRING, STRING, SMALLINT on values it accepts, so a recorded case returns rows for the STRING, STRING, SMALLINT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }, { name = "x3", type = "SMALLINT" }]
+rows = [
+  ["'a,b,c'", "','", "2"],
+  ["'a,b,c'", "','", "-1"],
+  ["'2016-07-30'", "'-'", "5"],
+]
+query = "SELECT SPLIT_PART ( x1 , x2 , x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

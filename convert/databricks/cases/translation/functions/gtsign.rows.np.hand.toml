@@ -1,0 +1,33 @@
+category = "translation"
+construct = "db.functions.gtsign"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "gtsign with arguments of type STRING, INT on values it accepts, so a recorded case returns rows for the STRING, INT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["'-7'", "-7"],
+  ["'0'", "5"],
+  ["'12'", "3"],
+  ["NULL", "1"],
+  ["'2'", "NULL"],
+]
+query = "SELECT x1 > x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "gtsign with arguments of type INT, STRING on values it accepts, so a recorded case returns rows for the INT, STRING type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["-7", "'-7'"],
+  ["5", "'0'"],
+  ["3", "'12'"],
+  ["1", "NULL"],
+  ["NULL", "'2'"],
+]
+query = "SELECT x1 > x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

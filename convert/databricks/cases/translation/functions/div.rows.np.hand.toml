@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.div"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "div with arguments of type DECIMAL(10,2), INT on values it accepts, so a recorded case returns rows for the DECIMAL(10,2), INT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "DECIMAL(10,2)" }, { name = "x2", type = "INT" }]
+rows = [
+  ["-2.50", "-7"],
+  ["0.01", "3"],
+  ["3.25", "2"],
+  ["100.00", "7"],
+]
+query = "SELECT x1 DIV x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

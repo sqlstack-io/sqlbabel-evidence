@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.decode-cs"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "decode-cs with arguments of type BINARY, STRING on values it accepts, so a recorded case returns rows for the BINARY, STRING type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "BINARY" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["X'537061726B'", "'utf-8'"],
+  ["X'C3A9'", "'UTF-8'"],
+  ["X'41'", "'us-ascii'"],
+]
+query = "SELECT DECODE ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

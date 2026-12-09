@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.iff"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "iff with arguments of type BOOLEAN, STRING, BOOLEAN on values it accepts, so a recorded case returns rows for the BOOLEAN, STRING, BOOLEAN type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "BOOLEAN" }, { name = "x2", type = "STRING" }, { name = "x3", type = "BOOLEAN" }]
+rows = [
+  ["true", "'false'", "true"],
+  ["false", "'true'", "false"],
+  ["true", "'TRUE'", "false"],
+  ["NULL", "'0'", "true"],
+]
+query = "SELECT IFF ( x1 , x2 , x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

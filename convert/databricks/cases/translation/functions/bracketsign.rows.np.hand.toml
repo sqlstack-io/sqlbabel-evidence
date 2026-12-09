@@ -1,0 +1,27 @@
+category = "translation"
+construct = "db.functions.bracketsign"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "bracketsign with arguments of type ARRAY<INT> on values it accepts, so a recorded case returns rows for the ARRAY<INT> type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array(5, 10, 15)"],
+  ["array(1, 2, 3, 4)"],
+]
+query = "SELECT x1[2] AS f FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "bracketsign with arguments of type ARRAY<INT> in a valid query, since the cited one raises by construction (x1[-1] raises for every array). Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array(5, 10)"],
+  ["array(1, 2, 3)"],
+]
+query = "SELECT x1[1] AS f FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

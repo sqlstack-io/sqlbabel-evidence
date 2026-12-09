@@ -1,0 +1,42 @@
+category = "translation"
+construct = "db.functions.bit-get"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "bit-get with arguments of type BIGINT, INT on values it accepts, so a recorded case returns rows for the BIGINT, INT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["-7", "0"],
+  ["0", "63"],
+  ["12", "2"],
+]
+query = "SELECT BIT_GET ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "bit-get with arguments of type SMALLINT, INT on values it accepts, so a recorded case returns rows for the SMALLINT, INT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "SMALLINT" }, { name = "x2", type = "INT" }]
+rows = [
+  ["-7", "15"],
+  ["0", "0"],
+  ["12", "3"],
+]
+query = "SELECT BIT_GET ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p003"
+description = "bit-get with arguments of type INT, BIGINT on values it accepts, so a recorded case returns rows for the INT, BIGINT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "INT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["-7", "31"],
+  ["0", "0"],
+  ["12", "2"],
+]
+query = "SELECT BIT_GET ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

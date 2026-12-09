@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.slice"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "slice with arguments of type ARRAY<INT>, INT, INT on values it accepts, so a recorded case returns rows for the ARRAY<INT>, INT, INT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "INT" }, { name = "x3", type = "INT" }]
+rows = [
+  ["array(1, 2, 3)", "1", "2"],
+  ["array(3, 1, 2)", "-2", "2"],
+  ["array(-1)", "5", "1"],
+]
+query = "SELECT SLICE ( x1 , x2 , x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.st-geogfromtext"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "st-geogfromtext with arguments of type STRING on values it accepts, so a recorded case returns rows for the STRING type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'POINT(1 2)'"],
+  ["'LINESTRING(0 0,1 1)'"],
+  ["'POLYGON((0 0,1 0,1 1,0 0))'"],
+]
+query = "SELECT ST_GEOGFROMTEXT ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

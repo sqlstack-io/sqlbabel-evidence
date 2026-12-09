@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.expressions.window-functions-frame"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "window-functions-frame with arguments of type BIGINT on values it accepts, so a recorded case returns rows for the BIGINT type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["5"],
+  ["NULL"],
+]
+query = "SELECT x1 , COUNT ( x1 ) OVER ( ORDER BY x1 RANGE BETWEEN 1 PRECEDING AND 1 FOLLOWING ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
