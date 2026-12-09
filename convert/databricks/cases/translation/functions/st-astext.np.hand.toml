@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.st-astext"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "st_astext and st_aswkt of coordinates that need many digits, negative zero, large and tiny values. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'POINT(0.1 0.2)'"],
+  ["'POINT(-0 1e20)'"],
+  ["'POINT(1e-10 123456789.123456789)'"],
+  ["'POINT(-1.5 2.25)'"],
+]
+query = "SELECT st_astext(st_geomfromtext(x1)) AS t, st_aswkt(st_geomfromtext(x1)) AS w, st_asgeojson(st_geomfromtext(x1)) AS j FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
