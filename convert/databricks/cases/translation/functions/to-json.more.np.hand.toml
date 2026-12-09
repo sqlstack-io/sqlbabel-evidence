@@ -1,0 +1,55 @@
+category = "translation"
+construct = "db.functions.to-json"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "to_json of a struct whose string needs escapes, a quote, a backslash, a newline and a control character, and whose NULL field is left out. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT" }]
+rows = [
+  ["concat('a', chr(34), 'b', chr(92), 'c', chr(10), 'd', chr(1), 'e', chr(233))", "NULL"],
+  ["''", "7"],
+  ["NULL", "NULL"],
+]
+query = "SELECT to_json(named_struct('s', x1, 'n', x2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "boundary"]
+
+[[case]]
+id = "p002"
+description = "to_json of DOUBLE, DECIMAL, DATE, TIMESTAMP and BOOLEAN fields, with NaN, negative zero and a large double. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "DECIMAL(5,2)" }, { name = "x3", type = "DATE" }, { name = "x4", type = "TIMESTAMP" }, { name = "x5", type = "BOOLEAN" }]
+rows = [
+  ["1.5D", "1.50", "DATE'2024-02-29'", "TIMESTAMP'2024-02-29 12:34:56.789'", "true"],
+  ["CAST('NaN' AS DOUBLE)", "-0.01", "DATE'0001-01-01'", "TIMESTAMP'1970-01-01 00:00:00'", "false"],
+  ["-0.0D", "0", "NULL", "TIMESTAMP'2024-02-29 12:34:56.123456'", "NULL"],
+  ["1e20D", "999.99", "DATE'9999-12-31'", "NULL", "true"],
+]
+query = "SELECT to_json(named_struct('d', x1, 'n', x2, 'dt', x3, 'ts', x4, 'b', x5)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "boundary"]
+
+[[case]]
+id = "p003"
+description = "to_json of an array with NULL elements, a map with a NULL value and an INT key, and an array of structs. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "MAP<STRING,INT>" }]
+rows = [
+  ["array(1, NULL, 3)", "map('b', 1, 'a', NULL)"],
+  ["array()", "map()"],
+]
+query = "SELECT to_json(x1) AS a, to_json(x2) AS m, to_json(map(1, 'x')) AS k, to_json(array(named_struct('p', x1, 'q', NULL))) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "empty-input"]
+
+[[case]]
+id = "p004"
+description = "to_json of a VARIANT with nested values, a decimal with a trailing zero, a large integer and an escaped string. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('{\"z\":1,\"a\":[1.50,12345678901234567890,true,null],\"s\":\"q\\\\\"\\\\n\"}')"],
+  ["parse_json('null')"],
+  ["NULL"],
+]
+query = "SELECT to_json(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "boundary"]

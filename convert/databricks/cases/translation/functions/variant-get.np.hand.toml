@@ -1,0 +1,62 @@
+category = "translation"
+construct = "db.functions.variant-get"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "variant_get by key, nested array index, missing path, top-level index and to DOUBLE and BOOLEAN. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('{\"a\":1,\"b\":{\"c\":[10,\"x\",null]},\"d\":1.5,\"s\":\"12\",\"t\":true,\"z\":null}')"],
+  ["parse_json('[1,2]')"],
+  ["parse_json('null')"],
+  ["NULL"],
+]
+query = "SELECT variant_get(x1, '$.a', 'INT') AS a, variant_get(x1, '$.b.c[1]', 'STRING') AS c1, variant_get(x1, '$.b.c[2]', 'INT') AS c2, variant_get(x1, '$.missing', 'INT') AS m, variant_get(x1, '$[0]', 'INT') AS first, variant_get(x1, '$.d', 'DOUBLE') AS d, variant_get(x1, '$.t', 'BOOLEAN') AS t, variant_get(x1, '$.z', 'INT') AS z FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null"]
+
+[[case]]
+id = "p002"
+description = "variant_get of an object and an array as STRING, VARIANT and ARRAY<STRING>, and a quoted number as INT. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('{\"a\":1,\"b\":{\"c\":[10,\"x\",null]},\"d\":1.5,\"s\":\"12\",\"t\":true,\"z\":null}')"],
+]
+query = "SELECT variant_get(x1, '$.b', 'STRING') AS b, to_json(variant_get(x1, '$.b', 'VARIANT')) AS v, variant_get(x1, '$.b.c', 'ARRAY<STRING>') AS arr, variant_get(x1, '$.s', 'INT') AS s, variant_get(x1, '$.a', 'STRING') AS a FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p003"
+description = "variant_get of 1.5 as INT. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('{\"a\":1,\"b\":{\"c\":[10,\"x\",null]},\"d\":1.5,\"s\":\"12\",\"t\":true,\"z\":null}')"],
+]
+query = "SELECT variant_get(x1, '$.d', 'INT') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "p004"
+description = "variant_get of a non-numeric string as INT. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('{\"a\":1,\"b\":{\"c\":[10,\"x\",null]},\"d\":1.5,\"s\":\"12\",\"t\":true,\"z\":null}')"],
+]
+query = "SELECT variant_get(x1, '$.b.c[1]', 'INT') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "p005"
+description = "variant_get of numbers as DECIMAL(5,2), one that fits and one that does not. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('1.5')"],
+  ["parse_json('123456.7')"],
+]
+query = "SELECT variant_get(x1, '$', 'DECIMAL(5,2)') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

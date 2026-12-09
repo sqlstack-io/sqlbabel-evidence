@@ -1,0 +1,28 @@
+category = "translation"
+construct = "db.functions.colonsign"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "colon paths on a VARIANT: a quoted key in brackets, a cast of the path, a nested index and a missing key. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "VARIANT" }]
+rows = [
+  ["parse_json('{\"k k\":1,\"a\":{\"b\":[true,\"2\"]},\"n\":1.50}')"],
+  ["parse_json('[1]')"],
+  ["NULL"],
+]
+query = "SELECT x1:['k k'] AS k, x1:a.b[1]::INT AS b1, x1:n::STRING AS n, x1:a.b[0] AS b0, x1:none AS m FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null"]
+
+[[case]]
+id = "p002"
+description = "colon paths on a STRING: a cast to INT, a decimal kept as text and a nested object as text. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'{\"a\":\"12\",\"n\":1.50,\"o\":{\"z\":1, \"y\": [1, 2]}}'"],
+  ["'[]'"],
+]
+query = "SELECT x1:a::INT AS a, x1:n AS n, x1:o AS o, x1:o.y[0] AS y0 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]

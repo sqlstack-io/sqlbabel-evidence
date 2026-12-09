@@ -1,0 +1,31 @@
+category = "translation"
+construct = "db.functions.to-csv"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "to_csv of a string needing quotes, a comma, a quote, a newline, empty and NULL, beside DOUBLE values. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["'a,b'", "1.5D"],
+  ["concat('q', chr(34), 'r')", "CAST('NaN' AS DOUBLE)"],
+  ["concat('l', chr(10), 'm')", "-0.0D"],
+  ["''", "1e20D"],
+  ["NULL", "NULL"],
+  ["' lead'", "0.1D"],
+]
+query = "SELECT to_csv(named_struct('s', x1, 'd', x2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "boundary"]
+
+[[case]]
+id = "p002"
+description = "to_csv of DATE, TIMESTAMP, BOOLEAN and DECIMAL fields. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "TIMESTAMP" }, { name = "x3", type = "BOOLEAN" }, { name = "x4", type = "DECIMAL(5,2)" }]
+rows = [
+  ["DATE'2024-02-29'", "TIMESTAMP'2024-02-29 12:34:56.789'", "true", "1.50"],
+  ["DATE'0001-01-01'", "TIMESTAMP'2024-02-29 12:34:56.123456'", "false", "-0.01"],
+]
+query = "SELECT to_csv(named_struct('d', x1, 't', x2, 'b', x3, 'n', x4)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]

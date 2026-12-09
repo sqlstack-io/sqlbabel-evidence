@@ -1,0 +1,33 @@
+category = "translation"
+construct = "db.functions.from-csv"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "from_csv with a quoted comma, empty fields, too few and too many fields, a bad INT and spaces around a number. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'1,\"x,y\",2.5'"],
+  ["'\"\",,'"],
+  ["'1,x'"],
+  ["'1,x,2,extra'"],
+  ["'bad,x,1'"],
+  ["' 1 ,x,1'"],
+  ["''"],
+]
+query = "SELECT from_csv(x1, 'a INT, b STRING, c DOUBLE') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p002"
+description = "from_csv with a semicolon separator, and of DATE, TIMESTAMP and BOOLEAN fields. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'1;x'", "'2024-02-29,2024-02-29 12:00:00,true'"],
+  ["'2;'", "'2024-2-29,2024-02-29T12:00:00.5,FALSE'"],
+  ["NULL", "',,'"],
+]
+query = "SELECT from_csv(x1, 'a INT, b STRING', map('sep', ';')) AS s, from_csv(x2, 'd DATE, t TIMESTAMP, b BOOLEAN') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null"]
