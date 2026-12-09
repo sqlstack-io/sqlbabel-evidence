@@ -40,3 +40,16 @@ rows = [
 query = "SELECT DATE_FORMAT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination"]
+
+[[case]]
+id = "p004"
+description = "date-format with arguments of type STRING, STRING on values it accepts, so a recorded case returns rows for the STRING, STRING type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'2016-07-30'", "'yyyy-MM-dd'"],
+  ["'2024-02-29 12:34:56'", "'HH:mm'"],
+  ["'1999-12-31'", "'dd/MM/yyyy'"],
+]
+query = "SELECT DATE_FORMAT ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

@@ -14,3 +14,16 @@ rows = [
 query = "SELECT TO_UTC_TIMESTAMP ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "to-utc-timestamp with arguments of type TIMESTAMP, STRING on values it accepts, so a recorded case returns rows for the TIMESTAMP, STRING type obligation. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["TIMESTAMP'2016-07-30 12:34:56'", "'UTC'"],
+  ["TIMESTAMP'2024-02-29 00:00:00'", "'Asia/Tokyo'"],
+  ["TIMESTAMP'1999-12-31 23:59:59.999999'", "'America/New_York'"],
+]
+query = "SELECT TO_UTC_TIMESTAMP ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
