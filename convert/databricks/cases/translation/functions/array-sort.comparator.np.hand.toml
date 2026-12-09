@@ -1,0 +1,82 @@
+category = "translation"
+construct = "db.functions.array-sort"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "array_sort ascending by the element, NULLs first by the comparator's own arms, with duplicates. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array(3, NULL, 1, 2, 1, NULL)"],
+  ["array()"],
+  ["NULL"],
+]
+query = "SELECT array_sort(x1, (l, r) -> CASE WHEN l IS NULL AND r IS NULL THEN 0 WHEN l IS NULL THEN -1 WHEN r IS NULL THEN 1 WHEN l < r THEN -1 WHEN l > r THEN 1 ELSE 0 END) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "duplicates", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "array_sort descending by the element, NULLs last by the comparator's own arms. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "ARRAY<STRING>" }]
+rows = [
+  ["array('b', NULL, 'a', 'B', 'b', '')"],
+]
+query = "SELECT array_sort(x1, (l, r) -> CASE WHEN l IS NULL AND r IS NULL THEN 0 WHEN l IS NULL THEN 1 WHEN r IS NULL THEN -1 WHEN l < r THEN 1 WHEN l > r THEN -1 ELSE 0 END) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates", "hand-written"]
+
+[[case]]
+id = "p003"
+description = "array_sort ascending by the subtraction l - r over INTs without NULLs, with ties. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array(3, 1, 2, 1, -5)"],
+]
+query = "SELECT array_sort(x1, (l, r) -> l - r) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["duplicates", "hand-written"]
+
+[[case]]
+id = "p004"
+description = "array_sort ascending by a key, the length, where elements tie on the key and differ otherwise: tied elements keep their input order or not. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "ARRAY<STRING>" }]
+rows = [
+  ["array('bb', 'a', 'cc', 'd', 'eee', 'aa')"],
+]
+query = "SELECT array_sort(x1, (l, r) -> CASE WHEN length(l) < length(r) THEN -1 WHEN length(l) > length(r) THEN 1 ELSE 0 END) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["duplicates", "hand-written"]
+
+[[case]]
+id = "p005"
+description = "array_sort descending by a key, the length, with ties on the key. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "ARRAY<STRING>" }]
+rows = [
+  ["array('bb', 'a', 'cc', 'd', 'eee', 'aa')"],
+]
+query = "SELECT array_sort(x1, (l, r) -> CASE WHEN length(l) < length(r) THEN 1 WHEN length(l) > length(r) THEN -1 ELSE 0 END) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["duplicates", "hand-written"]
+
+[[case]]
+id = "p006"
+description = "array_sort ascending over DOUBLEs with NaN, negative and positive zero and NULLs first. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "ARRAY<DOUBLE>" }]
+rows = [
+  ["array(CAST('NaN' AS DOUBLE), 1.5D, 0.0D, -0.0D, NULL, -1.0D)"],
+]
+query = "SELECT array_sort(x1, (l, r) -> CASE WHEN l IS NULL AND r IS NULL THEN 0 WHEN l IS NULL THEN -1 WHEN r IS NULL THEN 1 WHEN l < r THEN -1 WHEN l > r THEN 1 ELSE 0 END) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "boundary", "hand-written"]
+
+[[case]]
+id = "p007"
+description = "array_sort with a comparator that places no NULL, so a NULL element compares equal to every element: a shape the conversion refuses, recorded for contrast. Hand-written for the trial-end recording."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array(3, NULL, 1, 2)"],
+]
+query = "SELECT array_sort(x1, (l, r) -> CASE WHEN l < r THEN -1 WHEN l > r THEN 1 ELSE 0 END) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
