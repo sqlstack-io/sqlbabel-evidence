@@ -1,0 +1,18 @@
+category = "translation"
+construct = "dd.query.with.table-statement"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "SELECT * FROM (TABLE input) ORDER BY ordinal"
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }]
+rows = [
+  ["'a'", "3"],
+  ["'a'", "-7"],
+  ["'b'", "12"],
+  ["'b'", "0"],
+  ["'b'", "NULL"],
+]
+query = "SELECT * FROM (TABLE input) ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
