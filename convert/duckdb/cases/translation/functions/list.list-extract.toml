@@ -1,0 +1,143 @@
+category = "translation"
+construct = "dd.functions.list.list-extract"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "list_extract(x1, x2) with arguments of type INTEGER[], BIGINT."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["[1, 2, 3]", "1"],
+  ["[-7, 0, 12]", "2"],
+  ["[5, 5]", "-1"],
+]
+query = "SELECT list_extract(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "list_extract(x1, x2) with arguments of type VARCHAR[], BIGINT."
+columns = [{ name = "x1", type = "VARCHAR[]" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["['a', 'b', 'c']", "1"],
+  ["['DuckDB', 'x']", "2"],
+  ["['b', 'b']", "-1"],
+]
+query = "SELECT list_extract(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "list_extract(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["NULL", "1"],
+]
+query = "SELECT list_extract(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_null"
+description = "list_extract(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["[1, 2, 3]", "NULL"],
+]
+query = "SELECT list_extract(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary"
+description = "list_extract(x1, x2) with the boundary [] as argument 1."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["[]", "1"],
+]
+query = "SELECT list_extract(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary"
+description = "list_extract(x1, x2) with the boundary [1, NULL, 3] as argument 1."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["[1, NULL, 3]", "1"],
+]
+query = "SELECT list_extract(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_types"
+description = "list_element(x1, x2) with arguments of type INTEGER[], BIGINT."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["[1, 2, 3]", "1"],
+  ["[-7, 0, 12]", "2"],
+  ["[5, 5]", "-1"],
+]
+query = "SELECT list_element(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t008_types"
+description = "list_element(x1, x2) with arguments of type VARCHAR[], BIGINT."
+columns = [{ name = "x1", type = "VARCHAR[]" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["['a', 'b', 'c']", "1"],
+  ["['DuckDB', 'x']", "2"],
+  ["['b', 'b']", "-1"],
+]
+query = "SELECT list_element(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t009_null"
+description = "list_element(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["NULL", "1"],
+]
+query = "SELECT list_element(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t010_null"
+description = "list_element(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["[1, 2, 3]", "NULL"],
+]
+query = "SELECT list_element(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t011_boundary"
+description = "list_element(x1, x2) with the boundary [] as argument 1."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["[]", "1"],
+]
+query = "SELECT list_element(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t012_boundary"
+description = "list_element(x1, x2) with the boundary [1, NULL, 3] as argument 1."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["[1, NULL, 3]", "1"],
+]
+query = "SELECT list_element(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

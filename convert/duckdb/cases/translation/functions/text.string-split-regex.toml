@@ -25,6 +25,7 @@ rows = [
 query = "SELECT string_split_regex(x1, '[,-]') AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["null"]
+expected_divergence = "null_list_raise"
 
 [[case]]
 id = "t003_boundary"
@@ -71,6 +72,7 @@ rows = [
 query = "SELECT regexp_split_to_array(x1, '[,-]') AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["null"]
+expected_divergence = "null_list_raise"
 
 [[case]]
 id = "t007_boundary"
@@ -117,6 +119,7 @@ rows = [
 query = "SELECT str_split_regex(x1, '[,-]') AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["null"]
+expected_divergence = "null_list_raise"
 
 [[case]]
 id = "t011_boundary"
@@ -163,6 +166,7 @@ rows = [
 query = "SELECT string_split_regex(x1, 'b', 'i') AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["null"]
+expected_divergence = "null_list_raise"
 
 [[case]]
 id = "t015_boundary"
@@ -185,3 +189,48 @@ rows = [
 query = "SELECT string_split_regex(x1, 'b', 'i') AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "t017_boundary"
+description = "string_split_regex(x1, ',') of text holding a NUL, which DuckDB splits and the converted SQL raises on."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["chr(0) || 'a,b'"],
+]
+query = "SELECT string_split_regex(x1, ',') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+expected_divergence = "nul_text_raise"
+
+[[case]]
+id = "t018_boundary"
+description = "string_split_regex(x1, ',') of text with a separator at each end, keeping an empty piece at both."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["',a,'"],
+]
+query = "SELECT string_split_regex(x1, ',') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t019_boundary"
+description = "string_split_regex(x1, 'aa') of 'aaa', where matches do not overlap."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'aaa'"],
+]
+query = "SELECT string_split_regex(x1, 'aa') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t020_literal"
+description = "The literal string_split_regex('a-b,c', '[,-]'), whose NUL guard folds away."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT string_split_regex('a-b,c', '[,-]') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

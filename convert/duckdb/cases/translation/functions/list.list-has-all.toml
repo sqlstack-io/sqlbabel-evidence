@@ -1,0 +1,86 @@
+category = "translation"
+construct = "dd.functions.list.list-has-all"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "list_has_all(x1, x2) with arguments of type INTEGER[], INTEGER[]."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "INTEGER[]" }]
+rows = [
+  ["[1, 2, 3]", "[3, 4]"],
+  ["[-7, 0, 12]", "[0, 12]"],
+  ["[5, 5]", "[5]"],
+]
+query = "SELECT list_has_all(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "list_has_all(x1, x2) with arguments of type DOUBLE[], DOUBLE[]."
+columns = [{ name = "x1", type = "DOUBLE[]" }, { name = "x2", type = "DOUBLE[]" }]
+rows = [
+  ["[1.5, -2.5, 0.125]", "[1.5]"],
+  ["[0.0, 1.0, 2.0]", "[2.0, 9.0]"],
+  ["[3.25, 3.25]", "[3.25]"],
+]
+query = "SELECT list_has_all(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types"
+description = "list_has_all(x1, x2) with arguments of type VARCHAR[], VARCHAR[]."
+columns = [{ name = "x1", type = "VARCHAR[]" }, { name = "x2", type = "VARCHAR[]" }]
+rows = [
+  ["['a', 'b', 'c']", "['c', 'd']"],
+  ["['DuckDB', 'x']", "['x']"],
+  ["['b', 'b']", "['b']"],
+]
+query = "SELECT list_has_all(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null"
+description = "list_has_all(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "INTEGER[]" }]
+rows = [
+  ["NULL", "[3, 4]"],
+]
+query = "SELECT list_has_all(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_null"
+description = "list_has_all(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "INTEGER[]" }]
+rows = [
+  ["[1, 2, 3]", "NULL"],
+]
+query = "SELECT list_has_all(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_boundary"
+description = "list_has_all(x1, x2) with the boundary [] as argument 1."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "INTEGER[]" }]
+rows = [
+  ["[]", "[3, 4]"],
+]
+query = "SELECT list_has_all(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary"
+description = "list_has_all(x1, x2) with the boundary [1, NULL, 3] as argument 1."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "INTEGER[]" }]
+rows = [
+  ["[1, NULL, 3]", "[3, 4]"],
+]
+query = "SELECT list_has_all(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
