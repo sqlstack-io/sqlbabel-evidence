@@ -1,0 +1,117 @@
+category = "translation"
+construct = "dd.functions.list.list-zip"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "list_zip(x1, x2) with arguments of type INTEGER[], VARCHAR[]."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "VARCHAR[]" }]
+rows = [
+  ["[1, 2, 3]", "['a', 'b', 'c']"],
+  ["[-7, 0, 12]", "['DuckDB', 'x']"],
+  ["[5, 5]", "['b', 'b']"],
+]
+query = "SELECT list_zip(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "list_zip(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "VARCHAR[]" }]
+rows = [
+  ["NULL", "['a', 'b', 'c']"],
+]
+query = "SELECT list_zip(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null"
+description = "list_zip(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "VARCHAR[]" }]
+rows = [
+  ["[1, 2, 3]", "NULL"],
+]
+query = "SELECT list_zip(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "list_zip(x1, x2) with the boundary [] as argument 1."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "VARCHAR[]" }]
+rows = [
+  ["[]", "['a', 'b', 'c']"],
+]
+query = "SELECT list_zip(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "list_zip(x1, x2) with the boundary [1, NULL, 3] as argument 1."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "VARCHAR[]" }]
+rows = [
+  ["[1, NULL, 3]", "['a', 'b', 'c']"],
+]
+query = "SELECT list_zip(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_types"
+description = "list_zip(x1, x2, true) with arguments of type INTEGER[], VARCHAR[]."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "VARCHAR[]" }]
+rows = [
+  ["[1, 2, 3]", "['a', 'b', 'c']"],
+  ["[-7, 0, 12]", "['DuckDB', 'x']"],
+  ["[5, 5]", "['b', 'b']"],
+]
+query = "SELECT list_zip(x1, x2, true) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t007_null"
+description = "list_zip(x1, x2, true) with NULL as argument 1."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "VARCHAR[]" }]
+rows = [
+  ["NULL", "['a', 'b', 'c']"],
+]
+query = "SELECT list_zip(x1, x2, true) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t008_null"
+description = "list_zip(x1, x2, true) with NULL as argument 2."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "VARCHAR[]" }]
+rows = [
+  ["[1, 2, 3]", "NULL"],
+]
+query = "SELECT list_zip(x1, x2, true) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t009_boundary"
+description = "list_zip(x1, x2, true) with the boundary [] as argument 1."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "VARCHAR[]" }]
+rows = [
+  ["[]", "['a', 'b', 'c']"],
+]
+query = "SELECT list_zip(x1, x2, true) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t010_boundary"
+description = "list_zip(x1, x2, true) with the boundary [1, NULL, 3] as argument 1."
+columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "VARCHAR[]" }]
+rows = [
+  ["[1, NULL, 3]", "['a', 'b', 'c']"],
+]
+query = "SELECT list_zip(x1, x2, true) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

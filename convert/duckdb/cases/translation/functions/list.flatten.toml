@@ -1,0 +1,49 @@
+category = "translation"
+construct = "dd.functions.list.flatten"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "flatten(x1) with arguments of type INTEGER[][]."
+columns = [{ name = "x1", type = "INTEGER[][]" }]
+rows = [
+  ["[[1, 2], [3]]"],
+  ["[[4], [5, 6]]"],
+  ["[[7]]"],
+]
+query = "SELECT flatten(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "flatten(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "INTEGER[][]" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT flatten(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "flatten(x1) with the boundary [[1, NULL], NULL] as argument 1."
+columns = [{ name = "x1", type = "INTEGER[][]" }]
+rows = [
+  ["[[1, NULL], NULL]"],
+]
+query = "SELECT flatten(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "flatten(x1) with the boundary [[]] as argument 1."
+columns = [{ name = "x1", type = "INTEGER[][]" }]
+rows = [
+  ["[[]]"],
+]
+query = "SELECT flatten(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

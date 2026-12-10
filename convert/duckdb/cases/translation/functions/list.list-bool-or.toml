@@ -1,0 +1,49 @@
+category = "translation"
+construct = "dd.functions.list.list-bool-or"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "list_bool_or(x1) with arguments of type BOOLEAN[]."
+columns = [{ name = "x1", type = "BOOLEAN[]" }]
+rows = [
+  ["[true, false]"],
+  ["[true, true]"],
+  ["[false]"],
+]
+query = "SELECT list_bool_or(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "list_bool_or(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "BOOLEAN[]" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT list_bool_or(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "list_bool_or(x1) with the boundary [] as argument 1."
+columns = [{ name = "x1", type = "BOOLEAN[]" }]
+rows = [
+  ["[]"],
+]
+query = "SELECT list_bool_or(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "list_bool_or(x1) with the boundary [NULL, true] as argument 1."
+columns = [{ name = "x1", type = "BOOLEAN[]" }]
+rows = [
+  ["[NULL, true]"],
+]
+query = "SELECT list_bool_or(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

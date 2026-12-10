@@ -1,0 +1,117 @@
+category = "translation"
+construct = "dd.functions.list.list-distance"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "list_distance(x1, x2) with arguments of type DOUBLE[], DOUBLE[]."
+columns = [{ name = "x1", type = "DOUBLE[]" }, { name = "x2", type = "DOUBLE[]" }]
+rows = [
+  ["[1.0, 2.0, 3.0]", "[2.0, 0.0, 1.0]"],
+  ["[0.5, -1.0, 2.0]", "[1.0, 1.0, 1.0]"],
+  ["[3.0, 4.0, 0.0]", "[-3.0, 4.0, 0.5]"],
+]
+query = "SELECT list_distance(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "list_distance(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "DOUBLE[]" }, { name = "x2", type = "DOUBLE[]" }]
+rows = [
+  ["NULL", "[2.0, 0.0, 1.0]"],
+]
+query = "SELECT list_distance(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_null"
+description = "list_distance(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "DOUBLE[]" }, { name = "x2", type = "DOUBLE[]" }]
+rows = [
+  ["[1.0, 2.0, 3.0]", "NULL"],
+]
+query = "SELECT list_distance(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "list_distance(x1, x2) with the boundary [] as argument 1."
+columns = [{ name = "x1", type = "DOUBLE[]" }, { name = "x2", type = "DOUBLE[]" }]
+rows = [
+  ["[]", "[2.0, 0.0, 1.0]"],
+]
+query = "SELECT list_distance(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "list_distance(x1, x2) with the boundary [1.0, NULL] as argument 1."
+columns = [{ name = "x1", type = "DOUBLE[]" }, { name = "x2", type = "DOUBLE[]" }]
+rows = [
+  ["[1.0, NULL]", "[2.0, 0.0, 1.0]"],
+]
+query = "SELECT list_distance(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_types"
+description = "list_distance(x1, x2) with arguments of type DOUBLE[3], DOUBLE[3]."
+columns = [{ name = "x1", type = "DOUBLE[3]" }, { name = "x2", type = "DOUBLE[3]" }]
+rows = [
+  ["[1.0, 2.0, 3.0]", "[2.0, 0.0, 1.0]"],
+  ["[0.5, -1.0, 2.0]", "[1.0, 1.0, 1.0]"],
+  ["[3.0, 4.0, 0.0]", "[-3.0, 4.0, 0.5]"],
+]
+query = "SELECT list_distance(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t007_null"
+description = "list_distance(x1, x2) with NULL as argument 1."
+columns = [{ name = "x1", type = "DOUBLE[3]" }, { name = "x2", type = "DOUBLE[3]" }]
+rows = [
+  ["NULL", "[2.0, 0.0, 1.0]"],
+]
+query = "SELECT list_distance(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t008_null"
+description = "list_distance(x1, x2) with NULL as argument 2."
+columns = [{ name = "x1", type = "DOUBLE[3]" }, { name = "x2", type = "DOUBLE[3]" }]
+rows = [
+  ["[1.0, 2.0, 3.0]", "NULL"],
+]
+query = "SELECT list_distance(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t009_boundary"
+description = "list_distance(x1, x2) with the boundary [0.0, 0.0, 0.0] as argument 1."
+columns = [{ name = "x1", type = "DOUBLE[3]" }, { name = "x2", type = "DOUBLE[3]" }]
+rows = [
+  ["[0.0, 0.0, 0.0]", "[2.0, 0.0, 1.0]"],
+]
+query = "SELECT list_distance(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t010_boundary"
+description = "list_distance(x1, x2) with the boundary [1.0, NULL, 2.0] as argument 1."
+columns = [{ name = "x1", type = "DOUBLE[3]" }, { name = "x2", type = "DOUBLE[3]" }]
+rows = [
+  ["[1.0, NULL, 2.0]", "[2.0, 0.0, 1.0]"],
+]
+query = "SELECT list_distance(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

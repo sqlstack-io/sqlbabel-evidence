@@ -1,0 +1,38 @@
+category = "translation"
+construct = "dd.functions.struct.struct-extract-at"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "struct_extract_at(x1, 1) with arguments of type STRUCT(a INTEGER, b VARCHAR)."
+columns = [{ name = "x1", type = "STRUCT(a INTEGER, b VARCHAR)" }]
+rows = [
+  ["{'a': 1, 'b': 'x'}"],
+  ["{'a': -7, 'b': 'DuckDB'}"],
+  ["{'a': 0, 'b': ''}"],
+]
+query = "SELECT struct_extract_at(x1, 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "struct_extract_at(x1, 1) with NULL as argument 1."
+columns = [{ name = "x1", type = "STRUCT(a INTEGER, b VARCHAR)" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT struct_extract_at(x1, 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "struct_extract_at(x1, 1) with the boundary {'a': NULL, 'b': NULL} as argument 1."
+columns = [{ name = "x1", type = "STRUCT(a INTEGER, b VARCHAR)" }]
+rows = [
+  ["{'a': NULL, 'b': NULL}"],
+]
+query = "SELECT struct_extract_at(x1, 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
