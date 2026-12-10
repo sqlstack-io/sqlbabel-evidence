@@ -1,0 +1,63 @@
+category = "translation"
+construct = "dd.expressions.window-functions.over"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "sum(x1) OVER (ORDER BY ordinal ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) over BIGINT."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }]
+rows = [
+  ["'a'", "3"],
+  ["'a'", "-7"],
+  ["'b'", "12"],
+  ["'b'", "0"],
+  ["'b'", "NULL"],
+]
+query = "SELECT sum(x1) OVER (ORDER BY ordinal ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "count(*) OVER (PARTITION BY g) over BIGINT."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }]
+rows = [
+  ["'a'", "3"],
+  ["'a'", "-7"],
+  ["'b'", "12"],
+  ["'b'", "0"],
+  ["'b'", "NULL"],
+]
+query = "SELECT count(*) OVER (PARTITION BY g) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types"
+description = "max(x1) OVER (ORDER BY x1 RANGE BETWEEN 5 PRECEDING AND 5 FOLLOWING) over BIGINT."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }]
+rows = [
+  ["'a'", "3"],
+  ["'a'", "-7"],
+  ["'b'", "12"],
+  ["'b'", "0"],
+  ["'b'", "NULL"],
+]
+query = "SELECT max(x1) OVER (ORDER BY x1 RANGE BETWEEN 5 PRECEDING AND 5 FOLLOWING) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_types"
+description = "min(x1) OVER (ORDER BY ordinal ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING EXCLUDE CURRENT ROW) over BIGINT."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }]
+rows = [
+  ["'a'", "3"],
+  ["'a'", "-7"],
+  ["'b'", "12"],
+  ["'b'", "0"],
+  ["'b'", "NULL"],
+]
+query = "SELECT min(x1) OVER (ORDER BY ordinal ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING EXCLUDE CURRENT ROW) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

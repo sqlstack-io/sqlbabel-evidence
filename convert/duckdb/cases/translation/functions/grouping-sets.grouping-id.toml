@@ -1,0 +1,18 @@
+category = "translation"
+construct = "dd.functions.grouping-sets.grouping-id"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "SELECT g, GROUPING_ID(g) AS r, count(*) AS c FROM input GROUP BY CUBE (g) ORDER BY g NULLS LAST"
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }]
+rows = [
+  ["'a'", "3"],
+  ["'a'", "-7"],
+  ["'b'", "12"],
+  ["'b'", "0"],
+  ["'b'", "NULL"],
+]
+query = "SELECT g, GROUPING_ID(g) AS r, count(*) AS c FROM input GROUP BY CUBE (g) ORDER BY g NULLS LAST"
+order = "ordered"
+tags = ["type-combination"]
