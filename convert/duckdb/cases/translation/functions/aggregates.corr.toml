@@ -1,0 +1,63 @@
+category = "translation"
+construct = "dd.functions.aggregates.corr"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "corr(x1, x2) over DOUBLE, DOUBLE, NULLs skipped."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["'a'", "1.5", "0.5"],
+  ["'a'", "-2.5", "2"],
+  ["'b'", "0.125", "-1"],
+  ["'b'", "0", "4"],
+  ["'b'", "NULL", "1"],
+]
+query = "SELECT corr(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "corr(x1, x2) over BIGINT, BIGINT, NULLs skipped."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["'a'", "3", "5"],
+  ["'a'", "-7", "2"],
+  ["'b'", "12", "-1"],
+  ["'b'", "0", "4"],
+  ["'b'", "NULL", "1"],
+]
+query = "SELECT corr(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types"
+description = "corr(x1, x2) per group of g."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["'a'", "1.5", "0.5"],
+  ["'a'", "-2.5", "2"],
+  ["'b'", "0.125", "-1"],
+  ["'b'", "0", "4"],
+  ["'b'", "NULL", "1"],
+]
+query = "SELECT g, corr(x1, x2) AS r FROM input GROUP BY g ORDER BY g"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null"
+description = "corr(x1, x2) over NULLs only."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["'a'", "NULL", "NULL"],
+  ["'a'", "NULL", "NULL"],
+  ["'b'", "NULL", "NULL"],
+  ["'b'", "NULL", "NULL"],
+  ["'b'", "NULL", "NULL"],
+]
+query = "SELECT corr(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["null"]

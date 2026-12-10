@@ -1,0 +1,78 @@
+category = "translation"
+construct = "dd.functions.aggregates.reservoir-quantile"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "reservoir_quantile(x1, 0.5) over BIGINT, NULLs skipped."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }]
+rows = [
+  ["'a'", "3"],
+  ["'a'", "-7"],
+  ["'b'", "12"],
+  ["'b'", "0"],
+  ["'b'", "NULL"],
+]
+query = "SELECT reservoir_quantile(x1, 0.5) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "reservoir_quantile(x1, 0.5) per group of g."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }]
+rows = [
+  ["'a'", "3"],
+  ["'a'", "-7"],
+  ["'b'", "12"],
+  ["'b'", "0"],
+  ["'b'", "NULL"],
+]
+query = "SELECT g, reservoir_quantile(x1, 0.5) AS r FROM input GROUP BY g ORDER BY g"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "reservoir_quantile(x1, 0.5) over NULLs only."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }]
+rows = [
+  ["'a'", "NULL"],
+  ["'a'", "NULL"],
+  ["'b'", "NULL"],
+  ["'b'", "NULL"],
+  ["'b'", "NULL"],
+]
+query = "SELECT reservoir_quantile(x1, 0.5) AS r FROM input"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_types"
+description = "reservoir_quantile(x1, 0.3) over BIGINT, NULLs skipped."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }]
+rows = [
+  ["'a'", "3"],
+  ["'a'", "-7"],
+  ["'b'", "12"],
+  ["'b'", "0"],
+  ["'b'", "NULL"],
+]
+query = "SELECT reservoir_quantile(x1, 0.3) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null"
+description = "reservoir_quantile(x1, 0.3) over NULLs only."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }]
+rows = [
+  ["'a'", "NULL"],
+  ["'a'", "NULL"],
+  ["'b'", "NULL"],
+  ["'b'", "NULL"],
+  ["'b'", "NULL"],
+]
+query = "SELECT reservoir_quantile(x1, 0.3) AS r FROM input"
+order = "ordered"
+tags = ["null"]

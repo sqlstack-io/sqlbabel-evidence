@@ -1,0 +1,33 @@
+category = "translation"
+construct = "dd.query.qualify"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "SELECT g, x1 FROM input QUALIFY row_number() OVER (PARTITION BY g ORDER BY ordinal) = 1 ORDER BY g"
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }]
+rows = [
+  ["'a'", "3"],
+  ["'a'", "-7"],
+  ["'b'", "12"],
+  ["'b'", "0"],
+  ["'b'", "NULL"],
+]
+query = "SELECT g, x1 FROM input QUALIFY row_number() OVER (PARTITION BY g ORDER BY ordinal) = 1 ORDER BY g"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "SELECT x1 FROM input QUALIFY x1 > avg(x1) OVER () ORDER BY ALL"
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }]
+rows = [
+  ["'a'", "3"],
+  ["'a'", "-7"],
+  ["'b'", "12"],
+  ["'b'", "0"],
+  ["'b'", "NULL"],
+]
+query = "SELECT x1 FROM input QUALIFY x1 > avg(x1) OVER () ORDER BY ALL"
+order = "ordered"
+tags = ["type-combination"]

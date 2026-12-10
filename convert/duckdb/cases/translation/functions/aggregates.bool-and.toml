@@ -1,0 +1,48 @@
+category = "translation"
+construct = "dd.functions.aggregates.bool-and"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "bool_and(x1) over BOOLEAN, NULLs skipped."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BOOLEAN" }]
+rows = [
+  ["'a'", "TRUE"],
+  ["'a'", "FALSE"],
+  ["'b'", "TRUE"],
+  ["'b'", "TRUE"],
+  ["'b'", "NULL"],
+]
+query = "SELECT bool_and(x1) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "bool_and(x1) per group of g."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BOOLEAN" }]
+rows = [
+  ["'a'", "TRUE"],
+  ["'a'", "FALSE"],
+  ["'b'", "TRUE"],
+  ["'b'", "TRUE"],
+  ["'b'", "NULL"],
+]
+query = "SELECT g, bool_and(x1) AS r FROM input GROUP BY g ORDER BY g"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "bool_and(x1) over NULLs only."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BOOLEAN" }]
+rows = [
+  ["'a'", "NULL"],
+  ["'a'", "NULL"],
+  ["'b'", "NULL"],
+  ["'b'", "NULL"],
+  ["'b'", "NULL"],
+]
+query = "SELECT bool_and(x1) AS r FROM input"
+order = "ordered"
+tags = ["null"]

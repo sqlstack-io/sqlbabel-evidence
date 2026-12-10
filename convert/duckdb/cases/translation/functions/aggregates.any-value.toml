@@ -1,0 +1,63 @@
+category = "translation"
+construct = "dd.functions.aggregates.any-value"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "any_value(x1) over BIGINT, NULLs skipped."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }]
+rows = [
+  ["'a'", "3"],
+  ["'a'", "-7"],
+  ["'b'", "12"],
+  ["'b'", "0"],
+  ["'b'", "NULL"],
+]
+query = "SELECT any_value(x1) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "any_value(x1) over VARCHAR, NULLs skipped."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'a'", "'b'"],
+  ["'a'", "'DuckDB'"],
+  ["'b'", "'a'"],
+  ["'b'", "''"],
+  ["'b'", "NULL"],
+]
+query = "SELECT any_value(x1) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types"
+description = "any_value(x1) per group of g."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }]
+rows = [
+  ["'a'", "3"],
+  ["'a'", "-7"],
+  ["'b'", "12"],
+  ["'b'", "0"],
+  ["'b'", "NULL"],
+]
+query = "SELECT g, any_value(x1) AS r FROM input GROUP BY g ORDER BY g"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null"
+description = "any_value(x1) over NULLs only."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }]
+rows = [
+  ["'a'", "NULL"],
+  ["'a'", "NULL"],
+  ["'b'", "NULL"],
+  ["'b'", "NULL"],
+  ["'b'", "NULL"],
+]
+query = "SELECT any_value(x1) AS r FROM input"
+order = "ordered"
+tags = ["null"]
