@@ -69,3 +69,128 @@ rows = [
 query = "SELECT make_time(x1, x2, x3) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "e001_edge_round_to_midnight"
+description = "make_time(23, 59, 59.9999995)."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }, { name = "x3", type = "DOUBLE" }]
+rows = [
+  ["23", "59", "59.9999995"],
+]
+query = "SELECT make_time(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+expected_divergence = "temporal_range_raise"
+
+[[case]]
+id = "e002_edge_24"
+description = "make_time(24, 0, 0)."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }, { name = "x3", type = "DOUBLE" }]
+rows = [
+  ["24", "0", "0"],
+]
+query = "SELECT make_time(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+expected_divergence = "temporal_range_raise"
+
+[[case]]
+id = "e003_edge_60s"
+description = "make_time(0, 0, 60)."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }, { name = "x3", type = "DOUBLE" }]
+rows = [
+  ["0", "0", "60"],
+]
+query = "SELECT make_time(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "e004_edge_23_59_60"
+description = "make_time(23, 59, 60)."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }, { name = "x3", type = "DOUBLE" }]
+rows = [
+  ["23", "59", "60"],
+]
+query = "SELECT make_time(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+expected_divergence = "temporal_range_raise"
+
+[[case]]
+id = "e005_edge_past_day"
+description = "make_time(23, 59, 60.4)."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }, { name = "x3", type = "DOUBLE" }]
+rows = [
+  ["23", "59", "60.4"],
+]
+query = "SELECT make_time(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "e006_edge_24_tiny"
+description = "make_time(24, 0, 0.0000001)."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }, { name = "x3", type = "DOUBLE" }]
+rows = [
+  ["24", "0", "0.0000001"],
+]
+query = "SELECT make_time(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+expected_divergence = "temporal_range_raise"
+
+[[case]]
+id = "e007_bad_minute"
+description = "make_time(0, 60, 0)."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }, { name = "x3", type = "DOUBLE" }]
+rows = [
+  ["0", "60", "0"],
+]
+query = "SELECT make_time(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "e008_bad_hour"
+description = "make_time(-1, 0, 0)."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }, { name = "x3", type = "DOUBLE" }]
+rows = [
+  ["-1", "0", "0"],
+]
+query = "SELECT make_time(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "e009_round_half"
+description = "make_time(0, 0, 0.0000025)."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }, { name = "x3", type = "DOUBLE" }]
+rows = [
+  ["0", "0", "0.0000025"],
+]
+query = "SELECT make_time(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "e010_neg_sec"
+description = "make_time(12, 30, -0.5)."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }, { name = "x3", type = "DOUBLE" }]
+rows = [
+  ["12", "30", "-0.5"],
+]
+query = "SELECT make_time(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "e011_hour_25"
+description = "make_time(25, 0, 0)."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }, { name = "x3", type = "DOUBLE" }]
+rows = [
+  ["25", "0", "0"],
+]
+query = "SELECT make_time(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

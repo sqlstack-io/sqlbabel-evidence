@@ -1,0 +1,16 @@
+category = "translation"
+construct = "dd.functions.list.generate-subscripts"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "SELECT generate_subscripts(x1, 1) AS r FROM input over INTEGER[]."
+columns = [{ name = "x1", type = "INTEGER[]" }]
+rows = [
+  ["[1, 2, 3]"],
+  ["[-7, 0, 12]"],
+  ["[5, 5]"],
+]
+query = "SELECT generate_subscripts(x1, 1) AS r FROM input"
+order = "bag"
+tags = ["type-combination"]

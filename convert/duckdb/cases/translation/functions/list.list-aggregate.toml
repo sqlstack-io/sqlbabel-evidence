@@ -1,0 +1,167 @@
+category = "translation"
+construct = "dd.functions.list.list-aggregate"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "list_aggregate(x1, 'sum') with arguments of type INTEGER[]."
+columns = [{ name = "x1", type = "INTEGER[]" }]
+rows = [
+  ["[1, 2, 3]"],
+  ["[-7, 0, 12]"],
+  ["[5, 5]"],
+]
+query = "SELECT list_aggregate(x1, 'sum') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "list_aggregate(x1, 'sum') with arguments of type DOUBLE[]."
+columns = [{ name = "x1", type = "DOUBLE[]" }]
+rows = [
+  ["[1.5, -2.5, 0.125]"],
+  ["[0.0, 1.0, 2.0]"],
+  ["[3.25, 3.25]"],
+]
+query = "SELECT list_aggregate(x1, 'sum') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "list_aggregate(x1, 'sum') with NULL as argument 1."
+columns = [{ name = "x1", type = "INTEGER[]" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT list_aggregate(x1, 'sum') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "list_aggregate(x1, 'sum') with the boundary [] as argument 1."
+columns = [{ name = "x1", type = "INTEGER[]" }]
+rows = [
+  ["[]"],
+]
+query = "SELECT list_aggregate(x1, 'sum') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "list_aggregate(x1, 'sum') with the boundary [1, NULL, 3] as argument 1."
+columns = [{ name = "x1", type = "INTEGER[]" }]
+rows = [
+  ["[1, NULL, 3]"],
+]
+query = "SELECT list_aggregate(x1, 'sum') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_types"
+description = "list_aggr(x1, 'max') with arguments of type INTEGER[]."
+columns = [{ name = "x1", type = "INTEGER[]" }]
+rows = [
+  ["[1, 2, 3]"],
+  ["[-7, 0, 12]"],
+  ["[5, 5]"],
+]
+query = "SELECT list_aggr(x1, 'max') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t007_types"
+description = "list_aggr(x1, 'max') with arguments of type DOUBLE[]."
+columns = [{ name = "x1", type = "DOUBLE[]" }]
+rows = [
+  ["[1.5, -2.5, 0.125]"],
+  ["[0.0, 1.0, 2.0]"],
+  ["[3.25, 3.25]"],
+]
+query = "SELECT list_aggr(x1, 'max') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t008_null"
+description = "list_aggr(x1, 'max') with NULL as argument 1."
+columns = [{ name = "x1", type = "INTEGER[]" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT list_aggr(x1, 'max') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t009_boundary"
+description = "list_aggr(x1, 'max') with the boundary [] as argument 1."
+columns = [{ name = "x1", type = "INTEGER[]" }]
+rows = [
+  ["[]"],
+]
+query = "SELECT list_aggr(x1, 'max') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t010_boundary"
+description = "list_aggr(x1, 'max') with the boundary [1, NULL, 3] as argument 1."
+columns = [{ name = "x1", type = "INTEGER[]" }]
+rows = [
+  ["[1, NULL, 3]"],
+]
+query = "SELECT list_aggr(x1, 'max') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t011_types"
+description = "list_aggregate(x1, 'string_agg', '-') with arguments of type VARCHAR[]."
+columns = [{ name = "x1", type = "VARCHAR[]" }]
+rows = [
+  ["['a', 'b', 'c']"],
+  ["['DuckDB', 'x']"],
+  ["['b', 'b']"],
+]
+query = "SELECT list_aggregate(x1, 'string_agg', '-') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t012_null"
+description = "list_aggregate(x1, 'string_agg', '-') with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR[]" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT list_aggregate(x1, 'string_agg', '-') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t013_boundary"
+description = "list_aggregate(x1, 'string_agg', '-') with the boundary [] as argument 1."
+columns = [{ name = "x1", type = "VARCHAR[]" }]
+rows = [
+  ["[]"],
+]
+query = "SELECT list_aggregate(x1, 'string_agg', '-') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t014_boundary"
+description = "list_aggregate(x1, 'string_agg', '-') with the boundary ['a', NULL] as argument 1."
+columns = [{ name = "x1", type = "VARCHAR[]" }]
+rows = [
+  ["['a', NULL]"],
+]
+query = "SELECT list_aggregate(x1, 'string_agg', '-') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
