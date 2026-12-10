@@ -1,0 +1,18 @@
+category = "translation"
+construct = "dd.query.from.with-ordinality"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "SELECT * FROM unnest([10, 20, 30]) WITH ORDINALITY ORDER BY ALL"
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }]
+rows = [
+  ["'a'", "3"],
+  ["'a'", "-7"],
+  ["'b'", "12"],
+  ["'b'", "0"],
+  ["'b'", "NULL"],
+]
+query = "SELECT * FROM unnest([10, 20, 30]) WITH ORDINALITY ORDER BY ALL"
+order = "ordered"
+tags = ["type-combination"]

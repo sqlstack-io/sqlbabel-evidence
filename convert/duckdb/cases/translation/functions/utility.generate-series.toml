@@ -1,0 +1,33 @@
+category = "translation"
+construct = "dd.functions.utility.generate-series"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "SELECT * FROM generate_series(1, 5, 2) ORDER BY ALL"
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }]
+rows = [
+  ["'a'", "3"],
+  ["'a'", "-7"],
+  ["'b'", "12"],
+  ["'b'", "0"],
+  ["'b'", "NULL"],
+]
+query = "SELECT * FROM generate_series(1, 5, 2) ORDER BY ALL"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "SELECT i.x1, s.generate_series AS r FROM input i, generate_series(1, 2) s WHERE i.x1 > 0 ORDER BY ALL"
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }]
+rows = [
+  ["'a'", "3"],
+  ["'a'", "-7"],
+  ["'b'", "12"],
+  ["'b'", "0"],
+  ["'b'", "NULL"],
+]
+query = "SELECT i.x1, s.generate_series AS r FROM input i, generate_series(1, 2) s WHERE i.x1 > 0 ORDER BY ALL"
+order = "ordered"
+tags = ["type-combination"]
