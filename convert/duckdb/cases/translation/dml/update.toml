@@ -1,0 +1,52 @@
+category = "effect"
+construct = "dd.dml.update"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "UPDATE t SET b = 'q' WHERE a = 2"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["UPDATE t SET b = 'q' WHERE a = 2"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "UPDATE t SET a = a * 10"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["UPDATE t SET a = a * 10"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "UPDATE t SET b = u.c FROM u WHERE t.a = u.a"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INTEGER, c VARCHAR)", "INSERT INTO u VALUES (2, 'z'), (4, 'w')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["UPDATE t SET b = u.c FROM u WHERE t.a = u.a"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e004"
+description = "UPDATE t SET b = u.c FROM u WHERE t.a = u.a, where two rows of u match one row of t"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INTEGER, c VARCHAR)", "INSERT INTO u VALUES (2, 'z'), (2, 'q'), (4, 'w')"]
+expected_divergence = "update_match_raise"
+tags = ["effect"]
+
+[case.effect]
+statements = ["UPDATE t SET b = u.c FROM u WHERE t.a = u.a"]
+state = [{ table = "t" }]

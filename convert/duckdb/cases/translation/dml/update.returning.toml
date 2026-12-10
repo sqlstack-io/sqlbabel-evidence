@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.dml.update.returning"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "UPDATE t SET a = a + 1 RETURNING a, b"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["UPDATE t SET a = a + 1 RETURNING a, b"]
+state = [{ table = "t" }]

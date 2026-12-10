@@ -1,0 +1,27 @@
+category = "effect"
+construct = "dd.ddl.create-view.view-as"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE VIEW v AS SELECT a, b FROM t WHERE a > 1; INSERT INTO t SELECT a, b FROM v"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE VIEW v AS SELECT a, b FROM t WHERE a > 1", "INSERT INTO t SELECT a, b FROM v"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "CREATE OR REPLACE VIEW v (x) AS SELECT a FROM t; INSERT INTO t SELECT x, 'v' FROM v"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE OR REPLACE VIEW v (x) AS SELECT a FROM t", "INSERT INTO t SELECT x, 'v' FROM v"]
+state = [{ table = "t" }]

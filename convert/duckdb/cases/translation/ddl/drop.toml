@@ -1,0 +1,40 @@
+category = "effect"
+construct = "dd.ddl.drop"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE t2 AS SELECT * FROM t WHERE a = 1; DROP TABLE t2; CREATE TABLE t2 AS SELECT * FROM t WHERE a = 2; INSERT INTO t SELECT * FROM t2"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE t2 AS SELECT * FROM t WHERE a = 1", "DROP TABLE t2", "CREATE TABLE t2 AS SELECT * FROM t WHERE a = 2", "INSERT INTO t SELECT * FROM t2"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "DROP TABLE IF EXISTS nope"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP TABLE IF EXISTS nope"]
+unchanged = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "CREATE VIEW v AS SELECT a, b FROM t WHERE a = 1; DROP VIEW v; CREATE VIEW v AS SELECT a, b FROM t WHERE a = 2; INSERT INTO t SELECT a, b FROM v"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE VIEW v AS SELECT a, b FROM t WHERE a = 1", "DROP VIEW v", "CREATE VIEW v AS SELECT a, b FROM t WHERE a = 2", "INSERT INTO t SELECT a, b FROM v"]
+state = [{ table = "t" }]

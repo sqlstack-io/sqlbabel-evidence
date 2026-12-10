@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.ddl.create-table.foreign-key-on-delete-cascade"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE p (a INTEGER PRIMARY KEY); CREATE TABLE ch (a INTEGER REFERENCES p (a) ON DELETE CASCADE)"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE p (a INTEGER PRIMARY KEY)", "CREATE TABLE ch (a INTEGER REFERENCES p (a) ON DELETE CASCADE)"]
+state = [{ table = "ch" }]

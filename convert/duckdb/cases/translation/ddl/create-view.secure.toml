@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.ddl.create-view.secure"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE SECURE VIEW v AS SELECT a, b FROM t; INSERT INTO t SELECT a, b FROM v"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE SECURE VIEW v AS SELECT a, b FROM t", "INSERT INTO t SELECT a, b FROM v"]
+state = [{ table = "t" }]
