@@ -25,6 +25,7 @@ rows = [
 query = "SELECT regexp_extract_all(x1, '[a-z]+') AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["null"]
+expected_divergence = "null_list_raise"
 
 [[case]]
 id = "t003_boundary"
@@ -71,6 +72,7 @@ rows = [
 query = "SELECT regexp_extract_all(x1, '([a-z])([a-z]*)', 2) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["null"]
+expected_divergence = "null_list_raise"
 
 [[case]]
 id = "t007_boundary"
@@ -163,6 +165,7 @@ rows = [
 query = "SELECT regexp_extract_all(x1, 'd', 0, 'i') AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["null"]
+expected_divergence = "null_list_raise"
 
 [[case]]
 id = "t015_boundary"

@@ -1,0 +1,49 @@
+category = "translation"
+construct = "dd.functions.list.list-string-agg"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "list_string_agg(x1) with arguments of type VARCHAR[]."
+columns = [{ name = "x1", type = "VARCHAR[]" }]
+rows = [
+  ["['a', 'b', 'c']"],
+  ["['DuckDB', 'x']"],
+  ["['b', 'b']"],
+]
+query = "SELECT list_string_agg(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "list_string_agg(x1) with NULL as argument 1."
+columns = [{ name = "x1", type = "VARCHAR[]" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT list_string_agg(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "list_string_agg(x1) with the boundary [] as argument 1."
+columns = [{ name = "x1", type = "VARCHAR[]" }]
+rows = [
+  ["[]"],
+]
+query = "SELECT list_string_agg(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "list_string_agg(x1) with the boundary ['a', NULL] as argument 1."
+columns = [{ name = "x1", type = "VARCHAR[]" }]
+rows = [
+  ["['a', NULL]"],
+]
+query = "SELECT list_string_agg(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

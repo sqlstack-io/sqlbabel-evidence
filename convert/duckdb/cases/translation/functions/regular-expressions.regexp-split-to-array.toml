@@ -25,6 +25,7 @@ rows = [
 query = "SELECT regexp_split_to_array(x1, '[,-]') AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["null"]
+expected_divergence = "null_list_raise"
 
 [[case]]
 id = "t003_boundary"
@@ -71,6 +72,7 @@ rows = [
 query = "SELECT regexp_split_to_array(x1, 'B', 'i') AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["null"]
+expected_divergence = "null_list_raise"
 
 [[case]]
 id = "t007_boundary"
@@ -93,3 +95,26 @@ rows = [
 query = "SELECT regexp_split_to_array(x1, 'B', 'i') AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "t009_boundary"
+description = "regexp_split_to_array(x1, ',') of text holding a NUL, which DuckDB splits and the converted SQL raises on."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["chr(0) || 'a,b'"],
+]
+query = "SELECT regexp_split_to_array(x1, ',') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+expected_divergence = "nul_text_raise"
+
+[[case]]
+id = "t010_literal"
+description = "The literal regexp_split_to_array(',a,', ','), whose NUL guard folds away."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT regexp_split_to_array(',a,', ',') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
