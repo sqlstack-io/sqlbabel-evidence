@@ -76,3 +76,53 @@ rows = [
 query = "SELECT avg(x1) AS r FROM input"
 order = "ordered"
 tags = ["null"]
+
+[[case]]
+id = "t006_rounding"
+description = "avg(x1) over three DECIMAL(10,2) values whose DOUBLE average DuckDB rounds twice: the scaled sum over 100, then over the count."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "DECIMAL(10,2)" }]
+rows = [
+  ["'a'", "31860.28"],
+  ["'a'", "30980.87"],
+  ["'a'", "85884.02"],
+]
+query = "SELECT avg(x1) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t007_rounding"
+description = "avg(x1) per group of DECIMAL(10,2) values, each group's average rounded differently by dividing once by the scaled count."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x1", type = "DECIMAL(10,2)" }]
+rows = [
+  ["'a'", "-9377117.53"],
+  ["'a'", "8046338.55"],
+  ["'a'", "-829.63"],
+  ["'a'", "6663583.31"],
+  ["'a'", "-4651634.93"],
+  ["'a'", "3936622.50"],
+  ["'a'", "-8886459.88"],
+  ["'b'", "3259691.89"],
+  ["'b'", "-447226.25"],
+  ["'b'", "-7279154.69"],
+  ["'b'", "-7160149.16"],
+  ["'b'", "-9961885.20"],
+  ["'b'", "8713274.45"],
+  ["'b'", "-9885901.19"],
+  ["'c'", "-9927348.10"],
+  ["'c'", "2798550.51"],
+  ["'c'", "4558527.09"],
+  ["'c'", "5197229.65"],
+  ["'c'", "-2743720.04"],
+  ["'c'", "-8582178.69"],
+  ["'c'", "-3343704.13"],
+  ["'d'", "-2604456.84"],
+  ["'d'", "1005768.13"],
+  ["'d'", "-2380873.99"],
+  ["'d'", "9170824.68"],
+  ["'d'", "1267885.84"],
+  ["'d'", "-4612093.39"],
+]
+query = "SELECT g, avg(x1) AS r FROM input GROUP BY g ORDER BY g"
+order = "ordered"
+tags = ["type-combination"]
