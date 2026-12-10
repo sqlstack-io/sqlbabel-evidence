@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.ddl.text.column-compression"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE c (a VARCHAR USING COMPRESSION dictionary); INSERT INTO c VALUES ('p'), ('q'); INSERT INTO t SELECT 9, a FROM c"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE c (a VARCHAR USING COMPRESSION dictionary)", "INSERT INTO c VALUES ('p'), ('q')", "INSERT INTO t SELECT 9, a FROM c"]
+state = [{ table = "t" }]

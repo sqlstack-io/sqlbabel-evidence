@@ -1,0 +1,75 @@
+category = "effect"
+construct = "dd.dml.insert"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "INSERT INTO t VALUES (4, 'w')"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t VALUES (4, 'w')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "INSERT INTO t (b) VALUES ('v')"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t (b) VALUES ('v')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "INSERT INTO t SELECT a + 10, b FROM t"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t SELECT a + 10, b FROM t"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e004"
+description = "INSERT INTO t BY NAME SELECT 'n' AS b, 5 AS a"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO t BY NAME SELECT 'n' AS b, 5 AS a"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e005"
+description = "INSERT OR REPLACE INTO k VALUES (1, 'n')"
+columns = []
+rows = []
+setup = ["CREATE TABLE k (a INTEGER PRIMARY KEY, b VARCHAR)", "INSERT INTO k VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT OR REPLACE INTO k VALUES (1, 'n')"]
+state = [{ table = "k" }]
+
+[[case]]
+id = "e006"
+description = "INSERT INTO k VALUES (2, 'n') ON CONFLICT DO NOTHING"
+columns = []
+rows = []
+setup = ["CREATE TABLE k (a INTEGER PRIMARY KEY, b VARCHAR)", "INSERT INTO k VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["INSERT INTO k VALUES (2, 'n') ON CONFLICT DO NOTHING"]
+state = [{ table = "k" }]

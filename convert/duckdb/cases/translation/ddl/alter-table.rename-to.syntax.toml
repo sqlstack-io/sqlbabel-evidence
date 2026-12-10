@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.ddl.alter-table.rename-to.syntax"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER TABLE IF EXISTS u RENAME TO u3; INSERT INTO t SELECT a, c FROM u3"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INTEGER, c VARCHAR)", "INSERT INTO u VALUES (2, 'z'), (4, 'w')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE IF EXISTS u RENAME TO u3", "INSERT INTO t SELECT a, c FROM u3"]
+state = [{ table = "t" }]

@@ -1,0 +1,27 @@
+category = "effect"
+construct = "dd.ddl.create-table.as"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE t2 AS SELECT a * 2 AS a2, b FROM t WHERE a > 1; INSERT INTO t SELECT a2, b FROM t2"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE t2 AS SELECT a * 2 AS a2, b FROM t WHERE a > 1", "INSERT INTO t SELECT a2, b FROM t2"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "CREATE OR REPLACE TABLE t AS SELECT a FROM t WHERE a < 3"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE OR REPLACE TABLE t AS SELECT a FROM t WHERE a < 3"]
+state = [{ table = "t" }]

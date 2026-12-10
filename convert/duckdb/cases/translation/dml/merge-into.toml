@@ -1,0 +1,40 @@
+category = "effect"
+construct = "dd.dml.merge-into"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "MERGE INTO t USING u ON t.a = u.a WHEN MATCHED THEN UPDATE SET b = u.c WHEN NOT MATCHED THEN INSERT VALUES (u.a, u.c)"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INTEGER, c VARCHAR)", "INSERT INTO u VALUES (2, 'z'), (4, 'w')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["MERGE INTO t USING u ON t.a = u.a WHEN MATCHED THEN UPDATE SET b = u.c WHEN NOT MATCHED THEN INSERT VALUES (u.a, u.c)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "MERGE INTO t USING u ON t.a = u.a WHEN MATCHED THEN DELETE"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INTEGER, c VARCHAR)", "INSERT INTO u VALUES (2, 'z'), (4, 'w')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["MERGE INTO t USING u ON t.a = u.a WHEN MATCHED THEN DELETE"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "MERGE INTO t USING u ON t.a = u.a WHEN MATCHED THEN UPDATE SET b = u.c, where two rows of u match one row of t"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INTEGER, c VARCHAR)", "INSERT INTO u VALUES (2, 'z'), (2, 'q'), (4, 'w')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["MERGE INTO t USING u ON t.a = u.a WHEN MATCHED THEN UPDATE SET b = u.c"]
+unchanged = true
+state = [{ table = "t" }]

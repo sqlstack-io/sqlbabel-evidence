@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.ddl.alter-table.add-foreign-key"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE p (a INTEGER PRIMARY KEY); INSERT INTO p VALUES (1), (2), (3); ALTER TABLE t ADD FOREIGN KEY (a) REFERENCES p (a)"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE p (a INTEGER PRIMARY KEY)", "INSERT INTO p VALUES (1), (2), (3)", "ALTER TABLE t ADD FOREIGN KEY (a) REFERENCES p (a)"]
+state = [{ table = "t" }]

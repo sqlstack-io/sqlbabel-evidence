@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.ddl.create-table.named-check"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE c (a INTEGER, CONSTRAINT pos CHECK (a > 0)); INSERT INTO c VALUES (1)"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE c (a INTEGER, CONSTRAINT pos CHECK (a > 0))", "INSERT INTO c VALUES (1)"]
+state = [{ table = "c" }]

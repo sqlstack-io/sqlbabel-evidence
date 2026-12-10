@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.ddl.create-schema.nested"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE SCHEMA memory.s; CREATE TABLE memory.s.t AS SELECT a, b FROM t; INSERT INTO t SELECT a, b FROM memory.s.t"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE SCHEMA memory.s", "CREATE TABLE memory.s.t AS SELECT a, b FROM t", "INSERT INTO t SELECT a, b FROM memory.s.t"]
+state = [{ table = "t" }]

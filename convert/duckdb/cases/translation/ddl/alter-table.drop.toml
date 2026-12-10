@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.ddl.alter-table.drop"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER TABLE t DROP COLUMN b"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t DROP COLUMN b"]
+state = [{ table = "t" }]

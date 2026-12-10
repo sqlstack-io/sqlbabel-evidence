@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.dml.merge-into.using-columns"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "MERGE INTO t USING u USING (a) WHEN MATCHED THEN UPDATE SET b = u.c"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INTEGER, c VARCHAR)", "INSERT INTO u VALUES (2, 'z'), (4, 'w')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["MERGE INTO t USING u USING (a) WHEN MATCHED THEN UPDATE SET b = u.c"]
+state = [{ table = "t" }]

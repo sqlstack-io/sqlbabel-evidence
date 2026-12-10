@@ -1,0 +1,27 @@
+category = "effect"
+construct = "dd.ddl.create-schema"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE SCHEMA s; CREATE TABLE s.t AS SELECT a, b FROM t WHERE a > 1; INSERT INTO t SELECT a, b FROM s.t"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE SCHEMA s", "CREATE TABLE s.t AS SELECT a, b FROM t WHERE a > 1", "INSERT INTO t SELECT a, b FROM s.t"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "CREATE SCHEMA IF NOT EXISTS s; CREATE SCHEMA IF NOT EXISTS s; CREATE TABLE s.u (a INTEGER); INSERT INTO s.u VALUES (7); INSERT INTO t SELECT a, 'u' FROM s.u"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE SCHEMA IF NOT EXISTS s", "CREATE SCHEMA IF NOT EXISTS s", "CREATE TABLE s.u (a INTEGER)", "INSERT INTO s.u VALUES (7)", "INSERT INTO t SELECT a, 'u' FROM s.u"]
+state = [{ table = "t" }]

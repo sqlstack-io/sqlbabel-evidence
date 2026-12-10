@@ -1,0 +1,39 @@
+category = "effect"
+construct = "dd.ddl.alter-table.alter"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER TABLE t ALTER COLUMN a SET DEFAULT 9; INSERT INTO t (b) VALUES ('d')"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ALTER COLUMN a SET DEFAULT 9", "INSERT INTO t (b) VALUES ('d')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "ALTER TABLE t ALTER COLUMN a TYPE BIGINT; INSERT INTO t VALUES (3000000000, 'w')"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ALTER COLUMN a TYPE BIGINT", "INSERT INTO t VALUES (3000000000, 'w')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "ALTER TABLE t ADD COLUMN c DOUBLE DEFAULT 1.5"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD COLUMN c DOUBLE DEFAULT 1.5"]
+state = [{ table = "t" }]

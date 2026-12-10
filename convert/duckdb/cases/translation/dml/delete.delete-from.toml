@@ -1,0 +1,39 @@
+category = "effect"
+construct = "dd.dml.delete.delete-from"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "DELETE FROM t WHERE a > 1"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DELETE FROM t WHERE a > 1"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "DELETE FROM t"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DELETE FROM t"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "DELETE FROM t USING u WHERE t.a = u.a"
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INTEGER, c VARCHAR)", "INSERT INTO u VALUES (2, 'z'), (4, 'w')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DELETE FROM t USING u WHERE t.a = u.a"]
+state = [{ table = "t" }]
