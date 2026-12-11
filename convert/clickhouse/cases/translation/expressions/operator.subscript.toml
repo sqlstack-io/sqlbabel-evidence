@@ -1,0 +1,16 @@
+category = "translation"
+construct = "ch.expressions.operator.subscript"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001"
+description = "array subscript."
+columns = [{ name = "x1", type = "Array(Int32)" }]
+rows = [
+  ["[5, -7]"],
+  ["[42]"],
+  ["[]"],
+]
+query = "SELECT x1[1] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

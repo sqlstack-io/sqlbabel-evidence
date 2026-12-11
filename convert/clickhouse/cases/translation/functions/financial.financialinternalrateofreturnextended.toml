@@ -1,0 +1,42 @@
+category = "translation"
+construct = "ch.functions.financial.financialinternalrateofreturnextended"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "financialInternalRateOfReturnExtended with cashflow Array(Int32), date Array(Date)."
+columns = []
+rows = [
+  [],
+  [],
+  [],
+]
+query = "SELECT financialInternalRateOfReturnExtended([5, -7], [CAST('2024-03-05' AS Date), CAST('2000-02-29' AS Date)]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "financialInternalRateOfReturnExtended with cashflow Array(Int64), date Array(Date32)."
+columns = []
+rows = [
+  [],
+  [],
+  [],
+]
+query = "SELECT financialInternalRateOfReturnExtended([5, -7], [CAST('2024-03-05' AS Date32), CAST('2000-02-29' AS Date32)]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types"
+description = "financialInternalRateOfReturnExtended with cashflow Array(Float64), date Array(Date)."
+columns = []
+rows = [
+  [],
+  [],
+  [],
+]
+query = "SELECT financialInternalRateOfReturnExtended([2.5, -0.125], [CAST('2024-03-05' AS Date), CAST('2000-02-29' AS Date)]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,81 @@
+category = "translation"
+construct = "ch.functions.type-conversion.fromunixtimestamp64nano"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "fromUnixTimestamp64Nano with value Int64."
+columns = [{ name = "x1", type = "Int64" }]
+rows = [
+  ["5"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT fromUnixTimestamp64Nano(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "fromUnixTimestamp64Nano with value Int64, timezone String."
+columns = [{ name = "x1", type = "Int64" }]
+rows = [
+  ["5"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT fromUnixTimestamp64Nano(x1, 'Asia/Kolkata') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "fromUnixTimestamp64Nano with NULL in Nullable arguments."
+columns = [{ name = "x1", type = "Nullable(Int64)" }]
+rows = [
+  ["NULL"],
+  ["5"],
+]
+query = "SELECT fromUnixTimestamp64Nano(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "fromUnixTimestamp64Nano at type boundaries."
+columns = [{ name = "x1", type = "Int64" }]
+rows = [
+  ["'-9223372036854775808'"],
+  ["9223372036854775807"],
+  ["0"],
+  ["-1"],
+]
+query = "SELECT fromUnixTimestamp64Nano(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_null"
+description = "fromUnixTimestamp64Nano with NULL in Nullable arguments."
+columns = [{ name = "x1", type = "Nullable(Int64)" }]
+rows = [
+  ["NULL"],
+  ["5"],
+]
+query = "SELECT fromUnixTimestamp64Nano(x1, 'Asia/Kolkata') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_boundary"
+description = "fromUnixTimestamp64Nano at type boundaries."
+columns = [{ name = "x1", type = "Int64" }]
+rows = [
+  ["'-9223372036854775808'"],
+  ["9223372036854775807"],
+  ["0"],
+  ["-1"],
+]
+query = "SELECT fromUnixTimestamp64Nano(x1, 'UTC') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

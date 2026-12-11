@@ -1,0 +1,25 @@
+category = "translation"
+construct = "ch.expressions.syntax.numeric-literal"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001"
+description = "numeric literals."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT 1, 2.5, 1e3, 0x1F, 0b101 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002"
+description = "inf and nan."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT inf, -inf, nan FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

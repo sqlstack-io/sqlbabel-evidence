@@ -1,0 +1,17 @@
+category = "translation"
+construct = "ch.expressions.operator.null-safe-equals"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001"
+description = "a <=> b."
+columns = [{ name = "x1", type = "Nullable(Int32)" }, { name = "x2", type = "Nullable(Int32)" }]
+rows = [
+  ["5", "-7"],
+  ["-7", "42"],
+  ["42", "5"],
+  ["NULL", "NULL"],
+]
+query = "SELECT x1 <=> x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

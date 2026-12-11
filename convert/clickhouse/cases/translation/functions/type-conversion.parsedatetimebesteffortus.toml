@@ -1,0 +1,99 @@
+category = "translation"
+construct = "ch.functions.type-conversion.parsedatetimebesteffortus"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "parseDateTimeBestEffortUS with time_string String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'2024-03-05 12:34:56'"],
+  ["'2000-02-29 00:00:00'"],
+  ["'1999-12-31 23:59:59'"],
+]
+query = "SELECT parseDateTimeBestEffortUS(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "parseDateTimeBestEffortUS with time_string String, time_zone String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'2024-03-05 12:34:56'"],
+  ["'2000-02-29 00:00:00'"],
+  ["'1999-12-31 23:59:59'"],
+]
+query = "SELECT parseDateTimeBestEffortUS(x1, 'Asia/Kolkata') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "parseDateTimeBestEffortUS with NULL in Nullable arguments."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'2024-03-05 12:34:56'"],
+]
+query = "SELECT parseDateTimeBestEffortUS(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "parseDateTimeBestEffortUS at type boundaries."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'1970-01-01 00:00:00'"],
+]
+query = "SELECT parseDateTimeBestEffortUS(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_raises"
+description = "parseDateTimeBestEffortUS at type boundaries, the rows ClickHouse rejects."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["''"],
+  ["'garbage'"],
+]
+query = "SELECT parseDateTimeBestEffortUS(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_null"
+description = "parseDateTimeBestEffortUS with NULL in Nullable arguments."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'2024-03-05 12:34:56'"],
+]
+query = "SELECT parseDateTimeBestEffortUS(x1, 'Asia/Kolkata') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "parseDateTimeBestEffortUS at type boundaries."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'1970-01-01 00:00:00'"],
+]
+query = "SELECT parseDateTimeBestEffortUS(x1, 'UTC') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary_raises"
+description = "parseDateTimeBestEffortUS at type boundaries, the rows ClickHouse rejects."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["''"],
+  ["'garbage'"],
+]
+query = "SELECT parseDateTimeBestEffortUS(x1, 'UTC') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

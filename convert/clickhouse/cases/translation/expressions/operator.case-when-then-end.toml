@@ -1,0 +1,43 @@
+category = "translation"
+construct = "ch.expressions.operator.case-when-then-end"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001"
+description = "searched CASE."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["5"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT CASE WHEN x1 > 0 THEN 'pos' WHEN x1 < 0 THEN 'neg' ELSE 'zero' END AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002"
+description = "simple CASE."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'abc'"],
+  ["'Hello World'"],
+  ["'12'"],
+]
+query = "SELECT CASE x1 WHEN 'abc' THEN 1 ELSE 0 END AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_boundary"
+description = "searched CASE at type boundaries."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["-2147483648"],
+  ["2147483647"],
+  ["0"],
+  ["-1"],
+]
+query = "SELECT CASE WHEN x1 > 0 THEN 'pos' WHEN x1 < 0 THEN 'neg' ELSE 'zero' END AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

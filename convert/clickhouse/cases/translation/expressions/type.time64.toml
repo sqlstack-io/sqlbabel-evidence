@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.expressions.type.time64"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001"
+description = "CAST to Time64."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT CAST('12:34:56.789' AS Time64(3)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

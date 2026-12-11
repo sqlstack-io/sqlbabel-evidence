@@ -1,0 +1,16 @@
+category = "translation"
+construct = "ch.expressions.operator.concat"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001"
+description = "s1 || s2."
+columns = [{ name = "x1", type = "String" }, { name = "x2", type = "String" }]
+rows = [
+  ["'abc'", "'Hello World'"],
+  ["'Hello World'", "'12'"],
+  ["'12'", "'abc'"],
+]
+query = "SELECT x1 || x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

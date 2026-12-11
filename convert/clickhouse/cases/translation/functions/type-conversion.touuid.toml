@@ -1,0 +1,40 @@
+category = "translation"
+construct = "ch.functions.type-conversion.touuid"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "toUUID with string String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'61f0c404-5cb3-11e7-907b-a6006ad3dba0'"],
+  ["'0193c45b-7a9e-7c1e-8d2a-3b4c5d6e7f80'"],
+  ["'123e4567-e89b-12d3-a456-426614174000'"],
+]
+query = "SELECT toUUID(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "toUUID with NULL in Nullable arguments."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'61f0c404-5cb3-11e7-907b-a6006ad3dba0'"],
+]
+query = "SELECT toUUID(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary_raises"
+description = "toUUID at type boundaries, the rows ClickHouse rejects."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["''"],
+  ["'bad'"],
+]
+query = "SELECT toUUID(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

@@ -1,0 +1,55 @@
+category = "translation"
+construct = "ch.expressions.type.int-uint.integer-aliases"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001"
+description = "CAST to INTEGER."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["5"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT CAST(x1 AS INTEGER) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002"
+description = "CAST to INT UNSIGNED."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["5"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT CAST(x1 AS INT UNSIGNED) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003"
+description = "CAST to BIGINT SIGNED."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["5"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT CAST(x1 AS BIGINT SIGNED) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004"
+description = "CAST to TINYINT UNSIGNED."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["5"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT CAST(x1 AS TINYINT UNSIGNED) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

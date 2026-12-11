@@ -1,0 +1,16 @@
+category = "translation"
+construct = "ch.expressions.operator.like"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001"
+description = "LIKE."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'abc'"],
+  ["'Hello World'"],
+  ["'12'"],
+]
+query = "SELECT x1 LIKE '%o%' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

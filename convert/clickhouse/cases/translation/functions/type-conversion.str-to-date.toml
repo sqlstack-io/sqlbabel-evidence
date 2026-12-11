@@ -1,0 +1,81 @@
+category = "translation"
+construct = "ch.functions.type-conversion.str-to-date"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "str_to_date with time_string String, format String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'abc'"],
+  ["'Hello World'"],
+  ["'12'"],
+]
+query = "SELECT str_to_date(x1, '%Y-%m-%d %H:%M:%S') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "str_to_date with time_string String, format String, timezone String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'abc'"],
+  ["'Hello World'"],
+  ["'12'"],
+]
+query = "SELECT str_to_date(x1, '%Y-%m-%d %H:%M:%S', 'Asia/Kolkata') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "str_to_date with NULL in Nullable arguments."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'abc'"],
+]
+query = "SELECT str_to_date(x1, '%Y-%m-%d %H:%M:%S') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "str_to_date at type boundaries."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["''"],
+  ["' padded '"],
+  ["'ünïcödé'"],
+  ["'it\\'s'"],
+]
+query = "SELECT str_to_date(x1, '%Y') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_null"
+description = "str_to_date with NULL in Nullable arguments."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'abc'"],
+]
+query = "SELECT str_to_date(x1, '%Y-%m-%d %H:%M:%S', 'Asia/Kolkata') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_boundary"
+description = "str_to_date at type boundaries."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["''"],
+  ["' padded '"],
+  ["'ünïcödé'"],
+  ["'it\\'s'"],
+]
+query = "SELECT str_to_date(x1, '%Y', 'UTC') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

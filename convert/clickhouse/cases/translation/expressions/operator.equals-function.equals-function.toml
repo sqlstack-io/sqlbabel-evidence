@@ -1,0 +1,30 @@
+category = "translation"
+construct = "ch.expressions.operator.equals-function.equals-function"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001"
+description = "a == b."
+columns = [{ name = "x1", type = "Int32" }, { name = "x2", type = "Int32" }]
+rows = [
+  ["5", "-7"],
+  ["-7", "42"],
+  ["42", "5"],
+]
+query = "SELECT x1 == x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_boundary"
+description = "a == b at type boundaries."
+columns = [{ name = "x1", type = "Int32" }, { name = "x2", type = "Int32" }]
+rows = [
+  ["-2147483648", "2147483647"],
+  ["2147483647", "0"],
+  ["0", "-1"],
+  ["-1", "-2147483648"],
+]
+query = "SELECT x1 == x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

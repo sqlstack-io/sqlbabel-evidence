@@ -1,0 +1,107 @@
+category = "translation"
+construct = "ch.functions.type-conversion.touint64ordefault"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "toUInt64OrDefault with expr String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'abc'"],
+  ["'Hello World'"],
+  ["'12'"],
+]
+query = "SELECT toUInt64OrDefault(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "toUInt64OrDefault with expr Int32."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["5"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT toUInt64OrDefault(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types"
+description = "toUInt64OrDefault with expr UInt64."
+columns = [{ name = "x1", type = "UInt64" }]
+rows = [
+  ["5"],
+  ["7"],
+  ["42"],
+]
+query = "SELECT toUInt64OrDefault(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_types"
+description = "toUInt64OrDefault with expr String, default UInt64."
+columns = [{ name = "x1", type = "String" }, { name = "x2", type = "UInt64" }]
+rows = [
+  ["'abc'", "7"],
+  ["'Hello World'", "42"],
+  ["'12'", "5"],
+]
+query = "SELECT toUInt64OrDefault(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_types"
+description = "toUInt64OrDefault with expr Int32, default UInt64."
+columns = [{ name = "x1", type = "Int32" }, { name = "x2", type = "UInt64" }]
+rows = [
+  ["5", "7"],
+  ["-7", "42"],
+  ["42", "5"],
+]
+query = "SELECT toUInt64OrDefault(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_null"
+description = "toUInt64OrDefault with NULL in Nullable arguments."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'abc'"],
+]
+query = "SELECT toUInt64OrDefault(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "toUInt64OrDefault at type boundaries."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["''"],
+  ["' padded '"],
+  ["'ünïcödé'"],
+  ["'it\\'s'"],
+]
+query = "SELECT toUInt64OrDefault(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_null"
+description = "toUInt64OrDefault with NULL in Nullable arguments."
+columns = [{ name = "x1", type = "Nullable(String)" }, { name = "x2", type = "Nullable(UInt64)" }]
+rows = [
+  ["NULL", "NULL"],
+  ["NULL", "7"],
+  ["'abc'", "7"],
+]
+query = "SELECT toUInt64OrDefault(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

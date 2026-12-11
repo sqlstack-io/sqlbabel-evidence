@@ -1,0 +1,16 @@
+category = "translation"
+construct = "ch.expressions.operator.arrow"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001"
+description = "lambda in arrayMap."
+columns = [{ name = "x1", type = "Array(Int32)" }]
+rows = [
+  ["[5, -7]"],
+  ["[42]"],
+  ["[]"],
+]
+query = "SELECT arrayMap(x -> x + 1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
