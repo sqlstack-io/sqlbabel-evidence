@@ -1,0 +1,26 @@
+category = "translation"
+construct = "bq.expressions.operators.struct-subscript-operator"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "A STRUCT field by offset."
+columns = [{ name = "x1", type = "STRUCT<a INT64, b STRING>" }]
+rows = [
+  ["STRUCT(1 AS a, 'x' AS b)"],
+]
+query = "SELECT x1[OFFSET(0)] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "A STRUCT field by ordinal."
+columns = [{ name = "x1", type = "STRUCT<a INT64, b STRING>" }]
+rows = [
+  ["STRUCT(1 AS a, 'x' AS b)"],
+  ["NULL"],
+]
+query = "SELECT x1[ORDINAL(2)] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

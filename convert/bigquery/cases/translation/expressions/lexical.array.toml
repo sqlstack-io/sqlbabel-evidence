@@ -1,0 +1,36 @@
+category = "translation"
+construct = "bq.expressions.lexical.array"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "An array literal."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT [1, 2, 3] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "A typed array literal with NULL raises in a result."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT ARRAY<STRING>['a', NULL] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_type"
+description = "An empty array literal."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT ARRAY_LENGTH([]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

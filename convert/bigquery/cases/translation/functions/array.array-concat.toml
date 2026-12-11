@@ -1,0 +1,28 @@
+category = "translation"
+construct = "bq.functions.array.array-concat"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "ARRAY_CONCAT of two arrays, one NULL."
+columns = [{ name = "x1", type = "ARRAY<INT64>" }, { name = "x2", type = "ARRAY<INT64>" }]
+rows = [
+  ["[1, 2]", "[3]"],
+  ["[]", "[-7]"],
+  ["NULL", "[1]"],
+]
+query = "SELECT ARRAY_CONCAT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "ARRAY_CONCAT of a column and a literal."
+columns = [{ name = "x1", type = "ARRAY<STRING>" }]
+rows = [
+  ["['a']"],
+  ["[]"],
+]
+query = "SELECT ARRAY_CONCAT(x1, ['z']) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

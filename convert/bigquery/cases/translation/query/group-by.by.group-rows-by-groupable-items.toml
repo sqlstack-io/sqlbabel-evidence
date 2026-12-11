@@ -1,0 +1,33 @@
+category = "translation"
+construct = "bq.query.group-by.by.group-rows-by-groupable-items"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "GROUP BY an alias."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT x1 + 1 AS k, COUNT(*) AS r FROM input GROUP BY k ORDER BY k"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "GROUP BY an expression."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT LOWER(x3) AS k, MAX(x2) AS r FROM input GROUP BY LOWER(x3) ORDER BY k"
+order = "ordered"
+tags = ["type-combination"]

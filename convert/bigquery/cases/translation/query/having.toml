@@ -1,0 +1,33 @@
+category = "translation"
+construct = "bq.query.having"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "HAVING."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT x1, COUNT(*) AS r FROM input GROUP BY x1 HAVING COUNT(*) > 1 ORDER BY x1"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "HAVING without GROUP BY."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT SUM(x2) AS r FROM input HAVING SUM(x2) < 0"
+order = "ordered"
+tags = ["type-combination"]

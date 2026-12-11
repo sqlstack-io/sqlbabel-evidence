@@ -1,0 +1,39 @@
+category = "translation"
+construct = "bq.expressions.data-types.array"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "An ARRAY<INT64> column."
+columns = [{ name = "x1", type = "ARRAY<INT64>" }]
+rows = [
+  ["[1, 2]"],
+  ["[]"],
+]
+query = "SELECT ARRAY_LENGTH(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "An ARRAY<STRING> value."
+columns = [{ name = "x1", type = "ARRAY<STRING>" }]
+rows = [
+  ["['a', 'b']"],
+  ["[]"],
+  ["NULL"],
+]
+query = "SELECT x1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_type"
+description = "A typed array literal."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT ARRAY<FLOAT64>[1, 2.5] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

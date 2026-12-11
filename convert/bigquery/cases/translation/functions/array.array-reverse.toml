@@ -1,0 +1,27 @@
+category = "translation"
+construct = "bq.functions.array.array-reverse"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "ARRAY_REVERSE."
+columns = [{ name = "x1", type = "ARRAY<INT64>" }]
+rows = [
+  ["[1, 2, 3]"],
+  ["[]"],
+  ["NULL"],
+]
+query = "SELECT ARRAY_REVERSE(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "ARRAY_REVERSE of strings."
+columns = [{ name = "x1", type = "ARRAY<STRING>" }]
+rows = [
+  ["['a', 'b']"],
+]
+query = "SELECT ARRAY_REVERSE(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

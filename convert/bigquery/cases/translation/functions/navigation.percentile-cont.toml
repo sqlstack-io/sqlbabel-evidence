@@ -1,0 +1,32 @@
+category = "translation"
+construct = "bq.functions.navigation.percentile-cont"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "PERCENTILE_CONT median per partition."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "FLOAT64" }]
+rows = [
+  ["1", "1"],
+  ["1", "2"],
+  ["2", "-2.5"],
+  ["2", "NULL"],
+  ["NULL", "3"],
+]
+query = "SELECT x1, PERCENTILE_CONT(x2, 0.5) OVER (PARTITION BY x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "PERCENTILE_CONT 0.25 of INT64."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["4"],
+  ["8"],
+]
+query = "SELECT PERCENTILE_CONT(x1, 0.25) OVER () AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

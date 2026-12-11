@@ -1,0 +1,33 @@
+category = "translation"
+construct = "bq.expressions.aggregate-function-calls.having-max-clause"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "ANY_VALUE HAVING MAX."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT ANY_VALUE(x3 HAVING MAX x2) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "ANY_VALUE HAVING MAX per group."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT x1, ANY_VALUE(x3 HAVING MAX x2) AS r FROM input GROUP BY x1 ORDER BY x1"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,33 @@
+category = "translation"
+construct = "bq.query.window"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "The WINDOW clause."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT x2, RANK() OVER w AS r FROM input WINDOW w AS (ORDER BY x2 DESC) ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "A window built on another."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT x2, LAST_VALUE(x2) OVER w2 AS r FROM input WINDOW w1 AS (ORDER BY ordinal), w2 AS (w1 ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING) ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

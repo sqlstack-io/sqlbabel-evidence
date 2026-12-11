@@ -1,0 +1,48 @@
+category = "translation"
+construct = "bq.functions.array.array"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "ARRAY of a subquery."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT ARRAY(SELECT x2 FROM input WHERE x2 IS NOT NULL ORDER BY x2) AS r"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "ARRAY of structs."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT ARRAY(SELECT AS STRUCT x1, x3 FROM input WHERE x1 = 1 ORDER BY ordinal) AS r"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_boundary"
+description = "ARRAY of no rows."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT ARRAY(SELECT x2 FROM input WHERE FALSE) AS r"
+order = "ordered"
+tags = ["boundary"]

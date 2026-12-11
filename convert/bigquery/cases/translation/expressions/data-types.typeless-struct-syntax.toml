@@ -1,0 +1,27 @@
+category = "translation"
+construct = "bq.expressions.data-types.typeless-struct-syntax"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "A typeless STRUCT."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["1", "'a'"],
+  ["NULL", "'b'"],
+]
+query = "SELECT STRUCT(x1 AS a, x2 AS b).a AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "STRUCT equality."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["1", "'a'"],
+  ["1", "'b'"],
+]
+query = "SELECT STRUCT(x1, x2) = STRUCT(1, 'a') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

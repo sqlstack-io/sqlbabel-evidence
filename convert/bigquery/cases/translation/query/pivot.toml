@@ -1,0 +1,18 @@
+category = "translation"
+construct = "bq.query.pivot"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "PIVOT."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT * FROM (SELECT x1, x3, x2 FROM input) PIVOT (SUM(x2) FOR x3 IN ('a', 'b')) ORDER BY x1"
+order = "ordered"
+tags = ["type-combination"]

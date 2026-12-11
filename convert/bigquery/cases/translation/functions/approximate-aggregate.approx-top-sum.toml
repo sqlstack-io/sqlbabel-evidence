@@ -1,0 +1,17 @@
+category = "translation"
+construct = "bq.functions.approximate-aggregate.approx-top-sum"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "APPROX_TOP_SUM of a small input."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'a'", "1"],
+  ["'b'", "5"],
+  ["'a'", "2"],
+  ["'c'", "1"],
+]
+query = "SELECT APPROX_TOP_SUM(x1, x2, 2) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]

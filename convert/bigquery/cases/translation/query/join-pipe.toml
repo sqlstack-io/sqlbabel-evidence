@@ -1,0 +1,18 @@
+category = "translation"
+construct = "bq.query.join-pipe"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "|> JOIN."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "WITH t AS (SELECT * FROM input) FROM t AS a |> JOIN input AS b ON a.x2 = b.x2 + 1 |> SELECT a.x2 AS l, b.x2 AS r |> ORDER BY l"
+order = "ordered"
+tags = ["type-combination"]

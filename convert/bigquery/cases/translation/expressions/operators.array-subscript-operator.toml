@@ -1,0 +1,71 @@
+category = "translation"
+construct = "bq.expressions.operators.array-subscript-operator"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "OFFSET."
+columns = [{ name = "x1", type = "ARRAY<INT64>" }]
+rows = [
+  ["[1, 2, 3]"],
+  ["[5, 6]"],
+]
+query = "SELECT x1[OFFSET(1)] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "ORDINAL."
+columns = [{ name = "x1", type = "ARRAY<INT64>" }]
+rows = [
+  ["[1, 2, 3]"],
+  ["NULL"],
+]
+query = "SELECT x1[ORDINAL(1)] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_type"
+description = "SAFE_OFFSET out of range."
+columns = [{ name = "x1", type = "ARRAY<INT64>" }]
+rows = [
+  ["[1, 2, 3]"],
+]
+query = "SELECT x1[SAFE_OFFSET(5)] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_type"
+description = "SAFE_ORDINAL of zero."
+columns = [{ name = "x1", type = "ARRAY<INT64>" }]
+rows = [
+  ["[1, 2, 3]"],
+]
+query = "SELECT x1[SAFE_ORDINAL(0)] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_type"
+description = "A bare index is an offset."
+columns = [{ name = "x1", type = "ARRAY<STRING>" }]
+rows = [
+  ["['a', 'b']"],
+]
+query = "SELECT x1[1] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_type"
+description = "OFFSET out of range raises."
+columns = [{ name = "x1", type = "ARRAY<INT64>" }]
+rows = [
+  ["[1, 2, 3]"],
+]
+query = "SELECT x1[OFFSET(3)] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,33 @@
+category = "translation"
+construct = "bq.query.select.select-as-struct"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "SELECT AS STRUCT in ARRAY."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT ARRAY(SELECT AS STRUCT x2, x3 FROM input WHERE x1 = 2 ORDER BY ordinal) AS r"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "SELECT AS STRUCT as a scalar."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT (SELECT AS STRUCT 1 AS a, 'b' AS b).b AS r"
+order = "ordered"
+tags = ["type-combination"]

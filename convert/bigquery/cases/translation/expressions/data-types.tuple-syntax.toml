@@ -1,0 +1,16 @@
+category = "translation"
+construct = "bq.expressions.data-types.tuple-syntax"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "Tuple equality."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["1", "'a'"],
+  ["2", "'a'"],
+  ["NULL", "'a'"],
+]
+query = "SELECT (x1, x2) = (1, 'a') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

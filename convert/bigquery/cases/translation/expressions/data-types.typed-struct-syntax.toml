@@ -1,0 +1,26 @@
+category = "translation"
+construct = "bq.expressions.data-types.typed-struct-syntax"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "A typed STRUCT."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["1", "'a'"],
+  ["NULL", "NULL"],
+]
+query = "SELECT STRUCT<a INT64, b STRING>(x1, x2).b AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "A typed STRUCT coerces its field."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["3"],
+]
+query = "SELECT STRUCT<x FLOAT64>(x1).x AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

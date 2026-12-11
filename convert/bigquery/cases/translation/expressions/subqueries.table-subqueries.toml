@@ -1,0 +1,33 @@
+category = "translation"
+construct = "bq.expressions.subqueries.table-subqueries"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "A FROM subquery."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT r FROM (SELECT x2 * 2 AS r, ordinal FROM input WHERE x2 IS NOT NULL) ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "A grouped subquery."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT x1, n FROM (SELECT x1, COUNT(*) AS n FROM input GROUP BY x1) ORDER BY x1"
+order = "ordered"
+tags = ["type-combination"]
