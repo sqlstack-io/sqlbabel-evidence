@@ -105,3 +105,20 @@ rows = [
 query = "SELECT toFloat64OrDefault(x1, x2) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["null"]
+
+[[case]]
+id = "h001_inf_nan_text"
+description = "toFloat64OrDefault reads inf, infinity and nan text in any case, with a sign, as the float."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'inf'"],
+  ["'-Infinity'"],
+  ["'NaN'"],
+  ["'+nan'"],
+  ["'iNf'"],
+  ["'2.5'"],
+  ["'abc'"],
+]
+query = "SELECT toFloat64OrDefault(x1, 7.) AS r, toFloat64OrDefault('NaN', 7.) AS q FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

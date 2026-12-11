@@ -40,3 +40,20 @@ rows = [
 query = "SELECT toFloat64OrZero(x1) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "h001_inf_nan_text"
+description = "toFloat64OrZero reads inf, infinity and nan text in any case, with a sign, as the float."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'inf'"],
+  ["'-Infinity'"],
+  ["'NaN'"],
+  ["'+nan'"],
+  ["'iNf'"],
+  ["'2.5'"],
+  ["'abc'"],
+]
+query = "SELECT toFloat64OrZero(x1) AS r, toFloat64OrZero('-Infinity') AS q FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
