@@ -1,0 +1,48 @@
+category = "translation"
+construct = "bq.query.from"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "FROM a CTE."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT x2 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "FROM UNNEST."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT v FROM UNNEST([3, 1, 2]) AS v ORDER BY v"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_type"
+description = "UNNEST WITH OFFSET."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT v, o FROM UNNEST(['a', 'b']) AS v WITH OFFSET AS o ORDER BY o"
+order = "ordered"
+tags = ["type-combination"]

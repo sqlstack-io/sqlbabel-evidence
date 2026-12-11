@@ -1,0 +1,56 @@
+category = "translation"
+construct = "bq.functions.aggregate.logical-or"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "LOGICAL_OR(x1) over BOOL rows with a NULL."
+columns = [{ name = "x1", type = "BOOL" }]
+rows = [
+  ["TRUE"],
+  ["FALSE"],
+  ["TRUE"],
+  ["NULL"],
+  ["TRUE"],
+]
+query = "SELECT LOGICAL_OR(x1) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "LOGICAL_OR(x1) per group, one group all NULL and a NULL key."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "BOOL" }]
+rows = [
+  ["1", "TRUE"],
+  ["1", "FALSE"],
+  ["2", "TRUE"],
+  ["2", "NULL"],
+  ["NULL", "TRUE"],
+]
+query = "SELECT x1, LOGICAL_OR(x2) AS r FROM input GROUP BY x1 ORDER BY x1"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "LOGICAL_OR(x1) over only NULL values."
+columns = [{ name = "x1", type = "BOOL" }]
+rows = [
+  ["NULL"],
+  ["NULL"],
+]
+query = "SELECT LOGICAL_OR(x1) AS r FROM input"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "LOGICAL_OR(x1) over no rows."
+columns = [{ name = "x1", type = "BOOL" }]
+rows = [
+  ["TRUE"],
+]
+query = "SELECT LOGICAL_OR(x1) AS r FROM input WHERE FALSE"
+order = "ordered"
+tags = ["boundary"]

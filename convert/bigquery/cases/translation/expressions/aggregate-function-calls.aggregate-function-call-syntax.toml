@@ -1,0 +1,48 @@
+category = "translation"
+construct = "bq.expressions.aggregate-function-calls.aggregate-function-call-syntax"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "COUNT DISTINCT."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT COUNT(DISTINCT x3) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "IGNORE NULLS, ORDER BY and LIMIT in one call."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT ARRAY_AGG(x2 IGNORE NULLS ORDER BY x2 DESC LIMIT 2) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_type"
+description = "An aggregate as a window."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT SUM(x2) OVER (PARTITION BY x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

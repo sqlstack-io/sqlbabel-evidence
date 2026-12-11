@@ -1,0 +1,48 @@
+category = "translation"
+construct = "bq.expressions.operators.in-operator"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "IN a list."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT x2 IN (1, 2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "IN UNNEST."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT x2 IN UNNEST([1, -7]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_type"
+description = "NOT IN a subquery holding NULL."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT x2 NOT IN (SELECT x2 FROM input WHERE x1 = 2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,25 @@
+category = "translation"
+construct = "bq.functions.array.generate-timestamp-array"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "GENERATE_TIMESTAMP_ARRAY by hour."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "TIMESTAMP" }]
+rows = [
+  ["TIMESTAMP '2016-07-30 22:00:00+00'", "TIMESTAMP '2016-07-31 01:00:00+00'"],
+]
+query = "SELECT GENERATE_TIMESTAMP_ARRAY(x1, x2, INTERVAL 1 HOUR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "GENERATE_TIMESTAMP_ARRAY by seconds."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "TIMESTAMP" }]
+rows = [
+  ["TIMESTAMP '2016-07-30 00:00:00+00'", "TIMESTAMP '2016-07-30 00:04:00+00'"],
+]
+query = "SELECT GENERATE_TIMESTAMP_ARRAY(x1, x2, INTERVAL 90 SECOND) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

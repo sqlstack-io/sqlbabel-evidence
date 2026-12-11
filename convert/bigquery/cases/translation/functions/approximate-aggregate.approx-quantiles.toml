@@ -1,0 +1,31 @@
+category = "translation"
+construct = "bq.functions.approximate-aggregate.approx-quantiles"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "APPROX_QUANTILES median of five values."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+  ["4"],
+  ["5"],
+]
+query = "SELECT APPROX_QUANTILES(x1, 2) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "APPROX_QUANTILES skipping NULL."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["1"],
+  ["NULL"],
+  ["3"],
+]
+query = "SELECT APPROX_QUANTILES(x1, 4 IGNORE NULLS) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]

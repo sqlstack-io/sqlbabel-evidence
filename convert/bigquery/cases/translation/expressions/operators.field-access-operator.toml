@@ -1,0 +1,26 @@
+category = "translation"
+construct = "bq.expressions.operators.field-access-operator"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "Field access on a STRUCT."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["1"],
+  ["NULL"],
+]
+query = "SELECT STRUCT(x1 AS a).a + 1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "Field access on a column."
+columns = [{ name = "x1", type = "STRUCT<a INT64, b STRING>" }]
+rows = [
+  ["STRUCT(1 AS a, 'x' AS b)"],
+]
+query = "SELECT x1.b AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

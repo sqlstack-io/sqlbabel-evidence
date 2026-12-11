@@ -1,0 +1,26 @@
+category = "translation"
+construct = "bq.functions.mathematical.cosine-distance"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "COSINE_DISTANCE of FLOAT64 arrays."
+columns = [{ name = "x1", type = "ARRAY<FLOAT64>" }, { name = "x2", type = "ARRAY<FLOAT64>" }]
+rows = [
+  ["[1.0, 0.0]", "[0.0, 1.0]"],
+  ["[1.0, 2.0]", "[2.0, 4.0]"],
+]
+query = "SELECT COSINE_DISTANCE(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "COSINE_DISTANCE of unequal lengths raises."
+columns = [{ name = "x1", type = "ARRAY<FLOAT64>" }, { name = "x2", type = "ARRAY<FLOAT64>" }]
+rows = [
+  ["[1.0]", "[1.0, 2.0]"],
+]
+query = "SELECT COSINE_DISTANCE(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

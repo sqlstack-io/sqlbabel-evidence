@@ -1,0 +1,18 @@
+category = "translation"
+construct = "bq.expressions.subqueries.in-subqueries.in-subqueries"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "IN a subquery in WHERE."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT x3 FROM input WHERE x2 IN (SELECT x2 + 1 FROM input) ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

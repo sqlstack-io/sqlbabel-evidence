@@ -1,0 +1,32 @@
+category = "translation"
+construct = "bq.functions.navigation.percentile-disc"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "PERCENTILE_DISC per partition."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["1", "'a'"],
+  ["1", "'b'"],
+  ["2", "'c'"],
+  ["2", "NULL"],
+  ["NULL", "'d'"],
+]
+query = "SELECT x1, PERCENTILE_DISC(x2, 0.5) OVER (PARTITION BY x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "PERCENTILE_DISC 0.25."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["4"],
+  ["8"],
+]
+query = "SELECT PERCENTILE_DISC(x1, 0.25) OVER () AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

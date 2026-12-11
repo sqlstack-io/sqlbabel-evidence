@@ -1,0 +1,33 @@
+category = "translation"
+construct = "bq.expressions.operators.exists-operator"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "EXISTS."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT EXISTS(SELECT 1 FROM input WHERE x2 > 1) AS r"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "A correlated EXISTS."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT x2, EXISTS(SELECT 1 FROM input AS i WHERE i.x2 = o.x2 + 1) AS r FROM input AS o ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

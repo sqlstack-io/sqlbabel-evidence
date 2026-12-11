@@ -1,0 +1,74 @@
+category = "translation"
+construct = "bq.functions.navigation.nth-value"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "NTH_VALUE(x2, 2) per partition over INT64 with a NULL."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["1", "1"],
+  ["1", "2"],
+  ["2", "2"],
+  ["2", "NULL"],
+  ["NULL", "-7"],
+]
+query = "SELECT x1, x2, NTH_VALUE(x2, 2) OVER (PARTITION BY x1 ORDER BY x2, ordinal) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "NTH_VALUE(x2, 2) per partition over STRING with a NULL."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["1", "'b'"],
+  ["1", "'a'"],
+  ["2", "'a'"],
+  ["2", "NULL"],
+  ["NULL", "'é'"],
+]
+query = "SELECT x1, x2, NTH_VALUE(x2, 2) OVER (PARTITION BY x1 ORDER BY x2, ordinal) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_type"
+description = "NTH_VALUE(x2, 2) over the whole input, descending."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["1", "1"],
+  ["1", "2"],
+  ["2", "2"],
+  ["2", "NULL"],
+  ["NULL", "-7"],
+]
+query = "SELECT x2, NTH_VALUE(x2, 2) OVER (ORDER BY x2 DESC, ordinal) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_boundary"
+description = "NTH_VALUE(x2, 2) over a sliding frame."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["1", "1"],
+  ["1", "2"],
+  ["2", "2"],
+  ["2", "NULL"],
+  ["NULL", "-7"],
+]
+query = "SELECT x2, NTH_VALUE(x2, 2) OVER (ORDER BY ordinal ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_null"
+description = "NTH_VALUE(x2, 2) over one NULL row."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "NULL"],
+]
+query = "SELECT x1, NTH_VALUE(x2, 2) OVER (PARTITION BY x1 ORDER BY x2) AS r FROM input WHERE x1 IS NULL ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

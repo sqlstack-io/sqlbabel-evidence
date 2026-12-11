@@ -1,0 +1,41 @@
+category = "translation"
+construct = "bq.functions.aggregate.array-concat-agg"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "ARRAY_CONCAT_AGG skips NULL arrays."
+columns = [{ name = "x1", type = "ARRAY<INT64>" }]
+rows = [
+  ["[1, 2]"],
+  ["[]"],
+  ["NULL"],
+  ["[3]"],
+]
+query = "SELECT ARRAY_CONCAT_AGG(x1 ORDER BY ordinal) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "ARRAY_CONCAT_AGG per group with LIMIT."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "ARRAY<INT64>" }]
+rows = [
+  ["1", "[1]"],
+  ["1", "[2, 3]"],
+  ["2", "NULL"],
+]
+query = "SELECT x1, ARRAY_CONCAT_AGG(x2 ORDER BY ordinal LIMIT 1) AS r FROM input GROUP BY x1 ORDER BY x1"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_boundary"
+description = "ARRAY_CONCAT_AGG over no rows."
+columns = [{ name = "x1", type = "ARRAY<INT64>" }]
+rows = [
+  ["[1]"],
+]
+query = "SELECT ARRAY_CONCAT_AGG(x1) AS r FROM input WHERE FALSE"
+order = "ordered"
+tags = ["boundary"]

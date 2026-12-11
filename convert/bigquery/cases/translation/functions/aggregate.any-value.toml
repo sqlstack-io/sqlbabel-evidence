@@ -1,0 +1,28 @@
+category = "translation"
+construct = "bq.functions.aggregate.any-value"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "ANY_VALUE where each group holds one value."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["1", "4"],
+  ["1", "4"],
+  ["2", "NULL"],
+  ["NULL", "NULL"],
+]
+query = "SELECT x1, ANY_VALUE(x2) AS r FROM input GROUP BY x1 ORDER BY x1"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_boundary"
+description = "ANY_VALUE over no rows."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["1"],
+]
+query = "SELECT ANY_VALUE(x1) AS r FROM input WHERE FALSE"
+order = "ordered"
+tags = ["boundary"]

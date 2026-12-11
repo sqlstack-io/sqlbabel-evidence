@@ -1,0 +1,33 @@
+category = "translation"
+construct = "bq.functions.aggregate.grouping"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "GROUPING under ROLLUP."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT x1, GROUPING(x1) AS g, SUM(x2) AS r FROM input GROUP BY ROLLUP(x1) ORDER BY g, x1"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "GROUPING under CUBE."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT x1, x3, GROUPING(x1) AS g1, GROUPING(x3) AS g3, COUNT(*) AS r FROM input GROUP BY CUBE(x1, x3) ORDER BY g1, g3, x1, x3"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,19 @@
+category = "translation"
+construct = "bq.functions.approximate-aggregate.approx-top-count"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "APPROX_TOP_COUNT of a small input."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'a'"],
+  ["'b'"],
+  ["'a'"],
+  ["'c'"],
+  ["'a'"],
+  ["'b'"],
+]
+query = "SELECT APPROX_TOP_COUNT(x1, 2) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]

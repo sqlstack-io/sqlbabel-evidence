@@ -1,0 +1,71 @@
+category = "translation"
+construct = "bq.functions.aggregate.bit-and"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "BIT_AND(x1) over INT64 rows with a NULL."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["2"],
+  ["NULL"],
+  ["-7"],
+]
+query = "SELECT BIT_AND(x1) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "BIT_AND(x1) per group, one group all NULL and a NULL key."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["1", "1"],
+  ["1", "2"],
+  ["2", "2"],
+  ["2", "NULL"],
+  ["NULL", "-7"],
+]
+query = "SELECT x1, BIT_AND(x2) AS r FROM input GROUP BY x1 ORDER BY x1"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "BIT_AND(x1) over only NULL values."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["NULL"],
+  ["NULL"],
+]
+query = "SELECT BIT_AND(x1) AS r FROM input"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "BIT_AND(x1) over no rows."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["1"],
+]
+query = "SELECT BIT_AND(x1) AS r FROM input WHERE FALSE"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_type"
+description = "BIT_AND(DISTINCT x1) with repeated values."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["2"],
+  ["NULL"],
+  ["-7"],
+]
+query = "SELECT BIT_AND(DISTINCT x1) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]

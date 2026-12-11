@@ -1,0 +1,44 @@
+category = "translation"
+construct = "bq.functions.navigation.lead"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "LEAD(x2, 1, -1) per partition over INT64 with a NULL."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["1", "1"],
+  ["1", "2"],
+  ["2", "2"],
+  ["2", "NULL"],
+  ["NULL", "-7"],
+]
+query = "SELECT x1, x2, LEAD(x2, 1, -1) OVER (PARTITION BY x1 ORDER BY x2, ordinal) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "LEAD(x2, 1, -1) over the whole input, descending."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["1", "1"],
+  ["1", "2"],
+  ["2", "2"],
+  ["2", "NULL"],
+  ["NULL", "-7"],
+]
+query = "SELECT x2, LEAD(x2, 1, -1) OVER (ORDER BY x2 DESC, ordinal) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "LEAD(x2, 1, -1) over one NULL row."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["NULL", "NULL"],
+]
+query = "SELECT x1, LEAD(x2, 1, -1) OVER (PARTITION BY x1 ORDER BY x2) AS r FROM input WHERE x1 IS NULL ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

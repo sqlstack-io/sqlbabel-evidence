@@ -1,0 +1,18 @@
+category = "translation"
+construct = "bq.query.aggregate-pipe.select-sum-as-from"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "SELECT SUM AS FROM, the standard form of |> AGGREGATE."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }, { name = "x3", type = "STRING" }]
+rows = [
+  ["1", "1", "'b'"],
+  ["1", "2", "'a'"],
+  ["2", "2", "'a'"],
+  ["2", "NULL", "NULL"],
+  ["NULL", "-7", "'é'"],
+]
+query = "SELECT SUM(x2) AS total FROM input"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,37 @@
+category = "translation"
+construct = "bq.functions.array.generate-date-array"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "t001_type"
+description = "GENERATE_DATE_ARRAY."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "DATE" }]
+rows = [
+  ["DATE '2016-02-27'", "DATE '2016-03-01'"],
+  ["DATE '2016-03-01'", "DATE '2016-02-27'"],
+]
+query = "SELECT GENERATE_DATE_ARRAY(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_type"
+description = "GENERATE_DATE_ARRAY by month from a month end."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "DATE" }]
+rows = [
+  ["DATE '2016-01-31'", "DATE '2016-05-31'"],
+]
+query = "SELECT GENERATE_DATE_ARRAY(x1, x2, INTERVAL 1 MONTH) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_type"
+description = "GENERATE_DATE_ARRAY backwards."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "DATE" }]
+rows = [
+  ["DATE '2016-03-01'", "DATE '2016-02-25'"],
+]
+query = "SELECT GENERATE_DATE_ARRAY(x1, x2, INTERVAL -2 DAY) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
