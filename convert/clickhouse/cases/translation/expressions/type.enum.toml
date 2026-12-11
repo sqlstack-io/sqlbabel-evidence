@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.expressions.type.enum"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001"
+description = "CAST to Enum."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT CAST('a' AS Enum8('a' = 1, 'b' = 2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

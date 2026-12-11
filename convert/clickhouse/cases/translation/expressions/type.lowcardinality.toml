@@ -1,0 +1,16 @@
+category = "translation"
+construct = "ch.expressions.type.lowcardinality"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001"
+description = "CAST to LowCardinality."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'abc'"],
+  ["'Hello World'"],
+  ["'12'"],
+]
+query = "SELECT CAST(x1 AS LowCardinality(String)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

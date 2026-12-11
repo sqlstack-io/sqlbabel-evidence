@@ -1,0 +1,79 @@
+category = "translation"
+construct = "ch.functions.math.width-bucket"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "width_bucket with operand Int32, low Int32, high Int32, count UInt32."
+columns = [{ name = "x1", type = "Int32" }, { name = "x2", type = "Int32" }, { name = "x3", type = "Int32" }, { name = "x4", type = "UInt32" }]
+rows = [
+  ["5", "-7", "42", "1"],
+  ["-7", "42", "5", "2"],
+  ["42", "5", "-7", "3"],
+]
+query = "SELECT width_bucket(x1, x2, x3, x4) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "width_bucket with operand UInt64, low UInt64, high UInt64, count UInt32."
+columns = [{ name = "x1", type = "UInt64" }, { name = "x2", type = "UInt64" }, { name = "x3", type = "UInt64" }, { name = "x4", type = "UInt32" }]
+rows = [
+  ["5", "7", "42", "1"],
+  ["7", "42", "5", "2"],
+  ["42", "5", "7", "3"],
+]
+query = "SELECT width_bucket(x1, x2, x3, x4) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types"
+description = "width_bucket with operand Int64, low Int64, high Int64, count UInt32."
+columns = [{ name = "x1", type = "Int64" }, { name = "x2", type = "Int64" }, { name = "x3", type = "Int64" }, { name = "x4", type = "UInt32" }]
+rows = [
+  ["5", "-7", "42", "1"],
+  ["-7", "42", "5", "2"],
+  ["42", "5", "-7", "3"],
+]
+query = "SELECT width_bucket(x1, x2, x3, x4) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null"
+description = "width_bucket with NULL in Nullable arguments."
+columns = [{ name = "x1", type = "Nullable(Int32)" }, { name = "x2", type = "Nullable(Int32)" }, { name = "x3", type = "Nullable(Int32)" }, { name = "x4", type = "Nullable(UInt32)" }]
+rows = [
+  ["NULL", "NULL", "NULL", "NULL"],
+  ["NULL", "-7", "42", "1"],
+  ["5", "-7", "42", "1"],
+]
+query = "SELECT width_bucket(x1, x2, x3, x4) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary"
+description = "width_bucket at type boundaries."
+columns = [{ name = "x1", type = "Int32" }, { name = "x2", type = "Int32" }, { name = "x3", type = "Int32" }, { name = "x4", type = "UInt32" }]
+rows = [
+  ["-2147483648", "2147483647", "0", "1"],
+  ["0", "-1", "-2147483648", "1"],
+]
+query = "SELECT width_bucket(x1, x2, x3, x4) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary_raises"
+description = "width_bucket at type boundaries, the rows ClickHouse rejects."
+columns = [{ name = "x1", type = "Int32" }, { name = "x2", type = "Int32" }, { name = "x3", type = "Int32" }, { name = "x4", type = "UInt32" }]
+rows = [
+  ["2147483647", "0", "-1", "0"],
+  ["-1", "-2147483648", "2147483647", "0"],
+]
+query = "SELECT width_bucket(x1, x2, x3, x4) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

@@ -1,0 +1,29 @@
+category = "translation"
+construct = "ch.functions.encoding.mortondecode"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "mortonDecode with tuple_size UInt32, code UInt64."
+columns = []
+rows = [
+  [],
+  [],
+  [],
+]
+query = "SELECT mortonDecode(1, 5) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "mortonDecode with range_mask Tuple(UInt32, UInt32), code UInt64."
+columns = []
+rows = [
+  [],
+  [],
+  [],
+]
+query = "SELECT mortonDecode(CAST('(5, 5)' AS Tuple(UInt32, UInt32)), 5) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,16 @@
+category = "translation"
+construct = "ch.expressions.operator.dot"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001"
+description = "tuple element by index."
+columns = [{ name = "x1", type = "Tuple(Int32, String)" }]
+rows = [
+  ["(5, 'abc')"],
+  ["(-7, 'Hello World')"],
+  ["(42, '12')"],
+]
+query = "SELECT x1.1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

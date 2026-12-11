@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.expressions.type.map.map"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001"
+description = "CAST to Map."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT CAST(map('a', 1) AS Map(String, Int32)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

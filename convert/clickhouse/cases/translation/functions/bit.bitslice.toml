@@ -1,0 +1,109 @@
+category = "translation"
+construct = "ch.functions.bit.bitslice"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "bitSlice with s String, offset Int32."
+columns = [{ name = "x1", type = "String" }, { name = "x2", type = "Int32" }]
+rows = [
+  ["'abc'", "2"],
+  ["'Hello World'", "3"],
+  ["'12'", "1"],
+]
+query = "SELECT bitSlice(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "bitSlice with s FixedString(8), offset Int32."
+columns = [{ name = "x1", type = "FixedString(8)" }, { name = "x2", type = "Int32" }]
+rows = [
+  ["'abc'", "2"],
+  ["'Hello'", "3"],
+  ["'12'", "1"],
+]
+query = "SELECT bitSlice(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types"
+description = "bitSlice with s String, offset Int32, length Int32."
+columns = [{ name = "x1", type = "String" }, { name = "x2", type = "Int32" }, { name = "x3", type = "Int32" }]
+rows = [
+  ["'abc'", "2", "3"],
+  ["'Hello World'", "3", "1"],
+  ["'12'", "1", "2"],
+]
+query = "SELECT bitSlice(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_types"
+description = "bitSlice with s FixedString(8), offset Int32, length Int32."
+columns = [{ name = "x1", type = "FixedString(8)" }, { name = "x2", type = "Int32" }, { name = "x3", type = "Int32" }]
+rows = [
+  ["'abc'", "2", "3"],
+  ["'Hello'", "3", "1"],
+  ["'12'", "1", "2"],
+]
+query = "SELECT bitSlice(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_null"
+description = "bitSlice with NULL in Nullable arguments."
+columns = [{ name = "x1", type = "Nullable(String)" }, { name = "x2", type = "Nullable(Int32)" }]
+rows = [
+  ["NULL", "NULL"],
+  ["NULL", "2"],
+  ["'abc'", "2"],
+]
+query = "SELECT bitSlice(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_boundary"
+description = "bitSlice at type boundaries."
+columns = [{ name = "x1", type = "String" }, { name = "x2", type = "Int32" }]
+rows = [
+  ["''", "1"],
+  ["' padded '", "0"],
+  ["'ünïcödé'", "1"],
+  ["'it\\'s'", "0"],
+]
+query = "SELECT bitSlice(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_null"
+description = "bitSlice with NULL in Nullable arguments."
+columns = [{ name = "x1", type = "Nullable(String)" }, { name = "x2", type = "Nullable(Int32)" }, { name = "x3", type = "Nullable(Int32)" }]
+rows = [
+  ["NULL", "NULL", "NULL"],
+  ["NULL", "2", "3"],
+  ["'abc'", "2", "3"],
+]
+query = "SELECT bitSlice(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t008_boundary"
+description = "bitSlice at type boundaries."
+columns = [{ name = "x1", type = "String" }, { name = "x2", type = "Int32" }, { name = "x3", type = "Int32" }]
+rows = [
+  ["''", "1", "0"],
+  ["' padded '", "0", "1"],
+  ["'ünïcödé'", "1", "0"],
+  ["'it\\'s'", "0", "1"],
+]
+query = "SELECT bitSlice(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

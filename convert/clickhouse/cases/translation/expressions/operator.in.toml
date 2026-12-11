@@ -1,0 +1,56 @@
+category = "translation"
+construct = "ch.expressions.operator.in"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001"
+description = "IN a list."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["5"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT x1 IN (5, 42) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002"
+description = "NOT IN a list."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'abc'"],
+  ["'Hello World'"],
+  ["'12'"],
+]
+query = "SELECT x1 NOT IN ('abc', 'x') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003"
+description = "IN a subquery."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["5"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT x1 IN (SELECT 42) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_boundary"
+description = "IN a list at type boundaries."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["-2147483648"],
+  ["2147483647"],
+  ["0"],
+  ["-1"],
+]
+query = "SELECT x1 IN (5, 42) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

@@ -1,0 +1,68 @@
+category = "translation"
+construct = "ch.functions.type-conversion.todecimalstring"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "toDecimalString with number Int8, scale UInt8."
+columns = [{ name = "x1", type = "Int8" }]
+rows = [
+  ["5"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT toDecimalString(x1, 2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "toDecimalString with number Int16, scale UInt8."
+columns = [{ name = "x1", type = "Int16" }]
+rows = [
+  ["5"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT toDecimalString(x1, 2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types"
+description = "toDecimalString with number Int32, scale UInt8."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["5"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT toDecimalString(x1, 2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null"
+description = "toDecimalString with NULL in Nullable arguments."
+columns = [{ name = "x1", type = "Nullable(Int8)" }]
+rows = [
+  ["NULL"],
+  ["5"],
+]
+query = "SELECT toDecimalString(x1, 2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary"
+description = "toDecimalString at type boundaries."
+columns = [{ name = "x1", type = "Int8" }]
+rows = [
+  ["-128"],
+  ["127"],
+  ["0"],
+  ["-1"],
+]
+query = "SELECT toDecimalString(x1, 0) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

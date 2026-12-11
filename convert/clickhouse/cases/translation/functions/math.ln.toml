@@ -1,0 +1,68 @@
+category = "translation"
+construct = "ch.functions.math.ln"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "ln with x Int32."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["5"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT ln(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "ln with x UInt64."
+columns = [{ name = "x1", type = "UInt64" }]
+rows = [
+  ["5"],
+  ["7"],
+  ["42"],
+]
+query = "SELECT ln(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_types"
+description = "ln with x Int64."
+columns = [{ name = "x1", type = "Int64" }]
+rows = [
+  ["5"],
+  ["-7"],
+  ["42"],
+]
+query = "SELECT ln(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t004_null"
+description = "ln with NULL in Nullable arguments."
+columns = [{ name = "x1", type = "Nullable(Int32)" }]
+rows = [
+  ["NULL"],
+  ["5"],
+]
+query = "SELECT ln(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t005_boundary"
+description = "ln at type boundaries."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["-2147483648"],
+  ["2147483647"],
+  ["0"],
+  ["-1"],
+]
+query = "SELECT ln(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

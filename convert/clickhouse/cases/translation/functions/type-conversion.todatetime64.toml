@@ -1,0 +1,99 @@
+category = "translation"
+construct = "ch.functions.type-conversion.todatetime64"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "toDateTime64 with expr String, scale UInt8."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'2024-03-05 12:34:56'"],
+  ["'2000-02-29 00:00:00'"],
+  ["'1999-12-31 23:59:59'"],
+]
+query = "SELECT toDateTime64(x1, 5) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "toDateTime64 with expr String, scale UInt8, timezone String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'2024-03-05 12:34:56'"],
+  ["'2000-02-29 00:00:00'"],
+  ["'1999-12-31 23:59:59'"],
+]
+query = "SELECT toDateTime64(x1, 5, 'Asia/Kolkata') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "toDateTime64 with NULL in Nullable arguments."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'2024-03-05 12:34:56'"],
+]
+query = "SELECT toDateTime64(x1, 5) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "toDateTime64 at type boundaries."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["''"],
+  ["'1970-01-01 00:00:00'"],
+]
+query = "SELECT toDateTime64(x1, 0) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary_raises"
+description = "toDateTime64 at type boundaries, the rows ClickHouse rejects."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'garbage'"],
+]
+query = "SELECT toDateTime64(x1, 0) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_null"
+description = "toDateTime64 with NULL in Nullable arguments."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'2024-03-05 12:34:56'"],
+]
+query = "SELECT toDateTime64(x1, 5, 'Asia/Kolkata') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t007_boundary"
+description = "toDateTime64 at type boundaries."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["''"],
+  ["'1970-01-01 00:00:00'"],
+]
+query = "SELECT toDateTime64(x1, 0, 'UTC') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t008_boundary_raises"
+description = "toDateTime64 at type boundaries, the rows ClickHouse rejects."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'garbage'"],
+]
+query = "SELECT toDateTime64(x1, 0, 'UTC') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

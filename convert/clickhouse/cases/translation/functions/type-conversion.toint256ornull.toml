@@ -1,0 +1,42 @@
+category = "translation"
+construct = "ch.functions.type-conversion.toint256ornull"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "toInt256OrNull with x String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'abc'"],
+  ["'Hello World'"],
+  ["'12'"],
+]
+query = "SELECT toInt256OrNull(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "toInt256OrNull with NULL in Nullable arguments."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'abc'"],
+]
+query = "SELECT toInt256OrNull(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "toInt256OrNull at type boundaries."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["''"],
+  ["' padded '"],
+  ["'ünïcödé'"],
+  ["'it\\'s'"],
+]
+query = "SELECT toInt256OrNull(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

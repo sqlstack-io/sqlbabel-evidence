@@ -1,0 +1,16 @@
+category = "translation"
+construct = "ch.expressions.syntax.asterisk"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001"
+description = "asterisk."
+columns = [{ name = "x1", type = "Int32" }, { name = "x2", type = "String" }]
+rows = [
+  ["5", "'Hello World'"],
+  ["-7", "'12'"],
+  ["42", "'abc'"],
+]
+query = "SELECT * FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

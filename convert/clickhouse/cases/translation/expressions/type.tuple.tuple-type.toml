@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.expressions.type.tuple.tuple-type"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001"
+description = "CAST to Tuple."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT CAST((1, 'a') AS Tuple(a Int32, b String)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

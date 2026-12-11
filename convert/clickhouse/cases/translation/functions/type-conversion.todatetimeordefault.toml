@@ -1,0 +1,80 @@
+category = "translation"
+construct = "ch.functions.type-conversion.todatetimeordefault"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "toDateTimeOrDefault with expr String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'2024-03-05 12:34:56'"],
+  ["'2000-02-29 00:00:00'"],
+  ["'1999-12-31 23:59:59'"],
+]
+query = "SELECT toDateTimeOrDefault(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_types"
+description = "toDateTimeOrDefault with expr String, timezone String, default DateTime."
+columns = [{ name = "x1", type = "String" }, { name = "x2", type = "DateTime" }]
+rows = [
+  ["'2024-03-05 12:34:56'", "'2000-02-29 00:00:00'"],
+  ["'2000-02-29 00:00:00'", "'1999-12-31 23:59:59'"],
+  ["'1999-12-31 23:59:59'", "'2024-03-05 12:34:56'"],
+]
+query = "SELECT toDateTimeOrDefault(x1, 'Asia/Kolkata', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "toDateTimeOrDefault with NULL in Nullable arguments."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'2024-03-05 12:34:56'"],
+]
+query = "SELECT toDateTimeOrDefault(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t004_boundary"
+description = "toDateTimeOrDefault at type boundaries."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["''"],
+  ["'1970-01-01 00:00:00'"],
+  ["'garbage'"],
+]
+query = "SELECT toDateTimeOrDefault(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_null"
+description = "toDateTimeOrDefault with NULL in Nullable arguments."
+columns = [{ name = "x1", type = "Nullable(String)" }, { name = "x2", type = "Nullable(DateTime)" }]
+rows = [
+  ["NULL", "NULL"],
+  ["NULL", "'2000-02-29 00:00:00'"],
+  ["'2024-03-05 12:34:56'", "'2000-02-29 00:00:00'"],
+]
+query = "SELECT toDateTimeOrDefault(x1, 'Asia/Kolkata', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006_boundary"
+description = "toDateTimeOrDefault at type boundaries."
+columns = [{ name = "x1", type = "String" }, { name = "x2", type = "DateTime" }]
+rows = [
+  ["''", "'2106-02-07 06:28:15'"],
+  ["'1970-01-01 00:00:00'", "'1970-01-01 00:00:00'"],
+  ["'garbage'", "'2106-02-07 06:28:15'"],
+]
+query = "SELECT toDateTimeOrDefault(x1, 'UTC', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

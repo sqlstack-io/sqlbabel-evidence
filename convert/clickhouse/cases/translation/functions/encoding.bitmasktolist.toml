@@ -1,0 +1,40 @@
+category = "translation"
+construct = "ch.functions.encoding.bitmasktolist"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "bitmaskToList with num Int32."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT bitmaskToList(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "bitmaskToList with NULL in Nullable arguments."
+columns = [{ name = "x1", type = "Nullable(Int32)" }]
+rows = [
+  ["NULL"],
+  ["1"],
+]
+query = "SELECT bitmaskToList(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "bitmaskToList at type boundaries."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["0"],
+  ["1"],
+]
+query = "SELECT bitmaskToList(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

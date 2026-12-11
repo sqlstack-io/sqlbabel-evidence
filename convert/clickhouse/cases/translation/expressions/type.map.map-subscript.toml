@@ -1,0 +1,16 @@
+category = "translation"
+construct = "ch.expressions.type.map.map-subscript"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001"
+description = "map subscript."
+columns = [{ name = "x1", type = "Map(String, Int32)" }]
+rows = [
+  ["map('abc', 5, 'Hello World', -7)"],
+  ["map()"],
+  ["map('12', 42)"],
+]
+query = "SELECT x1['a'] AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
