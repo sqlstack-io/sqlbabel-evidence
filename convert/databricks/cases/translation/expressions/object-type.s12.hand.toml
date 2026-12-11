@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.expressions.object-type"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "variant_get of a variant's root as an OBJECT type of named fields, which Databricks rejects: its type string does not parse OBJECT. Hand-written for session 12."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'{\"a\": 1, \"b\": \"x\"}'"],
+  ["'{\"a\": 2.5}'"],
+  ["NULL"],
+]
+query = "SELECT variant_get ( parse_json ( x1 ) , '$' , 'OBJECT<a: DOUBLE, b: STRING>' ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]

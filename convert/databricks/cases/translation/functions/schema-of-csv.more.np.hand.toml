@@ -12,3 +12,14 @@ rows = [
 query = "SELECT schema_of_csv('1,2.5,true,abc') AS a, schema_of_csv('') AS b, schema_of_csv('\"1\",2024-02-29') AS c, schema_of_csv('12345678901234567890,1e5') AS d, schema_of_csv('2024-02-29 12:00:00,,NaN') AS e"
 order = "bag"
 tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p002"
+description = "schema_of_csv of numbers, booleans, dates, timestamps, quoted fields, empty fields and NaN, without an empty record. Hand-written for session 12."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT schema_of_csv('1,2.5,true,abc') AS a, schema_of_csv('\"1\",2024-02-29') AS c, schema_of_csv('12345678901234567890,1e5') AS d, schema_of_csv('2024-02-29 12:00:00,,NaN') AS e"
+order = "ordered"
+tags = ["type-combination", "boundary"]
