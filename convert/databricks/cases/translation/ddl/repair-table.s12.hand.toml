@@ -1,0 +1,15 @@
+category = "effect"
+construct = "db.ddl.repair-table"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "REPAIR TABLE SYNC METADATA on a Delta table. Hand-written for session 12."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["REPAIR TABLE t SYNC METADATA", "INSERT INTO t VALUES (3, 'z')"]
+state = [{ table = "t" }]

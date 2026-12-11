@@ -34,18 +34,17 @@ tags = ["type-combination", "boundary"]
 
 [[case]]
 id = "p003"
-description = "from_json into a top-level ARRAY<INT> and a MAP<STRING, INT>, with NULL elements, an empty array, a repeated key and JSON null. Hand-written for the trial-end recording."
+description = "from_json into a top-level ARRAY<INT> and a MAP<STRING, INT>, with NULL elements, an empty array and JSON null. Hand-written for the trial-end recording."
 columns = [{ name = "x1", type = "STRING" }]
 rows = [
   ["'[1,2,null]'"],
   ["'[]'"],
   ["'{\"a\":1}'"],
   ["'null'"],
-  ["'{\"b\":1,\"a\":2,\"a\":3}'"],
 ]
 query = "SELECT from_json(x1, 'ARRAY<INT>') AS r, from_json(x1, 'MAP<STRING, INT>') AS m FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["type-combination", "null", "duplicates"]
+tags = ["type-combination", "null"]
 
 [[case]]
 id = "p004"
@@ -71,3 +70,27 @@ rows = [
 query = "SELECT from_json(x1, 'a INT', map('mode', 'FAILFAST')) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "p006"
+description = "from_json into a top-level MAP<STRING, INT> of objects that repeat a key. Hand-written for session 12."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'{\"b\":1,\"a\":2,\"a\":3}'"],
+  ["'{\"a\":1,\"a\":null}'"],
+]
+query = "SELECT from_json(x1, 'MAP<STRING, INT>') AS m FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "duplicates"]
+
+[[case]]
+id = "p007"
+description = "from_json into a top-level ARRAY<INT> of objects that repeat a key. Hand-written for session 12."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'{\"b\":1,\"a\":2,\"a\":3}'"],
+  ["'{\"a\":1,\"a\":null}'"],
+]
+query = "SELECT from_json(x1, 'ARRAY<INT>') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "duplicates"]

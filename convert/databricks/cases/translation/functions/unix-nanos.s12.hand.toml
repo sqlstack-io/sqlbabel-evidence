@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.unix-nanos"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "unix_nanos of nanosecond timestamps, which Databricks rejects: TIMESTAMP(9) needs nanosecond timestamp types, which the session does not enable. Hand-written for session 12."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'2016-07-30 12:34:56.123456789'"],
+  ["'1969-12-31 23:59:59.999999999'"],
+  ["NULL"],
+]
+query = "SELECT UNIX_NANOS ( CAST ( x1 AS TIMESTAMP(9) ) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+compile_error = true
+tags = ["type-combination"]
