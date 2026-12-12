@@ -1,0 +1,31 @@
+category = "translation"
+construct = "dd.functions.aggregates.min"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "min of 0.0 times 1.0 and 0.0 times -1.0, zeros of both signs computed at run time, beside a value on the far side so BigQuery cannot merge the zeros as one constant: DuckDB returns whichever it reaches last. Receipt of zero_sign_ties. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["0.0", "1.0"],
+  ["0.0", "-1.0"],
+  ["1.0", "5.0"],
+]
+query = "SELECT min(x1 * x2) AS r FROM input"
+order = "ordered"
+expected_divergence = "zero_sign_ties"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "min of -0.0 read from text and 0.0, beside a value on the far side: DuckDB returns whichever zero it reaches last. Receipt of zero_sign_ties. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["'-0.0'"],
+  ["0.0"],
+  ["2.0"],
+]
+query = "SELECT min(x1) AS r FROM input"
+order = "ordered"
+expected_divergence = "zero_sign_ties"
+tags = ["type-combination", "hand-written"]

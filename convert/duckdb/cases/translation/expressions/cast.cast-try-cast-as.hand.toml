@@ -1,0 +1,149 @@
+category = "translation"
+construct = "dd.expressions.cast.cast-try-cast-as"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "CAST to VARCHAR of 0.0 and of 0.0 times -1.0, a -0.0 computed at run time: DuckDB writes '0.0' and '-0.0'. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["0.0"],
+]
+query = "SELECT CAST(x1 AS VARCHAR) AS a, CAST(-1.0 * x1 AS VARCHAR) AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h008"
+description = "CAST to VARCHAR of -0.0 read from text: DuckDB writes '-0.0'. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["'-0.0'"],
+]
+query = "SELECT CAST(x1 AS VARCHAR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h009"
+description = "CAST to VARCHAR of a -0.0 the query writes as a constant, where the row holds NULL: DuckDB writes '-0.0'. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["NULL"],
+  ["1.5"],
+]
+query = "SELECT CAST(COALESCE(x1, CAST('-0.0' AS DOUBLE)) AS VARCHAR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "TRY_CAST of hexadecimal text after leading spaces to INTEGER: DuckDB skips the spaces and reads the number. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["' 0x1F'"],
+  ["'   0XfF'"],
+  ["'0x1F'"],
+  ["' 0x1F '"],
+]
+query = "SELECT TRY_CAST(x1 AS INTEGER) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "TRY_CAST of text below zero to UTINYINT: DuckDB returns NULL for -0.4 and -1, and 0 for -0 alone. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'-0.4'"],
+  ["'-0'"],
+  ["'-1'"],
+  ["'7'"],
+]
+query = "SELECT TRY_CAST(x1 AS UTINYINT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "TRY_CAST of binary text after a leading space to INTEGER: DuckDB reads 5, which BigQuery cannot read. Receipt of text_raise. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["' 0b101'"],
+]
+query = "SELECT TRY_CAST(x1 AS INTEGER) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "text_raise"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "TRY_CAST of a 20-digit number to HUGEINT: DuckDB holds the value, past BigQuery's INT64. Receipt of int64_raise. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'99999999999999999999'"],
+]
+query = "SELECT TRY_CAST(x1 AS HUGEINT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "int64_raise"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h006"
+description = "TRY_CAST of the largest UBIGINT text: DuckDB holds the value, past BigQuery's INT64. Receipt of int64_raise. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'18446744073709551615'"],
+]
+query = "SELECT TRY_CAST(x1 AS UBIGINT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "int64_raise"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h007"
+description = "TRY_CAST of DECIMAL text with an exponent: DuckDB reads no exponent in DECIMAL text and returns NULL, where BigQuery would read 1.0. Receipt of text_raise. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'10e-1'"],
+]
+query = "SELECT TRY_CAST(x1 AS DECIMAL(2,1)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "text_raise"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h010"
+description = "TRY_CAST to DECIMAL of text holding the letter e but no number: DuckDB returns NULL for each. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'hello'"],
+  ["'none'"],
+  ["'1.5'"],
+]
+query = "SELECT TRY_CAST(x1 AS DECIMAL(10,2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h011"
+description = "TRY_CAST of 1e2 to DECIMAL: DuckDB reads 100.00, but reads other exponents by rules of its own, so the converted SQL raises. Receipt of text_raise. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'1e2'"],
+]
+query = "SELECT TRY_CAST(x1 AS DECIMAL(10,2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "text_raise"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h012"
+description = "TRY_CAST to UINTEGER of the constant -0 followed by a space: DuckDB returns NULL, where it reads -0 alone as 0. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'a'"],
+]
+query = "SELECT TRY_CAST('-0 ' AS UINTEGER) AS a, TRY_CAST('-0' AS UINTEGER) AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

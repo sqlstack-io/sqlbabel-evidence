@@ -1,0 +1,26 @@
+category = "translation"
+construct = "dd.functions.json-functions.json-group-object"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "json_group_object over a group holding a NULL key: DuckDB raises that the key cannot be NULL. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["'a'", "1"],
+  ["NULL", "2"],
+]
+query = "SELECT json_group_object(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "json_group_object over a group whose only key is NULL: DuckDB raises that the key cannot be NULL. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["NULL", "2"],
+]
+query = "SELECT json_group_object(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

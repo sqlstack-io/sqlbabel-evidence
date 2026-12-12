@@ -1,0 +1,40 @@
+category = "translation"
+construct = "dd.functions.regular-expressions.regexp-extract"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "regexp_extract of group 1 where a character class opens with ] and holds parentheses: the class captures nothing, so group 1 is (a). Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'x(a'"],
+  ["'a'"],
+  ["'b'"],
+]
+query = "SELECT regexp_extract(x1, '[]()](a)', 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "regexp_extract of group 1 where a named class inside a bracket precedes parentheses: the bracket holds the parentheses, so the group takes the letters before ?. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'a?:b'"],
+  ["'(x)'"],
+]
+query = "SELECT regexp_extract(x1, '([[:alpha:]()]+)', 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "regexp_extract of group 1 after a bracket holding a named class and parentheses: the bracket captures nothing, so group 1 is (a). Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'x(a'"],
+  ["'b'"],
+]
+query = "SELECT regexp_extract(x1, '[[:alpha:]()](a)', 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
