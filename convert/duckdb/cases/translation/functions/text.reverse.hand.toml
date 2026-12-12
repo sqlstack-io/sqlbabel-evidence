@@ -1,0 +1,15 @@
+category = "translation"
+construct = "dd.functions.text.reverse"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "reverse of an e with a combining acute accent before an x: DuckDB keeps the accent on its e, reversing grapheme clusters, where BigQuery's REVERSE would move it to the x. Receipt of grapheme_raise. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'e\u0301x'"],
+]
+query = "SELECT reverse(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "grapheme_raise"
+tags = ["type-combination", "hand-written"]

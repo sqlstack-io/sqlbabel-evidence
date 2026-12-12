@@ -1,0 +1,15 @@
+category = "translation"
+construct = "dd.functions.text.nfc-normalize"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "nfc_normalize of an a with the Arabic pepet, a combining mark Unicode 16 added after DuckDB's 15.1 tables: DuckDB returns the text unchanged. Receipt of unicode_normalization. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'a\u0897'"],
+]
+query = "SELECT nfc_normalize(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "unicode_normalization"
+tags = ["type-combination", "hand-written"]
