@@ -23,3 +23,58 @@ rows = [
 query = "SELECT x.item , x.cnt AS approx_count , e.c AS exact_count , x.n FROM ( SELECT t.item , t.cnt , a.n FROM ( SELECT approx_top_k ( v , 5 ) AS est , count ( * ) AS n FROM ( SELECT CAST ( floor ( sqrt ( id ) ) AS INT ) AS v FROM input CROSS JOIN range ( 1000000 ) ) ) a LATERAL VIEW inline ( a.est ) t AS item , cnt ) x JOIN ( SELECT v , count ( * ) AS c FROM ( SELECT CAST ( floor ( sqrt ( id ) ) AS INT ) AS v FROM input CROSS JOIN range ( 1000000 ) ) GROUP BY v ) e ON e.v = x.item ORDER BY x.cnt DESC , x.item"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p003"
+description = "approx_top_k tracking 100 items over 1,000,000 rows: 350,000 rows of 35,000 items with 10 rows each come first, then five items with 150,000, 140,000, 130,000, 120,000 and 110,000 rows, so the sketch has dropped counts before it first sees them. Each returned item with its approximate count, its exact count and the row count its error bound depends on. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT x.item , x.cnt AS approx_count , e.c AS exact_count , x.n FROM ( SELECT t.item , t.cnt , a.n FROM ( SELECT approx_top_k ( v , 5 , 100 ) AS est , count ( * ) AS n FROM ( SELECT CAST ( CASE WHEN id < 350000 THEN 1000 + id % 35000 WHEN id < 500000 THEN 1 WHEN id < 640000 THEN 2 WHEN id < 770000 THEN 3 WHEN id < 890000 THEN 4 ELSE 5 END AS INT ) AS v FROM input CROSS JOIN range ( 1000000 ) ) ) a LATERAL VIEW inline ( a.est ) t AS item , cnt ) x JOIN ( SELECT v , count ( * ) AS c FROM ( SELECT CAST ( CASE WHEN id < 350000 THEN 1000 + id % 35000 WHEN id < 500000 THEN 1 WHEN id < 640000 THEN 2 WHEN id < 770000 THEN 3 WHEN id < 890000 THEN 4 ELSE 5 END AS INT ) AS v FROM input CROSS JOIN range ( 1000000 ) ) GROUP BY v ) e ON e.v = x.item ORDER BY x.cnt DESC , x.item"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p004"
+description = "approx_top_k tracking 1,000 items over the same rows as p003, with k 3: each returned item with its approximate and exact counts and the row count. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT x.item , x.cnt AS approx_count , e.c AS exact_count , x.n FROM ( SELECT t.item , t.cnt , a.n FROM ( SELECT approx_top_k ( v , 3 , 1000 ) AS est , count ( * ) AS n FROM ( SELECT CAST ( CASE WHEN id < 350000 THEN 1000 + id % 35000 WHEN id < 500000 THEN 1 WHEN id < 640000 THEN 2 WHEN id < 770000 THEN 3 WHEN id < 890000 THEN 4 ELSE 5 END AS INT ) AS v FROM input CROSS JOIN range ( 1000000 ) ) ) a LATERAL VIEW inline ( a.est ) t AS item , cnt ) x JOIN ( SELECT v , count ( * ) AS c FROM ( SELECT CAST ( CASE WHEN id < 350000 THEN 1000 + id % 35000 WHEN id < 500000 THEN 1 WHEN id < 640000 THEN 2 WHEN id < 770000 THEN 3 WHEN id < 890000 THEN 4 ELSE 5 END AS INT ) AS v FROM input CROSS JOIN range ( 1000000 ) ) GROUP BY v ) e ON e.v = x.item ORDER BY x.cnt DESC , x.item"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p005"
+description = "approx_top_k tracking 100 items over the rows of p003 with the 130,000-row item NULL, which approx_top_k counts as an item of its own: each returned item, NULL included, with its approximate and exact counts and the row count. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT x.item , x.cnt AS approx_count , e.c AS exact_count , x.n FROM ( SELECT t.item , t.cnt , a.n FROM ( SELECT approx_top_k ( v , 5 , 100 ) AS est , count ( * ) AS n FROM ( SELECT CAST ( CASE WHEN id < 350000 THEN 1000 + id % 35000 WHEN id < 500000 THEN 1 WHEN id < 640000 THEN 2 WHEN id < 770000 THEN NULL WHEN id < 890000 THEN 4 ELSE 5 END AS INT ) AS v FROM input CROSS JOIN range ( 1000000 ) ) ) a LATERAL VIEW inline ( a.est ) t AS item , cnt ) x JOIN ( SELECT v , count ( * ) AS c FROM ( SELECT CAST ( CASE WHEN id < 350000 THEN 1000 + id % 35000 WHEN id < 500000 THEN 1 WHEN id < 640000 THEN 2 WHEN id < 770000 THEN NULL WHEN id < 890000 THEN 4 ELSE 5 END AS INT ) AS v FROM input CROSS JOIN range ( 1000000 ) ) GROUP BY v ) e ON e.v <=> x.item ORDER BY x.cnt DESC , x.item"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p006"
+description = "approx_top_k tracking 100 items over 1,000,000 rows: five items with 150,000, 140,000, 130,000, 120,000 and 110,000 rows come first, then 350,000 rows of 35,000 items with 10 rows each, which make the sketch drop counts it already holds. Each returned item with its approximate count, its exact count and the row count its error bound depends on. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT x.item , x.cnt AS approx_count , e.c AS exact_count , x.n FROM ( SELECT t.item , t.cnt , a.n FROM ( SELECT approx_top_k ( v , 5 , 100 ) AS est , count ( * ) AS n FROM ( SELECT CAST ( CASE WHEN id < 150000 THEN 1 WHEN id < 290000 THEN 2 WHEN id < 420000 THEN 3 WHEN id < 540000 THEN 4 WHEN id < 650000 THEN 5 ELSE 1000 + id % 35000 END AS INT ) AS v FROM input CROSS JOIN range ( 1000000 ) ) ) a LATERAL VIEW inline ( a.est ) t AS item , cnt ) x JOIN ( SELECT v , count ( * ) AS c FROM ( SELECT CAST ( CASE WHEN id < 150000 THEN 1 WHEN id < 290000 THEN 2 WHEN id < 420000 THEN 3 WHEN id < 540000 THEN 4 WHEN id < 650000 THEN 5 ELSE 1000 + id % 35000 END AS INT ) AS v FROM input CROSS JOIN range ( 1000000 ) ) GROUP BY v ) e ON e.v = x.item ORDER BY x.cnt DESC , x.item"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p007"
+description = "approx_top_k tracking 1,000 items over the same rows as p006, with k 3: each returned item with its approximate and exact counts and the row count. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT x.item , x.cnt AS approx_count , e.c AS exact_count , x.n FROM ( SELECT t.item , t.cnt , a.n FROM ( SELECT approx_top_k ( v , 3 , 1000 ) AS est , count ( * ) AS n FROM ( SELECT CAST ( CASE WHEN id < 150000 THEN 1 WHEN id < 290000 THEN 2 WHEN id < 420000 THEN 3 WHEN id < 540000 THEN 4 WHEN id < 650000 THEN 5 ELSE 1000 + id % 35000 END AS INT ) AS v FROM input CROSS JOIN range ( 1000000 ) ) ) a LATERAL VIEW inline ( a.est ) t AS item , cnt ) x JOIN ( SELECT v , count ( * ) AS c FROM ( SELECT CAST ( CASE WHEN id < 150000 THEN 1 WHEN id < 290000 THEN 2 WHEN id < 420000 THEN 3 WHEN id < 540000 THEN 4 WHEN id < 650000 THEN 5 ELSE 1000 + id % 35000 END AS INT ) AS v FROM input CROSS JOIN range ( 1000000 ) ) GROUP BY v ) e ON e.v = x.item ORDER BY x.cnt DESC , x.item"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
