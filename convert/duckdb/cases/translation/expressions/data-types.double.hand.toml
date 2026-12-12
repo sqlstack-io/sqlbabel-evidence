@@ -10,7 +10,7 @@ rows = [
   ["'-0.0'"],
   ["'0.0'"],
 ]
-query = "SELECT x1 AS r FROM input ORDER BY ordinal"
+query = "SELECT CAST(x1 AS DOUBLE) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
 
@@ -22,7 +22,7 @@ rows = [
   ["1.5"],
   ["-1.5"],
 ]
-query = "SELECT x1 * 0 AS r FROM input ORDER BY ordinal"
+query = "SELECT CAST(x1 * 0 AS DOUBLE) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
 
@@ -35,7 +35,7 @@ rows = [
   ["'0.0'"],
   ["'2.0'"],
 ]
-query = "SELECT x1 AS r FROM input WHERE ordinal <= 2 ORDER BY ordinal"
+query = "SELECT CAST(x1 AS DOUBLE) AS r FROM input WHERE ordinal <= 2 ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
 
@@ -47,7 +47,7 @@ rows = [
   ["{'a': CAST('-0.0' AS DOUBLE)}"],
   ["{'a': CAST('0.0' AS DOUBLE)}"],
 ]
-query = "SELECT x1 AS r FROM input ORDER BY ordinal"
+query = "SELECT CAST(x1 AS STRUCT(a DOUBLE)) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
 
@@ -59,7 +59,7 @@ rows = [
   ["[CAST('-0.0' AS DOUBLE)]"],
   ["[CAST('0.0' AS DOUBLE)]"],
 ]
-query = "SELECT x1 AS r FROM input ORDER BY ordinal"
+query = "SELECT CAST(x1 AS DOUBLE[]) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
 
@@ -71,6 +71,6 @@ rows = [
   ["[CAST('-0.0' AS DOUBLE), CAST('nan' AS DOUBLE)]"],
   ["[CAST('0.0' AS DOUBLE), CAST('nan' AS DOUBLE)]"],
 ]
-query = "SELECT x1 AS r FROM input ORDER BY ordinal"
+query = "SELECT CAST(x1 AS DOUBLE[]) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
