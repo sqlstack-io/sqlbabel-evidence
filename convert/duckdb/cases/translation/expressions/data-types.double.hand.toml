@@ -1,0 +1,76 @@
+category = "translation"
+construct = "dd.expressions.data-types.double"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Input rows of -0.0 and 0.0, which BigQuery would merge into one zero were the rows constant UNION ALL branches. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["'-0.0'"],
+  ["'0.0'"],
+]
+query = "SELECT x1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "x1 * 0 over input rows of 1.5 and -1.5, a zero of each sign computed from constant rows, which BigQuery would fold in each UNION ALL branch and merge. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["1.5"],
+  ["-1.5"],
+]
+query = "SELECT x1 * 0 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "A filter keeping input rows of -0.0 and 0.0 beside a dropped 2.0, which BigQuery would push into UNION ALL branches and then merge the zeros left. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["'-0.0'"],
+  ["'0.0'"],
+  ["'2.0'"],
+]
+query = "SELECT x1 AS r FROM input WHERE ordinal <= 2 ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "Input rows of STRUCTs whose DOUBLE member holds -0.0 and 0.0. Hand-written."
+columns = [{ name = "x1", type = "STRUCT(a DOUBLE)" }]
+rows = [
+  ["{'a': CAST('-0.0' AS DOUBLE)}"],
+  ["{'a': CAST('0.0' AS DOUBLE)}"],
+]
+query = "SELECT x1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "Input rows of the lists [-0.0] and [0.0]. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE[]" }]
+rows = [
+  ["[CAST('-0.0' AS DOUBLE)]"],
+  ["[CAST('0.0' AS DOUBLE)]"],
+]
+query = "SELECT x1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h006"
+description = "Input rows of the lists [-0.0, NaN] and [0.0, NaN]. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE[]" }]
+rows = [
+  ["[CAST('-0.0' AS DOUBLE), CAST('nan' AS DOUBLE)]"],
+  ["[CAST('0.0' AS DOUBLE), CAST('nan' AS DOUBLE)]"],
+]
+query = "SELECT x1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
