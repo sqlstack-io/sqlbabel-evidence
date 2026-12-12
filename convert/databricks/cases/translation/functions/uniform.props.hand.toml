@@ -40,3 +40,14 @@ rows = [
 query = "SELECT uniform ( 1 , 1000 , 7 ) = uniform ( 1 , 1000 , 7 ) AS same FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "q004"
+description = "uniform over INT bounds: the least and greatest of 10,000 draws, for positive and for negative bounds, show whether the upper bound is reached and which way a draw rounds. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT min ( u ) AS lo , max ( u ) AS hi , min ( v ) AS nlo , max ( v ) AS nhi FROM ( SELECT uniform ( 10 , 20 ) AS u , uniform ( -20 , -10 ) AS v FROM input CROSS JOIN range ( 10000 ) )"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,51 @@
+category = "translation"
+construct = "db.functions.typeof"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "typeof of a struct whose first field name is upper case. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+]
+query = "SELECT TYPEOF ( named_struct ( 'A' , x1 , 'b' , CAST ( x1 AS STRING ) ) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "typeof of a map from INT to STRING. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+]
+query = "SELECT TYPEOF ( map ( x1 , 'v' ) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p003"
+description = "typeof of an array of structs. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+]
+query = "SELECT TYPEOF ( array ( named_struct ( 'a' , x1 ) ) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p004"
+description = "typeof of a map from STRING to DECIMAL(10,2). Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["2"],
+]
+query = "SELECT TYPEOF ( map ( 'k' , CAST ( x1 AS DECIMAL ( 10 , 2 ) ) ) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

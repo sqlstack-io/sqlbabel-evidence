@@ -1,0 +1,31 @@
+category = "translation"
+construct = "db.expressions.lambda-functions"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "Lambda functions with one bare parameter, with two parenthesized parameters reading the element index, and reading a column of the outer query, over arrays with a NULL element, an empty array and a NULL array. Hand-written for session 13."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "INT" }]
+rows = [
+  ["array(1, 2, 3)", "25"],
+  ["array(3, NULL, -1)", "20"],
+  ["array()", "NULL"],
+  ["NULL", "30"],
+]
+query = "SELECT transform ( x1 , x -> x + 1 ) AS a , transform ( x1 , ( x , i ) -> x * 10 + i ) AS b , filter ( x1 , x -> x * 10 < x2 ) AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "A lambda function nested in another reading the outer lambda's parameter, a finish lambda, and a lambda returning BOOLEAN, over arrays with a NULL element, an empty array and a NULL array. Hand-written for session 13."
+columns = [{ name = "x1", type = "ARRAY<INT>" }]
+rows = [
+  ["array(1, 2, 3)"],
+  ["array(3, NULL, -1)"],
+  ["array()"],
+  ["NULL"],
+]
+query = "SELECT transform ( x1 , x -> aggregate ( x1 , 0 , ( acc , y ) -> acc + coalesce ( y , 0 ) * x ) ) AS a , aggregate ( x1 , 0 , ( acc , x ) -> acc + coalesce ( x , 0 ) , acc -> acc * 10 ) AS b , exists ( x1 , x -> x IS NULL ) AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
