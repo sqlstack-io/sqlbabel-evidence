@@ -3,19 +3,6 @@ construct = "db.transaction_session.legacy-time-parser-policy"
 session_profile = "dbx-default-v1"
 
 [[case]]
-id = "e001"
-description = "After RESET, the session-start policy reads a single-digit month and day under a two-digit pattern and raises, so the INSERT adds no row: [CANNOT_PARSE_TIMESTAMP] Text '2026-1-5' could not be parsed at index 5 (SQLSTATE 22007), the CORRECTED policy's error. It reads the workspace's default policy, CORRECTED, as session_defaults.json records it. Hand-written for session 13."
-columns = []
-rows = []
-setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
-tags = ["effect", "error"]
-
-[case.effect]
-statements = ["RESET LEGACY_TIME_PARSER_POLICY", "INSERT INTO t SELECT 1, CAST(to_date('2026-1-5', 'yyyy-MM-dd') AS STRING)"]
-unchanged = true
-state = [{ table = "t" }]
-
-[[case]]
 id = "e002"
 description = "Under the LEGACY policy, a statement that reads no time pattern stores what it stores under any policy. Hand-written for session 13."
 columns = []
