@@ -13,3 +13,15 @@ tags = ["effect", "hand-written"]
 [case.effect]
 statements = ["DROP SCHEMA s2 CASCADE", "CREATE SCHEMA s2", "CREATE TABLE s2.t (a INT64)", "INSERT INTO s2.t (a) VALUES (8)", "INSERT INTO u (a, c) SELECT a, 'n' AS c FROM s2.t"]
 state = [{ table = "u" }]
+
+[[case]]
+id = "e002"
+description = "DROP SCHEMA IF EXISTS drops a schema, then does nothing once it is gone; DROP SCHEMA RESTRICT drops an empty one, which CREATE SCHEMA then makes anew. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE u (a INT64, c STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE SCHEMA s3", "DROP SCHEMA IF EXISTS s3", "DROP SCHEMA IF EXISTS s3", "CREATE SCHEMA s2", "DROP SCHEMA s2 RESTRICT", "CREATE SCHEMA s2", "CREATE TABLE s2.t (a INT64)", "INSERT INTO s2.t (a) VALUES (8)", "INSERT INTO u (a, c) SELECT a, 'n' AS c FROM s2.t"]
+state = [{ table = "u" }]

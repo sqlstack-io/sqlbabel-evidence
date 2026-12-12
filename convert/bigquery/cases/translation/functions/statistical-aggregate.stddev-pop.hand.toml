@@ -1,0 +1,77 @@
+category = "translation"
+construct = "bq.functions.statistical-aggregate.stddev-pop"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "STDDEV_POP of DISTINCT values in each group. Hand-written."
+columns = [{ name = "g", type = "STRING" }, { name = "x1", type = "INT64" }, { name = "x2", type = "FLOAT64" }]
+rows = [
+  ["'a'", "3", "1.5"],
+  ["'a'", "NULL", "-2.0"],
+  ["'a'", "1", "4.25"],
+  ["'a'", "4", "NULL"],
+  ["'b'", "2", "8.0"],
+  ["'b'", "5", "0.5"],
+  ["'b'", "6", "3.0"],
+]
+query = "SELECT g, STDDEV_POP(DISTINCT x2) AS r FROM input GROUP BY g ORDER BY g"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "STDDEV_POP over a partitioned window ordered descending. Hand-written."
+columns = [{ name = "g", type = "STRING" }, { name = "x1", type = "INT64" }, { name = "x2", type = "FLOAT64" }]
+rows = [
+  ["'a'", "3", "1.5"],
+  ["'a'", "NULL", "-2.0"],
+  ["'a'", "1", "4.25"],
+  ["'a'", "4", "NULL"],
+  ["'b'", "2", "8.0"],
+  ["'b'", "5", "0.5"],
+  ["'b'", "6", "3.0"],
+]
+query = "SELECT x1, STDDEV_POP(x2) OVER (PARTITION BY g ORDER BY x1 DESC) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "STDDEV_POP of DISTINCT INT64 values in each group, with repeats. Hand-written."
+columns = [{ name = "g", type = "STRING" }, { name = "x1", type = "INT64" }, { name = "x2", type = "FLOAT64" }]
+rows = [
+  ["'a'", "3", "1.5"],
+  ["'a'", "NULL", "-2.0"],
+  ["'a'", "1", "4.25"],
+  ["'a'", "4", "NULL"],
+  ["'b'", "2", "8.0"],
+  ["'b'", "5", "0.5"],
+  ["'b'", "6", "3.0"],
+  ["'a'", "3", "7.0"],
+  ["'b'", "5", "9.0"],
+]
+query = "SELECT g, STDDEV_POP(DISTINCT x1) AS r FROM input GROUP BY g ORDER BY g"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "STDDEV_POP of DISTINCT FLOAT64 values where -0.0 and 0.0, and two NaNs, are one value. Hand-written."
+columns = [{ name = "g", type = "STRING" }, { name = "x1", type = "INT64" }, { name = "x2", type = "FLOAT64" }]
+rows = [
+  ["'a'", "1", "-0.0"],
+  ["'a'", "2", "0.0"],
+  ["'a'", "3", "2.0"],
+  ["'a'", "4", "2.0"],
+  ["'a'", "5", "NULL"],
+  ["'b'", "6", "-0.0"],
+  ["'b'", "7", "-0.0"],
+  ["'b'", "8", "0.0"],
+  ["'c'", "9", "CAST('NaN' AS FLOAT64)"],
+  ["'c'", "10", "CAST('NaN' AS FLOAT64)"],
+  ["'c'", "11", "1.0"],
+]
+query = "SELECT g, STDDEV_POP(DISTINCT x2) AS r FROM input GROUP BY g ORDER BY g"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

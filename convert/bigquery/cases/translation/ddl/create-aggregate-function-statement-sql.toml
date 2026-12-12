@@ -13,3 +13,27 @@ tags = ["effect", "hand-written"]
 [case.effect]
 statements = ["CREATE TEMP AGGREGATE FUNCTION plus_one(x INT64) AS (SUM(x) + 1)", "INSERT INTO u (a, c) SELECT plus_one(a), 'all' FROM t", "INSERT INTO u (a, c) SELECT plus_one(a), b FROM t WHERE b IS NOT NULL GROUP BY b"]
 state = [{ table = "u" }]
+
+[[case]]
+id = "e002"
+description = "CREATE TEMP AGGREGATE FUNCTION with RETURNS, read with GROUP BY. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INT64, c STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE TEMP AGGREGATE FUNCTION plus_one(x INT64) RETURNS INT64 AS (SUM(x) + 1)", "INSERT INTO u (a, c) SELECT plus_one(a), b FROM t WHERE b IS NOT NULL GROUP BY b"]
+state = [{ table = "u" }]
+
+[[case]]
+id = "e003"
+description = "CREATE OR REPLACE AGGREGATE FUNCTION with RETURNS replaces the body, read naming it with its dataset. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE SCHEMA s", "CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INT64, c STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE OR REPLACE AGGREGATE FUNCTION s.total(x INT64) RETURNS INT64 AS (SUM(x))", "CREATE OR REPLACE AGGREGATE FUNCTION s.total(x INT64) RETURNS INT64 AS (SUM(x) * 10)", "INSERT INTO u (a, c) SELECT s.total(a), 'all' FROM t"]
+state = [{ table = "u" }]

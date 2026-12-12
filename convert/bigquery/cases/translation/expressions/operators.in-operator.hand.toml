@@ -1,0 +1,16 @@
+category = "translation"
+construct = "bq.expressions.operators.in-operator"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "NOT IN a subquery holding a NULL is NULL for every value it does not hold, and FALSE for one it holds. Hand-written."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["NULL"],
+]
+query = "SELECT x1, x1 NOT IN (SELECT v FROM UNNEST([1, NULL]) AS v) AS r, x1 IN (SELECT v FROM UNNEST([1, NULL]) AS v) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

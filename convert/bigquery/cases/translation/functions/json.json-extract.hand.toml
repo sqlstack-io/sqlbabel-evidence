@@ -1,0 +1,17 @@
+category = "translation"
+construct = "bq.functions.json.json-extract"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "JSON_EXTRACT of a JSON-formatted STRING where the path selects a JSON null, BigQuery's documented examples JSON_EXTRACT('null', '$') and a null member: SQL NULL, beside a string \"null\". Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'null'"],
+  ["'{\"name\": null}'"],
+  ["'{\"name\": \"null\"}'"],
+  ["'{\"name\": [null]}'"],
+]
+query = "SELECT JSON_EXTRACT(x1, '$') AS r, JSON_EXTRACT(x1, '$.name') AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

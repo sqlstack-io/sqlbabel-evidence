@@ -13,3 +13,15 @@ tags = ["effect", "hand-written"]
 [case.effect]
 statements = ["CREATE TABLE t2 COPY t", "INSERT INTO u (a, c) SELECT a, b FROM t2"]
 state = [{ table = "u" }, { catalogue = "tables" }]
+
+[[case]]
+id = "e002"
+description = "CREATE OR REPLACE TABLE COPY replaces a table with the copy's columns and rows. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INT64, c STRING)", "CREATE TABLE t2 (z INT64)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE OR REPLACE TABLE t2 COPY t", "INSERT INTO u (a, c) SELECT a, b FROM t2"]
+state = [{ table = "u" }, { catalogue = "tables" }]

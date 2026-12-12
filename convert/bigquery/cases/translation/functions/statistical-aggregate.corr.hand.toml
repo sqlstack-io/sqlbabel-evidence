@@ -1,0 +1,20 @@
+category = "translation"
+construct = "bq.functions.statistical-aggregate.corr"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "CORR over a partition whose pairs vary. Hand-written."
+columns = [{ name = "g", type = "STRING" }, { name = "x1", type = "INT64" }, { name = "x2", type = "FLOAT64" }]
+rows = [
+  ["'a'", "3", "1.5"],
+  ["'a'", "NULL", "-2.0"],
+  ["'a'", "1", "4.25"],
+  ["'a'", "4", "NULL"],
+  ["'b'", "2", "8.0"],
+  ["'b'", "5", "0.5"],
+  ["'b'", "6", "3.0"],
+]
+query = "SELECT x1, CORR(x2, x1) OVER (PARTITION BY g) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

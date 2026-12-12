@@ -14,3 +14,16 @@ tags = ["effect", "hand-written"]
 statements = ["BEGIN", "DELETE FROM t WHERE TRUE", "ROLLBACK TRANSACTION"]
 unchanged = true
 state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "ROLLBACK undoes the statements since BEGIN TRANSACTION. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN TRANSACTION", "DELETE FROM t WHERE TRUE", "ROLLBACK"]
+unchanged = true
+state = [{ table = "t" }]

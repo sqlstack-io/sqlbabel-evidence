@@ -1,0 +1,16 @@
+category = "translation"
+construct = "bq.functions.time-series.gap-fill"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "GAP_FILL with ignore_null_values => TRUE carries the last non-NULL value past a NULL. Hand-written."
+columns = [{ name = "x1", type = "DATETIME" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["DATETIME '2020-01-01 00:00:00'", "1"],
+  ["DATETIME '2020-01-01 02:00:00'", "NULL"],
+  ["DATETIME '2020-01-01 04:00:00'", "5"],
+]
+query = "SELECT * FROM GAP_FILL(TABLE input, 'x1', INTERVAL 1 HOUR, value_columns => [('x2', 'locf')], ignore_null_values => TRUE) ORDER BY x1"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

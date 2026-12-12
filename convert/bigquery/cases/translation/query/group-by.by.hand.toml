@@ -1,0 +1,17 @@
+category = "translation"
+construct = "bq.query.group-by.by"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "GROUP BY ALL keys every select item without an aggregate. Hand-written."
+columns = [{ name = "g", type = "STRING" }, { name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'a'", "1", "10"],
+  ["'a'", "1", "20"],
+  ["'b'", "NULL", "5"],
+  ["'b'", "2", "7"],
+]
+query = "SELECT g, x1, SUM(x2) AS s, COUNT(*) AS n FROM input GROUP BY ALL ORDER BY g, x1"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

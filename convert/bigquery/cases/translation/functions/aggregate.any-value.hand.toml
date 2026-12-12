@@ -1,0 +1,33 @@
+category = "translation"
+construct = "bq.functions.aggregate.any-value"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "ANY_VALUE over a partition whose rows hold one value. Hand-written."
+columns = [{ name = "g", type = "STRING" }, { name = "x1", type = "INT64" }]
+rows = [
+  ["'a'", "1"],
+  ["'a'", "1"],
+  ["'b'", "NULL"],
+  ["'b'", "NULL"],
+  ["'c'", "4"],
+]
+query = "SELECT g, ANY_VALUE(x1) OVER (PARTITION BY g) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "ANY_VALUE with HAVING MAX and HAVING MIN, each group's deciding value unique. Hand-written."
+columns = [{ name = "g", type = "STRING" }, { name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["'a'", "3", "30"],
+  ["'a'", "NULL", "10"],
+  ["'a'", "1", "NULL"],
+  ["'b'", "2", "20"],
+  ["'b'", "5", "50"],
+]
+query = "SELECT g, ANY_VALUE(x2 HAVING MAX x1) AS a, ANY_VALUE(x2 HAVING MIN x1) AS b FROM input GROUP BY g ORDER BY g"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
