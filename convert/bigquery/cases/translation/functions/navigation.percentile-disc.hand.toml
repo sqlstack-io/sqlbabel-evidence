@@ -29,3 +29,32 @@ rows = [
 query = "SELECT PERCENTILE_DISC(x1, 0) OVER () AS a, PERCENTILE_DISC(x1, 0.34) OVER () AS b, PERCENTILE_DISC(x1, 1) OVER () AS c FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "PERCENTILE_DISC with RESPECT NULLS, BigQuery's documented example: the NULL counts as a row and sorts first, so 0 gives NULL. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'c'"],
+  ["NULL"],
+  ["'b'"],
+  ["'a'"],
+]
+query = "SELECT PERCENTILE_DISC(x1, 0 RESPECT NULLS) OVER () AS a, PERCENTILE_DISC(x1, 0.5 RESPECT NULLS) OVER () AS b, PERCENTILE_DISC(x1, 1 RESPECT NULLS) OVER () AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "PERCENTILE_DISC with RESPECT NULLS over partitions holding NULLs before NaN and only NULLs. Hand-written."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "FLOAT64" }]
+rows = [
+  ["1", "NULL"],
+  ["1", "CAST('NaN' AS FLOAT64)"],
+  ["1", "2.5"],
+  ["1", "NULL"],
+  ["2", "NULL"],
+]
+query = "SELECT x1, PERCENTILE_DISC(x2, 0.25 RESPECT NULLS) OVER (PARTITION BY x1) AS a, PERCENTILE_DISC(x2, 0.5 RESPECT NULLS) OVER (PARTITION BY x1) AS b, PERCENTILE_DISC(x2, 0.75 RESPECT NULLS) OVER (PARTITION BY x1) AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
