@@ -1,0 +1,28 @@
+category = "effect"
+construct = "bq.ddl.create-table-function"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE FUNCTION over a table named without its dataset, called without its own; BigQuery finds no such table function, so the INSERT fails. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INT64, c STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE TABLE FUNCTION above(n INT64) AS SELECT a, b FROM t WHERE a > n", "INSERT INTO u (a, c) SELECT a, b FROM above(1)"]
+unchanged = true
+state = [{ table = "u" }]
+
+[[case]]
+id = "e002"
+description = "CREATE TABLE FUNCTION in the default dataset over a table named with its dataset, called with the dataset. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INT64, c STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE TABLE FUNCTION main.above(n INT64) AS SELECT a, b FROM main.t WHERE a > n", "INSERT INTO u (a, c) SELECT a, b FROM main.above(1)", "INSERT INTO u (a, c) SELECT q.a, q.b FROM main.above(2) AS q"]
+state = [{ table = "u" }]

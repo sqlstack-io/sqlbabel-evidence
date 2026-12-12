@@ -1,0 +1,16 @@
+category = "effect"
+construct = "bq.transaction_session.transactions.rollback"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "ROLLBACK TRANSACTION undoes the statements since BEGIN. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN", "DELETE FROM t WHERE TRUE", "ROLLBACK TRANSACTION"]
+unchanged = true
+state = [{ table = "t" }]

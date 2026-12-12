@@ -1,0 +1,12 @@
+category = "translation"
+construct = "bq.functions.approximate-aggregate.approx-top-count"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "APPROX_TOP_COUNT of two values tied at 2, which BigQuery returns in its sketch's order, b before a (probes approx1). Receipt of the approximate-aggregates refusal. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [["'a'"], ["'b'"], ["'b'"], ["'a'"], ["'c'"]]
+query = "SELECT APPROX_TOP_COUNT(x1, 2) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

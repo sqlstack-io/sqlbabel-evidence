@@ -1,0 +1,63 @@
+category = "translation"
+construct = "bq.functions.mathematical.cosine-distance"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "COSINE_DISTANCE where a large first or last term changes the sums' rounding. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<FLOAT64>" }, { name = "x2", type = "ARRAY<FLOAT64>" }]
+rows = [
+  ["[134217728.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]", "[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]"],
+  ["[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 134217728.0]", "[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]"],
+]
+query = "SELECT COSINE_DISTANCE(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "COSINE_DISTANCE of a zero vector: BigQuery's Cannot compute cosine distance error. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<FLOAT64>" }, { name = "x2", type = "ARRAY<FLOAT64>" }]
+rows = [
+  ["[0.0, 0.0]", "[1.0, 2.0]"],
+]
+query = "SELECT COSINE_DISTANCE(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "COSINE_DISTANCE of empty arrays: BigQuery's Cannot compute cosine distance error. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<FLOAT64>" }, { name = "x2", type = "ARRAY<FLOAT64>" }]
+rows = [
+  ["[]", "[]"],
+]
+query = "SELECT COSINE_DISTANCE(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "COSINE_DISTANCE of a value whose square underflows to 0: BigQuery's zero vector error (probes cos3). Hand-written."
+columns = [{ name = "x1", type = "ARRAY<FLOAT64>" }, { name = "x2", type = "ARRAY<FLOAT64>" }]
+rows = [
+  ["[1e-170]", "[3e-150]"],
+]
+query = "SELECT COSINE_DISTANCE(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "COSINE_DISTANCE of NaN, and of tiny values whose squared lengths are subnormal, which BigQuery divides in doubles as DuckDB does (probes cos3). Hand-written."
+columns = [{ name = "x1", type = "ARRAY<FLOAT64>" }, { name = "x2", type = "ARRAY<FLOAT64>" }]
+rows = [
+  ["[CAST('nan' AS FLOAT64)]", "[1.0]"],
+  ["[1e-160]", "[1e-160]"],
+  ["[3e-160, 1e-161]", "[1e-160, 2e-160]"],
+  ["[1e-160, 7e-161]", "[-3e-161, 5e-160]"],
+  ["[2e-162, 3e-162, 5e-163]", "[7e-158, 1e-159, 4e-161]"],
+]
+query = "SELECT COSINE_DISTANCE(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

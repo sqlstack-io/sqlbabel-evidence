@@ -1,0 +1,26 @@
+category = "translation"
+construct = "bq.functions.json.parse-json"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "PARSE_JSON of text with a duplicate key, whose first value BigQuery keeps and the converted SQL raises json_text_form on rather than keep the last. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'{\"a\": 1, \"a\": 2}'"],
+]
+query = "SELECT PARSE_JSON(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "json_text_form"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "PARSE_JSON of clean run-time text, which the converted SQL writes as BigQuery does: keys sorted, numbers kept. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'{\"b\": [1, 2.5], \"a\": \"x\"}'"],
+]
+query = "SELECT PARSE_JSON(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

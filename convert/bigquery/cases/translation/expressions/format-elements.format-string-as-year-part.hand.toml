@@ -1,0 +1,16 @@
+category = "translation"
+construct = "bq.expressions.format-elements.format-string-as-year-part"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "CAST AS DATE FORMAT of text outside the strict shape BigQuery's lenient parser reads: a one-digit month, a leading space and a two-digit year, which it reads as the year 16. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'2016-7-30'"],
+  ["' 2016-07-30'"],
+  ["'16-07-30'"],
+]
+query = "SELECT CAST(x1 AS DATE FORMAT 'YYYY-MM-DD') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

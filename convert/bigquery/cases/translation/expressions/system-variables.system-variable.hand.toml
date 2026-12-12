@@ -1,0 +1,14 @@
+category = "translation"
+construct = "bq.expressions.system-variables.system-variable"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "@@time_zone reads the session's default time zone. Hand-written."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["1"],
+]
+query = "SELECT @@time_zone AS z FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

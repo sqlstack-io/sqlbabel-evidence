@@ -1,0 +1,15 @@
+category = "effect"
+construct = "bq.ddl.create-function.as"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TEMP FUNCTION of SQL, read by an INSERT. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE TEMP FUNCTION twice(x INT64) AS (x * 2)", "INSERT INTO t (a, b) VALUES (twice(21), 'f')"]
+state = [{ table = "t" }]

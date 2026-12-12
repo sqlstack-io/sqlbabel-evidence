@@ -1,0 +1,15 @@
+category = "effect"
+construct = "bq.ddl.create-table-like"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE LIKE copies the columns and no rows. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INT64, c STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE TABLE t2 LIKE t", "INSERT INTO t2 (a, b) VALUES (9, 'n')", "INSERT INTO u (a, c) SELECT a, b FROM t2"]
+state = [{ table = "u" }, { catalogue = "tables" }]

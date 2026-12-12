@@ -1,0 +1,12 @@
+category = "translation"
+construct = "bq.functions.approximate-aggregate.approx-top-sum"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "APPROX_TOP_SUM over 3000 groups, whose sums BigQuery overestimates: 952480954 where the sum is 6767000 (probes approx1). Receipt of the approximate-aggregates refusal. Hand-written."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [["200000"]]
+query = "SELECT APPROX_TOP_SUM(MOD(v, 3000), v, 2) AS r FROM UNNEST(GENERATE_ARRAY(1, 200000)) AS v"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

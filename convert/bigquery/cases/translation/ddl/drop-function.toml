@@ -1,0 +1,15 @@
+category = "effect"
+construct = "bq.ddl.drop-function"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP FUNCTION and DROP FUNCTION IF EXISTS of a persistent function, which CREATE FUNCTION of the same name then makes anew. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "CREATE FUNCTION main.twice(x INT64) AS (x * 2)", "INSERT INTO t (a, b) VALUES (main.twice(4), 'f')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["DROP FUNCTION main.twice", "DROP FUNCTION IF EXISTS main.twice", "CREATE FUNCTION main.twice(x INT64) AS (x * 3)", "INSERT INTO t (a, b) VALUES (main.twice(4), 'g')"]
+state = [{ table = "t" }]

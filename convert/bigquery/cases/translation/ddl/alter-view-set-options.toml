@@ -1,0 +1,15 @@
+category = "effect"
+construct = "bq.ddl.alter-view-set-options"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER VIEW SET OPTIONS (description) sets the view's comment. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE VIEW v AS SELECT a FROM t"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER VIEW v SET OPTIONS (description = 'a view')"]
+state = [{ catalogue = "comments", table = "v" }]

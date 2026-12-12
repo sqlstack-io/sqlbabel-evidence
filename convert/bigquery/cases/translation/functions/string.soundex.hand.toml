@@ -1,0 +1,12 @@
+category = "translation"
+construct = "bq.functions.string.soundex"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "SOUNDEX where H and W do not end a run of one digit, a vowel does, and the first letter keeps its case. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [["'Tymczak'"], ["'Ashcraft'"], ["'pfister'"], ["'é1 Bf'"], ["'Lloyd'"]]
+query = "SELECT SOUNDEX(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

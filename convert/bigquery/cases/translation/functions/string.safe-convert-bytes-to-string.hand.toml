@@ -1,0 +1,12 @@
+category = "translation"
+construct = "bq.functions.string.safe-convert-bytes-to-string"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "SAFE_CONVERT_BYTES_TO_STRING writing U+FFFD for each byte of a truncated, surrogate or overlong sequence (probes scb1). Hand-written."
+columns = [{ name = "x1", type = "BYTES" }]
+rows = [["b'\\xe2\\x82A'"], ["b'\\xed\\xa0\\x80'"], ["b'\\xc0\\x80'"], ["b'a\\xffb\\xc3\\xa9'"], ["b'\\xef\\xbf\\xbf'"]]
+query = "SELECT SAFE_CONVERT_BYTES_TO_STRING(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

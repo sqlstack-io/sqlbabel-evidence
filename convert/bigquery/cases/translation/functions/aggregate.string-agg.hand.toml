@@ -1,0 +1,31 @@
+category = "translation"
+construct = "bq.functions.aggregate.string-agg"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "STRING_AGG without ORDER BY: the rows' order is unstated, so only the multiset of the pieces between delimiters is fixed. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'b'"],
+  ["'a'"],
+  ["'c'"],
+  ["NULL"],
+  ["'a'"],
+]
+query = "SELECT STRING_AGG(x1) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "STRING_AGG with a delimiter of several characters and no ORDER BY. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'x'"],
+  ["'yy'"],
+  ["''"],
+]
+query = "SELECT STRING_AGG(x1, ' | ') AS r FROM input"
+order = "ordered"
+tags = ["boundary", "hand-written"]

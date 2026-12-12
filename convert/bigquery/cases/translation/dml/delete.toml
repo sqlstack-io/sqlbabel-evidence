@@ -1,0 +1,27 @@
+category = "effect"
+construct = "bq.dml.delete"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "DELETE with WHERE, and DELETE WHERE TRUE. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INT64, c STRING)", "INSERT INTO u (a, c) VALUES (2, 'z'), (4, 'w')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["DELETE FROM t WHERE b IS NULL", "DELETE u WHERE TRUE"]
+state = [{ table = "t" }, { table = "u" }]
+
+[[case]]
+id = "e002"
+description = "DELETE with a subquery. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INT64, c STRING)", "INSERT INTO u (a, c) VALUES (2, 'z'), (4, 'w')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["DELETE FROM t WHERE a IN (SELECT a FROM u)"]
+state = [{ table = "t" }]

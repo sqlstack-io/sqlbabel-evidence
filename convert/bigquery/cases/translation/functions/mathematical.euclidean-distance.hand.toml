@@ -1,0 +1,60 @@
+category = "translation"
+construct = "bq.functions.mathematical.euclidean-distance"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "EUCLIDEAN_DISTANCE where a large first or last term changes the sum's rounding: the sums run in BigQuery's order. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<FLOAT64>" }, { name = "x2", type = "ARRAY<FLOAT64>" }]
+rows = [
+  ["[134217728.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]", "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"],
+  ["[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 134217728.0]", "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"],
+]
+query = "SELECT EUCLIDEAN_DISTANCE(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "EUCLIDEAN_DISTANCE whose square overflows: BigQuery's double overflow error. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<FLOAT64>" }, { name = "x2", type = "ARRAY<FLOAT64>" }]
+rows = [
+  ["[1e200]", "[1.0]"],
+]
+query = "SELECT EUCLIDEAN_DISTANCE(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "EUCLIDEAN_DISTANCE of an array holding NULL: BigQuery's Unexpected NULL element error. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<FLOAT64>" }, { name = "x2", type = "ARRAY<FLOAT64>" }]
+rows = [
+  ["[1.0, NULL]", "[1.0, 2.0]"],
+]
+query = "SELECT EUCLIDEAN_DISTANCE(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "EUCLIDEAN_DISTANCE of infinity, which BigQuery returns as Infinity, and of empty arrays, 0. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<FLOAT64>" }, { name = "x2", type = "ARRAY<FLOAT64>" }]
+rows = [
+  ["[CAST('inf' AS FLOAT64)]", "[0.0]"],
+  ["[]", "[]"],
+]
+query = "SELECT EUCLIDEAN_DISTANCE(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "EUCLIDEAN_DISTANCE of infinity and a term whose square overflows: BigQuery's double overflow error. Hand-written."
+columns = [{ name = "x1", type = "ARRAY<FLOAT64>" }, { name = "x2", type = "ARRAY<FLOAT64>" }]
+rows = [
+  ["[CAST('inf' AS FLOAT64), 1e200]", "[1.0, 1.0]"],
+]
+query = "SELECT EUCLIDEAN_DISTANCE(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

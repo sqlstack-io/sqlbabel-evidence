@@ -1,0 +1,15 @@
+category = "effect"
+construct = "bq.ddl.alter-column-drop-default"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP DEFAULT leaves a later INSERT that omits the column NULL. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING DEFAULT 'd')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE t ALTER COLUMN b DROP DEFAULT", "INSERT INTO t (a) VALUES (4)"]
+state = [{ table = "t" }]

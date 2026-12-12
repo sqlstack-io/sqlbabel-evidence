@@ -1,0 +1,16 @@
+category = "translation"
+construct = "bq.functions.timestamp.timestamp"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "TIMESTAMP of civil times on Antarctica/Vostok's 1994 offset change, read in that zone. Hand-written."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'1994-01-31 23:59:00'", "'Antarctica/Vostok'"],
+  ["'1994-01-31 20:30:00'", "'Antarctica/Vostok'"],
+  ["'1994-02-01 00:00:00'", "'Antarctica/Vostok'"],
+]
+query = "SELECT TIMESTAMP(x1, x2) AS r, UNIX_SECONDS(TIMESTAMP(x1, x2)) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

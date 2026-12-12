@@ -1,0 +1,15 @@
+category = "effect"
+construct = "bq.ddl.alter-column-set-data-type"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "SET DATA TYPE widens INT64 to NUMERIC, keeping the values. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE t ALTER COLUMN a SET DATA TYPE NUMERIC", "INSERT INTO t (a, b) VALUES (NUMERIC '1.5', 'f')"]
+state = [{ table = "t" }]

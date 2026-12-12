@@ -1,0 +1,45 @@
+category = "translation"
+construct = "bq.functions.navigation.percentile-cont"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "PERCENTILE_CONT between two values where double weights, long double weights and DuckDB's quantile_cont round apart (probes pct1). Hand-written."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "FLOAT64" }]
+rows = [
+  ["1", "-4.241244702196269"],
+  ["1", "9.603496949851642"],
+  ["2", "-3.627766377762269"],
+  ["2", "2.196248705139938"],
+]
+query = "SELECT x1, PERCENTILE_CONT(x2, 0.3) OVER (PARTITION BY x1) AS r, PERCENTILE_CONT(x2, 0.7) OVER (PARTITION BY x1) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "PERCENTILE_CONT with NaN, which BigQuery orders first, and NULL, which it ignores. Hand-written."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["CAST('NaN' AS FLOAT64)"],
+  ["1.0"],
+  ["NULL"],
+  ["3.0"],
+]
+query = "SELECT PERCENTILE_CONT(x1, 0.5) OVER () AS r, PERCENTILE_CONT(x1, 0) OVER () AS s, PERCENTILE_CONT(x1, 1) OVER () AS t FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "PERCENTILE_CONT at 0 and 1 of an INT64 partition, the smallest and largest values as FLOAT64. Hand-written."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["3"],
+  ["-2"],
+  ["NULL"],
+  ["7"],
+]
+query = "SELECT PERCENTILE_CONT(x1, 0) OVER () AS a, PERCENTILE_CONT(x1, 1) OVER () AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

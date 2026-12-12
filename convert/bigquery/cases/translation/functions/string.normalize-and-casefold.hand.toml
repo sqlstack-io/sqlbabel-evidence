@@ -1,0 +1,31 @@
+category = "translation"
+construct = "bq.functions.string.normalize-and-casefold"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "NORMALIZE_AND_CASEFOLD NFKD of capital ASCII, an emoji and CJK text, which the quick check accepts and fold as DuckDB's lower does. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [["'ABC'"], ["'😀'"], ["'漢字'"]]
+query = "SELECT NORMALIZE_AND_CASEFOLD(x1, NFKD) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "NORMALIZE_AND_CASEFOLD of a sharp s, which folds to ss where DuckDB's lower keeps it: the guard raises unicode_normalization. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [["'Straße'"]]
+query = "SELECT NORMALIZE_AND_CASEFOLD(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "unicode_normalization"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "NORMALIZE_AND_CASEFOLD NFC of capital accented letters the quick check accepts, which fold as DuckDB's lower does. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [["'É😀 Ü'"]]
+query = "SELECT NORMALIZE_AND_CASEFOLD(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

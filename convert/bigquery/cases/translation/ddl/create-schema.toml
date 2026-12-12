@@ -1,0 +1,15 @@
+category = "effect"
+construct = "bq.ddl.create-schema"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE SCHEMA, then a table in it read into the default dataset. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE u (a INT64, c STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE SCHEMA s2", "CREATE TABLE s2.t (a INT64)", "INSERT INTO s2.t (a) VALUES (1)", "INSERT INTO u (a, c) SELECT a, 'n' AS c FROM s2.t"]
+state = [{ table = "u" }]

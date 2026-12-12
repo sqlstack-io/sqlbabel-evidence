@@ -1,0 +1,27 @@
+category = "effect"
+construct = "bq.expressions.data-types.parameterized-data-types"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "A STRING(3) column stores values of up to three characters, counted as characters. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE p (x INT64)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["DROP TABLE p", "CREATE TABLE p (s STRING(3))", "INSERT INTO p (s) VALUES ('abc'), ('éé'), (''), (NULL)"]
+state = [{ table = "p" }]
+
+[[case]]
+id = "e002"
+description = "A STRING(3) column rejects a longer value. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE p (x INT64)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["DROP TABLE p", "CREATE TABLE p (s STRING(3))", "INSERT INTO p (s) VALUES ('abcd')"]
+state = [{ table = "p" }]

@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "case_hash": "3fa0a6ee8da5393607f9502019b89cd7859cc2495e1b5f1109af0ef9a77413c0",
+  "statements_sha256": "b3542f0d42db9c58edd95a520a821592edd336a671460e6c2d33431df2bc869c",
+  "setup_sha256": "29c8b4049716f455ee0987d3e80e8d4e3a6d0b9fb31101b81c21d35acb415991",
+  "state_sha256": "e0b9f460a6c13183faaea4a519fdbcc719d72ff423db709ce759d2760b7a5d3e",
+  "parameters_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "outcomes": [
+    {
+      "outcome": "done",
+      "command": "DROP_TABLE"
+    },
+    {
+      "outcome": "done",
+      "command": "CREATE_TABLE"
+    },
+    {
+      "outcome": "error",
+      "error": {
+        "errno": null,
+        "sqlstate": "invalidQuery",
+        "message": "Field s: STRING(3) has maximum length 3 but got a value with length 4"
+      }
+    }
+  ],
+  "probes": [
+    {
+      "before": {
+        "columns": [
+          {
+            "name": "x",
+            "type_code": null,
+            "type_name": "INT64",
+            "precision": null,
+            "scale": null,
+            "internal_size": null,
+            "nullable": null
+          }
+        ],
+        "row_count": 0,
+        "arrow_sha256": "3c7f723daf24fbb5b7b7b71a323a1dc5fc5777d8bcf42256d2ea5d546f9fabc3",
+        "bytes_billed": 10485760
+      },
+      "after": {
+        "columns": [
+          {
+            "name": "s",
+            "type_code": null,
+            "type_name": "STRING",
+            "precision": null,
+            "scale": null,
+            "internal_size": null,
+            "nullable": null
+          }
+        ],
+        "row_count": 0,
+        "arrow_sha256": "3f7d94c52d8add43cb7822b5fb1790eb482d11380cc7184efe8e218649d8c244",
+        "bytes_billed": 10485760
+      }
+    }
+  ]
+}

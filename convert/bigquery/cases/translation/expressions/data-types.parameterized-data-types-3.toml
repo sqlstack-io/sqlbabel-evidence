@@ -1,0 +1,27 @@
+category = "effect"
+construct = "bq.expressions.data-types.parameterized-data-types-3"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "A DECIMAL(4) column rounds a value to an integer, half away from zero. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE p (x INT64)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["DROP TABLE p", "CREATE TABLE p (n DECIMAL(4))", "INSERT INTO p (n) VALUES (NUMERIC '12.5'), (NUMERIC '-12.5'), (1234), (NULL)"]
+state = [{ table = "p" }]
+
+[[case]]
+id = "e002"
+description = "A DECIMAL(4) column rejects a value that rounds past its precision. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE p (x INT64)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["DROP TABLE p", "CREATE TABLE p (n DECIMAL(4))", "INSERT INTO p (n) VALUES (NUMERIC '9999.5')"]
+state = [{ table = "p" }]

@@ -1,0 +1,15 @@
+category = "effect"
+construct = "bq.ddl.create-table-clone"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE CLONE holds the rows; a later insert into the base does not reach it. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INT64, c STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE TABLE t2 CLONE t", "INSERT INTO t (a, b) VALUES (7, 'q')", "INSERT INTO u (a, c) SELECT a, b FROM t2"]
+state = [{ table = "u" }, { table = "t" }, { catalogue = "tables" }]

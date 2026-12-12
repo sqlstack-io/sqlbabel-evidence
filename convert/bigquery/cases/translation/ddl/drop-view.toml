@@ -1,0 +1,15 @@
+category = "effect"
+construct = "bq.ddl.drop-view"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP VIEW leaves its base table. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE VIEW v AS SELECT a FROM t"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["DROP VIEW v", "DROP VIEW IF EXISTS v"]
+state = [{ table = "t" }, { catalogue = "tables" }]

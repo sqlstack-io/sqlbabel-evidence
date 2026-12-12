@@ -1,0 +1,39 @@
+category = "effect"
+construct = "bq.ddl.create-view"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE VIEW reads the base table's rows as they are when read. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INT64, c STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE VIEW v AS SELECT a, UPPER(b) AS b FROM t WHERE a > 1", "INSERT INTO t (a, b) VALUES (8, 'r')", "INSERT INTO u (a, c) SELECT a, b FROM v"]
+state = [{ table = "u" }, { catalogue = "tables" }]
+
+[[case]]
+id = "e002"
+description = "CREATE OR REPLACE VIEW replaces the query. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE VIEW v AS SELECT a FROM main.t"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE OR REPLACE VIEW v AS SELECT b FROM main.t WHERE b IS NOT NULL"]
+state = [{ table = "v" }]
+
+[[case]]
+id = "e003"
+description = "CREATE VIEW naming its table with the dataset reads the base table's rows as they are when read. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INT64, c STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE VIEW v AS SELECT a, UPPER(b) AS b FROM main.t WHERE a > 1", "INSERT INTO t (a, b) VALUES (8, 'r')", "INSERT INTO u (a, c) SELECT a, b FROM v"]
+state = [{ table = "u" }, { catalogue = "tables" }]

@@ -1,0 +1,15 @@
+category = "effect"
+construct = "bq.ddl.alter-table-rename-to"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "RENAME TO moves the table and its rows. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INT64, c STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE t RENAME TO t2", "INSERT INTO u (a, c) SELECT a, b FROM t2"]
+state = [{ table = "u" }, { catalogue = "tables" }]

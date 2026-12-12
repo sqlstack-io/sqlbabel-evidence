@@ -1,0 +1,15 @@
+category = "effect"
+construct = "bq.ddl.alter-table-add-foreign-key"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "ADD FOREIGN KEY NOT ENFORCED stores a row its parent lacks. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE p (a INT64, PRIMARY KEY (a) NOT ENFORCED)", "CREATE TABLE t (a INT64, b STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD CONSTRAINT fk FOREIGN KEY (a) REFERENCES p (a) NOT ENFORCED", "INSERT INTO t (a, b) VALUES (9, 'orphan')"]
+state = [{ table = "t" }]
