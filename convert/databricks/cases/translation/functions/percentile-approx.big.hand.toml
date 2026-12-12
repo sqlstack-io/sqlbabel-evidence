@@ -1,0 +1,25 @@
+category = "translation"
+construct = "db.functions.percentile-approx"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "percentile_approx at accuracy 50 over a permutation of 0 to 100,002, with the count of non-NULL values and the estimate's rank bounds. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT a.est , a.exact , a.n , count_if ( d.v < a.est ) AS below , count_if ( d.v <= a.est ) AS at_or_below FROM ( SELECT percentile_approx ( v , 0.75 , 50 ) AS est , percentile_disc ( 0.75 ) WITHIN GROUP ( ORDER BY v ) AS exact , count ( v ) AS n FROM ( SELECT CAST ( ( id * 7919 ) % 100003 AS INT ) AS v FROM input CROSS JOIN range ( 100003 ) ) ) a CROSS JOIN ( SELECT CAST ( ( id * 7919 ) % 100003 AS INT ) AS v FROM input CROSS JOIN range ( 100003 ) ) d GROUP BY a.est , a.exact , a.n"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "percentile_approx at accuracy 20 over 1,000,000 values skewed toward zero, with the count of non-NULL values and the estimate's rank bounds. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT a.est , a.exact , a.n , count_if ( d.v < a.est ) AS below , count_if ( d.v <= a.est ) AS at_or_below FROM ( SELECT percentile_approx ( v , 0.1 , 20 ) AS est , percentile_disc ( 0.1 ) WITHIN GROUP ( ORDER BY v ) AS exact , count ( v ) AS n FROM ( SELECT CAST ( floor ( sqrt ( id ) ) AS INT ) AS v FROM input CROSS JOIN range ( 1000000 ) ) ) a CROSS JOIN ( SELECT CAST ( floor ( sqrt ( id ) ) AS INT ) AS v FROM input CROSS JOIN range ( 1000000 ) ) d GROUP BY a.est , a.exact , a.n"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,39 @@
+category = "effect"
+construct = "db.transaction_session.legacy-time-parser-policy"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "e001"
+description = "After RESET, the session-start policy reads a single-digit month and day under a two-digit pattern: CORRECTED raises CANNOT_PARSE_TIMESTAMP, EXCEPTION raises INCONSISTENT_BEHAVIOR_CROSS_VERSION. Hand-written for session 13."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["RESET LEGACY_TIME_PARSER_POLICY", "INSERT INTO t SELECT 1, CAST(to_date('2026-1-5', 'yyyy-MM-dd') AS STRING)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "Under the LEGACY policy, a statement that reads no time pattern stores what it stores under any policy. Hand-written for session 13."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SET LEGACY_TIME_PARSER_POLICY = LEGACY", "INSERT INTO t SELECT a + 10, upper(b) FROM t"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "Under the LEGACY policy, 29 February 1500 reads by the hybrid Julian calendar, where 1500 is a leap year. Hand-written for session 13."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["SET LEGACY_TIME_PARSER_POLICY = LEGACY", "INSERT INTO t SELECT 3, CAST(to_date('1500-02-29', 'yyyy-MM-dd') AS STRING)"]
+state = [{ table = "t" }]

@@ -1,0 +1,16 @@
+category = "translation"
+construct = "db.functions.unix-nanos"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "unix_nanos of the TIMESTAMP_LTZ(9) values timestamp_nanos returns, which spell no nanosecond type name, so it returns each count back. Hand-written for session 13."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["1469882096123456789"],
+  ["-1"],
+  ["NULL"],
+]
+query = "SELECT UNIX_NANOS ( TIMESTAMP_NANOS ( x1 ) ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,36 @@
+category = "translation"
+construct = "db.functions.minussignunary"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "A minus written on 2147483648 makes an INT literal, so -2147483648 - 1 overflows INT. Hand-written for session 13."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT -2147483648 - 1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "A minus written on 9223372036854775808 makes a BIGINT literal, so -9223372036854775808 - 1 overflows BIGINT. Hand-written for session 13."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT -9223372036854775808 - 1 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "p003"
+description = "The signed literals at each boundary, typed INT, BIGINT and DECIMAL(19, 0), and a minus on a parenthesised 2147483648, which negates a BIGINT. Hand-written for session 13."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT -2147483648 AS a , typeof ( -2147483648 ) AS ta , -2147483649 AS b , typeof ( -2147483649 ) AS tb , -9223372036854775808 AS c , typeof ( -9223372036854775808 ) AS tc , -9223372036854775809 AS d , typeof ( -9223372036854775809 ) AS td , -(2147483648) - 1 AS e , typeof ( -(2147483648) ) AS te FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

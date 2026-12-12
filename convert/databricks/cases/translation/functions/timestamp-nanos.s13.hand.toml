@@ -1,0 +1,32 @@
+category = "translation"
+construct = "db.functions.timestamp-nanos"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "timestamp_nanos of BIGINT nanosecond counts before, at and after the epoch, cast to STRING so all nine fraction digits are recorded. Hand-written for session 13."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["-7"],
+  ["0"],
+  ["12"],
+  ["1469882096123456789"],
+  ["NULL"],
+]
+query = "SELECT CAST ( TIMESTAMP_NANOS ( x1 ) AS STRING ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "p002"
+description = "timestamp_nanos of DECIMAL(10,2) counts with a fraction of a nanosecond, cast to STRING so the nine fraction digits show how the fraction is dropped. Hand-written for session 13."
+columns = [{ name = "x1", type = "DECIMAL(10,2)" }]
+rows = [
+  ["-2.50"],
+  ["0.01"],
+  ["3.25"],
+  ["3.99"],
+]
+query = "SELECT CAST ( TIMESTAMP_NANOS ( x1 ) AS STRING ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
