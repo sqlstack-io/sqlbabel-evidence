@@ -1,0 +1,16 @@
+category = "translation"
+construct = "bq.expressions.functions-reference.named-arguments"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "A named argument, wide_number_mode => 'round', to PARSE_JSON of JSON holding no wide number, no duplicate key and no number from 1e15: BigQuery reads each as written. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'{\"a\": 1, \"b\": [true, null]}'"],
+  ["'[1.5, \"x\"]'"],
+  ["NULL"],
+]
+query = "SELECT TO_JSON_STRING(PARSE_JSON(x1, wide_number_mode => 'round')) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
