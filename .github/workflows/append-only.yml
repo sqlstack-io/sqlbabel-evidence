@@ -1,0 +1,27 @@
+name: Append only
+
+# Fails a change that deletes or rewrites recorded evidence (results, repeats, receipts, withdrawn and
+# inputs files): a re-record adds a new file, never overwrites one. On a push to main it checks the
+# pushed commits, so a direct push that rewrites evidence still shows a failed check.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  append-only:
+    name: Recorded evidence only grows
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check the change against its base
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 .github/scripts/append_only.py "$(git merge-base "$BASE_SHA" HEAD)"
