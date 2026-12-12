@@ -1,0 +1,17 @@
+category = "translation"
+construct = "bq.query.union-pipe"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "pipe UNION DISTINCT keeps one of each row. Hand-written."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["2"],
+  ["NULL"],
+]
+query = "WITH t AS (SELECT * FROM input) FROM t |> SELECT x1 |> UNION DISTINCT (SELECT x1 FROM input WHERE x1 > 1), (SELECT 3) |> ORDER BY x1"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,16 @@
+category = "translation"
+construct = "bq.functions.json.to-json"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "TO_JSON with stringify_wide_numbers => FALSE writes every number as a number. Hand-written."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["1"],
+  ["9007199254740993"],
+  ["NULL"],
+]
+query = "SELECT TO_JSON(x1, stringify_wide_numbers => FALSE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -13,3 +13,15 @@ tags = ["effect", "hand-written"]
 [case.effect]
 statements = ["ALTER TABLE t RENAME COLUMN b TO c"]
 state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "RENAME COLUMN IF EXISTS renames a column there and does nothing for one that is not. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE t RENAME COLUMN IF EXISTS b TO c", "ALTER TABLE t RENAME COLUMN IF EXISTS z TO w"]
+state = [{ table = "t" }]

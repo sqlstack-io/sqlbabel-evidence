@@ -13,3 +13,15 @@ tags = ["effect", "hand-written"]
 [case.effect]
 statements = ["ALTER TABLE t DROP CONSTRAINT fk", "ALTER TABLE t ADD CONSTRAINT fk FOREIGN KEY (a) REFERENCES p (a) NOT ENFORCED", "INSERT INTO t (a, b) VALUES (9, 'orphan')"]
 state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "DROP CONSTRAINT IF EXISTS drops a named key there and does nothing for one that is not. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE p (a INT64, PRIMARY KEY (a) NOT ENFORCED)", "CREATE TABLE t (a INT64, b STRING, CONSTRAINT fk FOREIGN KEY (a) REFERENCES p (a) NOT ENFORCED)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE t DROP CONSTRAINT IF EXISTS fk", "ALTER TABLE t DROP CONSTRAINT IF EXISTS gone", "ALTER TABLE t ADD CONSTRAINT fk FOREIGN KEY (a) REFERENCES p (a) NOT ENFORCED", "INSERT INTO t (a, b) VALUES (9, 'orphan')"]
+state = [{ table = "t" }]

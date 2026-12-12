@@ -1,0 +1,19 @@
+category = "translation"
+construct = "bq.query.order-by"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "an explicitly ascending ORDER BY puts NULL first. Hand-written."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["2"],
+  ["NULL"],
+  ["1"],
+  ["2"],
+  ["NULL"],
+  ["3"],
+]
+query = "SELECT x1 FROM input ORDER BY x1 ASC"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

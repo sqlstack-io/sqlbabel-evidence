@@ -13,3 +13,27 @@ tags = ["effect", "hand-written"]
 [case.effect]
 statements = ["CREATE TEMP FUNCTION twice(x INT64) AS (x * 2)", "INSERT INTO t (a, b) VALUES (twice(21), 'f')"]
 state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "CREATE TEMP FUNCTION with RETURNS, read by an INSERT. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE TEMP FUNCTION twice(x INT64) RETURNS INT64 AS (x * 2)", "INSERT INTO t (a, b) VALUES (twice(21), 'f')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "CREATE OR REPLACE FUNCTION with RETURNS replaces the body, read by an INSERT naming it with its dataset. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE SCHEMA s", "CREATE TABLE t (a INT64, b STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE OR REPLACE FUNCTION s.f(x INT64) RETURNS INT64 AS (x + 1)", "CREATE OR REPLACE FUNCTION s.f(x INT64) RETURNS INT64 AS (x * 3)", "INSERT INTO t (a, b) VALUES (s.f(5), 'g')"]
+state = [{ table = "t" }]

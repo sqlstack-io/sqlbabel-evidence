@@ -13,3 +13,15 @@ tags = ["effect", "hand-written"]
 [case.effect]
 statements = ["BEGIN", "UPDATE t SET b = 'c' WHERE a = 1", "COMMIT"]
 state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "BEGIN TRANSACTION and COMMIT TRANSACTION keep an UPDATE made inside. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN TRANSACTION", "UPDATE t SET b = 'c' WHERE a = 1", "COMMIT TRANSACTION"]
+state = [{ table = "t" }]

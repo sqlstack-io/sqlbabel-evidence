@@ -13,3 +13,15 @@ tags = ["effect", "hand-written"]
 [case.effect]
 statements = ["CREATE SCHEMA s2", "CREATE TABLE s2.t (a INT64)", "INSERT INTO s2.t (a) VALUES (1)", "INSERT INTO u (a, c) SELECT a, 'n' AS c FROM s2.t"]
 state = [{ table = "u" }]
+
+[[case]]
+id = "e002"
+description = "CREATE SCHEMA IF NOT EXISTS creates the schema, then does nothing the second time. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE u (a INT64, c STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE SCHEMA IF NOT EXISTS s2", "CREATE TABLE s2.t (a INT64)", "INSERT INTO s2.t (a) VALUES (1)", "CREATE SCHEMA IF NOT EXISTS s2", "INSERT INTO u (a, c) SELECT a, 'n' AS c FROM s2.t"]
+state = [{ table = "u" }]

@@ -1,0 +1,16 @@
+category = "translation"
+construct = "bq.query.query-syntax.consecutive-join-conditions"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "consecutive JOINs with USING conditions. Hand-written."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["1", "10"],
+  ["2", "20"],
+  ["NULL", "30"],
+]
+query = "SELECT x1, a.x2 AS l, c.x2 AS r FROM input AS a JOIN input AS b JOIN input AS c USING (x1) USING (x1) ORDER BY x1"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

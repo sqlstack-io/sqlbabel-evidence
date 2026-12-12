@@ -1,0 +1,16 @@
+category = "translation"
+construct = "bq.query.join-operation.using"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "JOIN USING two columns, and a LEFT JOIN USING keeping unmatched rows. Hand-written."
+columns = [{ name = "x1", type = "INT64" }, { name = "x2", type = "INT64" }]
+rows = [
+  ["1", "10"],
+  ["2", "20"],
+  ["NULL", "30"],
+]
+query = "SELECT x1, x2, b.ordinal AS o FROM input AS a LEFT JOIN input AS b USING (x1, x2) ORDER BY a.ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

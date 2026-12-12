@@ -26,3 +26,15 @@ tags = ["effect", "hand-written"]
 statements = ["UPDATE t SET b = u.c FROM u WHERE t.a = u.a"]
 unchanged = true
 state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "UPDATE of a table under an alias, its SET and WHERE reading the alias. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["UPDATE t AS x SET b = CONCAT(IFNULL(x.b, '-'), '!') WHERE x.a >= 2"]
+state = [{ table = "t" }]
