@@ -1,0 +1,15 @@
+category = "effect"
+construct = "bq.ddl.alter-column-set-options"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER COLUMN SET OPTIONS (description) sets the column's comment. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE t ALTER COLUMN b SET OPTIONS (description = 'text')"]
+state = [{ catalogue = "comments", table = "t" }]

@@ -1,0 +1,15 @@
+category = "effect"
+construct = "bq.ddl.alter-column-drop-not-null"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP NOT NULL lets a later INSERT store NULL. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING NOT NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE t ALTER COLUMN b DROP NOT NULL", "INSERT INTO t (a, b) VALUES (4, NULL)"]
+state = [{ table = "t" }]

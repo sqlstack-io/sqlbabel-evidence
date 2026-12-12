@@ -1,0 +1,52 @@
+category = "effect"
+construct = "bq.ddl.create-table"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE with columns, then rows inserted and copied to a table read before and after. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE u (a INT64, c STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)", "INSERT INTO u (a, c) SELECT a, b FROM t"]
+state = [{ table = "u" }, { catalogue = "tables" }]
+
+[[case]]
+id = "e002"
+description = "CREATE TABLE IF NOT EXISTS over an existing table leaves it and its rows. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE TABLE IF NOT EXISTS t (z BOOL)"]
+unchanged = true
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "CREATE OR REPLACE TABLE AS SELECT replaces the table with the query's rows. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE OR REPLACE TABLE t AS SELECT a * 10 AS a, b FROM t WHERE a > 1"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e005"
+description = "CREATE TABLE with NOT NULL and a DEFAULT, filled by an INSERT naming one column. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE u (a INT64, c STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE TABLE t (a INT64 NOT NULL, b STRING DEFAULT 'd')", "INSERT INTO t (a) VALUES (5)", "INSERT INTO u (a, c) SELECT a, b FROM t"]
+state = [{ table = "u" }]

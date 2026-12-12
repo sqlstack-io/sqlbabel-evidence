@@ -1,0 +1,15 @@
+category = "effect"
+construct = "bq.ddl.drop-table-function"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP TABLE FUNCTION and DROP TABLE FUNCTION IF EXISTS leave the base table, and CREATE TABLE FUNCTION of the same name then makes it anew. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE FUNCTION above(n INT64) AS SELECT a FROM t WHERE a > n"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["DROP TABLE FUNCTION above", "DROP TABLE FUNCTION IF EXISTS above", "CREATE TABLE FUNCTION main.above(n INT64) AS SELECT a, b FROM main.t WHERE a < n", "INSERT INTO t (a, b) SELECT a, b FROM main.above(3)"]
+state = [{ table = "t" }]

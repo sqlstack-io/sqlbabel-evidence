@@ -1,0 +1,28 @@
+category = "effect"
+construct = "bq.ddl.alter-table-add-column"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "ADD COLUMN gives existing rows NULL. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD COLUMN c FLOAT64", "INSERT INTO t (a, c) VALUES (4, 2.5)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "ADD COLUMN IF NOT EXISTS of an existing column changes nothing. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE t ADD COLUMN IF NOT EXISTS b STRING"]
+unchanged = true
+state = [{ table = "t" }]

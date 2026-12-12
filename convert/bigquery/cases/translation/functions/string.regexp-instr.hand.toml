@@ -1,0 +1,25 @@
+category = "translation"
+construct = "bq.functions.string.regexp-instr"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "REGEXP_INSTR of a NULL run-time pattern with position, occurrence and option. Hand-written."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["'x'", "NULL"],
+]
+query = "SELECT REGEXP_INSTR(x1, x2, 3, 3, 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "REGEXP_INSTR where . does not match a newline. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'a\\nb'"],
+]
+query = "SELECT REGEXP_INSTR(x1, 'a.b') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

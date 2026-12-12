@@ -1,0 +1,34 @@
+category = "translation"
+construct = "bq.query.aggregation-threshold"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "AGGREGATION_THRESHOLD drops groups with fewer distinct privacy units than the threshold. Hand-written."
+columns = [{ name = "k", type = "INT64" }, { name = "g", type = "STRING" }, { name = "v", type = "INT64" }]
+rows = [
+  ["1", "'a'", "10"],
+  ["1", "'a'", "20"],
+  ["2", "'a'", "5"],
+  ["3", "'b'", "7"],
+  ["3", "'b'", "8"],
+  ["4", "'c'", "1"],
+  ["5", "'c'", "2"],
+  ["6", "'c'", "NULL"],
+]
+query = "SELECT WITH AGGREGATION_THRESHOLD OPTIONS (threshold = 2, privacy_unit_column = k) g, COUNT(*) AS n, SUM(v) AS s FROM input GROUP BY g ORDER BY g"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "AGGREGATION_THRESHOLD without GROUP BY: one group, kept when enough units contribute. Hand-written."
+columns = [{ name = "k", type = "INT64" }, { name = "v", type = "INT64" }]
+rows = [
+  ["1", "1"],
+  ["2", "2"],
+  ["3", "3"],
+]
+query = "SELECT WITH AGGREGATION_THRESHOLD OPTIONS (threshold = 3, privacy_unit_column = k) COUNT(*) AS n, SUM(v) AS s FROM input"
+order = "bag"
+tags = ["boundary", "hand-written"]

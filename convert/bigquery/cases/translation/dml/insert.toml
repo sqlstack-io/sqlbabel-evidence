@@ -1,0 +1,27 @@
+category = "effect"
+construct = "bq.dml.insert"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "INSERT of VALUES and of a query, with a column list in another order. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "CREATE TABLE u (a INT64, c STRING)", "INSERT INTO u (a, c) VALUES (2, 'z'), (4, 'w')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO t (b, a) VALUES ('p', 1)", "INSERT INTO t SELECT a, c FROM u WHERE a > 2", "INSERT t (a) VALUES (NULL)"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "A probe orders tied keys, NaN, NULL, -0.0 and non-ASCII text as DuckDB does. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE f (k INT64, x FLOAT64, s STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO f (k, x, s) VALUES (1, CAST('NaN' AS FLOAT64), 'b'), (1, CAST('-0' AS FLOAT64), 'é'), (1, 0.0, 'é'), (1, NULL, 'B'), (1, 1.5, ''), (1, CAST('-0' AS FLOAT64), 'a'), (1, CAST('-inf' AS FLOAT64), '😀'), (1, 0.0, 'ｚ'), (0, 2.0, 'Z')"]
+state = [{ table = "f" }]

@@ -1,0 +1,12 @@
+category = "translation"
+construct = "bq.functions.approximate-aggregate.approx-quantiles"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "APPROX_QUANTILES(v, 4) of 1 to 1000, whose median BigQuery estimates as 498 (probes approx1): receipt of the approximate-aggregates refusal. Hand-written."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [["1000"]]
+query = "SELECT APPROX_QUANTILES(v, 4) AS r FROM UNNEST(GENERATE_ARRAY(1, 1000)) AS v"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

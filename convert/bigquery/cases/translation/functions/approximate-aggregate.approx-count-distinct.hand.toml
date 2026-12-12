@@ -1,0 +1,12 @@
+category = "translation"
+construct = "bq.functions.approximate-aggregate.approx-count-distinct"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "APPROX_COUNT_DISTINCT of 5000 distinct integers, which BigQuery estimates as 5004 (probes approx1): receipt of the approximate-aggregates refusal. Hand-written."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [["5000"]]
+query = "SELECT APPROX_COUNT_DISTINCT(v) AS r FROM UNNEST(GENERATE_ARRAY(1, 5000)) AS v"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

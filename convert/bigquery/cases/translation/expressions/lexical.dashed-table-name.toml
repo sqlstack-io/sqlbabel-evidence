@@ -1,0 +1,15 @@
+category = "effect"
+construct = "bq.expressions.lexical.dashed-table-name"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "A table name holding a dash, read unquoted in FROM. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE u (a INT64, c STRING)", "CREATE TABLE `my-t` (a INT64)", "INSERT INTO `my-t` (a) VALUES (1), (2)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO u (a, c) SELECT a, 'd' AS c FROM my-t"]
+state = [{ table = "u" }]

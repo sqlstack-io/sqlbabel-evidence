@@ -1,0 +1,129 @@
+category = "translation"
+construct = "bq.functions.string.format"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "FORMAT %T of text holding a newline, a control character, a backslash and capital and small letters. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'abcg\\nf\\x01Fz\\\\q'"],
+]
+query = "SELECT FORMAT('%T', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "FORMAT %T of text holding a double quote, and of a double quote, a single quote and a backslash. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'a\"b'"],
+  ["'\"\\'\\\\'"],
+]
+query = "SELECT FORMAT('%T', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "FORMAT of the # + space 0 - flags, width and precision with %x and %o of 255, -255 and 0. Hand-written."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["255"],
+  ["-255"],
+  ["0"],
+]
+query = "SELECT FORMAT('%#05x|%+x|% x|%5.3x|%-#6o|%+05x', x1, x1, x1, x1, x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "FORMAT %d with zero padding, left justification, precision and signs. Hand-written."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["7"],
+]
+query = "SELECT FORMAT('%05.3d|%-05.3d|%+.3d|%+ d', x1, x1, x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "FORMAT %s with a precision and a width counting characters, not bytes. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'é😀 ü'"],
+]
+query = "SELECT FORMAT('%.2s|%5.1s|', x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h006"
+description = "FORMAT %T and %t of INT64, with widths, and of NULL. Hand-written."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["-42"],
+  ["NULL"],
+]
+query = "SELECT FORMAT('%T|%t|%10T|%-8t|', x1, x1, x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h007"
+description = "FORMAT %T and %t of a NULL BOOL. Hand-written."
+columns = [{ name = "x1", type = "BOOL" }]
+rows = [
+  ["NULL"],
+]
+query = "SELECT FORMAT('%T|%t', x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h008"
+description = "FORMAT of a run-time pattern naming more values than it gets: BigQuery's Too few arguments error. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'%d %d'"],
+]
+query = "SELECT FORMAT(x1, 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h009"
+description = "FORMAT %.2f of 2.675 and %.1f of 0.35, whose last digit BigQuery rounds otherwise than DuckDB's printf: receipt of the format-float refusal. Hand-written."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["2.675"],
+  ["0.35"],
+]
+query = "SELECT FORMAT('%.2f|%.1f', x1, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h010"
+description = "FORMAT %f of 5e-7, which BigQuery writes 0.000001: receipt of the format-float refusal. Hand-written."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["5e-7"],
+]
+query = "SELECT FORMAT('%f', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h011"
+description = "FORMAT %g of 1234565.0 and 12345650000.0, two exact ties BigQuery rounds apart: receipt of the format-float refusal. Hand-written."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["1234565.0"],
+]
+query = "SELECT FORMAT('%g|%g', x1, x1 * 10000) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

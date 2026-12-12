@@ -1,0 +1,15 @@
+category = "effect"
+construct = "bq.ddl.drop-schema"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP SCHEMA CASCADE drops its tables; a new schema takes the name. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE SCHEMA s2", "CREATE TABLE s2.t (a INT64)", "INSERT INTO s2.t (a) VALUES (7)", "CREATE TABLE u (a INT64, c STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["DROP SCHEMA s2 CASCADE", "CREATE SCHEMA s2", "CREATE TABLE s2.t (a INT64)", "INSERT INTO s2.t (a) VALUES (8)", "INSERT INTO u (a, c) SELECT a, 'n' AS c FROM s2.t"]
+state = [{ table = "u" }]

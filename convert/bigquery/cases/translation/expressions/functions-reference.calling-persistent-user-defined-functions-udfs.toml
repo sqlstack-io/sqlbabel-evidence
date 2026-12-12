@@ -1,0 +1,15 @@
+category = "effect"
+construct = "bq.expressions.functions-reference.calling-persistent-user-defined-functions-udfs"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "Persistent functions of the default dataset and of a dataset the case creates, called with their dataset. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE u (a INT64, c STRING)", "INSERT INTO u (a, c) VALUES (2, 'z'), (4, 'w')", "CREATE SCHEMA s2", "CREATE FUNCTION s2.twice(x INT64) AS (x * 2)", "CREATE FUNCTION main.tagged(s STRING) AS (CONCAT(s, '!'))"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO u (a, c) VALUES (s2.twice(21), 'f')", "INSERT INTO u (a, c) SELECT s2.twice(a), main.tagged(c) FROM u WHERE a < 5"]
+state = [{ table = "u" }]

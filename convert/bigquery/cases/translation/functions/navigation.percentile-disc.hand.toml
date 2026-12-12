@@ -1,0 +1,31 @@
+category = "translation"
+construct = "bq.functions.navigation.percentile-disc"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "PERCENTILE_DISC of STRING at 0, 0.5, 0.75 and 1, ignoring a NULL: 1 picks the largest value (probes pdisc1). Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'b'"],
+  ["NULL"],
+  ["'a'"],
+  ["'d'"],
+  ["'c'"],
+]
+query = "SELECT PERCENTILE_DISC(x1, 0) OVER () AS a, PERCENTILE_DISC(x1, 0.5) OVER () AS b, PERCENTILE_DISC(x1, 0.75) OVER () AS c, PERCENTILE_DISC(x1, 1) OVER () AS d FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "PERCENTILE_DISC of FLOAT64 with NaN, which BigQuery orders first (probes pdisc1). Hand-written."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["CAST('NaN' AS FLOAT64)"],
+  ["2.5"],
+  ["-1.0"],
+]
+query = "SELECT PERCENTILE_DISC(x1, 0) OVER () AS a, PERCENTILE_DISC(x1, 0.34) OVER () AS b, PERCENTILE_DISC(x1, 1) OVER () AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

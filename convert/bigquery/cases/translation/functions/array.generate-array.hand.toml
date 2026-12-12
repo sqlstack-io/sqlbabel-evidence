@@ -1,0 +1,36 @@
+category = "translation"
+construct = "bq.functions.array.generate-array"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "GENERATE_ARRAY of FLOAT64 adding the step to each element in turn, an overflow ending the series, -0.0 and an infinite single element (probes garr1). Hand-written."
+columns = [{ name = "x1", type = "FLOAT64" }, { name = "x2", type = "FLOAT64" }, { name = "x3", type = "FLOAT64" }]
+rows = [
+  ["0.0", "1.0", "0.1"],
+  ["1.0", "0.0", "-0.3"],
+  ["-0.0", "0.0", "1.0"],
+  ["0.0", "CAST('inf' AS FLOAT64)", "1e308"],
+  ["CAST('inf' AS FLOAT64)", "CAST('inf' AS FLOAT64)", "1.0"],
+]
+query = "SELECT GENERATE_ARRAY(x1, x2, x3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "GENERATE_ARRAY of FLOAT64 with a NaN bound, which BigQuery rejects. Hand-written."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [["CAST('nan' AS FLOAT64)"]]
+query = "SELECT GENERATE_ARRAY(x1, 1.0, 0.5) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "GENERATE_ARRAY of FLOAT64 with an infinite step, which BigQuery rejects. Hand-written."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [["CAST('inf' AS FLOAT64)"]]
+query = "SELECT GENERATE_ARRAY(0.0, 1.0, x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

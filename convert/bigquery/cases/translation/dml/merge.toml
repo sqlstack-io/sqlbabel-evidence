@@ -1,0 +1,40 @@
+category = "effect"
+construct = "bq.dml.merge"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "MERGE updating matched rows, inserting unmatched source rows and deleting unmatched target rows. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INT64, c STRING)", "INSERT INTO u (a, c) VALUES (2, 'z'), (4, 'w')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["MERGE t USING u ON t.a = u.a WHEN MATCHED THEN UPDATE SET b = u.c WHEN NOT MATCHED THEN INSERT (a, b) VALUES (u.a, u.c) WHEN NOT MATCHED BY SOURCE AND t.b IS NULL THEN DELETE"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "MERGE with INSERT ROW and a conditional DELETE. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INT64, b STRING)", "INSERT INTO u (a, b) VALUES (2, 'z'), (4, 'w')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["MERGE INTO t AS d USING u AS s ON d.a = s.a WHEN MATCHED AND s.b = 'z' THEN DELETE WHEN NOT MATCHED THEN INSERT ROW"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "e003"
+description = "MERGE where a target row matches two source rows raises. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INT64, c STRING)", "INSERT INTO u (a, c) VALUES (1, 'p'), (1, 'q')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["MERGE t USING u ON t.a = u.a WHEN MATCHED THEN UPDATE SET b = u.c"]
+unchanged = true
+state = [{ table = "t" }]

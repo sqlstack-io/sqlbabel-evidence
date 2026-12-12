@@ -1,0 +1,15 @@
+category = "effect"
+construct = "bq.ddl.create-aggregate-function-statement-sql"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE AGGREGATE FUNCTION of SQL, read with and without GROUP BY. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)", "CREATE TABLE u (a INT64, c STRING)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE TEMP AGGREGATE FUNCTION plus_one(x INT64) AS (SUM(x) + 1)", "INSERT INTO u (a, c) SELECT plus_one(a), 'all' FROM t", "INSERT INTO u (a, c) SELECT plus_one(a), b FROM t WHERE b IS NOT NULL GROUP BY b"]
+state = [{ table = "u" }]

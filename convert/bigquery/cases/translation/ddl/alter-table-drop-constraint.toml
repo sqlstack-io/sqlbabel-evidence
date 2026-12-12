@@ -1,0 +1,15 @@
+category = "effect"
+construct = "bq.ddl.alter-table-drop-constraint"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP CONSTRAINT removes a named foreign key, which ADD CONSTRAINT of the same name then adds anew. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE p (a INT64, PRIMARY KEY (a) NOT ENFORCED)", "CREATE TABLE t (a INT64, b STRING, CONSTRAINT fk FOREIGN KEY (a) REFERENCES p (a) NOT ENFORCED)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE t DROP CONSTRAINT fk", "ALTER TABLE t ADD CONSTRAINT fk FOREIGN KEY (a) REFERENCES p (a) NOT ENFORCED", "INSERT INTO t (a, b) VALUES (9, 'orphan')"]
+state = [{ table = "t" }]

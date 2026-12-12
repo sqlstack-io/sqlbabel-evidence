@@ -1,0 +1,30 @@
+category = "translation"
+construct = "bq.expressions.data-types.range"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "RANGE values of each element type read back whole: bounded, unbounded on each side, and NULL. Hand-written."
+columns = [{ name = "x1", type = "RANGE<DATE>" }, { name = "x2", type = "RANGE<DATETIME>" }, { name = "x3", type = "RANGE<TIMESTAMP>" }]
+rows = [
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "RANGE<DATETIME> '[2020-01-01 10:00:00, 2020-01-01 12:30:00.5)'", "RANGE<TIMESTAMP> '[2020-01-01 00:00:00+00, 2020-01-02 00:00:00+00)'"],
+  ["RANGE<DATE> '[UNBOUNDED, 2020-02-01)'", "RANGE<DATETIME> '[2020-01-01 10:00:00, UNBOUNDED)'", "RANGE<TIMESTAMP> '[UNBOUNDED, UNBOUNDED)'"],
+  ["NULL", "NULL", "NULL"],
+]
+query = "SELECT x1, x2, x3 FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "RANGE values compared for equality and grouped. Hand-written."
+columns = [{ name = "x1", type = "RANGE<DATE>" }]
+rows = [
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'"],
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'"],
+  ["RANGE<DATE> '[2020-01-01, UNBOUNDED)'"],
+  ["NULL"],
+]
+query = "SELECT RANGE_START(x1) AS s, RANGE_END(x1) AS e, COUNT(*) AS n FROM input GROUP BY x1 ORDER BY s NULLS LAST, e NULLS LAST"
+order = "ordered"
+tags = ["boundary", "hand-written"]

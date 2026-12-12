@@ -1,0 +1,37 @@
+category = "translation"
+construct = "bq.functions.range.generate-range-array"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "GENERATE_RANGE_ARRAY splitting date and datetime ranges by a step that leaves a partial last range, which it drops by default. Hand-written."
+columns = [{ name = "x1", type = "RANGE<DATE>" }, { name = "x2", type = "RANGE<DATETIME>" }]
+rows = [
+  ["RANGE<DATE> '[2020-01-01, 2020-01-17)'", "RANGE<DATETIME> '[2020-01-01 00:00:00, 2020-01-01 05:30:00)'"],
+  ["RANGE<DATE> '[2020-01-01, 2020-01-02)'", "RANGE<DATETIME> '[2020-01-01 00:00:00, 2020-01-01 00:30:00)'"],
+]
+query = "SELECT ordinal, RANGE_START(d) AS s, RANGE_END(d) AS e, ARRAY_LENGTH(GENERATE_RANGE_ARRAY(x2, INTERVAL 2 HOUR)) AS n FROM input, UNNEST(GENERATE_RANGE_ARRAY(x1, INTERVAL 7 DAY)) AS d ORDER BY ordinal, s"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "GENERATE_RANGE_ARRAY keeping the partial last range, and a month step. Hand-written."
+columns = [{ name = "x1", type = "RANGE<DATE>" }]
+rows = [
+  ["RANGE<DATE> '[2020-01-31, 2020-05-15)'"],
+]
+query = "SELECT RANGE_START(d) AS s, RANGE_END(d) AS e FROM input, UNNEST(GENERATE_RANGE_ARRAY(x1, INTERVAL 1 MONTH, TRUE)) AS d ORDER BY s"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "GENERATE_RANGE_ARRAY over an unbounded range raises. Hand-written."
+columns = [{ name = "x1", type = "RANGE<DATE>" }]
+rows = [
+  ["RANGE<DATE> '[2020-01-01, UNBOUNDED)'"],
+]
+query = "SELECT GENERATE_RANGE_ARRAY(x1, INTERVAL 1 DAY) AS a FROM input"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

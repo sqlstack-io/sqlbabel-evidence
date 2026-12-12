@@ -1,0 +1,39 @@
+category = "translation"
+construct = "bq.functions.range.range"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "RANGE of DATE, DATETIME and TIMESTAMP bounds, NULL bounds read as UNBOUNDED. Hand-written."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "DATE" }, { name = "x3", type = "DATETIME" }, { name = "x4", type = "TIMESTAMP" }]
+rows = [
+  ["DATE '2020-01-01'", "DATE '2020-02-01'", "DATETIME '2020-01-01 10:00:00'", "TIMESTAMP '2020-01-01 00:00:00+00'"],
+  ["NULL", "DATE '2020-02-01'", "NULL", "TIMESTAMP '2020-06-01 12:00:00+00'"],
+  ["DATE '2020-01-01'", "NULL", "DATETIME '2020-01-01 10:00:00'", "NULL"],
+  ["NULL", "NULL", "NULL", "NULL"],
+]
+query = "SELECT RANGE(x1, x2) AS a, RANGE_END(RANGE(x3, NULL)) AS b, RANGE_START(RANGE(x4, NULL)) AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "RANGE with the lower bound after the upper one raises. Hand-written."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "DATE" }]
+rows = [
+  ["DATE '2020-02-01'", "DATE '2020-01-01'"],
+]
+query = "SELECT RANGE(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "RANGE with equal bounds raises, as a range is half-open. Hand-written."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "DATE" }]
+rows = [
+  ["DATE '2020-01-01'", "DATE '2020-01-01'"],
+]
+query = "SELECT RANGE(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["error-parity", "hand-written"]

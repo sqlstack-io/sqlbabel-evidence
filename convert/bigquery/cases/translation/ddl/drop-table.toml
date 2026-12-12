@@ -1,0 +1,15 @@
+category = "effect"
+construct = "bq.ddl.drop-table"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP TABLE and DROP TABLE IF EXISTS; a new table takes the name. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT64, b STRING)", "INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["DROP TABLE t", "DROP TABLE IF EXISTS t", "CREATE TABLE t (z BOOL)", "INSERT INTO t (z) VALUES (TRUE)"]
+state = [{ table = "t" }, { catalogue = "tables" }]

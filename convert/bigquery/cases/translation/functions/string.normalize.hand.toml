@@ -1,0 +1,60 @@
+category = "translation"
+construct = "bq.functions.string.normalize"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "NORMALIZE NFC composing e and a combining acute, which converts. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [["'e\\u0301 ü'"]]
+query = "SELECT NORMALIZE(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "NORMALIZE NFD of a precomposed letter, which BigQuery decomposes and DuckDB cannot: the guard raises unicode_normalization. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [["'é'"]]
+query = "SELECT NORMALIZE(x1, NFD) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "unicode_normalization"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "NORMALIZE NFD of a lone combining acute, which the NFD quick check marks: the guard raises unicode_normalization. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [["'\\u0301'"]]
+query = "SELECT NORMALIZE(x1, NFD) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "unicode_normalization"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "NORMALIZE NFD of ASCII, an emoji and CJK text, which the quick check accepts: BigQuery and the converted SQL leave each unchanged. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [["'abc'"], ["'😀'"], ["'漢字'"]]
+query = "SELECT NORMALIZE(x1, NFD) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "NORMALIZE NFKD of ASCII, an emoji and CJK text, which the quick check accepts: BigQuery and the converted SQL leave each unchanged. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [["'abc'"], ["'😀'"], ["'漢字'"]]
+query = "SELECT NORMALIZE(x1, NFKD) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h006"
+description = "NORMALIZE NFKC of a ligature whose compatibility mapping differs from its canonical one: the guard raises unicode_normalization. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [["'ﬁ'"]]
+query = "SELECT NORMALIZE(x1, NFKC) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "unicode_normalization"
+tags = ["type-combination", "hand-written"]

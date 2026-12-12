@@ -1,0 +1,77 @@
+category = "translation"
+construct = "bq.functions.aggregate.avg"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "AVG of INT64 values whose running mean in row order differs from sum over count. Hand-written."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["-55"],
+  ["74"],
+  ["99"],
+  ["-19"],
+  ["-98"],
+]
+query = "SELECT AVG(x1) AS r FROM input"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "AVG of the same values as FLOAT64. Hand-written."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["-55.0"],
+  ["74.0"],
+  ["99.0"],
+  ["-19.0"],
+  ["-98.0"],
+]
+query = "SELECT AVG(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "AVG of INT64 values past 2^53, which a FLOAT64 sum rounds. Hand-written."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [
+  ["9007199254740993"],
+  ["1"],
+  ["-9007199254740993"],
+  ["3"],
+]
+query = "SELECT AVG(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "AVG of FLOAT64 values whose sum overflows FLOAT64. Hand-written."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["1e308"],
+  ["1e308"],
+  ["-1e308"],
+]
+query = "SELECT AVG(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "AVG of FLOAT64 tenths, each inexact in binary. Hand-written."
+columns = [{ name = "x1", type = "FLOAT64" }]
+rows = [
+  ["0.1"],
+  ["0.2"],
+  ["0.3"],
+  ["0.4"],
+  ["0.5"],
+  ["0.6"],
+  ["0.7"],
+]
+query = "SELECT AVG(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary", "hand-written"]

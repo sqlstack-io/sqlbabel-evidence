@@ -1,0 +1,15 @@
+category = "translation"
+construct = "bq.functions.json.json-query"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "JSON_QUERY of a number 1e15 known only as the query runs, which BigQuery writes 1e+15: the converted SQL raises json_text_form. Hand-written."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["JSON '{\"a\": 1e15}'"],
+]
+query = "SELECT JSON_QUERY(x1, '$.a') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "json_text_form"
+tags = ["type-combination", "hand-written"]

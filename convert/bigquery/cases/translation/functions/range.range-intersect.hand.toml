@@ -1,0 +1,29 @@
+category = "translation"
+construct = "bq.functions.range.range-intersect"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "RANGE_INTERSECT of overlapping, nested and unbounded date ranges, and with NULL. Hand-written."
+columns = [{ name = "x1", type = "RANGE<DATE>" }, { name = "x2", type = "RANGE<DATE>" }]
+rows = [
+  ["RANGE<DATE> '[2020-01-01, 2020-02-01)'", "RANGE<DATE> '[2020-01-15, 2020-03-01)'"],
+  ["RANGE<DATE> '[2020-01-01, 2020-03-01)'", "RANGE<DATE> '[2020-01-15, 2020-02-01)'"],
+  ["RANGE<DATE> '[UNBOUNDED, 2020-02-01)'", "RANGE<DATE> '[2020-01-15, UNBOUNDED)'"],
+  ["RANGE<DATE> '[UNBOUNDED, UNBOUNDED)'", "RANGE<DATE> '[2020-01-15, 2020-01-16)'"],
+  ["NULL", "RANGE<DATE> '[2020-01-15, 2020-01-16)'"],
+]
+query = "SELECT RANGE_INTERSECT(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "RANGE_INTERSECT of timestamp ranges sharing one bound only raises, as they do not overlap. Hand-written."
+columns = [{ name = "x1", type = "RANGE<TIMESTAMP>" }, { name = "x2", type = "RANGE<TIMESTAMP>" }]
+rows = [
+  ["RANGE<TIMESTAMP> '[2020-01-01 00:00:00+00, 2020-01-02 00:00:00+00)'", "RANGE<TIMESTAMP> '[2020-01-02 00:00:00+00, 2020-01-03 00:00:00+00)'"],
+]
+query = "SELECT RANGE_INTERSECT(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
