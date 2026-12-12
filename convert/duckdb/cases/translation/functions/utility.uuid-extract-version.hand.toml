@@ -1,0 +1,16 @@
+category = "translation"
+construct = "dd.functions.utility.uuid-extract-version"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "uuid_extract_version of UUIDs whose version nibble is a letter: DuckDB subtracts the code of '0' from the nibble's character, giving 49 for a and 54 for f. Hand-written."
+columns = [{ name = "x1", type = "UUID" }]
+rows = [
+  ["'a0eebc99-9c0b-aef8-bb6d-6bb9bd380a11'"],
+  ["'a0eebc99-9c0b-Fef8-bb6d-6bb9bd380a11'"],
+  ["'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11'"],
+]
+query = "SELECT uuid_extract_version(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

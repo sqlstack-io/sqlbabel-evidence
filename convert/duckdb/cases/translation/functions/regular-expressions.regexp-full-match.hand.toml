@@ -1,0 +1,52 @@
+category = "translation"
+construct = "dd.functions.regular-expressions.regexp-full-match"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "regexp_full_match with patterns read from a column, NULL included. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }, { name = "x2", type = "VARCHAR" }]
+rows = [
+  ["'abc'", "'[a-z]+'"],
+  ["'ab'", "'a|ab'"],
+  ["'abc'", "'b'"],
+  ["'abc'", "NULL"],
+]
+query = "SELECT regexp_full_match(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "regexp_full_match with a column pattern opening a \\Q quote it never closes: DuckDB matches the text a, which the anchored pattern cannot. Receipt of pattern_quote_raise. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }, { name = "x2", type = "VARCHAR" }]
+rows = [
+  ["'a'", "'\\Qa'"],
+]
+query = "SELECT regexp_full_match(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "pattern_quote_raise"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "regexp_full_match with a column pattern ending in a lone backslash: DuckDB raises that the pattern has a trailing backslash, and so does the converted SQL. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }, { name = "x2", type = "VARCHAR" }]
+rows = [
+  ["'a'", "'a\\'"],
+]
+query = "SELECT regexp_full_match(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "regexp_full_match with a column pattern whose \\Q quote runs to a final backslash: DuckDB reads the backslash literally and returns false for the text a, which the anchored pattern cannot reach. Receipt of pattern_quote_raise. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }, { name = "x2", type = "VARCHAR" }]
+rows = [
+  ["'a'", "'\\Qa\\'"],
+]
+query = "SELECT regexp_full_match(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "pattern_quote_raise"
+tags = ["type-combination", "hand-written"]

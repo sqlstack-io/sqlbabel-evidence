@@ -1,0 +1,36 @@
+category = "translation"
+construct = "dd.functions.creating-json.to-json"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "to_json of 0.0 and of 0.0 times -1.0, a -0.0 computed at run time: DuckDB writes 0.0 and -0.0. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["0.0"],
+]
+query = "SELECT to_json(x1) AS a, to_json(-1.0 * x1) AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "to_json of -0.0 read from text: DuckDB writes -0.0. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["'-0.0'"],
+]
+query = "SELECT to_json(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "to_json of a -0.0 the query writes as a constant: DuckDB writes -0.0. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["1.5"],
+]
+query = "SELECT to_json(CAST('-0.0' AS DOUBLE)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
