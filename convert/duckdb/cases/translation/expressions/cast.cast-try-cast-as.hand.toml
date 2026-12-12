@@ -111,3 +111,39 @@ query = "SELECT TRY_CAST(x1 AS DECIMAL(2,1)) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 expected_divergence = "text_raise"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h010"
+description = "TRY_CAST to DECIMAL of text holding the letter e but no number: DuckDB returns NULL for each. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'hello'"],
+  ["'none'"],
+  ["'1.5'"],
+]
+query = "SELECT TRY_CAST(x1 AS DECIMAL(10,2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h011"
+description = "TRY_CAST of 1e2 to DECIMAL: DuckDB reads 100.00, but reads other exponents by rules of its own, so the converted SQL raises. Receipt of text_raise. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'1e2'"],
+]
+query = "SELECT TRY_CAST(x1 AS DECIMAL(10,2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "text_raise"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h012"
+description = "TRY_CAST to UINTEGER of the constant -0 followed by a space: DuckDB returns NULL, where it reads -0 alone as 0. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'a'"],
+]
+query = "SELECT TRY_CAST('-0 ' AS UINTEGER) AS a, TRY_CAST('-0' AS UINTEGER) AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

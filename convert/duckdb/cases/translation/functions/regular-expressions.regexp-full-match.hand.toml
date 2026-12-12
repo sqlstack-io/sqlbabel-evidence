@@ -50,3 +50,15 @@ query = "SELECT regexp_full_match(x1, x2) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 expected_divergence = "pattern_quote_raise"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h005"
+description = "regexp_full_match of a NULL text with column patterns that quote or escape past their end: DuckDB returns NULL. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }, { name = "x2", type = "VARCHAR" }]
+rows = [
+  ["NULL", "'\\Qa'"],
+  ["NULL", "'a\\'"],
+]
+query = "SELECT regexp_full_match(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
