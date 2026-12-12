@@ -4,24 +4,26 @@ session_profile = "dbx-default-v1"
 
 [[case]]
 id = "e001"
-description = "CREATE TEMPORARY VIEW USING PARQUET over Parquet files a query wrote reads them. The dropped case of the same text, again on 2026.48. Hand-written for session 13."
+description = "CREATE TEMPORARY VIEW USING PARQUET over Parquet files a query wrote under a volume raises an internal error, None.get (SQLSTATE 42000), on 2026.48, as it did when the case was first recorded; the view is never made, so the INSERT that reads it raises TABLE_OR_VIEW_NOT_FOUND and log stays empty. Hand-written for session 13."
 columns = []
 rows = []
 setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE VOLUME v1", "INSERT OVERWRITE DIRECTORY '/Volumes/<home_catalog>/<case_schema>/v1/p1' USING PARQUET SELECT a, b FROM t"]
-tags = ["effect"]
+tags = ["effect", "error"]
 
 [case.effect]
 statements = ["CREATE TEMPORARY VIEW tv USING PARQUET OPTIONS (path '/Volumes/<home_catalog>/<case_schema>/v1/p1')", "INSERT INTO log SELECT a, b FROM tv"]
+unchanged = true
 state = [{ table = "log" }]
 
 [[case]]
 id = "e002"
-description = "CREATE TEMPORARY VIEW USING CSV with typed columns over CSV files a query wrote reads them as those types. Hand-written for session 13."
+description = "CREATE TEMPORARY VIEW USING CSV with typed columns over CSV files a query wrote under a volume raises an internal error, None.get (SQLSTATE 42000), on 2026.48; the view is never made, so the INSERT that reads it raises TABLE_OR_VIEW_NOT_FOUND and log stays empty. Hand-written for session 13."
 columns = []
 rows = []
 setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, 'x')", "CREATE TABLE log (a INT, b STRING)", "CREATE VOLUME v1", "INSERT OVERWRITE DIRECTORY '/Volumes/<home_catalog>/<case_schema>/v1/d1' USING CSV SELECT a, b FROM t"]
-tags = ["effect"]
+tags = ["effect", "error"]
 
 [case.effect]
 statements = ["CREATE TEMPORARY VIEW tv (a INT, b STRING) USING CSV OPTIONS (path '/Volumes/<home_catalog>/<case_schema>/v1/d1')", "INSERT INTO log SELECT a, b FROM tv"]
+unchanged = true
 state = [{ table = "log" }]
