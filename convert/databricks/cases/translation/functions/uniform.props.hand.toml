@@ -51,3 +51,14 @@ rows = [
 query = "SELECT min ( u ) AS lo , max ( u ) AS hi , min ( v ) AS nlo , max ( v ) AS nhi FROM ( SELECT uniform ( 10 , 20 ) AS u , uniform ( -20 , -10 ) AS v FROM input CROSS JOIN range ( 10000 ) )"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "q005"
+description = "uniform over INT bounds: each value of 10,000 draws for positive and for negative bounds, and whether it was drawn about a tenth of the time, which shows which ten integers each range gives and that each is equally likely. Hand-written."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT u , count ( * ) BETWEEN 850 AND 1150 AS near_a_tenth FROM ( SELECT uniform ( 10 , 20 ) AS u FROM input CROSS JOIN range ( 10000 ) UNION ALL SELECT uniform ( -20 , -10 ) AS u FROM input CROSS JOIN range ( 10000 ) ) GROUP BY u ORDER BY u"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
