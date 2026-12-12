@@ -13,3 +13,27 @@ query = "SELECT nfc_normalize(x1) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 expected_divergence = "unicode_normalization"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "nfc_normalize of the Todhri letter U+105D2 with a combining dot above: Unicode 16 composes them into U+105C9, a composition DuckDB's 15.1 tables lack, so DuckDB returns the text unchanged. Receipt of unicode_normalization. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'\U000105D2\u0307'"],
+]
+query = "SELECT nfc_normalize(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "unicode_normalization"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "nfc_normalize of the Todhri letter U+105DA with a combining dot above: Unicode 16 composes them into U+105E4, a composition DuckDB's 15.1 tables lack, so DuckDB returns the text unchanged. Receipt of unicode_normalization. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'\U000105DA\u0307'"],
+]
+query = "SELECT nfc_normalize(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+expected_divergence = "unicode_normalization"
+tags = ["type-combination", "hand-written"]
