@@ -1,0 +1,14 @@
+category = "translation"
+construct = "dd.query.values"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "VALUES rows of 0.0, NULL and -0.0, which BigQuery would merge into one zero were the rows constant UNION ALL branches. Hand-written."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT r FROM (VALUES (1, CAST('0.0' AS DOUBLE)), (2, CAST(NULL AS DOUBLE)), (3, CAST('-0.0' AS DOUBLE))) AS v(k, r) ORDER BY k"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
