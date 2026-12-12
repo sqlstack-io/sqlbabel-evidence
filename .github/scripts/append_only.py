@@ -4,8 +4,9 @@ usage: append_only.py BASE   (in the evidence checkout, with full history)
 
 Recorded evidence is every file under a results, repeats or receipts folder, and every withdrawn.jsonl
 or inputs.jsonl. Between BASE and HEAD such a file may be added, or grow: its new bytes must start with
-its bytes at BASE, or with the bytes it was first added with, which lets a change restore a file an
-earlier commit rewrote. A deleted, renamed or rewritten file fails. SQLBabel's pin check applies the
+its bytes at BASE, or with its recorded bytes, the longest chain of its versions each of which only
+appends to the one before. That lets a change restore a file an earlier commit rewrote, and nothing
+else. A deleted, renamed or rewritten file fails. SQLBabel's pin check applies the
 same rule when a pin moves, so a rewrite that passed here would block every later pin move.
 """
 
@@ -26,9 +27,17 @@ def recorded(path: str) -> bool:
     return parts[-1] in NAMES or not FOLDERS.isdisjoint(parts[:-1])
 
 
-def first_added(path: str) -> bytes:
-    commits = git("log", "--diff-filter=A", "--format=%H", "--", path).split()
-    return git("show", f"{commits[-1].decode()}:{path}") if commits else b""
+def recorded_bytes(path: str) -> bytes:
+    """The file's recorded bytes: its history's longest append-only chain, skipping rewrites."""
+    recorded = b""
+    for commit in reversed(git("log", "--format=%H", "--", path).split()):
+        try:
+            version = git("show", f"{commit.decode()}:{path}")
+        except subprocess.CalledProcessError:
+            continue
+        if version.startswith(recorded):
+            recorded = version
+    return recorded
 
 
 def problems(base: str) -> list[str]:
@@ -42,7 +51,7 @@ def problems(base: str) -> list[str]:
             found.append(f"{path}: recorded evidence is append-only, but it was deleted")
             continue
         after = git("show", f"HEAD:{path}")
-        if after.startswith(git("show", f"{base}:{path}")) or after.startswith(first_added(path)):
+        if after.startswith(git("show", f"{base}:{path}")) or after.startswith(recorded_bytes(path)):
             continue
         found.append(
             f"{path}: recorded evidence is append-only, but it was rewritten; "
