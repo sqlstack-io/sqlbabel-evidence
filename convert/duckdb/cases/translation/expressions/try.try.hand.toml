@@ -46,3 +46,16 @@ rows = [
 query = "SELECT TRY(x1 // x2) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "TRY of a cast of text to an integer over text DuckDB reads as a number past INTEGER, which TRY makes NULL. Hand-written."
+columns = [{ name = "t", type = "VARCHAR" }]
+rows = [
+  ["'7'"],
+  ["'1e10'"],
+  ["'12'"],
+]
+query = "SELECT TRY(CAST(t AS INTEGER)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -4,7 +4,7 @@ session_profile = "bigquery-default-v1"
 
 [[case]]
 id = "h001"
-description = "Simplified UNPIVOT with INTO, then ORDER BY and LIMIT. Hand-written."
+description = "Simplified UNPIVOT with INTO, ORDER BY and LIMIT of its own, read in order. Hand-written."
 columns = [{ name = "k", type = "BIGINT" }, { name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
 rows = [
   ["1", "'a'", "10", "-3"],
@@ -13,6 +13,6 @@ rows = [
   ["2", "'c'", "40", "8"],
   ["3", "'b'", "50", "9"],
 ]
-query = "SELECT * FROM (UNPIVOT (SELECT ordinal, x1, x2 FROM input) ON x1, x2 INTO NAME name VALUE v) ORDER BY ordinal, name, v LIMIT 3"
+query = "SELECT * FROM (UNPIVOT (SELECT ordinal, x1, x2 FROM input) ON x1, x2 INTO NAME name VALUE v ORDER BY ordinal, name, v LIMIT 3) ORDER BY ordinal, name, v"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
