@@ -4,7 +4,7 @@ session_profile = "utc-v1"
 
 [[case]]
 id = "t001_number"
-description = "HASH_AGG over varied rows with a duplicate. Catches: another per-row hash or combining function"
+description = "HASH_AGG over varied rows with a duplicate, against the same rows without the duplicate; no hash value is returned. Catches: a duplicate row ignored, or a result outside the signed 64-bit range"
 columns = [{ name = "a", type = "NUMBER(38,0)" }]
 rows = [
   ["3"],
@@ -12,7 +12,7 @@ rows = [
   ["3"],
   ["100"],
 ]
-query = "SELECT HASH_AGG(a) AS r FROM input"
+query = "SELECT HASH_AGG(a) = (SELECT HASH_AGG(a) FROM input WHERE ordinal <> 3) AS same_without_duplicate, HASH_AGG(a) BETWEEN -9223372036854775808 AND 9223372036854775807 AS in_range FROM input"
 order = "ordered"
 tags = ["type-combination"]
 
@@ -38,7 +38,7 @@ rows = [
   ["2", "1", "'y'"],
   ["3", "2", "'z'"],
 ]
-query = "SELECT HASH_AGG(a) = HASH_AGG(b) AS r1, HASH_AGG(a, c) = HASH_AGG(c, a) AS r2, HASH_AGG(a, c) AS h FROM input"
+query = "SELECT HASH_AGG(a) = HASH_AGG(b) AS r1, HASH_AGG(a, c) = HASH_AGG(c, a) AS r2, HASH_AGG(a, c) BETWEEN -9223372036854775808 AND 9223372036854775807 AS in_range FROM input"
 order = "ordered"
 tags = ["type-combination"]
 
@@ -50,7 +50,7 @@ rows = [
   ["NULL", "1"],
   ["4", "1"],
 ]
-query = "SELECT HASH_AGG(a) AS r, HASH_AGG(a) = (SELECT HASH_AGG(a) FROM input WHERE a IS NOT NULL) AS same FROM input"
+query = "SELECT HASH_AGG(a) IS NULL AS r_null, HASH_AGG(a) = (SELECT HASH_AGG(a) FROM input WHERE a IS NOT NULL) AS same FROM input"
 order = "ordered"
 tags = ["null"]
 
