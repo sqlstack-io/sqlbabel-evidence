@@ -1,0 +1,16 @@
+category = "translation"
+construct = "pg.functions.math.power"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "p001"
+description = "power with arguments of type double precision, double precision on values it accepts, so a recorded case returns rows for the double precision, double precision type obligation. Hand-written."
+columns = [{ name = "x1", type = "double precision" }, { name = "x2", type = "double precision" }]
+rows = [
+  ["2.5", "2"],
+  ["0", "0"],
+  ["1e-300", "0.5"],
+]
+query = "SELECT power ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

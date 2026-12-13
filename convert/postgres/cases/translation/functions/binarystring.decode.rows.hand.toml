@@ -1,0 +1,16 @@
+category = "translation"
+construct = "pg.functions.binarystring.decode"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "p001"
+description = "decode with arguments of type text, text on values it accepts, so a recorded case returns rows for the text, text type obligation. Hand-written."
+columns = [{ name = "x1", type = "text" }, { name = "x2", type = "text" }]
+rows = [
+  ["'506f737467726553514c'", "'hex'"],
+  ["'UG9zdGdyZVNRTA=='", "'base64'"],
+  ["'2016-07-30'", "'escape'"],
+]
+query = "SELECT decode ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

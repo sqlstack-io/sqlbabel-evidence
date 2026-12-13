@@ -1,0 +1,16 @@
+category = "translation"
+construct = "pg.functions.binarystring.convert"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "p001"
+description = "convert with arguments of type bytea, name, name on values it accepts, so a recorded case returns rows for the bytea, name, name type obligation. Hand-written."
+columns = [{ name = "x1", type = "bytea" }, { name = "x2", type = "name" }, { name = "x3", type = "name" }]
+rows = [
+  ["'\\x0102'", "'UTF8'", "'LATIN1'"],
+  ["'\\xff'", "'LATIN1'", "'UTF8'"],
+  ["'\\x506f737467726553514c'", "'UTF8'", "'UTF8'"],
+]
+query = "SELECT convert ( x1, x2, x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

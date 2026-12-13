@@ -1,0 +1,16 @@
+category = "translation"
+construct = "pg.functions.json.jsonb-object"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "p001"
+description = "jsonb_object with arguments of type text[] on values it accepts, so a recorded case returns rows for the text[] type obligation. Hand-written."
+columns = [{ name = "x1", type = "text[]" }]
+rows = [
+  ["'{a,b}'"],
+  ["'{b,a,c,d}'"],
+  ["'{}'"],
+]
+query = "SELECT jsonb_object ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

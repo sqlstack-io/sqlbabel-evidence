@@ -1,0 +1,16 @@
+category = "translation"
+construct = "pg.expressions.json.op-hash-minus"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "p001"
+description = "#- with arguments of type jsonb, text[] on values it accepts, so a recorded case returns rows for the jsonb, text[] type obligation. Hand-written."
+columns = [{ name = "x1", type = "jsonb" }, { name = "x2", type = "text[]" }]
+rows = [
+  ["'{\"a\":1}'", "'{a,b}'"],
+  ["'[1,2]'", "'{0}'"],
+  ["'{\"a\":{\"b\":2,\"c\":3}}'", "'{a,b}'"],
+]
+query = "SELECT x1 #- x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

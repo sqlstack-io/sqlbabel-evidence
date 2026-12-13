@@ -1,0 +1,16 @@
+category = "translation"
+construct = "pg.functions.math.gamma"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "p001"
+description = "gamma with arguments of type double precision on values it accepts, so a recorded case returns rows for the double precision type obligation. Hand-written."
+columns = [{ name = "x1", type = "double precision" }]
+rows = [
+  ["2.5"],
+  ["1"],
+  ["0.001"],
+]
+query = "SELECT gamma ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

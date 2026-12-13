@@ -1,0 +1,16 @@
+category = "translation"
+construct = "pg.expressions.math.op-percent"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "p001"
+description = "% with arguments of type integer, integer on values it accepts, so a recorded case returns rows for the integer, integer type obligation. Hand-written."
+columns = [{ name = "x1", type = "integer" }, { name = "x2", type = "integer" }]
+rows = [
+  ["-7", "3"],
+  ["0", "5"],
+  ["12", "-5"],
+]
+query = "SELECT x1 % x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
