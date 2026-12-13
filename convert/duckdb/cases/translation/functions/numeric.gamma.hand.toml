@@ -1,0 +1,24 @@
+category = "translation"
+construct = "dd.functions.numeric.gamma"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Gamma at a pole, either side of zero, in the subnormal range and at overflow. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["-177.5"],
+  ["-50.133588579909855e0"],
+  ["-3"],
+  ["-0.5"],
+  ["'-0.0'"],
+  ["0.0"],
+  ["1e-300"],
+  ["0.5"],
+  ["171.5"],
+  ["172"],
+  ["'Infinity'"],
+]
+query = "SELECT gamma(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary", "hand-written"]
