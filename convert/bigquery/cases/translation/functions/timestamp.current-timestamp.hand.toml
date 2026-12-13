@@ -1,0 +1,13 @@
+category = "translation"
+construct = "bq.functions.timestamp.current-timestamp"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "The statement's instant, UTC date, time and datetime lie between BigQuery's own clock readings. Hand-written."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [["-7"], ["0"], ["12"]]
+query = "SELECT CURRENT_TIMESTAMP() AS ts, CURRENT_DATE() AS d, CURRENT_TIME() AS t, CURRENT_DATETIME() AS dt, x1 FROM input ORDER BY ordinal"
+order = "ordered"
+clock = "statement"
+tags = ["type-combination", "hand-written"]
