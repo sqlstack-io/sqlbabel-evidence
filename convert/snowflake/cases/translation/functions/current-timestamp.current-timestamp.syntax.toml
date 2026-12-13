@@ -4,6 +4,7 @@ session_profile = "utc-v1"
 
 [[case]]
 id = "t001_type"
+expected_divergence = "variant_typed_values"
 description = "The type, which the page says is TIMESTAMP_LTZ whatever TIMESTAMP_TYPE_MAPPING says (NTZ here), and agreement with SYSDATE in the UTC session to within a minute. Catches: TIMESTAMP_NTZ returned under the type mapping, or the time taken in another zone"
 columns = [{ name = "x", type = "NUMBER(38,0)" }]
 rows = [

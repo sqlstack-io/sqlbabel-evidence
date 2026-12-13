@@ -119,3 +119,44 @@ rows = [
 query = "SELECT ARRAY_AGG(DISTINCT x) WITHIN GROUP (ORDER BY x) OVER (PARTITION BY g) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["duplicates"]
+
+[[case]]
+id = "t009_unordered_sorted"
+description = "ARRAY_AGG without WITHIN GROUP over a partition, read through ARRAY_SORT and ARRAY_SIZE where its order cannot show; a NULL value is left out. Catches: the whole input aggregated, the NULL kept, or a running list"
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x", type = "NUMBER(38,0)" }]
+rows = [
+  ["'p'", "4"],
+  ["'p'", "1"],
+  ["'q'", "2"],
+  ["'p'", "NULL"],
+]
+query = "SELECT g, ARRAY_SORT(ARRAY_AGG(x) OVER (PARTITION BY g)) AS r, ARRAY_SIZE(ARRAY_AGG(x) OVER (PARTITION BY g)) AS n FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null"]
+
+[[case]]
+id = "t010_unordered_one_value"
+description = "ARRAY_AGG without WITHIN GROUP over partitions each holding one distinct value, returned as written. Catches: duplicates dropped, or a partition of only NULLs returned as NULL instead of []"
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x", type = "NUMBER(38,0)" }]
+rows = [
+  ["'p'", "1"],
+  ["'p'", "1"],
+  ["'q'", "2"],
+  ["'r'", "NULL"],
+]
+query = "SELECT g, ARRAY_AGG(x) OVER (PARTITION BY g) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["duplicates", "null"]
+
+[[case]]
+id = "t011_unordered_values"
+description = "ARRAY_AGG without WITHIN GROUP over a partition of several values, returned as written, where Snowflake's order is not defined. Catches: an order the converted SQL claims without a recording of it"
+expected_divergence = "array_agg_order"
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x", type = "NUMBER(38,0)" }]
+rows = [
+  ["'p'", "4"],
+  ["'p'", "1"],
+]
+query = "SELECT g, ARRAY_AGG(x) OVER (PARTITION BY g) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

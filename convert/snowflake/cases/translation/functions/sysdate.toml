@@ -4,6 +4,7 @@ session_profile = "utc-v1"
 
 [[case]]
 id = "t001_type"
+expected_divergence = "variant_typed_values"
 description = "The type, which the page says is TIMESTAMP_NTZ despite the name, and agreement with CURRENT_TIMESTAMP in the UTC session. Catches: a DATE returned, or TIMESTAMP_LTZ"
 columns = [{ name = "x", type = "NUMBER(38,0)" }]
 rows = [
@@ -36,3 +37,14 @@ rows = [
 query = "SELECT ordinal, d::TIMESTAMP_NTZ < SYSDATE() AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["null"]
+
+[[case]]
+id = "t004_utc_wall"
+description = "The page: SYSDATE is the current time in UTC as TIMESTAMP_NTZ; in the UTC session it agrees with CURRENT_TIMESTAMP read as TIMESTAMP_NTZ, compared without a VARIANT. Catches: a DATE, a time in another zone, or a value hours off"
+columns = [{ name = "x", type = "NUMBER(38,0)" }]
+rows = [
+  ["1"],
+]
+query = "SELECT ABS(DATEDIFF(second, SYSDATE(), CURRENT_TIMESTAMP()::TIMESTAMP_NTZ)) < 60 AS close, DATEDIFF(day, '2020-01-01'::TIMESTAMP_NTZ, SYSDATE()) > 0 AS after_2020 FROM input"
+order = "ordered"
+tags = ["type-combination"]

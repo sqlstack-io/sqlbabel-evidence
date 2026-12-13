@@ -120,3 +120,42 @@ rows = [
 query = "SELECT ordinal, TO_TIMESTAMP_NTZ(a) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination"]
+
+[[case]]
+id = "t011_ltz_number"
+description = "TO_TIMESTAMP_LTZ of whole numbers of seconds, negative and large, read back as TIMESTAMP_NTZ in the UTC session. Catches: a count read in another unit, or the epoch read in another zone"
+columns = [{ name = "n", type = "NUMBER(38,0)" }]
+rows = [
+  ["0"],
+  ["1700000000"],
+  ["-86400"],
+  ["9000000000"],
+  ["NULL"],
+]
+query = "SELECT ordinal, TO_TIMESTAMP_LTZ(n)::TIMESTAMP_NTZ AS t FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null"]
+
+[[case]]
+id = "t012_ltz_date_ntz"
+description = "TO_TIMESTAMP_LTZ of a DATE and of a TIMESTAMP_NTZ, read back as TIMESTAMP_NTZ in the UTC session. Catches: the wall time shifted by a zone, or the date's midnight lost"
+columns = [{ name = "d", type = "DATE" }, { name = "t", type = "TIMESTAMP_NTZ(9)" }]
+rows = [
+  ["'2024-01-02'", "'2024-01-02 03:04:05.123456'"],
+  ["NULL", "NULL"],
+]
+query = "SELECT ordinal, TO_TIMESTAMP_LTZ(d)::TIMESTAMP_NTZ AS a, TO_TIMESTAMP_LTZ(t)::TIMESTAMP_NTZ AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null"]
+
+[[case]]
+id = "t013_ltz_format"
+description = "TO_TIMESTAMP_LTZ of text with a format, read back as TIMESTAMP_NTZ in the UTC session. Catches: the format ignored, or the wall time shifted by a zone"
+columns = [{ name = "s", type = "VARCHAR" }]
+rows = [
+  ["'2024-01-02 03:04:05'"],
+  ["NULL"],
+]
+query = "SELECT ordinal, TO_TIMESTAMP_LTZ(s, 'YYYY-MM-DD HH24:MI:SS')::TIMESTAMP_NTZ AS t FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null"]
