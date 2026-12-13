@@ -1,0 +1,25 @@
+category = "translation"
+construct = "dd.functions.timestamp.generate-series"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "generate_series of two TIMESTAMP literals by a step of 1 day, ending at its end. Hand-written."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT * FROM generate_series(TIMESTAMP '2016-07-30 00:00:00', TIMESTAMP '2016-08-01 00:00:00', INTERVAL 1 DAY) ORDER BY ALL"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "generate_series of TIMESTAMP literals by a step of 7 hours across a leap day, its last value before its end. Hand-written."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT * FROM generate_series(TIMESTAMP '2024-02-28 22:30:00', TIMESTAMP '2024-03-01 05:00:00', INTERVAL 7 HOUR) ORDER BY ALL"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
