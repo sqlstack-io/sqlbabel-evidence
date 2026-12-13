@@ -1,0 +1,30 @@
+category = "translation"
+construct = "db.functions.to-variant-object"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "to_variant_object of DATE values at the ends of the range and of DOUBLE zeros of both signs, written as JSON and typed. Hand-written for the VARIANT and collection follow-up recording."
+columns = [{ name = "x1", type = "DATE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["DATE'2024-02-29'", "CAST('-0.0' AS DOUBLE)"],
+  ["DATE'0001-01-01'", "CAST('0.0' AS DOUBLE)"],
+  ["DATE'9999-12-31'", "CAST('1.5' AS DOUBLE)"],
+  ["DATE'1970-01-01'", "CAST('-2.5e-7' AS DOUBLE)"],
+  ["NULL", "CAST('1e300' AS DOUBLE)"],
+]
+query = "SELECT to_json(to_variant_object(named_struct('d', x1, 'z', x2))) AS r, schema_of_variant(to_variant_object(named_struct('d', x1, 'z', x2))) AS t, to_variant_object(named_struct('z', x2))::STRING AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary", "null"]
+
+[[case]]
+id = "p002"
+description = "to_variant_object of a DOUBLE NaN and infinity, written as JSON. Hand-written for the VARIANT and collection follow-up recording."
+columns = [{ name = "x2", type = "DOUBLE" }]
+rows = [
+  ["CAST('NaN' AS DOUBLE)"],
+  ["CAST('Infinity' AS DOUBLE)"],
+]
+query = "SELECT to_json(to_variant_object(named_struct('z', x2))) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]

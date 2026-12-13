@@ -1,0 +1,30 @@
+category = "translation"
+construct = "db.functions.to-json"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "to_json of maps with INT, BIGINT, SMALLINT and TINYINT keys, negative and large, and NULL values. Hand-written for the VARIANT and collection follow-up recording."
+columns = [{ name = "x1", type = "INT" }]
+rows = [
+  ["1"],
+  ["-5"],
+  ["2147483646"],
+  ["0"],
+]
+query = "SELECT to_json(map(x1, 'x', x1 + 1, NULL)) AS i, to_json(map(CAST(x1 AS BIGINT) * 1000000, x1)) AS b, to_json(map(CAST(x1 % 100 AS SMALLINT), true)) AS s, to_json(map(CAST(x1 % 100 AS TINYINT), array(x1))) AS t FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary", "null"]
+
+[[case]]
+id = "p002"
+description = "to_json of arrays of structs holding arrays, with NULL and empty arrays and NULL fields. Hand-written for the VARIANT and collection follow-up recording."
+columns = [{ name = "x1", type = "ARRAY<INT>" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["array(1, NULL, 3)", "'a'"],
+  ["array()", "NULL"],
+  ["NULL", "'b'"],
+]
+query = "SELECT to_json(array(named_struct('p', x1, 'q', x2))) AS r, to_json(array(named_struct('p', x1), named_struct('p', array(7)))) AS two FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "empty-input"]
