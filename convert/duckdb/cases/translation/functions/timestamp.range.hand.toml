@@ -1,0 +1,25 @@
+category = "translation"
+construct = "dd.functions.timestamp.range"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "range of two TIMESTAMP literals by a step of 12 hours, stopping before its end. Hand-written."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT * FROM range(TIMESTAMP '2016-07-30 00:00:00', TIMESTAMP '2016-08-01 00:00:00', INTERVAL 12 HOUR) ORDER BY ALL"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "range of TIMESTAMP literals by a step of 250 milliseconds across 1970-01-01. Hand-written."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["1"],
+]
+query = "SELECT * FROM range(TIMESTAMP '1969-12-31 23:59:59.5', TIMESTAMP '1970-01-01 00:00:01', INTERVAL 250 MILLISECOND) ORDER BY ALL"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

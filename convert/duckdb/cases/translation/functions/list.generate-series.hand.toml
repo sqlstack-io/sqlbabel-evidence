@@ -1,0 +1,54 @@
+category = "translation"
+construct = "dd.functions.list.generate-series"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "generate_series of two BIGINT columns as a list, ending at its end, empty where the end lies before the start. Hand-written."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["1", "4"],
+  ["3", "1"],
+  ["-2", "0"],
+]
+query = "SELECT generate_series(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "generate_series of a BIGINT column to a constant end by a constant step of 3. Hand-written."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["1", "4"],
+  ["3", "1"],
+  ["-2", "0"],
+]
+query = "SELECT generate_series(x1, 10, 3) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "generate_series of one BIGINT column, from 0 to it. Hand-written."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["1", "4"],
+  ["3", "1"],
+  ["-2", "0"],
+]
+query = "SELECT generate_series(x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "The length of generate_series of a NULL argument, which is NULL. Hand-written."
+columns = [{ name = "x1", type = "BIGINT" }]
+rows = [
+  ["2"],
+  ["NULL"],
+]
+query = "SELECT len(generate_series(x1, 3)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
