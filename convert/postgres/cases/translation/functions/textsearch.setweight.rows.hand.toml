@@ -1,0 +1,16 @@
+category = "translation"
+construct = "pg.functions.textsearch.setweight"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "p001"
+description = "setweight with arguments of type tsvector, \"char\" on values it accepts, so a recorded case returns rows for the tsvector, \"char\" type obligation. Hand-written."
+columns = [{ name = "x1", type = "tsvector" }, { name = "x2", type = "\"char\"" }]
+rows = [
+  ["'a fat cat'", "'a'"],
+  ["'the:1 cat:2'", "'B'"],
+  ["'b:1A c:2B'", "'d'"],
+]
+query = "SELECT setweight ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

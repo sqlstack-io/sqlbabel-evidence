@@ -1,0 +1,16 @@
+category = "translation"
+construct = "pg.functions.geometry.line"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "p001"
+description = "line with arguments of type point, point on values it accepts, so a recorded case returns rows for the point, point type obligation. Hand-written."
+columns = [{ name = "x1", type = "point" }, { name = "x2", type = "point" }]
+rows = [
+  ["'(1,2)'", "'(3,4)'"],
+  ["'(0,0)'", "'(1,0)'"],
+  ["'(-3.5,4)'", "'(-3.5,5)'"],
+]
+query = "SELECT line ( x1, x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

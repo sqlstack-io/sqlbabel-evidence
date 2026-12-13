@@ -1,0 +1,16 @@
+category = "translation"
+construct = "pg.functions.math.sqrt"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "p001"
+description = "sqrt with arguments of type numeric on values it accepts, so a recorded case returns rows for the numeric type obligation. Hand-written."
+columns = [{ name = "x1", type = "numeric" }]
+rows = [
+  ["2.50"],
+  ["0.01"],
+  ["3.25"],
+]
+query = "SELECT sqrt ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

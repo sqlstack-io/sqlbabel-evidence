@@ -1,0 +1,29 @@
+category = "translation"
+construct = "pg.functions.math.width-bucket"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "p001"
+description = "width_bucket with arguments of type numeric, numeric, numeric, integer on values it accepts, so a recorded case returns rows for the numeric, numeric, numeric, integer type obligation. Hand-written."
+columns = [{ name = "x1", type = "numeric" }, { name = "x2", type = "numeric" }, { name = "x3", type = "numeric" }, { name = "x4", type = "integer" }]
+rows = [
+  ["5.35", "0.024", "10.06", "5"],
+  ["-1", "0", "10", "4"],
+  ["10.06", "0.024", "10.06", "5"],
+]
+query = "SELECT width_bucket ( x1, x2, x3, x4 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "width_bucket with arguments of type double precision, double precision, double precision, integer on values it accepts, so a recorded case returns rows for the double precision, double precision, double precision, integer type obligation. Hand-written."
+columns = [{ name = "x1", type = "double precision" }, { name = "x2", type = "double precision" }, { name = "x3", type = "double precision" }, { name = "x4", type = "integer" }]
+rows = [
+  ["5.35", "0.024", "10.06", "5"],
+  ["-1", "0", "10", "4"],
+  ["10.06", "0.024", "10.06", "5"],
+]
+query = "SELECT width_bucket ( x1, x2, x3, x4 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

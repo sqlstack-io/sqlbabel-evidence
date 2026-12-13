@@ -1,0 +1,16 @@
+category = "translation"
+construct = "pg.functions.datetime.date-bin"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "p001"
+description = "date_bin with arguments of type interval, timestamp without time zone, timestamp without time zone on values it accepts, so a recorded case returns rows for the interval, timestamp without time zone, timestamp without time zone type obligation. Hand-written."
+columns = [{ name = "x1", type = "interval" }, { name = "x2", type = "timestamp without time zone" }, { name = "x3", type = "timestamp without time zone" }]
+rows = [
+  ["'3 days'", "'2016-07-30 12:34:56'", "'2016-07-01 00:00:00'"],
+  ["'1 hour'", "'2024-02-29 00:30:00'", "'2024-02-29 00:00:00'"],
+  ["'15 minutes'", "'1999-12-31 23:59:59.999999'", "'2000-01-01 00:00:00'"],
+]
+query = "SELECT date_bin ( x1, x2, x3 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

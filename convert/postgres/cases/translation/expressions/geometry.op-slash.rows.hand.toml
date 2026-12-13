@@ -1,0 +1,42 @@
+category = "translation"
+construct = "pg.expressions.geometry.op-slash"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "p001"
+description = "/ with arguments of type box, point on values it accepts, so a recorded case returns rows for the box, point type obligation. Hand-written."
+columns = [{ name = "x1", type = "box" }, { name = "x2", type = "point" }]
+rows = [
+  ["'(1,1),(0,0)'", "'(1,2)'"],
+  ["'(2,3),(1,1)'", "'(2,0)'"],
+  ["'(0,0),(0,0)'", "'(-3.5,4)'"],
+]
+query = "SELECT x1 / x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "/ with arguments of type point, point on values it accepts, so a recorded case returns rows for the point, point type obligation. Hand-written."
+columns = [{ name = "x1", type = "point" }, { name = "x2", type = "point" }]
+rows = [
+  ["'(1,2)'", "'(1,2)'"],
+  ["'(0,0)'", "'(2,0)'"],
+  ["'(-3.5,4)'", "'(0,-2)'"],
+]
+query = "SELECT x1 / x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p003"
+description = "/ with arguments of type circle, point on values it accepts, so a recorded case returns rows for the circle, point type obligation. Hand-written."
+columns = [{ name = "x1", type = "circle" }, { name = "x2", type = "point" }]
+rows = [
+  ["'<(0,0),1>'", "'(1,2)'"],
+  ["'<(1,2),3>'", "'(2,0)'"],
+  ["'<(0,0),0>'", "'(-3.5,4)'"],
+]
+query = "SELECT x1 / x2 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

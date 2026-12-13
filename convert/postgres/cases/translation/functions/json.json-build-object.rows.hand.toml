@@ -1,0 +1,29 @@
+category = "translation"
+construct = "pg.functions.json.json-build-object"
+session_profile = "pg-default-v1"
+
+[[case]]
+id = "p001"
+description = "json_build_object with arguments of type integer[] on values it accepts, so a recorded case returns rows for the integer[] type obligation. Hand-written."
+columns = [{ name = "x1", type = "integer[]" }]
+rows = [
+  ["'{1,2}'"],
+  ["'{3,1,2,4}'"],
+  ["'{}'"],
+]
+query = "SELECT json_build_object ( VARIADIC x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "json_build_object with arguments of type text[] on values it accepts, so a recorded case returns rows for the text[] type obligation. Hand-written."
+columns = [{ name = "x1", type = "text[]" }]
+rows = [
+  ["'{a,b}'"],
+  ["'{b,a,c,d}'"],
+  ["'{}'"],
+]
+query = "SELECT json_build_object ( VARIADIC x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
