@@ -1,0 +1,40 @@
+category = "translation"
+construct = "dd.functions.timestamp.try-strptime"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "try_strptime of text with one-digit fields and surrounding spaces: DuckDB reads each as 2024-01-02 00:00:00, by loose rules of its own that no rule reproduces on BigQuery. Receipt of the declared refusal of try_strptime over text. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'2024-01-02'"],
+  ["'2024-1-2'"],
+  ["' 2024-01-02 '"],
+]
+query = "SELECT try_strptime(x1, '%Y-%m-%d') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "try_strptime with two formats over 30 February: DuckDB returns NULL and reads the other rows by the format they fit. Receipt of the declared refusal of try_strptime over text. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'2024-02-30'"],
+  ["'30/01/2024'"],
+  ["'2024-01-02'"],
+]
+query = "SELECT try_strptime(x1, ['%Y-%m-%d', '%d/%m/%Y']) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "try_strptime of text written in the query: a timestamp DuckDB reads by the format, and 30 February, which it returns as NULL. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'a'"],
+]
+query = "SELECT try_strptime('2024-01-02 12:34:56', '%Y-%m-%d %H:%M:%S') AS a, try_strptime('2024-02-30', '%Y-%m-%d') AS b FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
