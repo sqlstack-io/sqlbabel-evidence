@@ -1,0 +1,16 @@
+category = "effect"
+construct = "dd.transaction_session.transactions.abort"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "ABORT undoes an INSERT. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["BEGIN TRANSACTION", "INSERT INTO t VALUES (4, 'w')", "ABORT"]
+unchanged = true
+state = [{ table = "t" }]

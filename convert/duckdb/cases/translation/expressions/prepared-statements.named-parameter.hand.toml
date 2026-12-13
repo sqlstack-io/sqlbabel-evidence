@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.expressions.prepared-statements.named-parameter"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "A named parameter, bound by EXECUTE. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["PREPARE p AS INSERT INTO t VALUES ($a, 'w')", "EXECUTE p(a := 4)"]
+state = [{ table = "t" }]

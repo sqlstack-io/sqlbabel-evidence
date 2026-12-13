@@ -1,0 +1,33 @@
+category = "translation"
+construct = "dd.query.pivot.pivot-pivot-wider"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Simplified PIVOT with listed values, USING and GROUP BY. Hand-written."
+columns = [{ name = "k", type = "BIGINT" }, { name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["1", "'a'", "10", "-3"],
+  ["1", "'b'", "20", "NULL"],
+  ["2", "'a'", "NULL", "7"],
+  ["2", "'c'", "40", "8"],
+  ["3", "'b'", "50", "9"],
+]
+query = "SELECT * FROM (PIVOT (SELECT k, g, x1 FROM input) ON g IN ('a', 'b') USING sum(x1) GROUP BY k) ORDER BY k"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "PIVOT_WIDER with listed values. Hand-written."
+columns = [{ name = "k", type = "BIGINT" }, { name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["1", "'a'", "10", "-3"],
+  ["1", "'b'", "20", "NULL"],
+  ["2", "'a'", "NULL", "7"],
+  ["2", "'c'", "40", "8"],
+  ["3", "'b'", "50", "9"],
+]
+query = "SELECT * FROM (PIVOT_WIDER (SELECT k, g, x1 FROM input) ON g IN ('a', 'c') USING max(x1) GROUP BY k) ORDER BY k"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
