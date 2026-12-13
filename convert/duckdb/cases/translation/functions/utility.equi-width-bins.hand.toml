@@ -1,0 +1,33 @@
+category = "translation"
+construct = "dd.functions.utility.equi-width-bins"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Bins over integers, each boundary an integer. Hand-written."
+columns = [{ name = "k", type = "BIGINT" }, { name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["1", "'a'", "10", "-3"],
+  ["1", "'b'", "20", "NULL"],
+  ["2", "'a'", "NULL", "7"],
+  ["2", "'c'", "40", "8"],
+  ["3", "'b'", "50", "9"],
+]
+query = "SELECT equi_width_bins(0, 10, 3, false) AS a, equi_width_bins(1, 100, 7, false) AS b, equi_width_bins(0, 7, 10, false) AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Nice bins over integers, which may end past max. Hand-written."
+columns = [{ name = "k", type = "BIGINT" }, { name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["1", "'a'", "10", "-3"],
+  ["1", "'b'", "20", "NULL"],
+  ["2", "'a'", "NULL", "7"],
+  ["2", "'c'", "40", "8"],
+  ["3", "'b'", "50", "9"],
+]
+query = "SELECT equi_width_bins(0, 101, 5, true) AS a, equi_width_bins(-7, 7, 4, true) AS b, equi_width_bins(5, 5, 3, true) AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

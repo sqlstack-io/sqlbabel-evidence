@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.transaction_session.set-variable.reset-variable"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "RESET VARIABLE leaves getvariable NULL. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET VARIABLE v = 4", "RESET VARIABLE v", "INSERT INTO t VALUES (getvariable('v'), 'w')"]
+state = [{ table = "t" }]

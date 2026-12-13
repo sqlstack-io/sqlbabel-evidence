@@ -1,0 +1,27 @@
+category = "effect"
+construct = "dd.transaction_session.set-variable.set-variable-to"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "SET VARIABLE with = read by getvariable. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET VARIABLE v = 4", "INSERT INTO t VALUES (getvariable('v'), 'w')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "SET VARIABLE with TO, set twice. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET VARIABLE v TO 'p'", "SET VARIABLE v = 'q'", "INSERT INTO t VALUES (5, getvariable('v'))"]
+state = [{ table = "t" }]

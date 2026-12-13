@@ -1,0 +1,44 @@
+category = "translation"
+construct = "dd.functions.aggregates.median"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "median of DISTINCT values, an odd and an even count of them. Hand-written."
+columns = [{ name = "k", type = "BIGINT" }, { name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["1", "'a'", "10", "-3"],
+  ["1", "'b'", "20", "NULL"],
+  ["2", "'a'", "NULL", "7"],
+  ["2", "'c'", "40", "8"],
+  ["3", "'b'", "50", "9"],
+]
+query = "SELECT median(DISTINCT k) AS a, median(DISTINCT x1) AS b FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "median of 18-digit decimals, averaged in doubles over the unscaled integers. Hand-written."
+columns = [{ name = "v", type = "DECIMAL(18,3)" }]
+rows = [
+  ["123456789012345.678"],
+  ["123456789012345.679"],
+  ["NULL"],
+]
+query = "SELECT median(v) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "median of an odd count of 18-digit decimals, the middle value itself. Hand-written."
+columns = [{ name = "v", type = "DECIMAL(18,3)" }]
+rows = [
+  ["123456789012345.678"],
+  ["-999999999999999.999"],
+  ["999999999999999.998"],
+]
+query = "SELECT median(v) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

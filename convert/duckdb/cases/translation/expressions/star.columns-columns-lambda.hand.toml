@@ -1,0 +1,63 @@
+category = "translation"
+construct = "dd.expressions.star.columns-columns-lambda"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "COLUMNS of a regular expression matching part of each name. Hand-written."
+columns = [{ name = "k", type = "BIGINT" }, { name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["1", "'a'", "10", "-3"],
+  ["1", "'b'", "20", "NULL"],
+  ["2", "'a'", "NULL", "7"],
+  ["2", "'c'", "40", "8"],
+  ["3", "'b'", "50", "9"],
+]
+query = "SELECT COLUMNS('x') FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "COLUMNS of an anchored regular expression. Hand-written."
+columns = [{ name = "k", type = "BIGINT" }, { name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["1", "'a'", "10", "-3"],
+  ["1", "'b'", "20", "NULL"],
+  ["2", "'a'", "NULL", "7"],
+  ["2", "'c'", "40", "8"],
+  ["3", "'b'", "50", "9"],
+]
+query = "SELECT COLUMNS('^x[0-9]$') FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "COLUMNS of a lambda over the names. Hand-written."
+columns = [{ name = "k", type = "BIGINT" }, { name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["1", "'a'", "10", "-3"],
+  ["1", "'b'", "20", "NULL"],
+  ["2", "'a'", "NULL", "7"],
+  ["2", "'c'", "40", "8"],
+  ["3", "'b'", "50", "9"],
+]
+query = "SELECT COLUMNS(lambda c: c LIKE 'x%') FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h004"
+description = "An aggregate of COLUMNS of `*` without one column. Hand-written."
+columns = [{ name = "k", type = "BIGINT" }, { name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["1", "'a'", "10", "-3"],
+  ["1", "'b'", "20", "NULL"],
+  ["2", "'a'", "NULL", "7"],
+  ["2", "'c'", "40", "8"],
+  ["3", "'b'", "50", "9"],
+]
+query = "SELECT min(COLUMNS(* EXCLUDE (g))) FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

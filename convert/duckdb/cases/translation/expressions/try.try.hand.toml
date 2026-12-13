@@ -1,0 +1,48 @@
+category = "translation"
+construct = "dd.expressions.try.try"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "TRY of a cast of text to an integer, NULL where the text reads as no number. Hand-written."
+columns = [{ name = "t", type = "VARCHAR" }]
+rows = [
+  ["'123'"],
+  ["'test'"],
+  ["'235'"],
+  ["''"],
+  ["NULL"],
+]
+query = "SELECT TRY(CAST(t AS INTEGER)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "TRY of an integer division by zero is NULL. Hand-written."
+columns = [{ name = "k", type = "BIGINT" }, { name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["1", "'a'", "10", "-3"],
+  ["1", "'b'", "20", "NULL"],
+  ["2", "'a'", "NULL", "7"],
+  ["2", "'c'", "40", "8"],
+  ["3", "'b'", "50", "9"],
+]
+query = "SELECT TRY(1 // 0) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "TRY of a BIGINT division, NULL for a zero divisor and for the one quotient past BIGINT. Hand-written."
+columns = [{ name = "k", type = "BIGINT" }, { name = "g", type = "VARCHAR" }, { name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["1", "'a'", "10", "0"],
+  ["1", "'b'", "-9223372036854775808", "-1"],
+  ["2", "'a'", "NULL", "7"],
+  ["2", "'c'", "40", "-8"],
+  ["3", "'b'", "-50", "9"],
+]
+query = "SELECT TRY(x1 // x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
