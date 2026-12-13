@@ -1,0 +1,29 @@
+category = "translation"
+construct = "dd.functions.numeric.lcm"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "lcm over BIGINT values whose result is above 2^53, negative values and zeros. Hand-written."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["3037000499", "3037000498"],
+  ["-4", "6"],
+  ["4", "-6"],
+  ["0", "7"],
+  ["9007199254740993", "1"],
+]
+query = "SELECT lcm(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "lcm whose result does not fit a BIGINT: DuckDB raises that the value is out of range. Hand-written."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["4294967296", "4294967295"],
+]
+query = "SELECT lcm(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
