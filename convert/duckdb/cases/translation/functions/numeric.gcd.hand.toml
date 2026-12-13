@@ -1,0 +1,41 @@
+category = "translation"
+construct = "dd.functions.numeric.gcd"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "gcd over BIGINT values above 2^53, negative values and zeros, which a double cannot hold exactly. Hand-written."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["9007199254740993", "3"],
+  ["9223372036854775806", "4611686018427387903"],
+  ["-12", "18"],
+  ["12", "-18"],
+  ["0", "0"],
+  ["0", "-9223372036854775807"],
+]
+query = "SELECT gcd(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "gcd of the BIGINT minimum and 0: DuckDB raises that the absolute value overflows. Hand-written."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["-9223372036854775808", "0"],
+]
+query = "SELECT gcd(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "gcd of the BIGINT minimum and 6. Hand-written."
+columns = [{ name = "x1", type = "BIGINT" }, { name = "x2", type = "BIGINT" }]
+rows = [
+  ["-9223372036854775808", "6"],
+]
+query = "SELECT gcd(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]

@@ -1,0 +1,20 @@
+category = "translation"
+construct = "dd.functions.numeric.nextafter"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "nextafter into and out of the subnormals, across zero, at the largest double and from infinity. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE" }, { name = "x2", type = "DOUBLE" }]
+rows = [
+  ["0", "-1"],
+  ["5e-324", "0"],
+  ["-0.0", "1"],
+  ["2.2250738585072014e-308", "0"],
+  ["1.7976931348623157e308", "'Infinity'"],
+  ["'Infinity'", "0"],
+  ["1", "1"],
+]
+query = "SELECT nextafter(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary", "hand-written"]
