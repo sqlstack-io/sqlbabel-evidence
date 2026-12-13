@@ -1,0 +1,25 @@
+category = "translation"
+construct = "dd.functions.numeric.lgamma"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Log gamma near its zeros, at poles and beyond the range of gamma. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["-191.5"],
+  ["-3.9552942848585975e0"],
+  ["-3"],
+  ["-0.5"],
+  ["0"],
+  ["1e-300"],
+  ["0.9999999999999999e0"],
+  ["1.0000000000000002e0"],
+  ["2"],
+  ["172"],
+  ["1000"],
+  ["'Infinity'"],
+]
+query = "SELECT lgamma(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary", "hand-written"]
