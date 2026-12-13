@@ -1,0 +1,27 @@
+category = "translation"
+construct = "db.functions.colonsign"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "a decimal read from a VARIANT path and cast to STRING, with trailing zeros, exponents, many digits and zero of both signs. Hand-written for the VARIANT and collection follow-up recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'{\"n\":1.50}'"],
+  ["'{\"n\":1.0}'"],
+  ["'{\"n\":0.10}'"],
+  ["'{\"n\":-2.500}'"],
+  ["'{\"n\":100}'"],
+  ["'{\"n\":100.0}'"],
+  ["'{\"n\":0.000}'"],
+  ["'{\"n\":-0.0}'"],
+  ["'{\"n\":1e2}'"],
+  ["'{\"n\":1.5E3}'"],
+  ["'{\"n\":0.001}'"],
+  ["'{\"n\":12345678901234567890.5}'"],
+  ["'{\"n\":1.23456789012345678901234567890}'"],
+  ["'{\"n\":99999999999999999999999999999999999999}'"],
+]
+query = "SELECT parse_json(x1):n::STRING AS s, variant_get(parse_json(x1), '$.n', 'STRING') AS g, CAST(parse_json(x1):n AS STRING) AS c FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
