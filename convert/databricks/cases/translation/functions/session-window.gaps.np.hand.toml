@@ -1,0 +1,82 @@
+category = "translation"
+construct = "db.functions.session-window"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "q001"
+description = "session_window with a gap read from a STRING column, one row per spelling: units singular and plural, upper case, an INTERVAL prefix, signs, fractions of a second, repeated and mixed-sign units, surrounding spaces and a tab. A row whose gap is not an interval, or is not positive, returns nothing. Hand-written for the session window gap recording."
+columns = [{ name = "x1", type = "TIMESTAMP_NTZ" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'10 minutes'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'5 minute'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'INTERVAL 5 MINUTES'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'interval 1 hour'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'1.5 seconds'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'0.000001 seconds'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'1 hour 30 minutes'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'  2 days  '"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'1 week'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'+3 hours'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'- 5 minutes'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'-5 minutes'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'1 day -2 hours'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'1 day 1 day'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'100 milliseconds'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'250 microseconds'"],
+  ["TIMESTAMP_NTZ'2016-01-31 12:00:00'", "'1 month'"],
+  ["TIMESTAMP_NTZ'2016-02-29 12:00:00'", "'1 year'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'2 HOURS 1.5 SECONDS'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "concat('3', chr(9), 'minutes')"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'10 mins'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'1.5 minutes'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'10'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'minutes'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'5minutes'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'1 hour, 2 minutes'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'interval'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'0 seconds'"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'10 minutes ago'"],
+]
+query = "SELECT x2 AS g, SESSION_WINDOW ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "type-combination", "hand-written"]
+
+[[case]]
+id = "q002"
+description = "session_window grouped by a gap read from a STRING column: rows merge while each starts before the latest end so far, a row with a gap that is not an interval and a NULL time are left out. Hand-written for the session window gap recording."
+columns = [{ name = "x1", type = "TIMESTAMP_NTZ" }, { name = "x2", type = "STRING" }, { name = "x3", type = "INT" }]
+rows = [
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'30 minutes'", "1"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:10:00'", "'1 minute'", "2"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:29:59'", "'5 minutes'", "3"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:40:00'", "'not a gap'", "4"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:40:00'", "'10 minutes'", "5"],
+  ["TIMESTAMP_NTZ'2016-07-30 12:50:00'", "'10 minutes'", "6"],
+  ["NULL", "'10 minutes'", "7"],
+]
+query = "SELECT session_window.start AS s, session_window.end AS e, count(*) AS n, sum(x3) AS t FROM input GROUP BY SESSION_WINDOW ( x1 , x2 ) ORDER BY s"
+order = "ordered"
+tags = ["boundary", "null", "hand-written"]
+
+[[case]]
+id = "q003"
+description = "session_window with a gap whose number does not fit in a 64-bit integer. Hand-written for the session window gap recording."
+columns = [{ name = "x1", type = "TIMESTAMP_NTZ" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["TIMESTAMP_NTZ'2016-07-30 12:00:00'", "'9223372036854775808 seconds'"],
+]
+query = "SELECT x2 AS g, SESSION_WINDOW ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "q004"
+description = "session_window of a TIMESTAMP column with a gap read from a STRING column. Hand-written for the session window gap recording."
+columns = [{ name = "x1", type = "TIMESTAMP" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["TIMESTAMP'2016-07-30 12:00:00'", "'10 minutes'"],
+  ["TIMESTAMP'2016-07-30 12:00:00'", "'1 day'"],
+]
+query = "SELECT x2 AS g, SESSION_WINDOW ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
