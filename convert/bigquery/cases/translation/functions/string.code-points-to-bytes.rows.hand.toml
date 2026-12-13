@@ -1,0 +1,12 @@
+category = "translation"
+construct = "bq.functions.string.code-points-to-bytes"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "CODE_POINTS_TO_BYTES preserves zero, ASCII and high bytes in order."
+columns = [{ name = "x1", type = "ARRAY<INT64>" }]
+rows = [["[0, 65, 128, 255]"], ["[233, 98]"], ["[]"]]
+query = "SELECT CODE_POINTS_TO_BYTES(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
