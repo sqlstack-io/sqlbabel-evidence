@@ -1,0 +1,51 @@
+category = "translation"
+construct = "db.functions.st-astext"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "st_astext and st_asgeojson of coordinates at every power of ten from 1e-10 to 1e8, each beside one with more digits in the same decade. Hand-written for the geometry follow-up recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'POINT(1e-10 1.2345e-10)'"],
+  ["'POINT(1e-9 1.2345e-9)'"],
+  ["'POINT(1e-8 1.2345e-8)'"],
+  ["'POINT(1e-7 1.2345e-7)'"],
+  ["'POINT(1e-6 1.2345e-6)'"],
+  ["'POINT(1e-5 1.2345e-5)'"],
+  ["'POINT(1e-4 1.2345e-4)'"],
+  ["'POINT(1e-3 1.2345e-3)'"],
+  ["'POINT(1e-2 1.2345e-2)'"],
+  ["'POINT(1e-1 1.2345e-1)'"],
+  ["'POINT(1e0 1.2345e0)'"],
+  ["'POINT(1e1 1.2345e1)'"],
+  ["'POINT(1e2 1.2345e2)'"],
+  ["'POINT(1e3 1.2345e3)'"],
+  ["'POINT(1e4 1.2345e4)'"],
+  ["'POINT(1e5 1.2345e5)'"],
+  ["'POINT(1e6 1.2345e6)'"],
+  ["'POINT(1e7 1.2345e7)'"],
+  ["'POINT(1e8 1.2345e8)'"],
+]
+query = "SELECT st_astext(st_geomfromtext(x1)) AS t, st_asgeojson(st_geomfromtext(x1)) AS j FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p002"
+description = "st_astext and st_asgeojson of coordinates either side of the decades where the written form may switch between decimal and scientific. Hand-written for the geometry follow-up recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'POINT(0.0009999 0.001)'"],
+  ["'POINT(0.0010001 -0.001)'"],
+  ["'POINT(0.00012345 -0.00099999)'"],
+  ["'POINT(99999.99 100000)'"],
+  ["'POINT(100000.5 -100000)'"],
+  ["'POINT(999999 999999.5)'"],
+  ["'POINT(1000000 1234567.5)'"],
+  ["'POINT(9999999 10000000)'"],
+  ["'POINT(12345678.5 -1.5e-7)'"],
+]
+query = "SELECT st_astext(st_geomfromtext(x1)) AS t, st_asgeojson(st_geomfromtext(x1)) AS j FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]

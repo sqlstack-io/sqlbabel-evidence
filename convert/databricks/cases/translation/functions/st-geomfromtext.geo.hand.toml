@@ -1,0 +1,38 @@
+category = "translation"
+construct = "db.functions.st-geomfromtext"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "st_geomfromtext of a MULTIPOINT without inner parentheses and a LINESTRING Z. Hand-written for the geometry follow-up recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'MULTIPOINT(1 2, 3 4)'"],
+  ["'LINESTRING Z (0 0 1,1 1 2)'"],
+]
+query = "SELECT st_astext(st_geomfromtext(x1)) AS t, st_asgeojson(st_geomfromtext(x1)) AS j, st_srid(st_geomfromtext(x1)) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p002"
+description = "st_geomfromtext of an empty GEOMETRYCOLLECTION and an empty MULTIPOINT. Hand-written for the geometry follow-up recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'GEOMETRYCOLLECTION EMPTY'"],
+  ["'MULTIPOINT EMPTY'"],
+]
+query = "SELECT st_astext(st_geomfromtext(x1)) AS t, st_asgeojson(st_geomfromtext(x1)) AS j, st_srid(st_geomfromtext(x1)) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p003"
+description = "st_geomfromtext of a MULTIPOINT holding an empty point. Hand-written for the geometry follow-up recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'MULTIPOINT((1 2),EMPTY)'"],
+]
+query = "SELECT st_astext(st_geomfromtext(x1)) AS t, st_asgeojson(st_geomfromtext(x1)) AS j, st_srid(st_geomfromtext(x1)) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]

@@ -1,0 +1,84 @@
+category = "translation"
+construct = "db.functions.st-geomfromgeojson"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "st_geomfromgeojson of a point with a bbox, a crs, or empty properties. Hand-written for the geometry follow-up recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'{\"type\":\"Point\",\"coordinates\":[1,2],\"bbox\":[1,2,1,2]}'"],
+  ["'{\"type\":\"Point\",\"coordinates\":[1,2],\"crs\":{\"type\":\"name\",\"properties\":{\"name\":\"EPSG:4326\"}}}'"],
+  ["'{\"type\":\"Point\",\"coordinates\":[1,2],\"properties\":{}}'"],
+]
+query = "SELECT st_astext(st_geomfromgeojson(x1)) AS t, st_asgeojson(st_geomfromgeojson(x1)) AS j, st_srid(st_geomfromgeojson(x1)) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p002"
+description = "st_geomfromgeojson of a MultiPoint and a point with three coordinates. Hand-written for the geometry follow-up recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'{\"type\":\"MultiPoint\",\"coordinates\":[[1,2],[3,4]]}'"],
+  ["'{\"type\":\"Point\",\"coordinates\":[1,2,3]}'"],
+]
+query = "SELECT st_astext(st_geomfromgeojson(x1)) AS t, st_asgeojson(st_geomfromgeojson(x1)) AS j, st_srid(st_geomfromgeojson(x1)) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "p003"
+description = "st_geomfromgeojson of coordinates in exponent form, small and large, read back as text. Hand-written for the geometry follow-up recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'{\"type\":\"Point\",\"coordinates\":[1e-7,1.5e7]}'"],
+  ["'{\"type\":\"Point\",\"coordinates\":[-2.5E-4,123456.5]}'"],
+]
+query = "SELECT st_astext(st_geomfromgeojson(x1)) AS t, st_asgeojson(st_geomfromgeojson(x1)) AS j, st_srid(st_geomfromgeojson(x1)) AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p004"
+description = "st_geomfromgeojson of a lower-case type name. Hand-written for the geometry follow-up recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'{\"type\":\"point\",\"coordinates\":[1,2]}'"],
+]
+query = "SELECT st_astext(st_geomfromgeojson(x1)) AS t FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p005"
+description = "st_geomfromgeojson of a Point whose coordinates are nested one level too deep. Hand-written for the geometry follow-up recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'{\"type\":\"Point\",\"coordinates\":[[1,2]]}'"],
+]
+query = "SELECT st_astext(st_geomfromgeojson(x1)) AS t FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p006"
+description = "st_geomfromgeojson of a coordinate given as a JSON string. Hand-written for the geometry follow-up recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'{\"type\":\"Point\",\"coordinates\":[\"1\",2]}'"],
+]
+query = "SELECT st_astext(st_geomfromgeojson(x1)) AS t FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p007"
+description = "st_geomfromgeojson of a coordinate outside the DOUBLE range. Hand-written for the geometry follow-up recording."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'{\"type\":\"Point\",\"coordinates\":[1e400,2]}'"],
+]
+query = "SELECT st_astext(st_geomfromgeojson(x1)) AS t FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
