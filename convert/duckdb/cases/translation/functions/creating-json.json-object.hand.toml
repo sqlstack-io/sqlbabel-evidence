@@ -11,4 +11,16 @@ rows = [
 ]
 query = "SELECT json_object(x1, 1) AS r FROM input ORDER BY ordinal"
 order = "ordered"
+tags = ["error-parity", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "json_object with its key read from a VARCHAR column. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [
+  ["'a'"],
+  ["'b,c'"],
+]
+query = "SELECT json_object(x1, 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
 tags = ["type-combination", "hand-written"]

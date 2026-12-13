@@ -13,3 +13,15 @@ tags = ["effect", "hand-written"]
 [case.effect]
 statements = ["PREPARE p AS INSERT INTO t VALUES ($1, 'w')", "EXECUTE p(4)"]
 state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "Positional parameters numbered out of their written order, each bound by its number. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["PREPARE p AS INSERT INTO t VALUES ($2, $1)", "EXECUTE p('w', 4)", "EXECUTE p(NULL, 5)"]
+state = [{ table = "t" }]
