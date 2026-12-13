@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.ddl.alter-table.alter"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "A column added with a default after another column's default was set, then a row inserted without either: the old rows hold the new default and the new row both. Hand-written."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ALTER TABLE t ALTER COLUMN a SET DEFAULT 9", "ALTER TABLE t ADD COLUMN c DOUBLE DEFAULT 1.5", "INSERT INTO t (b) VALUES ('d')"]
+state = [{ table = "t" }]
