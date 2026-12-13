@@ -1,0 +1,15 @@
+category = "translation"
+construct = "dd.expressions.case"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "CASE whose branches are the constants 0.0 and -0.0 over input rows of 1.5 and -1.5. DuckDB returns each branch's zero; BigQuery merges equal branch constants and returns the first branch's zero in both rows. Hand-written."
+columns = [{ name = "x1", type = "DOUBLE" }]
+rows = [
+  ["1.5"],
+  ["-1.5"],
+]
+query = "SELECT CASE WHEN x1 > 0 THEN CAST('0.0' AS DOUBLE) ELSE CAST('-0.0' AS DOUBLE) END AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
