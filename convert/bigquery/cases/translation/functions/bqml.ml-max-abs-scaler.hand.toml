@@ -1,0 +1,21 @@
+category = "translation"
+construct = "bq.functions.bqml.ml-max-abs-scaler"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Scale by the magnitude of a negative minimum, ignoring NULL."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [["-8"], ["-2"], ["0"], ["4"], ["NULL"]]
+query = "SELECT ML.MAX_ABS_SCALER(x1) OVER () AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "A zero maximum maps non-NULL inputs to zero."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [["0"], ["0"], ["NULL"]]
+query = "SELECT ML.MAX_ABS_SCALER(x1) OVER () AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
