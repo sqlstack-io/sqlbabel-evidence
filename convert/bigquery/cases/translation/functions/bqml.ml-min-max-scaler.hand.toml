@@ -1,0 +1,21 @@
+category = "translation"
+construct = "bq.functions.bqml.ml-min-max-scaler"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Scale negative and positive inputs to the unit interval, including NULL."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [["-8"], ["-2"], ["0"], ["4"], ["NULL"]]
+query = "SELECT ML.MIN_MAX_SCALER(x1) OVER () AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Inputs equal after rounding to FLOAT64 map to zero, preserving NULL."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [["9007199254740992"], ["9007199254740993"], ["NULL"]]
+query = "SELECT ML.MIN_MAX_SCALER(x1) OVER () AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]

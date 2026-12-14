@@ -1,0 +1,21 @@
+category = "translation"
+construct = "bq.functions.bqml.ml-ngrams"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Overlapping bigrams, a short document, an empty document and a NULL document."
+columns = [{ name = "x1", type = "ARRAY<STRING>" }]
+rows = [["['a','b','é','d']"], ["['one']"], ["[]"], ["NULL"]]
+query = "SELECT ML.NGRAMS(x1, [2, 2], '|') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Default spacing keeps empty tokens in trigrams."
+columns = [{ name = "x1", type = "ARRAY<STRING>" }]
+rows = [["['a','','b']"], ["['one','two','three','four']"]]
+query = "SELECT ML.NGRAMS(x1, [3, 3]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]

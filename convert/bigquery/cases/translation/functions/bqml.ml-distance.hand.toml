@@ -1,0 +1,21 @@
+category = "translation"
+construct = "bq.functions.bqml.ml-distance"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Default Euclidean distance over dense vectors with a NULL input."
+columns = [{ name = "x1", type = "ARRAY<FLOAT64>" }]
+rows = [["[3.0, 4.0]"], ["[-3.0, 2.0]"], ["[0.0, 0.0]"], ["NULL"]]
+query = "SELECT ML.DISTANCE(x1, [0.0, 2.0]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "A large term at either end exposes the order of summation."
+columns = [{ name = "x1", type = "ARRAY<FLOAT64>" }]
+rows = [["[134217728.0, 1.0, 1.0, 1.0, 1.0]"], ["[1.0, 1.0, 1.0, 1.0, 134217728.0]"]]
+query = "SELECT ML.DISTANCE(x1, [0.0, 0.0, 0.0, 0.0, 0.0]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]

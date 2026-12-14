@@ -1,0 +1,21 @@
+category = "translation"
+construct = "bq.functions.bqml.ml-bucketize"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Default bucket labels around each split, including equality and NULL."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [["-12"], ["-10"], ["-1"], ["0"], ["4"], ["5"], ["6"], ["NULL"]]
+query = "SELECT ML.BUCKETIZE(x1, [-10, 0, 5]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Integer split and inputs round to FLOAT64 before comparison."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [["9007199254740991"], ["9007199254740992"], ["9007199254740993"], ["9007199254740994"]]
+query = "SELECT ML.BUCKETIZE(x1, [9007199254740993]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "hand-written"]
