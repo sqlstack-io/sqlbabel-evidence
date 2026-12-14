@@ -1,0 +1,17 @@
+category = "translation"
+construct = "db.functions.session-window"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "q001"
+description = "Compare a Kelvin sign in week and a dotted capital I in minute with their ASCII spellings."
+columns = [{ name = "x1", type = "TIMESTAMP_NTZ" }, { name = "x2", type = "STRING" }]
+rows = [
+  ["TIMESTAMP_NTZ'2024-02-27 12:00:00'", "'1 weeK'"],
+  ["TIMESTAMP_NTZ'2024-02-27 12:00:00'", "'1 week'"],
+  ["TIMESTAMP_NTZ'2024-02-27 12:00:00'", "'2 MİNUTES'"],
+  ["TIMESTAMP_NTZ'2024-02-27 12:00:00'", "'2 MINUTES'"],
+]
+query = "SELECT x2 AS g, SESSION_WINDOW ( x1 , x2 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "type-combination", "hand-written"]

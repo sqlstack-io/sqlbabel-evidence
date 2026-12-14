@@ -1,0 +1,15 @@
+category = "translation"
+construct = "db.functions.schema-of-json"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "p001"
+description = "Infer a schema per STRING row, sorting the fields and retaining array element types."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [
+  ["'{\"qty\":3,\"active\":true,\"item\":\"pen\"}'"],
+  ["'{\"qty\":[2,5],\"item\":[\"pen\",\"book\"]}'"],
+]
+query = "SELECT SCHEMA_OF_JSON ( x1 ) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
