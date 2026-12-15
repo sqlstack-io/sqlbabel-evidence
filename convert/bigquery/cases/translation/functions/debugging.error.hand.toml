@@ -1,0 +1,12 @@
+category = "translation"
+construct = "bq.functions.debugging.error"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "IF returns the selected string without evaluating ERROR in the other branch. Hand-written."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [["'BigQuery'"]]
+query = "SELECT IF(x1 = 'BigQuery', 'ok', ERROR(CONCAT('bad: ', x1))) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
