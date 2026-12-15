@@ -15,3 +15,21 @@ rows = [
 query = "SELECT ARRAY_AGG(x1) AS r FROM input"
 order = "ordered"
 tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Count the NULL element in an intermediate array and skip it only with IGNORE NULLS."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [["3"], ["NULL"], ["1"], ["2"]]
+query = "SELECT ARRAY_LENGTH(ARRAY_AGG(x1 RESPECT NULLS ORDER BY ordinal)) AS kept, ARRAY_LENGTH(ARRAY_AGG(x1 IGNORE NULLS ORDER BY ordinal)) AS skipped FROM input"
+order = "ordered"
+tags = ["null", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "Reject a NULL element when writing the final array."
+columns = [{ name = "x1", type = "INT64" }]
+rows = [["3"], ["NULL"], ["1"], ["2"]]
+query = "SELECT ARRAY_AGG(x1 RESPECT NULLS ORDER BY ordinal) AS r FROM input"
+order = "ordered"
+tags = ["null", "hand-written"]
