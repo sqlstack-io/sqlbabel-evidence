@@ -1,0 +1,12 @@
+category = "translation"
+construct = "bq.functions.geography.st-astext"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Render point coordinates at the antimeridian, poles and scientific notation boundary."
+columns = [{ name = "x1", type = "GEOGRAPHY" }]
+rows = [["ST_GEOGPOINT(-180, 90)"], ["ST_GEOGPOINT(180, -90)"], ["ST_GEOGPOINT(-0.0, 0.000001)"], ["ST_GEOGPOINT(0.0001, -0.00001)"], ["ST_GEOGPOINT(-179.999999, 89.999999)"], ["NULL"]]
+query = "SELECT ST_ASTEXT(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary", "hand-written"]
