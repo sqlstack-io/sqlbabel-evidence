@@ -28,3 +28,12 @@ rows = [
 query = "SELECT RANGE_START(x1) AS s, RANGE_END(x1) AS e, COUNT(*) AS n FROM input GROUP BY x1 ORDER BY s NULLS LAST, e NULLS LAST"
 order = "ordered"
 tags = ["boundary", "hand-written"]
+
+[[case]]
+id = "h003"
+description = "SAFE_CAST distinguishes a NULL range from a range with two unbounded ends. Hand-written."
+columns = []
+rows = [[]]
+query = "SELECT SAFE_CAST('[2020-01-01,2020-01-02)' AS RANGE<DATE>) IS NULL AS missing_space, SAFE_CAST('[2020-01-01,  2020-01-02)' AS RANGE<DATE>) IS NULL AS extra_space, SAFE_CAST('[2020-02-01, 2020-01-01)' AS RANGE<DATE>) IS NULL AS reversed_bounds, SAFE_CAST('[2020-01-01, 2020-01-01)' AS RANGE<DATE>) IS NULL AS equal_bounds, SAFE_CAST('[NULL, UNBOUNDED)' AS RANGE<DATE>) IS NULL AS unbounded_range FROM input"
+order = "ordered"
+tags = ["boundary", "hand-written"]
