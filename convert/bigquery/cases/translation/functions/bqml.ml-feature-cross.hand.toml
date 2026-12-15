@@ -1,0 +1,12 @@
+category = "translation"
+construct = "bq.functions.bqml.ml-feature-cross"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Cross two named strings in field order, including missing and empty values."
+columns = [{ name = "x1", type = "STRING" }, { name = "x2", type = "STRING" }]
+rows = [["'b'", "'e'"], ["NULL", "'e'"], ["'f'", "NULL"], ["NULL", "NULL"], ["''", "''"], ["'a_b'", "'c'"]]
+query = "SELECT ML.FEATURE_CROSS(STRUCT(x1 AS z, x2 AS a)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
