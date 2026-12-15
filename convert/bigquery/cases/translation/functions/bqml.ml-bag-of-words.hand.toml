@@ -1,0 +1,12 @@
+category = "translation"
+construct = "bq.functions.bqml.ml-bag-of-words"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Rank terms by document count and combine unknown and NULL tokens in index order."
+columns = [{ name = "x1", type = "ARRAY<STRING>" }]
+rows = [["['z','z','a',NULL,'c']"], ["['c','c','a','z']"], ["[]"], ["NULL"]]
+query = "SELECT ML.BAG_OF_WORDS(x1, 2, 1) OVER () AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

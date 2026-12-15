@@ -1,0 +1,21 @@
+category = "translation"
+construct = "bq.functions.bqml.ml-imputer"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Fill a missing word with the greater of two equally frequent strings."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [["NULL"], ["'z'"], ["'b'"], ["'b'"], ["'z'"], ["'c'"]]
+query = "SELECT ML.IMPUTER(x1, 'most_frequent') OVER () AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "Leave missing words NULL without a replacement."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [["NULL"], ["NULL"]]
+query = "SELECT ML.IMPUTER(x1, 'most_frequent') OVER () AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "hand-written"]
