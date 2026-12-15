@@ -1,0 +1,17 @@
+category = "translation"
+construct = "dd.functions.json-functions.json-transform"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "JSON to VARCHAR uses scalar exponent notation only for floating values, not integers or nested JSON. Hand-written."
+columns = [{ name = "x1", type = "JSON" }]
+rows = [
+  ["'{\"a\":1e20}'"],
+  ["'{\"a\":1e-7}'"],
+  ["'{\"a\":10000000000000000}'"],
+  ["'{\"a\":[1e20,1e-7]}'"],
+]
+query = "SELECT json_transform(x1, '{\"a\":\"VARCHAR\"}') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary", "hand-written"]
