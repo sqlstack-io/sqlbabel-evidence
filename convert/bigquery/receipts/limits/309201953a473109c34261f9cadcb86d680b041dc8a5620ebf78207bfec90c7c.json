@@ -1,0 +1,21 @@
+{
+  "form": "bq.query.call-pipe",
+  "sql": "CREATE TEMP TABLE FUNCTION plus_one(t TABLE<x INT64>) AS (SELECT x + 1 AS r FROM t); FROM (SELECT 2 AS x) |> CALL plus_one();",
+  "code": "SBL0003",
+  "construct": "node:table",
+  "documentation": "https://docs.cloud.google.com/bigquery/docs/table-functions",
+  "control": {
+    "configuration": {
+      "useLegacySql": false,
+      "useQueryCache": false,
+      "maximumBytesBilled": "0"
+    },
+    "job_id_sha256": "a4072683ccaa88fc3f419334d1588f41440cdb02dafbbed0e05f219119012360",
+    "recorded_at": "2026-12-15T21:13:08Z",
+    "processed": "0",
+    "billed": "0",
+    "error": "Query error: CREATE TEMPORARY TABLE FUNCTION statements are not currently supported. at [1:1]",
+    "schema": null,
+    "rows": []
+  }
+}

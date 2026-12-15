@@ -1,0 +1,20 @@
+{
+  "form": "bq.ddl.data-definition-language.alter-column-set-options-append",
+  "sql": "ALTER TABLE fixture.items ALTER COLUMN quantity SET OPTIONS(data_policies += [\"{'name':'example-project.region-us.fixture'}\"])",
+  "code": "SBL0003",
+  "construct": "node:table",
+  "documentation": "https://docs.cloud.google.com/bigquery/docs/column-data-masking",
+  "control": {
+    "cap": 0,
+    "job_id_sha256": "3c67f5762f55fa112e83124c9912b980a13c8c1f573cfd59c8ceed07e7141635",
+    "rows": null,
+    "recorded_at": "2026-12-15T21:16:18Z",
+    "processed": "0",
+    "billed": "0",
+    "observation": "quantity: policy attached",
+    "setup": [
+      "CREATE TABLE fixture.items (quantity INT64)",
+      "CREATE DATA_POLICY `example-project.region-us.fixture` OPTIONS(data_policy_type='DATA_MASKING_POLICY', masking_expression='ALWAYS_NULL')"
+    ]
+  }
+}

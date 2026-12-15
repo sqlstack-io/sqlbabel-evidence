@@ -1,0 +1,77 @@
+{
+  "form": "bq.functions.bqml.ml-metrics",
+  "sql": "SELECT * FROM ML.METRICS((SELECT 2.0 AS predicted, 3.0 AS actual UNION ALL SELECT 4.0, 4.0), predicted_col => 'predicted', actual_col => 'actual', task_type => 'regression')",
+  "code": "SBL0002",
+  "construct": "node:from",
+  "documentation": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-metrics",
+  "control": {
+    "configuration": {
+      "useLegacySql": false,
+      "useQueryCache": false,
+      "maximumBytesBilled": "0"
+    },
+    "job_id_sha256": "0fe59ab30084bb5a3803aaa338c8aba712be424f20c7cd5fc5c2bd7bdeb857a6",
+    "recorded_at": "2026-12-15T21:13:01Z",
+    "processed": "0",
+    "billed": "0",
+    "error": null,
+    "schema": {
+      "fields": [
+        {
+          "name": "mean_absolute_error",
+          "type": "FLOAT",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "mean_squared_error",
+          "type": "FLOAT",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "mean_squared_log_error",
+          "type": "FLOAT",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "median_absolute_error",
+          "type": "FLOAT",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "r2_score",
+          "type": "FLOAT",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "explained_variance",
+          "type": "FLOAT",
+          "mode": "NULLABLE"
+        }
+      ]
+    },
+    "rows": [
+      {
+        "f": [
+          {
+            "v": "0.5"
+          },
+          {
+            "v": "0.5"
+          },
+          {
+            "v": "0.04138048740507583"
+          },
+          {
+            "v": "0.0"
+          },
+          {
+            "v": "-1.0"
+          },
+          {
+            "v": "0.0"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "form": "bq.functions.bqml.ml-features-at-time",
+  "sql": "SELECT * FROM ML.FEATURES_AT_TIME((SELECT 'a' AS entity_id, TIMESTAMP '2024-01-01' AS feature_timestamp, 42 AS quantity), time => TIMESTAMP '2024-01-02')",
+  "code": "SBL0002",
+  "construct": "node:from",
+  "documentation": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-feature-time",
+  "control": {
+    "configuration": {
+      "useLegacySql": false,
+      "useQueryCache": false,
+      "maximumBytesBilled": "0"
+    },
+    "job_id_sha256": "cb786c900be5f5163accdc27d890c6e160a10ebabbb548da0eb01e377cc4c00b",
+    "recorded_at": "2026-12-15T21:13:02Z",
+    "processed": "0",
+    "billed": "0",
+    "error": null,
+    "schema": {
+      "fields": [
+        {
+          "name": "entity_id",
+          "type": "STRING",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "feature_timestamp",
+          "type": "TIMESTAMP",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "quantity",
+          "type": "INTEGER",
+          "mode": "NULLABLE"
+        }
+      ]
+    },
+    "rows": [
+      {
+        "f": [
+          {
+            "v": "a"
+          },
+          {
+            "v": "1704153600000000"
+          },
+          {
+            "v": "42"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "form": "bq.ddl.create-function.returns-language-options-as",
+  "sql": "CREATE TEMP FUNCTION twice(x FLOAT64) RETURNS FLOAT64 LANGUAGE js OPTIONS (library = ARRAY<STRING>[]) AS 'return x * 2;'; SELECT twice(3.0) AS r;",
+  "code": "SBL0002",
+  "construct": "node:create_function",
+  "documentation": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language",
+  "control": {
+    "configuration": {
+      "useLegacySql": false,
+      "useQueryCache": false,
+      "maximumBytesBilled": "0"
+    },
+    "job_id_sha256": "21733590de60a510fcb4be31b1c9e057304e5a3ec859ef7f04ea609ee30bc485",
+    "recorded_at": "2026-12-15T21:13:38Z",
+    "processed": "0",
+    "billed": "0",
+    "error": null,
+    "schema": {
+      "fields": [
+        {
+          "name": "r",
+          "type": "FLOAT",
+          "mode": "NULLABLE"
+        }
+      ]
+    },
+    "rows": [
+      {
+        "f": [
+          {
+            "v": "6.0"
+          }
+        ]
+      }
+    ]
+  }
+}

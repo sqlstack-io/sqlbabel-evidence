@@ -1,0 +1,20 @@
+{
+  "form": "bq.ddl.alter-materialized-view-set-options",
+  "sql": "ALTER MATERIALIZED VIEW fixture.totals SET OPTIONS(description='Item count')",
+  "code": "SBL0003",
+  "construct": "node:table",
+  "documentation": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language",
+  "control": {
+    "cap": 0,
+    "job_id_sha256": "09ae1b4bc17c4e1085e472bc2a3a1d0649b06b7d201ed0893315518cb0bafa32",
+    "rows": null,
+    "recorded_at": "2026-12-15T21:16:14Z",
+    "processed": "0",
+    "billed": "0",
+    "observation": "description: Item count",
+    "setup": [
+      "CREATE TABLE fixture.items (quantity INT64)",
+      "CREATE MATERIALIZED VIEW fixture.totals OPTIONS(enable_refresh=false) AS SELECT COUNT(*) AS n FROM fixture.items"
+    ]
+  }
+}

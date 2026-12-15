@@ -1,0 +1,21 @@
+{
+  "form": "bq.ddl.drop-materialized-view",
+  "sql": "DROP MATERIALIZED VIEW fixture.totals",
+  "code": "SBL0002",
+  "construct": "node:drop_view",
+  "documentation": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language",
+  "control": {
+    "cap": 0,
+    "job_id_sha256": "3738e1a14a85d5e00471e521d634f0d854363a6493e9c4509ac1167a25ed4b65",
+    "rows": null,
+    "recorded_at": "2026-12-15T21:16:15Z",
+    "processed": "0",
+    "billed": "0",
+    "observation": "HTTP 404",
+    "setup": [
+      "CREATE TABLE fixture.items (quantity INT64)",
+      "CREATE MATERIALIZED VIEW fixture.totals OPTIONS(enable_refresh=false) AS SELECT COUNT(*) AS n FROM fixture.items",
+      "ALTER MATERIALIZED VIEW fixture.totals SET OPTIONS(description='Item count')"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "form": "bq.functions.aggregate.agg",
+  "sql": "SELECT AGG(L_total_quantity) AS r FROM GRAPH_EXPAND('fixture.inventory')",
+  "code": "SBL0002",
+  "construct": "node:from",
+  "documentation": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions#agg",
+  "control": {
+    "cap": 20971520,
+    "job_id_sha256": "10f8fa768bd0463d6c57509e6911d2cd10a31adf295c23d706212d05ecc2b072",
+    "rows": [
+      {
+        "f": [
+          {
+            "v": "7"
+          }
+        ]
+      }
+    ],
+    "recorded_at": "2026-12-15T21:16:23Z",
+    "processed": "32",
+    "billed": "20971520",
+    "observation": "statement completed",
+    "setup": [
+      "CREATE TABLE fixture.places (id INT64 PRIMARY KEY NOT ENFORCED, quantity INT64) AS SELECT 1 AS id, 7 AS quantity",
+      "CREATE TABLE fixture.shops (id INT64 PRIMARY KEY NOT ENFORCED, place INT64 REFERENCES fixture.places(id) NOT ENFORCED) AS SELECT 2 AS id, 1 AS place UNION ALL SELECT 3, 1",
+      "CREATE PROPERTY GRAPH fixture.inventory NODE TABLES (fixture.shops AS S, fixture.places AS L PROPERTIES (id, quantity, MEASURE(SUM(quantity)) AS total_quantity)) EDGE TABLES (fixture.shops AS SL SOURCE KEY (place) REFERENCES L(id) DESTINATION KEY (id) REFERENCES S(id))"
+    ]
+  }
+}

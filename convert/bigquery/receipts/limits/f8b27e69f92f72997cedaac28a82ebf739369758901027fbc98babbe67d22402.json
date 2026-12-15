@@ -1,0 +1,89 @@
+{
+  "form": "bq.functions.bqml.ml-correlation",
+  "sql": "SELECT * FROM ML.CORRELATION((SELECT x, 2*x AS y FROM UNNEST([1,2,3]) x), target_col => 'x', target_correlation_cols => ['y'])",
+  "code": "SBL0002",
+  "construct": "node:from",
+  "documentation": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-correlation",
+  "control": {
+    "configuration": {
+      "useLegacySql": false,
+      "useQueryCache": false,
+      "maximumBytesBilled": "0"
+    },
+    "job_id_sha256": "04ef7791ebd255730faa6d218857d58548102e391820af84e34bd0949be61165",
+    "recorded_at": "2026-12-15T21:13:00Z",
+    "processed": "0",
+    "billed": "0",
+    "error": null,
+    "schema": {
+      "fields": [
+        {
+          "name": "segment",
+          "type": "RECORD",
+          "mode": "REPEATED",
+          "fields": [
+            {
+              "name": "dimension_col",
+              "type": "STRING",
+              "mode": "NULLABLE"
+            },
+            {
+              "name": "dimension_value",
+              "type": "JSON",
+              "mode": "NULLABLE"
+            }
+          ]
+        },
+        {
+          "name": "target_col",
+          "type": "STRING",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "corr_col",
+          "type": "STRING",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "correlation",
+          "type": "FLOAT",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "segment_size",
+          "type": "INTEGER",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "segment_proportion",
+          "type": "FLOAT",
+          "mode": "NULLABLE"
+        }
+      ]
+    },
+    "rows": [
+      {
+        "f": [
+          {
+            "v": []
+          },
+          {
+            "v": "x"
+          },
+          {
+            "v": "y"
+          },
+          {
+            "v": "1.0"
+          },
+          {
+            "v": "3"
+          },
+          {
+            "v": "1.0"
+          }
+        ]
+      }
+    ]
+  }
+}
