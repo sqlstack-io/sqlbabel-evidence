@@ -1,0 +1,18 @@
+{
+  "form": "dd.query.friendly-sql.replacement-scan",
+  "sql": "FROM 'items.csv'",
+  "code": "SBL0002",
+  "construct": "node:from",
+  "documentation": "https://docs.cloud.google.com/bigquery/docs/external-data-cloud-storage",
+  "control": {
+    "version": "2.0.0",
+    "setup": [
+      "COPY (SELECT 1 AS x) TO 'items.csv' (HEADER)"
+    ],
+    "rows": [
+      [
+        1
+      ]
+    ]
+  }
+}

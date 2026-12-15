@@ -1,0 +1,18 @@
+{
+  "form": "dd.query.with.data-modifying",
+  "sql": "WITH added AS (INSERT INTO items VALUES (3) RETURNING x) SELECT x FROM added",
+  "code": "SBL0002",
+  "construct": "node:with",
+  "documentation": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#simple_cte",
+  "control": {
+    "version": "2.0.0",
+    "setup": [
+      "CREATE TABLE items (x INTEGER)"
+    ],
+    "rows": [
+      [
+        3
+      ]
+    ]
+  }
+}
