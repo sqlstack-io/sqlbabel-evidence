@@ -120,7 +120,7 @@ tags = ["boundary"]
 
 [[case]]
 id = "t011_boundary"
-description = "list_resize to 1,048,577 elements, one past BigQuery's GENERATE_ARRAY limit, which the converted SQL raises on."
+description = "list_resize to 1,048,577 elements, one past BigQuery's GENERATE_ARRAY limit."
 columns = [{ name = "x1", type = "INTEGER[]" }, { name = "x2", type = "BIGINT" }]
 rows = [
   ["[1]", "1048577"],
@@ -128,4 +128,3 @@ rows = [
 query = "SELECT length(list_resize(x1, x2)) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
-expected_divergence = "list_size_raise"
