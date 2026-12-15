@@ -1,0 +1,12 @@
+category = "translation"
+construct = "bq.functions.bqml.ml-one-hot-encoder"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Keep categories at the threshold and map rare and NULL inputs to index zero."
+columns = [{ name = "x1", type = "STRING" }]
+rows = [["'z'"], ["'a'"], ["'a'"], ["'z'"], ["'a'"], ["'b'"], ["NULL"]]
+query = "SELECT ML.ONE_HOT_ENCODER(x1, 'none', 3, 2) OVER () AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
