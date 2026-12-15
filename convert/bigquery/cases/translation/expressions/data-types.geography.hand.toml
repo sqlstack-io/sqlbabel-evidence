@@ -1,0 +1,12 @@
+category = "translation"
+construct = "bq.expressions.data-types.geography"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "An explicit GEOGRAPHY cast preserves both a point's text and a missing point."
+columns = [{ name = "x1", type = "GEOGRAPHY" }]
+rows = [["ST_GEOGPOINT(-73.9857, 40.7484)"], ["NULL"], ["ST_GEOGPOINT(0, 0)"]]
+query = "SELECT ST_ASTEXT(CAST(x1 AS GEOGRAPHY)) AS wkt, CAST(x1 AS GEOGRAPHY) IS NULL AS missing FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "hand-written"]
