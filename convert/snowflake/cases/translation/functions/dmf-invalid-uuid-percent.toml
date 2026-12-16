@@ -1,0 +1,52 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-uuid-percent"
+session_profile = "utc-v1"
+
+[[case]]
+id = "t001_type"
+description = "INVALID_UUID_PERCENT over VARCHAR: mixed inputs"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'00000000-0000-4000-8000-000000000001'"],
+  ["''"],
+  ["'  '"],
+  ["'a b'"],
+  ["'A!'"],
+  ["'null'"],
+]
+setup = ["CREATE TABLE sample_e2ea36c47e74fa5a AS SELECT 1 AS ordinal, CAST('00000000-0000-4000-8000-000000000001' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('  ' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('a b' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST('A!' AS VARCHAR) AS x UNION ALL SELECT 6 AS ordinal, CAST('null' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_UUID_PERCENT(SELECT x FROM sample_e2ea36c47e74fa5a) AS r"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_boundary"
+description = "INVALID_UUID_PERCENT over VARCHAR: boundary values and repeated observations"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'A'"],
+  ["'A'"],
+  ["'a'"],
+  ["' a '"],
+  ["'NULL'"],
+  ["'Å'"],
+]
+setup = ["CREATE TABLE sample_42d28a2bc2818247 AS SELECT 1 AS ordinal, CAST('A' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('A' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('a' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST(' a ' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST('NULL' AS VARCHAR) AS x UNION ALL SELECT 6 AS ordinal, CAST('Å' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_UUID_PERCENT(SELECT x FROM sample_42d28a2bc2818247) AS r"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t003_null"
+description = "INVALID_UUID_PERCENT over VARCHAR: NULL handling"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+  ["'00000000-0000-4000-8000-000000000001'"],
+  ["NULL"],
+  ["'?'"],
+]
+setup = ["CREATE TABLE sample_8abca6ff4e38bc8a AS SELECT 1 AS ordinal, CAST(NULL AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('00000000-0000-4000-8000-000000000001' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('?' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_UUID_PERCENT(SELECT x FROM sample_8abca6ff4e38bc8a) AS r"
+order = "ordered"
+tags = ["null"]

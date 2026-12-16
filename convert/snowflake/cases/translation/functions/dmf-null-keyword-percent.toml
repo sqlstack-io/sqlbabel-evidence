@@ -1,0 +1,52 @@
+category = "translation"
+construct = "sf.functions.dmf-null-keyword-percent"
+session_profile = "utc-v1"
+
+[[case]]
+id = "t001_type"
+description = "NULL_KEYWORD_PERCENT over VARCHAR: mixed inputs"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'sample'"],
+  ["''"],
+  ["'  '"],
+  ["'a b'"],
+  ["'A!'"],
+  ["'null'"],
+]
+setup = ["CREATE TABLE sample_15dd08396db2ab9b AS SELECT 1 AS ordinal, CAST('sample' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('  ' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('a b' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST('A!' AS VARCHAR) AS x UNION ALL SELECT 6 AS ordinal, CAST('null' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.NULL_KEYWORD_PERCENT(SELECT x FROM sample_15dd08396db2ab9b) AS r"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_boundary"
+description = "NULL_KEYWORD_PERCENT over VARCHAR: boundary values and repeated observations"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'A'"],
+  ["'A'"],
+  ["'a'"],
+  ["' a '"],
+  ["'NULL'"],
+  ["'Å'"],
+]
+setup = ["CREATE TABLE sample_5f6cd52b396708b0 AS SELECT 1 AS ordinal, CAST('A' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('A' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('a' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST(' a ' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST('NULL' AS VARCHAR) AS x UNION ALL SELECT 6 AS ordinal, CAST('Å' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.NULL_KEYWORD_PERCENT(SELECT x FROM sample_5f6cd52b396708b0) AS r"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t003_null"
+description = "NULL_KEYWORD_PERCENT over VARCHAR: NULL handling"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+  ["'sample'"],
+  ["NULL"],
+  ["'?'"],
+]
+setup = ["CREATE TABLE sample_a543fa67e1201180 AS SELECT 1 AS ordinal, CAST(NULL AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('sample' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('?' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.NULL_KEYWORD_PERCENT(SELECT x FROM sample_a543fa67e1201180) AS r"
+order = "ordered"
+tags = ["null"]

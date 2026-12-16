@@ -1,0 +1,49 @@
+category = "translation"
+construct = "sf.functions.dmf-mean-error"
+session_profile = "utc-v1"
+
+[[case]]
+id = "t001_type"
+description = "MEAN_ERROR over NUMBER(12,2): mixed inputs"
+columns = [{ name = "x", type = "NUMBER(12,2)" }, { name = "y", type = "NUMBER(12,2)" }]
+rows = [
+  ["1", "1"],
+  ["2", "4"],
+  ["5", "3"],
+  ["8", "8"],
+]
+setup = ["CREATE TABLE sample_4bed7acbdc1b7c8d AS SELECT 1 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x, CAST(1 AS NUMBER(12,2)) AS y UNION ALL SELECT 2 AS ordinal, CAST(2 AS NUMBER(12,2)) AS x, CAST(4 AS NUMBER(12,2)) AS y UNION ALL SELECT 3 AS ordinal, CAST(5 AS NUMBER(12,2)) AS x, CAST(3 AS NUMBER(12,2)) AS y UNION ALL SELECT 4 AS ordinal, CAST(8 AS NUMBER(12,2)) AS x, CAST(8 AS NUMBER(12,2)) AS y"]
+query = "SELECT SNOWFLAKE.CORE.MEAN_ERROR(SELECT x, y FROM sample_4bed7acbdc1b7c8d) AS r"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_boundary"
+description = "MEAN_ERROR over NUMBER(12,2): boundary values and repeated observations"
+columns = [{ name = "x", type = "NUMBER(12,2)" }, { name = "y", type = "NUMBER(12,2)" }]
+rows = [
+  ["2", "3"],
+  ["5", "5"],
+  ["7", "9"],
+  ["7", "9"],
+]
+setup = ["CREATE TABLE sample_83bb7af481fc976b AS SELECT 1 AS ordinal, CAST(2 AS NUMBER(12,2)) AS x, CAST(3 AS NUMBER(12,2)) AS y UNION ALL SELECT 2 AS ordinal, CAST(5 AS NUMBER(12,2)) AS x, CAST(5 AS NUMBER(12,2)) AS y UNION ALL SELECT 3 AS ordinal, CAST(7 AS NUMBER(12,2)) AS x, CAST(9 AS NUMBER(12,2)) AS y UNION ALL SELECT 4 AS ordinal, CAST(7 AS NUMBER(12,2)) AS x, CAST(9 AS NUMBER(12,2)) AS y"]
+query = "SELECT SNOWFLAKE.CORE.MEAN_ERROR(SELECT x, y FROM sample_83bb7af481fc976b) AS r"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t003_null"
+description = "MEAN_ERROR over NUMBER(12,2): NULL handling"
+columns = [{ name = "x", type = "NUMBER(12,2)" }, { name = "y", type = "NUMBER(12,2)" }]
+rows = [
+  ["1", "2"],
+  ["NULL", "3"],
+  ["4", "4"],
+  ["5", "NULL"],
+  ["6", "5"],
+]
+setup = ["CREATE TABLE sample_692c92e1e73b7465 AS SELECT 1 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x, CAST(2 AS NUMBER(12,2)) AS y UNION ALL SELECT 2 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x, CAST(3 AS NUMBER(12,2)) AS y UNION ALL SELECT 3 AS ordinal, CAST(4 AS NUMBER(12,2)) AS x, CAST(4 AS NUMBER(12,2)) AS y UNION ALL SELECT 4 AS ordinal, CAST(5 AS NUMBER(12,2)) AS x, CAST(NULL AS NUMBER(12,2)) AS y UNION ALL SELECT 5 AS ordinal, CAST(6 AS NUMBER(12,2)) AS x, CAST(5 AS NUMBER(12,2)) AS y"]
+query = "SELECT SNOWFLAKE.CORE.MEAN_ERROR(SELECT x, y FROM sample_692c92e1e73b7465) AS r"
+order = "ordered"
+tags = ["null"]

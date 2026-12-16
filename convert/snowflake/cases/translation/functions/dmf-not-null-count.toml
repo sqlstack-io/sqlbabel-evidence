@@ -1,0 +1,66 @@
+category = "translation"
+construct = "sf.functions.dmf-not-null-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "t001_type"
+description = "NOT_NULL_COUNT over NUMBER(12,2): mixed inputs"
+columns = [{ name = "x", type = "NUMBER(12,2)" }]
+rows = [
+  ["-2"],
+  ["0"],
+  ["0.5"],
+  ["1"],
+  ["3"],
+  ["7"],
+]
+setup = ["CREATE TABLE sample_a2619bec59f10428 AS SELECT 1 AS ordinal, CAST(-2 AS NUMBER(12,2)) AS x UNION ALL SELECT 2 AS ordinal, CAST(0 AS NUMBER(12,2)) AS x UNION ALL SELECT 3 AS ordinal, CAST(0.5 AS NUMBER(12,2)) AS x UNION ALL SELECT 4 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x UNION ALL SELECT 5 AS ordinal, CAST(3 AS NUMBER(12,2)) AS x UNION ALL SELECT 6 AS ordinal, CAST(7 AS NUMBER(12,2)) AS x"]
+query = "SELECT SNOWFLAKE.CORE.NOT_NULL_COUNT(SELECT x FROM sample_a2619bec59f10428) AS r"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_boundary"
+description = "NOT_NULL_COUNT over NUMBER(12,2): boundary values and repeated observations"
+columns = [{ name = "x", type = "NUMBER(12,2)" }]
+rows = [
+  ["-181"],
+  ["-180"],
+  ["-90"],
+  ["0"],
+  ["1"],
+  ["90"],
+  ["100"],
+  ["101"],
+  ["180"],
+  ["181"],
+]
+setup = ["CREATE TABLE sample_35b1933ff08c418b AS SELECT 1 AS ordinal, CAST(-181 AS NUMBER(12,2)) AS x UNION ALL SELECT 2 AS ordinal, CAST(-180 AS NUMBER(12,2)) AS x UNION ALL SELECT 3 AS ordinal, CAST(-90 AS NUMBER(12,2)) AS x UNION ALL SELECT 4 AS ordinal, CAST(0 AS NUMBER(12,2)) AS x UNION ALL SELECT 5 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x UNION ALL SELECT 6 AS ordinal, CAST(90 AS NUMBER(12,2)) AS x UNION ALL SELECT 7 AS ordinal, CAST(100 AS NUMBER(12,2)) AS x UNION ALL SELECT 8 AS ordinal, CAST(101 AS NUMBER(12,2)) AS x UNION ALL SELECT 9 AS ordinal, CAST(180 AS NUMBER(12,2)) AS x UNION ALL SELECT 10 AS ordinal, CAST(181 AS NUMBER(12,2)) AS x"]
+query = "SELECT SNOWFLAKE.CORE.NOT_NULL_COUNT(SELECT x FROM sample_35b1933ff08c418b) AS r"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t003_null"
+description = "NOT_NULL_COUNT over NUMBER(12,2): NULL handling"
+columns = [{ name = "x", type = "NUMBER(12,2)" }]
+rows = [
+  ["NULL"],
+  ["1"],
+  ["1"],
+  ["2"],
+  ["2"],
+  ["2"],
+  ["3"],
+  ["3"],
+  ["3"],
+  ["3"],
+  ["4"],
+  ["4"],
+  ["1000"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_ab0ea9a3f59147f1 AS SELECT 1 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x UNION ALL SELECT 2 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x UNION ALL SELECT 3 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x UNION ALL SELECT 4 AS ordinal, CAST(2 AS NUMBER(12,2)) AS x UNION ALL SELECT 5 AS ordinal, CAST(2 AS NUMBER(12,2)) AS x UNION ALL SELECT 6 AS ordinal, CAST(2 AS NUMBER(12,2)) AS x UNION ALL SELECT 7 AS ordinal, CAST(3 AS NUMBER(12,2)) AS x UNION ALL SELECT 8 AS ordinal, CAST(3 AS NUMBER(12,2)) AS x UNION ALL SELECT 9 AS ordinal, CAST(3 AS NUMBER(12,2)) AS x UNION ALL SELECT 10 AS ordinal, CAST(3 AS NUMBER(12,2)) AS x UNION ALL SELECT 11 AS ordinal, CAST(4 AS NUMBER(12,2)) AS x UNION ALL SELECT 12 AS ordinal, CAST(4 AS NUMBER(12,2)) AS x UNION ALL SELECT 13 AS ordinal, CAST(1000 AS NUMBER(12,2)) AS x UNION ALL SELECT 14 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x"]
+query = "SELECT SNOWFLAKE.CORE.NOT_NULL_COUNT(SELECT x FROM sample_ab0ea9a3f59147f1) AS r"
+order = "ordered"
+tags = ["null"]

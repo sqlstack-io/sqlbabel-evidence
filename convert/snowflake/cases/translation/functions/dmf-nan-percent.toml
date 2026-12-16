@@ -1,0 +1,46 @@
+category = "translation"
+construct = "sf.functions.dmf-nan-percent"
+session_profile = "utc-v1"
+
+[[case]]
+id = "t001_type"
+description = "NAN_PERCENT over FLOAT: mixed inputs"
+columns = [{ name = "x", type = "FLOAT" }]
+rows = [
+  ["1"],
+  ["'NaN'"],
+  ["2"],
+]
+setup = ["CREATE TABLE sample_0eb33a2407181a78 AS SELECT 1 AS ordinal, CAST(1 AS FLOAT) AS x UNION ALL SELECT 2 AS ordinal, CAST('NaN' AS FLOAT) AS x UNION ALL SELECT 3 AS ordinal, CAST(2 AS FLOAT) AS x"]
+query = "SELECT SNOWFLAKE.CORE.NAN_PERCENT(SELECT x FROM sample_0eb33a2407181a78) AS r"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_boundary"
+description = "NAN_PERCENT over FLOAT: boundary values and repeated observations"
+columns = [{ name = "x", type = "FLOAT" }]
+rows = [
+  ["'NaN'"],
+  ["'NaN'"],
+  ["0"],
+]
+setup = ["CREATE TABLE sample_bb03aee410c1ba30 AS SELECT 1 AS ordinal, CAST('NaN' AS FLOAT) AS x UNION ALL SELECT 2 AS ordinal, CAST('NaN' AS FLOAT) AS x UNION ALL SELECT 3 AS ordinal, CAST(0 AS FLOAT) AS x"]
+query = "SELECT SNOWFLAKE.CORE.NAN_PERCENT(SELECT x FROM sample_bb03aee410c1ba30) AS r"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t003_null"
+description = "NAN_PERCENT over FLOAT: NULL handling"
+columns = [{ name = "x", type = "FLOAT" }]
+rows = [
+  ["NULL"],
+  ["1"],
+  ["NULL"],
+  ["'NaN'"],
+]
+setup = ["CREATE TABLE sample_c5090d14a13642d2 AS SELECT 1 AS ordinal, CAST(NULL AS FLOAT) AS x UNION ALL SELECT 2 AS ordinal, CAST(1 AS FLOAT) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS FLOAT) AS x UNION ALL SELECT 4 AS ordinal, CAST('NaN' AS FLOAT) AS x"]
+query = "SELECT SNOWFLAKE.CORE.NAN_PERCENT(SELECT x FROM sample_c5090d14a13642d2) AS r"
+order = "ordered"
+tags = ["null"]

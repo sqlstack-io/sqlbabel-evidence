@@ -1,0 +1,50 @@
+category = "translation"
+construct = "sf.functions.dmf-not-saturday-percent"
+session_profile = "utc-v1"
+
+[[case]]
+id = "t001_type"
+description = "NOT_SATURDAY_PERCENT over DATE: mixed inputs"
+columns = [{ name = "x", type = "DATE" }]
+rows = [
+  ["'1970-01-01'"],
+  ["'2000-01-01'"],
+  ["'2000-01-03'"],
+]
+setup = ["CREATE TABLE sample_5f15e46a9eaf5b9c AS SELECT 1 AS ordinal, CAST('1970-01-01' AS DATE) AS x UNION ALL SELECT 2 AS ordinal, CAST('2000-01-01' AS DATE) AS x UNION ALL SELECT 3 AS ordinal, CAST('2000-01-03' AS DATE) AS x"]
+query = "SELECT SNOWFLAKE.CORE.NOT_SATURDAY_PERCENT(SELECT x FROM sample_5f15e46a9eaf5b9c) AS r"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_boundary"
+description = "NOT_SATURDAY_PERCENT over DATE: boundary values and repeated observations"
+columns = [{ name = "x", type = "DATE" }]
+rows = [
+  ["'2024-01-01'"],
+  ["'2024-01-02'"],
+  ["'2024-01-03'"],
+  ["'2024-01-04'"],
+  ["'2024-01-05'"],
+  ["'2024-01-06'"],
+  ["'2024-01-07'"],
+]
+setup = ["CREATE TABLE sample_84ce12cdb41fb423 AS SELECT 1 AS ordinal, CAST('2024-01-01' AS DATE) AS x UNION ALL SELECT 2 AS ordinal, CAST('2024-01-02' AS DATE) AS x UNION ALL SELECT 3 AS ordinal, CAST('2024-01-03' AS DATE) AS x UNION ALL SELECT 4 AS ordinal, CAST('2024-01-04' AS DATE) AS x UNION ALL SELECT 5 AS ordinal, CAST('2024-01-05' AS DATE) AS x UNION ALL SELECT 6 AS ordinal, CAST('2024-01-06' AS DATE) AS x UNION ALL SELECT 7 AS ordinal, CAST('2024-01-07' AS DATE) AS x"]
+query = "SELECT SNOWFLAKE.CORE.NOT_SATURDAY_PERCENT(SELECT x FROM sample_84ce12cdb41fb423) AS r"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t003_null"
+description = "NOT_SATURDAY_PERCENT over DATE: NULL handling"
+columns = [{ name = "x", type = "DATE" }]
+rows = [
+  ["'1970-01-01'"],
+  ["NULL"],
+  ["'1970-01-01'"],
+  ["'2024-01-07'"],
+]
+setup = ["CREATE TABLE sample_d303c342c888f5d1 AS SELECT 1 AS ordinal, CAST('1970-01-01' AS DATE) AS x UNION ALL SELECT 2 AS ordinal, CAST(NULL AS DATE) AS x UNION ALL SELECT 3 AS ordinal, CAST('1970-01-01' AS DATE) AS x UNION ALL SELECT 4 AS ordinal, CAST('2024-01-07' AS DATE) AS x"]
+query = "SELECT SNOWFLAKE.CORE.NOT_SATURDAY_PERCENT(SELECT x FROM sample_d303c342c888f5d1) AS r"
+order = "ordered"
+tags = ["null"]

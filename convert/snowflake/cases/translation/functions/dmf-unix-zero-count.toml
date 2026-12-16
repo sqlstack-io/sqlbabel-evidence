@@ -1,0 +1,50 @@
+category = "translation"
+construct = "sf.functions.dmf-unix-zero-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "t001_type"
+description = "UNIX_ZERO_COUNT over DATE: mixed inputs"
+columns = [{ name = "x", type = "DATE" }]
+rows = [
+  ["'1970-01-01'"],
+  ["'2000-01-01'"],
+  ["'2000-01-03'"],
+]
+setup = ["CREATE TABLE sample_272b390269b0fa7e AS SELECT 1 AS ordinal, CAST('1970-01-01' AS DATE) AS x UNION ALL SELECT 2 AS ordinal, CAST('2000-01-01' AS DATE) AS x UNION ALL SELECT 3 AS ordinal, CAST('2000-01-03' AS DATE) AS x"]
+query = "SELECT SNOWFLAKE.CORE.UNIX_ZERO_COUNT(SELECT x FROM sample_272b390269b0fa7e) AS r"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_boundary"
+description = "UNIX_ZERO_COUNT over DATE: boundary values and repeated observations"
+columns = [{ name = "x", type = "DATE" }]
+rows = [
+  ["'2024-01-01'"],
+  ["'2024-01-02'"],
+  ["'2024-01-03'"],
+  ["'2024-01-04'"],
+  ["'2024-01-05'"],
+  ["'2024-01-06'"],
+  ["'2024-01-07'"],
+]
+setup = ["CREATE TABLE sample_a984b7f5c6e064c7 AS SELECT 1 AS ordinal, CAST('2024-01-01' AS DATE) AS x UNION ALL SELECT 2 AS ordinal, CAST('2024-01-02' AS DATE) AS x UNION ALL SELECT 3 AS ordinal, CAST('2024-01-03' AS DATE) AS x UNION ALL SELECT 4 AS ordinal, CAST('2024-01-04' AS DATE) AS x UNION ALL SELECT 5 AS ordinal, CAST('2024-01-05' AS DATE) AS x UNION ALL SELECT 6 AS ordinal, CAST('2024-01-06' AS DATE) AS x UNION ALL SELECT 7 AS ordinal, CAST('2024-01-07' AS DATE) AS x"]
+query = "SELECT SNOWFLAKE.CORE.UNIX_ZERO_COUNT(SELECT x FROM sample_a984b7f5c6e064c7) AS r"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t003_null"
+description = "UNIX_ZERO_COUNT over DATE: NULL handling"
+columns = [{ name = "x", type = "DATE" }]
+rows = [
+  ["'1970-01-01'"],
+  ["NULL"],
+  ["'1970-01-01'"],
+  ["'2024-01-07'"],
+]
+setup = ["CREATE TABLE sample_af22bf424905b022 AS SELECT 1 AS ordinal, CAST('1970-01-01' AS DATE) AS x UNION ALL SELECT 2 AS ordinal, CAST(NULL AS DATE) AS x UNION ALL SELECT 3 AS ordinal, CAST('1970-01-01' AS DATE) AS x UNION ALL SELECT 4 AS ordinal, CAST('2024-01-07' AS DATE) AS x"]
+query = "SELECT SNOWFLAKE.CORE.UNIX_ZERO_COUNT(SELECT x FROM sample_af22bf424905b022) AS r"
+order = "ordered"
+tags = ["null"]
