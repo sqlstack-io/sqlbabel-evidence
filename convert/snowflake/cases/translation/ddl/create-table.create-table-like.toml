@@ -1,0 +1,39 @@
+category = "translation"
+construct = "sf.ddl.create-table.create-table-like"
+session_profile = "utc-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE customers_1 LIKE orders with type-combination input"
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 4)", "INSERT INTO orders VALUES (2, -2)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["CREATE TABLE customers_1 LIKE orders"]
+state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "e002"
+description = "CREATE TABLE customers_2 LIKE orders with boundary input"
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 0)", "INSERT INTO orders VALUES (2, 2147483647)"]
+tags = ["effect", "boundary"]
+
+[case.effect]
+statements = ["CREATE TABLE customers_2 LIKE orders"]
+state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "e003"
+description = "CREATE TABLE customers_3 LIKE orders with null input"
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, NULL)", "INSERT INTO orders VALUES (2, 8)"]
+tags = ["effect", "null"]
+
+[case.effect]
+statements = ["CREATE TABLE customers_3 LIKE orders"]
+state = [{ catalogue = "tables" }]

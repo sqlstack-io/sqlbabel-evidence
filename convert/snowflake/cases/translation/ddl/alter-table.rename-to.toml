@@ -1,0 +1,39 @@
+category = "translation"
+construct = "sf.ddl.alter-table.rename-to"
+session_profile = "utc-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER TABLE orders RENAME TO archived_1 with type-combination input"
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 4)", "INSERT INTO orders VALUES (2, -2)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["ALTER TABLE orders RENAME TO archived_1"]
+state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "e002"
+description = "ALTER TABLE orders RENAME TO archived_2 with boundary input"
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 0)", "INSERT INTO orders VALUES (2, 2147483647)"]
+tags = ["effect", "boundary"]
+
+[case.effect]
+statements = ["ALTER TABLE orders RENAME TO archived_2"]
+state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "e003"
+description = "ALTER TABLE orders RENAME TO archived_3 with null input"
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, NULL)", "INSERT INTO orders VALUES (2, 8)"]
+tags = ["effect", "null"]
+
+[case.effect]
+statements = ["ALTER TABLE orders RENAME TO archived_3"]
+state = [{ catalogue = "tables" }]

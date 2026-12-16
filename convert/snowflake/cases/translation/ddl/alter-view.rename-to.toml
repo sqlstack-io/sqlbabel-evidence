@@ -1,0 +1,39 @@
+category = "translation"
+construct = "sf.ddl.alter-view.rename-to"
+session_profile = "utc-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER VIEW quantities RENAME TO counts_by_order_1 with type-combination input"
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 4)", "INSERT INTO orders VALUES (2, -2)", "CREATE VIEW quantities AS SELECT * FROM orders"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["ALTER VIEW quantities RENAME TO counts_by_order_1"]
+state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "e002"
+description = "ALTER VIEW quantities RENAME TO counts_by_order_2 with boundary input"
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 0)", "INSERT INTO orders VALUES (2, 2147483647)", "CREATE VIEW quantities AS SELECT * FROM orders"]
+tags = ["effect", "boundary"]
+
+[case.effect]
+statements = ["ALTER VIEW quantities RENAME TO counts_by_order_2"]
+state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "e003"
+description = "ALTER VIEW quantities RENAME TO counts_by_order_3 with null input"
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, NULL)", "INSERT INTO orders VALUES (2, 8)", "CREATE VIEW quantities AS SELECT * FROM orders"]
+tags = ["effect", "null"]
+
+[case.effect]
+statements = ["ALTER VIEW quantities RENAME TO counts_by_order_3"]
+state = [{ catalogue = "tables" }]
