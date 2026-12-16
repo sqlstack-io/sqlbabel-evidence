@@ -11,16 +11,16 @@ Files are only ever added or appended to. SQLQuack pins one commit of this repos
 
 ## BigQuery and DuckDB translation results
 
-| Source → target | Works by default | Works with known differences allowed | Silent wrong answers observed |
+| Source → target | Silent wrong answers observed | Works by default | Works with known differences allowed |
 |---|---:|---:|---:|
-| DuckDB → BigQuery | 677/742 (91.2%) | 705/742 (95.0%) | 0 |
-| BigQuery → DuckDB | 483/533 (90.6%) | 485/533 (91.0%) | 0 |
+| DuckDB → BigQuery | 0 | 677/742 (91.2%) | 705/742 (95.0%) |
+| BigQuery → DuckDB | 0 | 483/533 (90.6%) | 485/533 (91.0%) |
 
 Exact detail: DuckDB → BigQuery **479/742** exact plus 198 guarded. BigQuery → DuckDB **457/533** exact plus 26 guarded.
 
 These are eligible SQL forms in [SQLBabel 0.92.0](https://github.com/sqlstack-io/sqlbabel/tree/v0.92.0/coverage) with [these recordings](https://github.com/sqlstack-io/sqlbabel-evidence/tree/2d720136e7c20dabb703715c94d056bd29bac85c), not percentages of queries in a workload. The two directions exclude 252 and 374 reviewed forms respectively. Guarded forms match the required cases and explicitly refuse or raise on reviewed exceptions. A silent wrong answer is a different result without an error or notice. Either direction fails if we observe even one. The replay covered 4,485 and 3,356 cases respectively. Zero observed does not guarantee every input is safe.
 
-The second column of scores adds only **refused** forms where a named setting clears every remaining blocker. For each added form, we checked the blocked SQL with the default settings, the named `[allow]` setting, all differences allowed and `--strict`. The named setting produced the same conversion as allowing all differences. Strict mode still refused it. This tests whether SQL converts, not whether the changed answer is equivalent. Tolerance-only and unmeasured forms earn no extra credit, even when a setting exists.
+**Works with known differences allowed** adds only **refused** forms where a named setting clears every remaining blocker. For each added form, we checked the blocked SQL with the default settings, the named `[allow]` setting, all differences allowed and `--strict`. The named setting produced the same conversion as allowing all differences. Strict mode still refused it. This tests whether SQL converts, not whether the changed answer is equivalent. Tolerance-only and unmeasured forms earn no extra credit, even when a setting exists.
 
 For example, to let BigQuery use ordinary `SUM` for DuckDB `fsum`, set this in `sqlbabel.toml`:
 
