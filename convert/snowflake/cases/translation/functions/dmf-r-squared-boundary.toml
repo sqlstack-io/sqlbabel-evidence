@@ -1,0 +1,45 @@
+category = "translation"
+construct = "sf.functions.dmf-r-squared"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_constant"
+description = "R_SQUARED with constant input"
+columns = [{ name = "x", type = "NUMBER(12,2)" }, { name = "y", type = "NUMBER(12,2)" }]
+rows = [
+  ["1", "42.25"],
+  ["2", "42.25"],
+  ["3", "42.25"],
+  ["4", "42.25"],
+]
+setup = ["CREATE TABLE sample_03ea9e4cca784c3d AS SELECT 1 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x, CAST(42.25 AS NUMBER(12,2)) AS y UNION ALL SELECT 2 AS ordinal, CAST(2 AS NUMBER(12,2)) AS x, CAST(42.25 AS NUMBER(12,2)) AS y UNION ALL SELECT 3 AS ordinal, CAST(3 AS NUMBER(12,2)) AS x, CAST(42.25 AS NUMBER(12,2)) AS y UNION ALL SELECT 4 AS ordinal, CAST(4 AS NUMBER(12,2)) AS x, CAST(42.25 AS NUMBER(12,2)) AS y"]
+query = "SELECT SNOWFLAKE.CORE.R_SQUARED(SELECT x, y FROM sample_03ea9e4cca784c3d) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_all_null"
+description = "R_SQUARED with all_null input"
+columns = [{ name = "x", type = "NUMBER(12,2)" }, { name = "y", type = "NUMBER(12,2)" }]
+rows = [
+  ["1", "NULL"],
+  ["2", "NULL"],
+  ["3", "NULL"],
+  ["4", "NULL"],
+]
+setup = ["CREATE TABLE sample_56b14234a65b4740 AS SELECT 1 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x, CAST(NULL AS NUMBER(12,2)) AS y UNION ALL SELECT 2 AS ordinal, CAST(2 AS NUMBER(12,2)) AS x, CAST(NULL AS NUMBER(12,2)) AS y UNION ALL SELECT 3 AS ordinal, CAST(3 AS NUMBER(12,2)) AS x, CAST(NULL AS NUMBER(12,2)) AS y UNION ALL SELECT 4 AS ordinal, CAST(4 AS NUMBER(12,2)) AS x, CAST(NULL AS NUMBER(12,2)) AS y"]
+query = "SELECT SNOWFLAKE.CORE.R_SQUARED(SELECT x, y FROM sample_56b14234a65b4740) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s003_singleton"
+description = "R_SQUARED with singleton input"
+columns = [{ name = "x", type = "NUMBER(12,2)" }, { name = "y", type = "NUMBER(12,2)" }]
+rows = [
+  ["1", "7.50"],
+]
+setup = ["CREATE TABLE sample_dabf2c2a97d0a142 AS SELECT 1 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x, CAST(7.50 AS NUMBER(12,2)) AS y"]
+query = "SELECT SNOWFLAKE.CORE.R_SQUARED(SELECT x, y FROM sample_dabf2c2a97d0a142) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

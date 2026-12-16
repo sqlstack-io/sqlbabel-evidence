@@ -1,0 +1,45 @@
+category = "translation"
+construct = "sf.functions.dmf-stddev"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_constant"
+description = "STDDEV with constant input"
+columns = [{ name = "x", type = "NUMBER(12,2)" }]
+rows = [
+  ["42.25"],
+  ["42.25"],
+  ["42.25"],
+  ["42.25"],
+]
+setup = ["CREATE TABLE sample_d19f77a68b7199ed AS SELECT 1 AS ordinal, CAST(42.25 AS NUMBER(12,2)) AS x UNION ALL SELECT 2 AS ordinal, CAST(42.25 AS NUMBER(12,2)) AS x UNION ALL SELECT 3 AS ordinal, CAST(42.25 AS NUMBER(12,2)) AS x UNION ALL SELECT 4 AS ordinal, CAST(42.25 AS NUMBER(12,2)) AS x"]
+query = "SELECT SNOWFLAKE.CORE.STDDEV(SELECT x FROM sample_d19f77a68b7199ed) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_all_null"
+description = "STDDEV with all_null input"
+columns = [{ name = "x", type = "NUMBER(12,2)" }]
+rows = [
+  ["NULL"],
+  ["NULL"],
+  ["NULL"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_bd358bd4a41e9aaf AS SELECT 1 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x UNION ALL SELECT 2 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x UNION ALL SELECT 4 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x"]
+query = "SELECT SNOWFLAKE.CORE.STDDEV(SELECT x FROM sample_bd358bd4a41e9aaf) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s003_singleton"
+description = "STDDEV with singleton input"
+columns = [{ name = "x", type = "NUMBER(12,2)" }]
+rows = [
+  ["7.50"],
+]
+setup = ["CREATE TABLE sample_4b2b23821bdd413f AS SELECT 1 AS ordinal, CAST(7.50 AS NUMBER(12,2)) AS x"]
+query = "SELECT SNOWFLAKE.CORE.STDDEV(SELECT x FROM sample_4b2b23821bdd413f) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

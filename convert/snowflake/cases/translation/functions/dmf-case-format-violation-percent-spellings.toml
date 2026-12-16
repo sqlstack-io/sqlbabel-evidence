@@ -1,0 +1,39 @@
+category = "translation"
+construct = "sf.functions.dmf-case-format-violation-percent"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_mixed"
+description = "CASE_FORMAT_VIOLATION_PERCENT with mixed text"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'aBc'"],
+  ["'aB'"],
+  ["'HeLLo'"],
+  ["'ABC'"],
+  ["'hello'"],
+  ["'Hello World'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_b16f6084b59f8af6 AS SELECT 1 AS ordinal, CAST('aBc' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('aB' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('HeLLo' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('ABC' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST('hello' AS VARCHAR) AS x UNION ALL SELECT 6 AS ordinal, CAST('Hello World' AS VARCHAR) AS x UNION ALL SELECT 7 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.CASE_FORMAT_VIOLATION_PERCENT(SELECT x FROM sample_b16f6084b59f8af6) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_inconsistent"
+description = "CASE_FORMAT_VIOLATION_PERCENT with inconsistent text"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'Hello world'"],
+  ["'hello World'"],
+  ["'ABC Def'"],
+  ["'Title Case'"],
+  ["'UPPER CASE'"],
+  ["'lower case'"],
+  ["''"],
+]
+setup = ["CREATE TABLE sample_055b391eafd65bde AS SELECT 1 AS ordinal, CAST('Hello world' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('hello World' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('ABC Def' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('Title Case' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST('UPPER CASE' AS VARCHAR) AS x UNION ALL SELECT 6 AS ordinal, CAST('lower case' AS VARCHAR) AS x UNION ALL SELECT 7 AS ordinal, CAST('' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.CASE_FORMAT_VIOLATION_PERCENT(SELECT x FROM sample_055b391eafd65bde) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
