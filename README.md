@@ -131,6 +131,29 @@ The other 511 gaps are 64 forms with unmet requirements, 4 without requirements 
 | 2 | Structured ARRAY and unquoted identifiers have matching cases but lack qualifying links. |
 | 1 | `CBRT` has four reviewed refusals. `cbrt_rounding` does not cover the required DECFLOAT input. |
 
+## Databricks and DuckDB translation results
+
+| Source → target | Silent wrong answers observed | Works by default | Works with known differences allowed |
+|---|---:|---:|---:|
+| Databricks → DuckDB | 0 | 718/798 (90.0%) | 718/798 (90.0%) |
+| DuckDB → Databricks | No target runs | Unmeasured | Unmeasured |
+
+[SQLBabel 0.93.0](https://github.com/sqlstack-io/sqlbabel/tree/v0.93.0/coverage/translation-databricks) counts 672 exact and 46 guarded forms after 422 reviewed exclusions. Of 7,048 [recorded cases](https://github.com/sqlstack-io/sqlbabel-evidence/tree/e0e0c2e0039d2656f13e117b9b59c4572f0b7dc7/convert/databricks), 3,496 matched results or effects. Matching a rejection, as in nine `WINDOW` cases, does not count as a successful translation.
+
+### Allowing differences adds no forms
+
+All 33 named differences already default to allow. None clears the remaining blockers on the 18 refused forms.
+
+| Forms | What still blocks them |
+|---|---|
+| `insert-overwrite-directory`, `insert-overwrite-directory-hive`, `connector-get`, `connector-put-into`, `list`, `show-create-table`, `show-table` | The recorded operations require statement conversions that SQLBabel refuses. |
+| `collations`, `current-path`, `histogram-numeric`, `list-files`, `read-files`, `vector-avg` | SQLBabel lacks a conversion for at least one required call. |
+| `array-sort` | The comparator over doubles with NaN and nulls still fails the type check. |
+| `schema-of-csv`, `timestamp-nanos`, `unix-nanos` | Required inputs remain unproven. Allowing all differences still leaves unsupported calls or types. |
+| `from-json` | DuckDB raises on repeated keys when reading a map. The default, `[allow] json_fidelity = true` and `--allow-differences` produce the same guard. `--strict` refuses the conversion. |
+
+The other 62 gaps are 33 forms within floating-point tolerances, 4 within estimate tolerances, 16 with syntax evidence only and 9 unmeasured. Neither score includes them. The reverse direction has no Databricks target in this release. BigQuery results for DuckDB inputs cannot establish either score for Databricks.
+
 ## Cases must match their receipts
 
 Every pull request runs the `Cases match their receipts` check. For each `syntax/<dialect>/` the pull request changes, it rebuilds the cases with SQLBabel's builder against the pull request's receipts and fails when a cases file differs, such as one built before its receipts were recorded. Rebuild the cases with the receipts present, then push.
