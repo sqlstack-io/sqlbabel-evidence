@@ -1,0 +1,33 @@
+category = "translation"
+construct = "sf.functions.dmf-kurtosis"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_ascending"
+description = "KURTOSIS with a large common offset and cent increments in ascending order"
+columns = [{ name = "x", type = "NUMBER(12,2)" }]
+rows = [
+  ["9999999999.01"],
+  ["9999999999.02"],
+  ["9999999999.03"],
+  ["9999999999.04"],
+]
+setup = ["CREATE TABLE sample_11dad2c9a6cdd8ba AS SELECT 1 AS ordinal, CAST(9999999999.01 AS NUMBER(12,2)) AS x UNION ALL SELECT 2 AS ordinal, CAST(9999999999.02 AS NUMBER(12,2)) AS x UNION ALL SELECT 3 AS ordinal, CAST(9999999999.03 AS NUMBER(12,2)) AS x UNION ALL SELECT 4 AS ordinal, CAST(9999999999.04 AS NUMBER(12,2)) AS x"]
+query = "SELECT SNOWFLAKE.CORE.KURTOSIS(SELECT x FROM sample_11dad2c9a6cdd8ba) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_descending"
+description = "KURTOSIS with a large common offset and cent increments in descending order"
+columns = [{ name = "x", type = "NUMBER(12,2)" }]
+rows = [
+  ["9999999999.04"],
+  ["9999999999.03"],
+  ["9999999999.02"],
+  ["9999999999.01"],
+]
+setup = ["CREATE TABLE sample_302186fbf6c299a4 AS SELECT 1 AS ordinal, CAST(9999999999.04 AS NUMBER(12,2)) AS x UNION ALL SELECT 2 AS ordinal, CAST(9999999999.03 AS NUMBER(12,2)) AS x UNION ALL SELECT 3 AS ordinal, CAST(9999999999.02 AS NUMBER(12,2)) AS x UNION ALL SELECT 4 AS ordinal, CAST(9999999999.01 AS NUMBER(12,2)) AS x"]
+query = "SELECT SNOWFLAKE.CORE.KURTOSIS(SELECT x FROM sample_302186fbf6c299a4) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

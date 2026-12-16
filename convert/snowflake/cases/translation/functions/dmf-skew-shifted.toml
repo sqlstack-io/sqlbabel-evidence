@@ -1,0 +1,33 @@
+category = "translation"
+construct = "sf.functions.dmf-skew"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_ascending"
+description = "SKEW with a large common offset and cent increments in ascending order"
+columns = [{ name = "x", type = "NUMBER(12,2)" }]
+rows = [
+  ["9999999999.01"],
+  ["9999999999.02"],
+  ["9999999999.03"],
+  ["9999999999.04"],
+]
+setup = ["CREATE TABLE sample_391d79f86eb9ba25 AS SELECT 1 AS ordinal, CAST(9999999999.01 AS NUMBER(12,2)) AS x UNION ALL SELECT 2 AS ordinal, CAST(9999999999.02 AS NUMBER(12,2)) AS x UNION ALL SELECT 3 AS ordinal, CAST(9999999999.03 AS NUMBER(12,2)) AS x UNION ALL SELECT 4 AS ordinal, CAST(9999999999.04 AS NUMBER(12,2)) AS x"]
+query = "SELECT SNOWFLAKE.CORE.SKEW(SELECT x FROM sample_391d79f86eb9ba25) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_descending"
+description = "SKEW with a large common offset and cent increments in descending order"
+columns = [{ name = "x", type = "NUMBER(12,2)" }]
+rows = [
+  ["9999999999.04"],
+  ["9999999999.03"],
+  ["9999999999.02"],
+  ["9999999999.01"],
+]
+setup = ["CREATE TABLE sample_fc8f271a67013674 AS SELECT 1 AS ordinal, CAST(9999999999.04 AS NUMBER(12,2)) AS x UNION ALL SELECT 2 AS ordinal, CAST(9999999999.03 AS NUMBER(12,2)) AS x UNION ALL SELECT 3 AS ordinal, CAST(9999999999.02 AS NUMBER(12,2)) AS x UNION ALL SELECT 4 AS ordinal, CAST(9999999999.01 AS NUMBER(12,2)) AS x"]
+query = "SELECT SNOWFLAKE.CORE.SKEW(SELECT x FROM sample_fc8f271a67013674) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
