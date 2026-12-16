@@ -1,0 +1,39 @@
+category = "translation"
+construct = "sf.dml.truncate-table.truncate"
+session_profile = "utc-v1"
+
+[[case]]
+id = "e001"
+description = "TRUNCATE TABLE orders with type-combination input"
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 4)", "INSERT INTO orders VALUES (2, -2)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["TRUNCATE TABLE orders"]
+state = [{ table = "orders" }]
+
+[[case]]
+id = "e002"
+description = "TRUNCATE TABLE orders with boundary input"
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 0)", "INSERT INTO orders VALUES (2, 2147483647)"]
+tags = ["effect", "boundary"]
+
+[case.effect]
+statements = ["TRUNCATE TABLE orders"]
+state = [{ table = "orders" }]
+
+[[case]]
+id = "e003"
+description = "TRUNCATE TABLE orders with null input"
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, NULL)", "INSERT INTO orders VALUES (2, 8)"]
+tags = ["effect", "null"]
+
+[case.effect]
+statements = ["TRUNCATE TABLE orders"]
+state = [{ table = "orders" }]
