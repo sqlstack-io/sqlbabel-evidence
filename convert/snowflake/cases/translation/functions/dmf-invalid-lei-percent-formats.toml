@@ -1,0 +1,30 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-lei-percent"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_LEI_PERCENT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'ABCDEFGHIJKLMNOPQR12'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_9977a0797e209738 AS SELECT 1 AS ordinal, CAST('ABCDEFGHIJKLMNOPQR12' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_LEI_PERCENT(SELECT x FROM sample_9977a0797e209738) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_LEI_PERCENT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'ABCDEFGHIJKLMNOPQRS1'"],
+  ["'abcDEFGHIJKLMNOPQR12'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_5ca662bc7f76242b AS SELECT 1 AS ordinal, CAST('ABCDEFGHIJKLMNOPQRS1' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('abcDEFGHIJKLMNOPQR12' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_LEI_PERCENT(SELECT x FROM sample_5ca662bc7f76242b) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

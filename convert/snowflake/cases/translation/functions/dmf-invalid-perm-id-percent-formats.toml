@@ -1,0 +1,32 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-perm-id-percent"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_PERM_ID_PERCENT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'1-0'"],
+  ["'1-123456789012345'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_79834659a3ec8432 AS SELECT 1 AS ordinal, CAST('1-0' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('1-123456789012345' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_PERM_ID_PERCENT(SELECT x FROM sample_79834659a3ec8432) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_PERM_ID_PERCENT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'1-'"],
+  ["'1-1234567890123456'"],
+  ["'2-3'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_932176908c9f2529 AS SELECT 1 AS ordinal, CAST('1-' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('1-1234567890123456' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('2-3' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_PERM_ID_PERCENT(SELECT x FROM sample_932176908c9f2529) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

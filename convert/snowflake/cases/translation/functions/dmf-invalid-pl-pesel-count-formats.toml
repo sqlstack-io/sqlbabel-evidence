@@ -1,0 +1,34 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-pl-pesel-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_PL_PESEL_COUNT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'00010100000'"],
+  ["'00923100000'"],
+  ["'00023100000'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_5e3a97e5935ae301 AS SELECT 1 AS ordinal, CAST('00010100000' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('00923100000' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('00023100000' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_PL_PESEL_COUNT(SELECT x FROM sample_5e3a97e5935ae301) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_PL_PESEL_COUNT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'00000100000'"],
+  ["'00930000000'"],
+  ["'00210000000'"],
+  ["'00213200000'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_bc7442270aa0765f AS SELECT 1 AS ordinal, CAST('00000100000' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('00930000000' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('00210000000' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('00213200000' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_PL_PESEL_COUNT(SELECT x FROM sample_bc7442270aa0765f) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

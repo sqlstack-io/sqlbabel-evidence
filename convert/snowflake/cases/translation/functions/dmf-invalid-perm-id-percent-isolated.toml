@@ -1,0 +1,17 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-perm-id-percent"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_isolated"
+description = "INVALID_PERM_ID_PERCENT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'bad'"],
+  ["'!'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_222587c97b303841 AS SELECT 1 AS ordinal, CAST('bad' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('!' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_PERM_ID_PERCENT(SELECT x FROM sample_222587c97b303841) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

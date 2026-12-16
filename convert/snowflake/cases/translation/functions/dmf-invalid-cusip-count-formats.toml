@@ -1,0 +1,31 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-cusip-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_CUSIP_COUNT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'ABCD*@#12'"],
+  ["'123456789'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_4fb856f6abb77d58 AS SELECT 1 AS ordinal, CAST('ABCD*@#12' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('123456789' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_CUSIP_COUNT(SELECT x FROM sample_4fb856f6abb77d58) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_CUSIP_COUNT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'ABCDef123'"],
+  ["'ABCD1234B'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_43ae6ddefcf869b6 AS SELECT 1 AS ordinal, CAST('ABCDef123' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('ABCD1234B' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_CUSIP_COUNT(SELECT x FROM sample_43ae6ddefcf869b6) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

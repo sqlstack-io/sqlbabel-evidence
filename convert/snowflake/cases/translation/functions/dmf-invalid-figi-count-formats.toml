@@ -1,0 +1,32 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-figi-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_FIGI_COUNT with two documented format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'CCG123456789'"],
+  ["'BBGBCDFGHJK1'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_7f6aa0f8607dd2bb AS SELECT 1 AS ordinal, CAST('CCG123456789' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('BBGBCDFGHJK1' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_7f6aa0f8607dd2bb) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_FIGI_COUNT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'AAG123456789'"],
+  ["'CCG12345678B'"],
+  ["'CCGA23456789'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_989410753a532767 AS SELECT 1 AS ordinal, CAST('AAG123456789' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('CCG12345678B' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('CCGA23456789' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_989410753a532767) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

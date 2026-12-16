@@ -1,0 +1,30 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-de-tax-id-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_DE_TAX_ID_COUNT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'10000000000'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_1144739f01598482 AS SELECT 1 AS ordinal, CAST('10000000000' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_DE_TAX_ID_COUNT(SELECT x FROM sample_1144739f01598482) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_DE_TAX_ID_COUNT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'00000000000'"],
+  ["'100000000000'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_3628210bd3cdcda6 AS SELECT 1 AS ordinal, CAST('00000000000' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('100000000000' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_DE_TAX_ID_COUNT(SELECT x FROM sample_3628210bd3cdcda6) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

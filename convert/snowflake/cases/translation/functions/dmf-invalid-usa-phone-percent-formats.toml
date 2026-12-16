@@ -1,0 +1,31 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-usa-phone-percent"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_USA_PHONE_PERCENT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'+1 (212) 555-0100'"],
+  ["'212.555.0100'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_2ba599855fa0a3dd AS SELECT 1 AS ordinal, CAST('+1 (212) 555-0100' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('212.555.0100' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_USA_PHONE_PERCENT(SELECT x FROM sample_2ba599855fa0a3dd) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_USA_PHONE_PERCENT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'112-555-0100'"],
+  ["'212-155-0100'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_ee5f751975fd2c98 AS SELECT 1 AS ordinal, CAST('112-555-0100' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('212-155-0100' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_USA_PHONE_PERCENT(SELECT x FROM sample_ee5f751975fd2c98) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

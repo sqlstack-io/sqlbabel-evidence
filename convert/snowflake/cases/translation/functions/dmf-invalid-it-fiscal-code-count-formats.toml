@@ -1,0 +1,35 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-it-fiscal-code-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_IT_FISCAL_CODE_COUNT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'ABCDEF00B31A000Z'"],
+  ["'abcdef00t71a000z'"],
+  ["'ABCDEFLMAQMA000Z'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_6720d3ce022beab8 AS SELECT 1 AS ordinal, CAST('ABCDEF00B31A000Z' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('abcdef00t71a000z' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('ABCDEFLMAQMA000Z' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_IT_FISCAL_CODE_COUNT(SELECT x FROM sample_6720d3ce022beab8) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_IT_FISCAL_CODE_COUNT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'ABCDEF00A00A000Z'"],
+  ["'ABCDEF00A32A000Z'"],
+  ["'ABCDEF00A40A000Z'"],
+  ["'ABCDEF00A72A000Z'"],
+  ["'ABCDEF00F31A000Z'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_20ac94dcbdc1e65d AS SELECT 1 AS ordinal, CAST('ABCDEF00A00A000Z' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('ABCDEF00A32A000Z' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('ABCDEF00A40A000Z' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('ABCDEF00A72A000Z' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST('ABCDEF00F31A000Z' AS VARCHAR) AS x UNION ALL SELECT 6 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_IT_FISCAL_CODE_COUNT(SELECT x FROM sample_20ac94dcbdc1e65d) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

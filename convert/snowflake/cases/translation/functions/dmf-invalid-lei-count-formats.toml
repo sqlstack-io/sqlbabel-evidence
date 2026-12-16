@@ -1,0 +1,30 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-lei-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_LEI_COUNT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'ABCDEFGHIJKLMNOPQR12'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_b6c578d372f14771 AS SELECT 1 AS ordinal, CAST('ABCDEFGHIJKLMNOPQR12' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_LEI_COUNT(SELECT x FROM sample_b6c578d372f14771) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_LEI_COUNT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'ABCDEFGHIJKLMNOPQRS1'"],
+  ["'abcDEFGHIJKLMNOPQR12'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_2adeb33360b0a3b5 AS SELECT 1 AS ordinal, CAST('ABCDEFGHIJKLMNOPQRS1' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('abcDEFGHIJKLMNOPQR12' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_LEI_COUNT(SELECT x FROM sample_2adeb33360b0a3b5) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

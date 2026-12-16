@@ -1,0 +1,30 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-tr-id-no-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_TR_ID_NO_COUNT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'90000000000'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_25d01a1fc6aea7fb AS SELECT 1 AS ordinal, CAST('90000000000' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_TR_ID_NO_COUNT(SELECT x FROM sample_25d01a1fc6aea7fb) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_TR_ID_NO_COUNT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'00000000000'"],
+  ["'9000000000'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_8bc75f1d2315771f AS SELECT 1 AS ordinal, CAST('00000000000' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('9000000000' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_TR_ID_NO_COUNT(SELECT x FROM sample_8bc75f1d2315771f) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
