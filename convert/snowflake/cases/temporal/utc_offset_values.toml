@@ -94,7 +94,7 @@ rows = [
 ]
 query = "WITH z AS (SELECT ordinal, CONVERT_TIMEZONE('UTC', t) AS u FROM input) SELECT OBJECT_CONSTRUCT_KEEP_NULL('at', u) AS obj, ARRAY_CONSTRUCT(u) AS arr, u::VARIANT AS v, OBJECT_CONSTRUCT_KEEP_NULL('at', u)::VARCHAR AS text, TYPEOF(u::VARIANT) AS kind FROM z ORDER BY ordinal"
 order = "ordered"
-expected_divergence = "variant_typed_values"
+expected_divergence = "json_fidelity"
 tags = ["null", "json-null", "nested"]
 
 [[case]]
