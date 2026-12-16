@@ -80,6 +80,57 @@ The same counting rule applies to the [BigQuery form IDs](https://github.com/sql
 | Unmeasured | No rounding allowance in this direction. | `cbrt` |
 | Unmet | No setting resolves the missing references or invalid bounds. | `create-table-function`, `create-view`, `range-literals` |
 
+## Snowflake and DuckDB translation results
+
+| Source → target | Silent wrong answers observed | Works by default | Works with known differences allowed |
+|---|---:|---:|---:|
+| Snowflake → DuckDB | 0 | 184/1,183 (15.6%) | 193/1,183 (16.3%) |
+| DuckDB → Snowflake | No target runs | 0 verified | 0 verified |
+
+These counts use [SQLBabel 7739dbf](https://github.com/sqlstack-io/sqlbabel/tree/7739dbfffe95d12694ebd2d1ba914f0b13dccb80/coverage/translation) and the [Snowflake recordings](https://github.com/sqlstack-io/sqlbabel-evidence/tree/f81d227798c8dc56f70e8044b482770868f0c8d8/convert/snowflake). Of 3,353 forms, 2,170 have reviewed exclusions. The default count includes 181 exact and 3 guarded forms. Of 12,306 recorded cases, 11,304 returned rows in Snowflake and 8,345 matched in DuckDB. Cases and forms have different denominators. The checker compares floats exactly. The default refusal of `CBRT` prevents a rounding difference from changing equality tests.
+
+The reverse direction has no Snowflake target yet. The DuckDB inventory contains 994 forms and 4,485 source cases. The BigQuery recordings cannot establish Snowflake results or exclusions, so the reverse percentages are unknown.
+
+### Nine forms work with an explicit choice
+
+For each added form, the named `[allow]` setting and `--allow-differences` produced the same SQL and returned rows for every blocked statement. The default refused or raised and `--strict` refused. The extra nine count conversions, not equivalent values.
+
+| Setting | What can change | Forms |
+|---|---|---|
+| `float_sum_any_order` | Cancellation and accumulation order can change a statistic and which rows pass a cutoff. | `covar-pop.covar-pop`, `covar-samp.covar-samp`, `stddev.stddev`, `var-pop.var-pop`, `variance.variance` |
+| `array_undefined_as_null` | SQL NULL elements become JSON null. Flattening can return extra rows. | `array-distinct`, `array-intersection`, `arrays-overlap` |
+| `hash` | Equal inputs hash consistently within one run. The hash values differ from Snowflake's. | `hash-agg.hash-agg-over` |
+
+### The other 29 candidates still have blockers
+
+Of the 488 refused forms, 450 have a missing rule, type restriction or unresolved name. The remaining 38 include the nine above and these 29. A guard that still raises with all differences allowed earns no extra credit.
+
+| Remaining blocker | Forms |
+|---|---|
+| `text_number_scale` does not cover these comparisons | `between`, `greatest`, `greatest-ignore-nulls`, `least`, `least-ignore-nulls` |
+| `hash` does not support the required star argument | `hash-agg.hash-agg-over.syntax` |
+| JSON fidelity or another required input | `data-types-semistructured.subscript-dot`, `array-append`, `array-construct-compact`, `array-contains`, `array-except`, `array-position`, `equal-null`, `filter`, `is-distinct-from`, `to-decimal.to-decimal`, `to-decimal.to-number` |
+| Typed values in VARIANT | `is-date-value.is-date`, `is-timestamp.is-timestamp-ltz`, `is-timestamp.is-timestamp-ntz` |
+| Number range or Python value conversion | `operators-arithmetic.divide`, `exp`, `data-types-numeric.float` |
+| Pattern syntax or text similarity | `regexp`, `rlike.rlike.syntax`, `jarowinkler-similarity` |
+| Ties or empty groups | `mode.mode` |
+| Timestamp range, date spelling or precision | `timestamp-from-parts.timestamp-ntz-from-parts`, `try-to-time` |
+
+### What the recordings cannot establish
+
+The other 511 gaps are 64 forms with unmet requirements, 4 without requirements despite linked statements, and 443 unmeasured forms. For the last group, joining the required cases to their recorded outcomes gives the following breakdown. A syntax check alone cannot prove a result or a change to a table.
+
+| Unmeasured forms | Missing evidence or blocker |
+|---:|---|
+| 237 | Read-back of effects: 204 DDL, 16 DML, 12 session or transaction, 4 utility and 1 administration. |
+| 152 | System data metric functions without recorded translation cases. |
+| 9 | Other forms without required cases. |
+| 7 | Held requirements. |
+| 31 | All cited cases refused. |
+| 4 | Some cited cases matched and others refused. |
+| 2 | Structured ARRAY and unquoted identifiers have matching cases but lack qualifying links. |
+| 1 | `CBRT` has four reviewed refusals. `cbrt_rounding` does not cover the required DECFLOAT input. |
+
 ## Cases must match their receipts
 
 Every pull request runs the `Cases match their receipts` check. For each `syntax/<dialect>/` the pull request changes, it rebuilds the cases with SQLBabel's builder against the pull request's receipts and fails when a cases file differs, such as one built before its receipts were recorded. Rebuild the cases with the receipts present, then push.
