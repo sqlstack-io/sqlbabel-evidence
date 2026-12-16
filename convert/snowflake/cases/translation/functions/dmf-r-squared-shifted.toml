@@ -1,0 +1,33 @@
+category = "translation"
+construct = "sf.functions.dmf-r-squared"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_ascending"
+description = "R_SQUARED with a large common offset and cent increments in ascending order"
+columns = [{ name = "x", type = "NUMBER(12,2)" }, { name = "y", type = "NUMBER(12,2)" }]
+rows = [
+  ["9999999999.01", "9999999999.02"],
+  ["9999999999.02", "9999999999.03"],
+  ["9999999999.03", "9999999999.04"],
+  ["9999999999.04", "9999999999.05"],
+]
+setup = ["CREATE TABLE sample_3411327ffde93ea6 AS SELECT 1 AS ordinal, CAST(9999999999.01 AS NUMBER(12,2)) AS x, CAST(9999999999.02 AS NUMBER(12,2)) AS y UNION ALL SELECT 2 AS ordinal, CAST(9999999999.02 AS NUMBER(12,2)) AS x, CAST(9999999999.03 AS NUMBER(12,2)) AS y UNION ALL SELECT 3 AS ordinal, CAST(9999999999.03 AS NUMBER(12,2)) AS x, CAST(9999999999.04 AS NUMBER(12,2)) AS y UNION ALL SELECT 4 AS ordinal, CAST(9999999999.04 AS NUMBER(12,2)) AS x, CAST(9999999999.05 AS NUMBER(12,2)) AS y"]
+query = "SELECT SNOWFLAKE.CORE.R_SQUARED(SELECT x, y FROM sample_3411327ffde93ea6) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_descending"
+description = "R_SQUARED with a large common offset and cent increments in descending order"
+columns = [{ name = "x", type = "NUMBER(12,2)" }, { name = "y", type = "NUMBER(12,2)" }]
+rows = [
+  ["9999999999.04", "9999999999.05"],
+  ["9999999999.03", "9999999999.04"],
+  ["9999999999.02", "9999999999.03"],
+  ["9999999999.01", "9999999999.02"],
+]
+setup = ["CREATE TABLE sample_ca1804d2616a7397 AS SELECT 1 AS ordinal, CAST(9999999999.04 AS NUMBER(12,2)) AS x, CAST(9999999999.05 AS NUMBER(12,2)) AS y UNION ALL SELECT 2 AS ordinal, CAST(9999999999.03 AS NUMBER(12,2)) AS x, CAST(9999999999.04 AS NUMBER(12,2)) AS y UNION ALL SELECT 3 AS ordinal, CAST(9999999999.02 AS NUMBER(12,2)) AS x, CAST(9999999999.03 AS NUMBER(12,2)) AS y UNION ALL SELECT 4 AS ordinal, CAST(9999999999.01 AS NUMBER(12,2)) AS x, CAST(9999999999.02 AS NUMBER(12,2)) AS y"]
+query = "SELECT SNOWFLAKE.CORE.R_SQUARED(SELECT x, y FROM sample_ca1804d2616a7397) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
