@@ -70,7 +70,7 @@ expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_2"
-description = "TRY_PARSE_JSON of the text '{a:1}', which the JSON guard raises for."
+description = "TRY_PARSE_JSON of a single bare key and integer returns an object."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'{a:1}'"],
@@ -78,7 +78,6 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_3"
