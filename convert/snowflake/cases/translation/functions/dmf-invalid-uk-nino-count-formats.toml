@@ -1,0 +1,35 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-uk-nino-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_UK_NINO_COUNT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'AB000000C'"],
+  ["'ab 00 00 00 c'"],
+  ["'OA000000D'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_c0ad3af567653ae9 AS SELECT 1 AS ordinal, CAST('AB000000C' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('ab 00 00 00 c' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('OA000000D' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_UK_NINO_COUNT(SELECT x FROM sample_c0ad3af567653ae9) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_UK_NINO_COUNT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BG000000A'"],
+  ["'zz000000a'"],
+  ["'AO000000B'"],
+  ["'AB000000E'"],
+  ["'AB 000000C'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_410036688041d2cd AS SELECT 1 AS ordinal, CAST('BG000000A' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('zz000000a' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('AO000000B' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('AB000000E' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST('AB 000000C' AS VARCHAR) AS x UNION ALL SELECT 6 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_UK_NINO_COUNT(SELECT x FROM sample_410036688041d2cd) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

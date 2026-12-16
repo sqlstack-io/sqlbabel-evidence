@@ -1,0 +1,33 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-fr-postal-code-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_FR_POSTAL_CODE_COUNT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'00000'"],
+  ["'95000'"],
+  ["'97000'"],
+  ["'98000'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_0c7c4179eca7c02e AS SELECT 1 AS ordinal, CAST('00000' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('95000' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('97000' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('98000' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FR_POSTAL_CODE_COUNT(SELECT x FROM sample_0c7c4179eca7c02e) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_FR_POSTAL_CODE_COUNT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'96000'"],
+  ["'99000'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_59ebbd54571720d7 AS SELECT 1 AS ordinal, CAST('96000' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('99000' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FR_POSTAL_CODE_COUNT(SELECT x FROM sample_59ebbd54571720d7) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

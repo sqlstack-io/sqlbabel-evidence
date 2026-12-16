@@ -1,0 +1,31 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-isin-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_ISIN_COUNT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'XX1234567890'"],
+  ["'XXABCDEFGHI1'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_6ccdfc265a4daf15 AS SELECT 1 AS ordinal, CAST('XX1234567890' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('XXABCDEFGHI1' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_ISIN_COUNT(SELECT x FROM sample_6ccdfc265a4daf15) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_ISIN_COUNT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'xx1234567890'"],
+  ["'XXABCDEFGHIJ'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_09a76604a5acb9e6 AS SELECT 1 AS ordinal, CAST('xx1234567890' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('XXABCDEFGHIJ' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_ISIN_COUNT(SELECT x FROM sample_09a76604a5acb9e6) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

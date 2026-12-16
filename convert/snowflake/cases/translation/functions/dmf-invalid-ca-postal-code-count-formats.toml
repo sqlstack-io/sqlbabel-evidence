@@ -1,0 +1,32 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-ca-postal-code-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_CA_POSTAL_CODE_COUNT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'A1A 1A1'"],
+  ["'y1z2x3'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_c9b002a4d2caff17 AS SELECT 1 AS ordinal, CAST('A1A 1A1' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('y1z2x3' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_CA_POSTAL_CODE_COUNT(SELECT x FROM sample_c9b002a4d2caff17) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_CA_POSTAL_CODE_COUNT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'W1A 1A1'"],
+  ["'A1U 1X1'"],
+  ["'A1A  1A1'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_bb45a78389802bbe AS SELECT 1 AS ordinal, CAST('W1A 1A1' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('A1U 1X1' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('A1A  1A1' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_CA_POSTAL_CODE_COUNT(SELECT x FROM sample_bb45a78389802bbe) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

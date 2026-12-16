@@ -1,0 +1,31 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-cusip-percent"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_CUSIP_PERCENT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'ABCD*@#12'"],
+  ["'123456789'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_3ed74338d1f0d128 AS SELECT 1 AS ordinal, CAST('ABCD*@#12' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('123456789' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_CUSIP_PERCENT(SELECT x FROM sample_3ed74338d1f0d128) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_CUSIP_PERCENT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'ABCDef123'"],
+  ["'ABCD1234B'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_a3fc40e132fb0879 AS SELECT 1 AS ordinal, CAST('ABCDef123' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('ABCD1234B' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_CUSIP_PERCENT(SELECT x FROM sample_a3fc40e132fb0879) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

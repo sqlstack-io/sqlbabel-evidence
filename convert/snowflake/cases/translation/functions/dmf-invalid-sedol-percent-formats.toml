@@ -1,0 +1,32 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-sedol-percent"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_SEDOL_PERCENT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BCD1234'"],
+  ["'1234567'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_f95cc7efc32d0313 AS SELECT 1 AS ordinal, CAST('BCD1234' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('1234567' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_SEDOL_PERCENT(SELECT x FROM sample_f95cc7efc32d0313) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_SEDOL_PERCENT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BCA1234'"],
+  ["'bcd1234'"],
+  ["'BCD123X'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_952a11346d74f9f4 AS SELECT 1 AS ordinal, CAST('BCA1234' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('bcd1234' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('BCD123X' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_SEDOL_PERCENT(SELECT x FROM sample_952a11346d74f9f4) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

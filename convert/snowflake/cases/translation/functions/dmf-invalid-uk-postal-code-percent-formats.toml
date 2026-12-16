@@ -1,0 +1,36 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-uk-postal-code-percent"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_UK_POSTAL_CODE_PERCENT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'GIR 0AA'"],
+  ["'XM4 5HQ'"],
+  ["'sw1a1aa'"],
+  ["'B1 1BB'"],
+  ["'EC1A 1BB'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_e8f0203b51596af7 AS SELECT 1 AS ordinal, CAST('GIR 0AA' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('XM4 5HQ' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('sw1a1aa' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('B1 1BB' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST('EC1A 1BB' AS VARCHAR) AS x UNION ALL SELECT 6 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_UK_POSTAL_CODE_PERCENT(SELECT x FROM sample_e8f0203b51596af7) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_UK_POSTAL_CODE_PERCENT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'Q1 1AA'"],
+  ["'W1 1CI'"],
+  ["'AJ1 1AA'"],
+  ["'SW1A  1AA'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_7a384ea21969441f AS SELECT 1 AS ordinal, CAST('Q1 1AA' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('W1 1CI' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('AJ1 1AA' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('SW1A  1AA' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_UK_POSTAL_CODE_PERCENT(SELECT x FROM sample_7a384ea21969441f) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

@@ -1,0 +1,159 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-figi-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_isolated"
+description = "INVALID_FIGI_COUNT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'CCG123456789'"],
+]
+setup = ["CREATE TABLE sample_1175e75825938a02 AS SELECT 1 AS ordinal, CAST('CCG123456789' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_1175e75825938a02) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_isolated"
+description = "INVALID_FIGI_COUNT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBGBCDFGHJK1'"],
+]
+setup = ["CREATE TABLE sample_6b5d7af8702ad5b8 AS SELECT 1 AS ordinal, CAST('BBGBCDFGHJK1' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_6b5d7af8702ad5b8) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s003_isolated"
+description = "INVALID_FIGI_COUNT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBG123456789'"],
+]
+setup = ["CREATE TABLE sample_1d1e23b858602975 AS SELECT 1 AS ordinal, CAST('BBG123456789' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_1d1e23b858602975) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s004_isolated"
+description = "INVALID_FIGI_COUNT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'CCGBCDFGHJK1'"],
+]
+setup = ["CREATE TABLE sample_96ba5ba73c74fecb AS SELECT 1 AS ordinal, CAST('CCGBCDFGHJK1' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_96ba5ba73c74fecb) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s005_isolated"
+description = "INVALID_FIGI_COUNT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'ZZG000000000'"],
+]
+setup = ["CREATE TABLE sample_fa9b18e96f73f7a4 AS SELECT 1 AS ordinal, CAST('ZZG000000000' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_fa9b18e96f73f7a4) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s006_isolated"
+description = "INVALID_FIGI_COUNT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BCG000000000'"],
+]
+setup = ["CREATE TABLE sample_d38a2d1747cc0e4d AS SELECT 1 AS ordinal, CAST('BCG000000000' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_d38a2d1747cc0e4d) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s007_isolated"
+description = "INVALID_FIGI_COUNT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBG000000000'"],
+]
+setup = ["CREATE TABLE sample_ca5788d89bc713de AS SELECT 1 AS ordinal, CAST('BBG000000000' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_ca5788d89bc713de) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s008_isolated"
+description = "INVALID_FIGI_COUNT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBG0000000B1'"],
+]
+setup = ["CREATE TABLE sample_b437f5021f58bba2 AS SELECT 1 AS ordinal, CAST('BBG0000000B1' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_b437f5021f58bba2) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s009_isolated"
+description = "INVALID_FIGI_COUNT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBG000000001'"],
+]
+setup = ["CREATE TABLE sample_a3f695708133f93a AS SELECT 1 AS ordinal, CAST('BBG000000001' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_a3f695708133f93a) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s010_isolated"
+description = "INVALID_FIGI_COUNT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBG00000BC12'"],
+]
+setup = ["CREATE TABLE sample_71f20dd592b41c07 AS SELECT 1 AS ordinal, CAST('BBG00000BC12' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_71f20dd592b41c07) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s011_isolated"
+description = "INVALID_FIGI_COUNT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBG00000000Z'"],
+]
+setup = ["CREATE TABLE sample_aab60c834db4e623 AS SELECT 1 AS ordinal, CAST('BBG00000000Z' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_aab60c834db4e623) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s012_isolated"
+description = "INVALID_FIGI_COUNT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBG00000001'"],
+]
+setup = ["CREATE TABLE sample_7caaec158fe8bca3 AS SELECT 1 AS ordinal, CAST('BBG00000001' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_7caaec158fe8bca3) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s013_isolated"
+description = "INVALID_FIGI_COUNT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBG0000000000'"],
+]
+setup = ["CREATE TABLE sample_7e697fda0c7a6b4a AS SELECT 1 AS ordinal, CAST('BBG0000000000' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_7e697fda0c7a6b4a) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

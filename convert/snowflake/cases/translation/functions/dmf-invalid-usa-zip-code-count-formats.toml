@@ -1,0 +1,31 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-usa-zip-code-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_USA_ZIP_CODE_COUNT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'00000'"],
+  ["'12345-6789'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_1bb8ba76c93d70e4 AS SELECT 1 AS ordinal, CAST('00000' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('12345-6789' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_USA_ZIP_CODE_COUNT(SELECT x FROM sample_1bb8ba76c93d70e4) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_USA_ZIP_CODE_COUNT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'123456789'"],
+  ["'9999'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_540ace5c570118fa AS SELECT 1 AS ordinal, CAST('123456789' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('9999' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_USA_ZIP_CODE_COUNT(SELECT x FROM sample_540ace5c570118fa) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

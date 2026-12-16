@@ -1,0 +1,36 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-uk-postal-code-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_UK_POSTAL_CODE_COUNT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'GIR 0AA'"],
+  ["'XM4 5HQ'"],
+  ["'sw1a1aa'"],
+  ["'B1 1BB'"],
+  ["'EC1A 1BB'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_2113ac34718b2af7 AS SELECT 1 AS ordinal, CAST('GIR 0AA' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('XM4 5HQ' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('sw1a1aa' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('B1 1BB' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST('EC1A 1BB' AS VARCHAR) AS x UNION ALL SELECT 6 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_UK_POSTAL_CODE_COUNT(SELECT x FROM sample_2113ac34718b2af7) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_UK_POSTAL_CODE_COUNT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'Q1 1AA'"],
+  ["'W1 1CI'"],
+  ["'AJ1 1AA'"],
+  ["'SW1A  1AA'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_75680d47f2c1bb6f AS SELECT 1 AS ordinal, CAST('Q1 1AA' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('W1 1CI' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('AJ1 1AA' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('SW1A  1AA' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_UK_POSTAL_CODE_COUNT(SELECT x FROM sample_75680d47f2c1bb6f) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

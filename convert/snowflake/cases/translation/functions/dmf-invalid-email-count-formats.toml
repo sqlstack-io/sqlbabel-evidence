@@ -1,0 +1,33 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-email-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_EMAIL_COUNT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'a+b.c@d-e.example.com'"],
+  ["'a@b.co'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_898e946a4db7f120 AS SELECT 1 AS ordinal, CAST('a+b.c@d-e.example.com' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('a@b.co' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_EMAIL_COUNT(SELECT x FROM sample_898e946a4db7f120) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_EMAIL_COUNT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'a..b@example.com'"],
+  ["'a@-b.co'"],
+  ["'a@b.c'"],
+  ["'@b.com'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_c2cfad3e81037bca AS SELECT 1 AS ordinal, CAST('a..b@example.com' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('a@-b.co' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('a@b.c' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('@b.com' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_EMAIL_COUNT(SELECT x FROM sample_c2cfad3e81037bca) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

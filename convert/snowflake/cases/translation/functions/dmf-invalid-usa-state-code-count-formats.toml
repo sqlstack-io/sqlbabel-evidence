@@ -1,0 +1,33 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-usa-state-code-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_USA_STATE_CODE_COUNT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'dc'"],
+  ["'NY'"],
+  ["'ak'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_19025365bbf7e4a2 AS SELECT 1 AS ordinal, CAST('dc' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('NY' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('ak' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_USA_STATE_CODE_COUNT(SELECT x FROM sample_19025365bbf7e4a2) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_USA_STATE_CODE_COUNT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'PR'"],
+  ["' CA'"],
+  ["'xx'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_326378e96044b19c AS SELECT 1 AS ordinal, CAST('PR' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST(' CA' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('xx' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_USA_STATE_CODE_COUNT(SELECT x FROM sample_326378e96044b19c) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

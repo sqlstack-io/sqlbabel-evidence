@@ -1,0 +1,159 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-figi-percent"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_isolated"
+description = "INVALID_FIGI_PERCENT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'CCG123456789'"],
+]
+setup = ["CREATE TABLE sample_d138886d48b35a45 AS SELECT 1 AS ordinal, CAST('CCG123456789' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_PERCENT(SELECT x FROM sample_d138886d48b35a45) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_isolated"
+description = "INVALID_FIGI_PERCENT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBGBCDFGHJK1'"],
+]
+setup = ["CREATE TABLE sample_df5ae720696d8d87 AS SELECT 1 AS ordinal, CAST('BBGBCDFGHJK1' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_PERCENT(SELECT x FROM sample_df5ae720696d8d87) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s003_isolated"
+description = "INVALID_FIGI_PERCENT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBG123456789'"],
+]
+setup = ["CREATE TABLE sample_ab1999dec4807b02 AS SELECT 1 AS ordinal, CAST('BBG123456789' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_PERCENT(SELECT x FROM sample_ab1999dec4807b02) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s004_isolated"
+description = "INVALID_FIGI_PERCENT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'CCGBCDFGHJK1'"],
+]
+setup = ["CREATE TABLE sample_ba859b283d8a4e93 AS SELECT 1 AS ordinal, CAST('CCGBCDFGHJK1' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_PERCENT(SELECT x FROM sample_ba859b283d8a4e93) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s005_isolated"
+description = "INVALID_FIGI_PERCENT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'ZZG000000000'"],
+]
+setup = ["CREATE TABLE sample_658c08a094cc357b AS SELECT 1 AS ordinal, CAST('ZZG000000000' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_PERCENT(SELECT x FROM sample_658c08a094cc357b) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s006_isolated"
+description = "INVALID_FIGI_PERCENT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BCG000000000'"],
+]
+setup = ["CREATE TABLE sample_840d92b706ce27b0 AS SELECT 1 AS ordinal, CAST('BCG000000000' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_PERCENT(SELECT x FROM sample_840d92b706ce27b0) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s007_isolated"
+description = "INVALID_FIGI_PERCENT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBG000000000'"],
+]
+setup = ["CREATE TABLE sample_f391b340328c47f3 AS SELECT 1 AS ordinal, CAST('BBG000000000' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_PERCENT(SELECT x FROM sample_f391b340328c47f3) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s008_isolated"
+description = "INVALID_FIGI_PERCENT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBG0000000B1'"],
+]
+setup = ["CREATE TABLE sample_61a7b20263758f1a AS SELECT 1 AS ordinal, CAST('BBG0000000B1' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_PERCENT(SELECT x FROM sample_61a7b20263758f1a) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s009_isolated"
+description = "INVALID_FIGI_PERCENT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBG000000001'"],
+]
+setup = ["CREATE TABLE sample_804487807a757d3f AS SELECT 1 AS ordinal, CAST('BBG000000001' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_PERCENT(SELECT x FROM sample_804487807a757d3f) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s010_isolated"
+description = "INVALID_FIGI_PERCENT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBG00000BC12'"],
+]
+setup = ["CREATE TABLE sample_042df088c2fefb59 AS SELECT 1 AS ordinal, CAST('BBG00000BC12' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_PERCENT(SELECT x FROM sample_042df088c2fefb59) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s011_isolated"
+description = "INVALID_FIGI_PERCENT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBG00000000Z'"],
+]
+setup = ["CREATE TABLE sample_fe6e9f296288d260 AS SELECT 1 AS ordinal, CAST('BBG00000000Z' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_PERCENT(SELECT x FROM sample_fe6e9f296288d260) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s012_isolated"
+description = "INVALID_FIGI_PERCENT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBG00000001'"],
+]
+setup = ["CREATE TABLE sample_d61d4149220d9c38 AS SELECT 1 AS ordinal, CAST('BBG00000001' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_PERCENT(SELECT x FROM sample_d61d4149220d9c38) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s013_isolated"
+description = "INVALID_FIGI_PERCENT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBG0000000000'"],
+]
+setup = ["CREATE TABLE sample_02849185e0d03184 AS SELECT 1 AS ordinal, CAST('BBG0000000000' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_PERCENT(SELECT x FROM sample_02849185e0d03184) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

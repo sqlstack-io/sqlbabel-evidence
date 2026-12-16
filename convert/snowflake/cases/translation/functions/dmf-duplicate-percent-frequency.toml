@@ -1,0 +1,66 @@
+category = "translation"
+construct = "sf.functions.dmf-duplicate-percent"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_all_null"
+description = "DUPLICATE_PERCENT with all null"
+columns = [{ name = "x", type = "NUMBER(12,2)" }]
+rows = [
+  ["NULL"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_11caa9d51bd0dee3 AS SELECT 1 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x UNION ALL SELECT 2 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x"]
+query = "SELECT SNOWFLAKE.CORE.DUPLICATE_PERCENT(SELECT x FROM sample_11caa9d51bd0dee3) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_single_null"
+description = "DUPLICATE_PERCENT with single null"
+columns = [{ name = "x", type = "NUMBER(12,2)" }]
+rows = [
+  ["NULL"],
+  ["1"],
+  ["1"],
+  ["2"],
+]
+setup = ["CREATE TABLE sample_c89a8248832caca1 AS SELECT 1 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x UNION ALL SELECT 2 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x UNION ALL SELECT 3 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x UNION ALL SELECT 4 AS ordinal, CAST(2 AS NUMBER(12,2)) AS x"]
+query = "SELECT SNOWFLAKE.CORE.DUPLICATE_PERCENT(SELECT x FROM sample_c89a8248832caca1) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s003_repeated_null"
+description = "DUPLICATE_PERCENT with repeated null"
+columns = [{ name = "x", type = "NUMBER(12,2)" }]
+rows = [
+  ["NULL"],
+  ["NULL"],
+  ["1"],
+  ["2"],
+]
+setup = ["CREATE TABLE sample_5e7d8da6cc3b6f8e AS SELECT 1 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x UNION ALL SELECT 2 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x UNION ALL SELECT 3 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x UNION ALL SELECT 4 AS ordinal, CAST(2 AS NUMBER(12,2)) AS x"]
+query = "SELECT SNOWFLAKE.CORE.DUPLICATE_PERCENT(SELECT x FROM sample_5e7d8da6cc3b6f8e) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s004_uneven_groups"
+description = "DUPLICATE_PERCENT with uneven groups"
+columns = [{ name = "x", type = "NUMBER(12,2)" }]
+rows = [
+  ["1"],
+  ["1"],
+  ["1"],
+  ["1"],
+  ["2"],
+  ["2"],
+  ["3"],
+  ["4"],
+  ["5"],
+]
+setup = ["CREATE TABLE sample_7c2d2fdf034f8f52 AS SELECT 1 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x UNION ALL SELECT 2 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x UNION ALL SELECT 3 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x UNION ALL SELECT 4 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x UNION ALL SELECT 5 AS ordinal, CAST(2 AS NUMBER(12,2)) AS x UNION ALL SELECT 6 AS ordinal, CAST(2 AS NUMBER(12,2)) AS x UNION ALL SELECT 7 AS ordinal, CAST(3 AS NUMBER(12,2)) AS x UNION ALL SELECT 8 AS ordinal, CAST(4 AS NUMBER(12,2)) AS x UNION ALL SELECT 9 AS ordinal, CAST(5 AS NUMBER(12,2)) AS x"]
+query = "SELECT SNOWFLAKE.CORE.DUPLICATE_PERCENT(SELECT x FROM sample_7c2d2fdf034f8f52) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

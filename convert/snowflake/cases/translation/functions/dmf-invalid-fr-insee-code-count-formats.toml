@@ -1,0 +1,37 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-fr-insee-code-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_FR_INSEE_CODE_COUNT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'01000'"],
+  ["'2a000'"],
+  ["'95000'"],
+  ["'97100'"],
+  ["'98800'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_67e993c354783c45 AS SELECT 1 AS ordinal, CAST('01000' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('2a000' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('95000' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('97100' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST('98800' AS VARCHAR) AS x UNION ALL SELECT 6 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FR_INSEE_CODE_COUNT(SELECT x FROM sample_67e993c354783c45) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_FR_INSEE_CODE_COUNT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'00000'"],
+  ["'20000'"],
+  ["'96000'"],
+  ["'97900'"],
+  ["'98500'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_6a10662e49670e20 AS SELECT 1 AS ordinal, CAST('00000' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('20000' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('96000' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('97900' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST('98500' AS VARCHAR) AS x UNION ALL SELECT 6 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FR_INSEE_CODE_COUNT(SELECT x FROM sample_6a10662e49670e20) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

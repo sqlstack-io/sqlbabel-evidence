@@ -1,0 +1,30 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-uuid-percent"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_UUID_PERCENT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'12345678-9abc-def0-1234-56789AbcDeF0'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_334b7a2c72a7dc32 AS SELECT 1 AS ordinal, CAST('12345678-9abc-def0-1234-56789AbcDeF0' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_UUID_PERCENT(SELECT x FROM sample_334b7a2c72a7dc32) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_UUID_PERCENT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'123456789abcdef0123456789abcdef0'"],
+  ["'12345678-9abc-def0-1234-56789AbcDeFZ'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_230f2158f75fafb2 AS SELECT 1 AS ordinal, CAST('123456789abcdef0123456789abcdef0' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('12345678-9abc-def0-1234-56789AbcDeFZ' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_UUID_PERCENT(SELECT x FROM sample_230f2158f75fafb2) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

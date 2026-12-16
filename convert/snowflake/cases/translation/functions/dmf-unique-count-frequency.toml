@@ -1,0 +1,66 @@
+category = "translation"
+construct = "sf.functions.dmf-unique-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_all_null"
+description = "UNIQUE_COUNT with all null"
+columns = [{ name = "x", type = "NUMBER(12,2)" }]
+rows = [
+  ["NULL"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_5d8bc27f130f1cd8 AS SELECT 1 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x UNION ALL SELECT 2 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x"]
+query = "SELECT SNOWFLAKE.CORE.UNIQUE_COUNT(SELECT x FROM sample_5d8bc27f130f1cd8) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_single_null"
+description = "UNIQUE_COUNT with single null"
+columns = [{ name = "x", type = "NUMBER(12,2)" }]
+rows = [
+  ["NULL"],
+  ["1"],
+  ["1"],
+  ["2"],
+]
+setup = ["CREATE TABLE sample_d30d971ce045b82a AS SELECT 1 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x UNION ALL SELECT 2 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x UNION ALL SELECT 3 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x UNION ALL SELECT 4 AS ordinal, CAST(2 AS NUMBER(12,2)) AS x"]
+query = "SELECT SNOWFLAKE.CORE.UNIQUE_COUNT(SELECT x FROM sample_d30d971ce045b82a) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s003_repeated_null"
+description = "UNIQUE_COUNT with repeated null"
+columns = [{ name = "x", type = "NUMBER(12,2)" }]
+rows = [
+  ["NULL"],
+  ["NULL"],
+  ["1"],
+  ["2"],
+]
+setup = ["CREATE TABLE sample_b179d44439f54cdd AS SELECT 1 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x UNION ALL SELECT 2 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x UNION ALL SELECT 3 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x UNION ALL SELECT 4 AS ordinal, CAST(2 AS NUMBER(12,2)) AS x"]
+query = "SELECT SNOWFLAKE.CORE.UNIQUE_COUNT(SELECT x FROM sample_b179d44439f54cdd) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s004_uneven_groups"
+description = "UNIQUE_COUNT with uneven groups"
+columns = [{ name = "x", type = "NUMBER(12,2)" }]
+rows = [
+  ["1"],
+  ["1"],
+  ["1"],
+  ["1"],
+  ["2"],
+  ["2"],
+  ["3"],
+  ["4"],
+  ["5"],
+]
+setup = ["CREATE TABLE sample_5010fc293dd7fc5a AS SELECT 1 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x UNION ALL SELECT 2 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x UNION ALL SELECT 3 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x UNION ALL SELECT 4 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x UNION ALL SELECT 5 AS ordinal, CAST(2 AS NUMBER(12,2)) AS x UNION ALL SELECT 6 AS ordinal, CAST(2 AS NUMBER(12,2)) AS x UNION ALL SELECT 7 AS ordinal, CAST(3 AS NUMBER(12,2)) AS x UNION ALL SELECT 8 AS ordinal, CAST(4 AS NUMBER(12,2)) AS x UNION ALL SELECT 9 AS ordinal, CAST(5 AS NUMBER(12,2)) AS x"]
+query = "SELECT SNOWFLAKE.CORE.UNIQUE_COUNT(SELECT x FROM sample_5010fc293dd7fc5a) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

@@ -1,0 +1,35 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-it-fiscal-code-percent"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_IT_FISCAL_CODE_PERCENT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'ABCDEF00B31A000Z'"],
+  ["'abcdef00t71a000z'"],
+  ["'ABCDEFLMAQMA000Z'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_8d4cc71f00a6ea9c AS SELECT 1 AS ordinal, CAST('ABCDEF00B31A000Z' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('abcdef00t71a000z' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('ABCDEFLMAQMA000Z' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_IT_FISCAL_CODE_PERCENT(SELECT x FROM sample_8d4cc71f00a6ea9c) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_IT_FISCAL_CODE_PERCENT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'ABCDEF00A00A000Z'"],
+  ["'ABCDEF00A32A000Z'"],
+  ["'ABCDEF00A40A000Z'"],
+  ["'ABCDEF00A72A000Z'"],
+  ["'ABCDEF00F31A000Z'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_568346243ae83e4a AS SELECT 1 AS ordinal, CAST('ABCDEF00A00A000Z' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('ABCDEF00A32A000Z' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('ABCDEF00A40A000Z' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('ABCDEF00A72A000Z' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST('ABCDEF00F31A000Z' AS VARCHAR) AS x UNION ALL SELECT 6 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_IT_FISCAL_CODE_PERCENT(SELECT x FROM sample_568346243ae83e4a) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

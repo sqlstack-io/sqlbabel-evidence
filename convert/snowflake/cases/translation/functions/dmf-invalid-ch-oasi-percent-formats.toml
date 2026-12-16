@@ -1,0 +1,32 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-ch-oasi-percent"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_CH_OASI_PERCENT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'756.0000.0000.00'"],
+  ["'7560000000000'"],
+  ["'7560000.000000'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_524ffbe09ae03e81 AS SELECT 1 AS ordinal, CAST('756.0000.0000.00' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('7560000000000' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('7560000.000000' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_CH_OASI_PERCENT(SELECT x FROM sample_524ffbe09ae03e81) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_CH_OASI_PERCENT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'7550000000000'"],
+  ["'756.000.0000.00'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_059239ae0fbba4dc AS SELECT 1 AS ordinal, CAST('7550000000000' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('756.000.0000.00' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_CH_OASI_PERCENT(SELECT x FROM sample_059239ae0fbba4dc) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

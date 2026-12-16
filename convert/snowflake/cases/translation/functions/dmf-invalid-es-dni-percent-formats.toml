@@ -1,0 +1,33 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-es-dni-percent"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_ES_DNI_PERCENT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'00000000a'"],
+  ["'00000000Z'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_df88be56d7405196 AS SELECT 1 AS ordinal, CAST('00000000a' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('00000000Z' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_ES_DNI_PERCENT(SELECT x FROM sample_df88be56d7405196) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_ES_DNI_PERCENT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'00000000I'"],
+  ["'00000000O'"],
+  ["'00000000U'"],
+  ["'X0000000A'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_e4ec5ea705afde59 AS SELECT 1 AS ordinal, CAST('00000000I' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('00000000O' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('00000000U' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('X0000000A' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_ES_DNI_PERCENT(SELECT x FROM sample_e4ec5ea705afde59) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

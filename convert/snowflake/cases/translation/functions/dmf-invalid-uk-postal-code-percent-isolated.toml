@@ -1,0 +1,17 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-uk-postal-code-percent"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_isolated"
+description = "INVALID_UK_POSTAL_CODE_PERCENT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'bad'"],
+  ["'!'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_09719d62f17fe81b AS SELECT 1 AS ordinal, CAST('bad' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('!' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_UK_POSTAL_CODE_PERCENT(SELECT x FROM sample_09719d62f17fe81b) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

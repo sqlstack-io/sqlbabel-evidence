@@ -1,0 +1,17 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-iso8601-format-percent"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_isolated"
+description = "INVALID_ISO8601_FORMAT_PERCENT with a single format candidate or a recurring fraction"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'bad'"],
+  ["'!'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_54bcb4bdba4803e5 AS SELECT 1 AS ordinal, CAST('bad' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('!' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_ISO8601_FORMAT_PERCENT(SELECT x FROM sample_54bcb4bdba4803e5) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

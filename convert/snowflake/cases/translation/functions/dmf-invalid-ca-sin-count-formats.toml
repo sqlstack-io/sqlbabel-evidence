@@ -1,0 +1,32 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-ca-sin-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_accepted"
+description = "INVALID_CA_SIN_COUNT with accepted format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'000000000'"],
+  ["'000 000-000'"],
+  ["'000-000000'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_85735d5825a6089c AS SELECT 1 AS ordinal, CAST('000000000' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('000 000-000' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('000-000000' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_CA_SIN_COUNT(SELECT x FROM sample_85735d5825a6089c) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_rejected"
+description = "INVALID_CA_SIN_COUNT with rejected format candidates and SQL NULL"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'000  000000'"],
+  ["'000.000.000'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_ec5bddd6645b1b62 AS SELECT 1 AS ordinal, CAST('000  000000' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('000.000.000' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_CA_SIN_COUNT(SELECT x FROM sample_ec5bddd6645b1b62) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
