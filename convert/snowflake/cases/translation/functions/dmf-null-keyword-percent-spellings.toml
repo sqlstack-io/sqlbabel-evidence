@@ -1,0 +1,55 @@
+category = "translation"
+construct = "sf.functions.dmf-null-keyword-percent"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_spellings"
+description = "NULL_KEYWORD_PERCENT with spellings text"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'NoNe'"],
+  ["'nUlL'"],
+  ["'NiL'"],
+  ["'nOtHiNg'"],
+  ["'N/a'"],
+]
+setup = ["CREATE TABLE sample_6cd9a04d7e9562bc AS SELECT 1 AS ordinal, CAST('NoNe' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('nUlL' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('NiL' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('nOtHiNg' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST('N/a' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.NULL_KEYWORD_PERCENT(SELECT x FROM sample_6cd9a04d7e9562bc) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_padded"
+description = "NULL_KEYWORD_PERCENT with padded text"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["' NoNe '"],
+  ["' nUlL'"],
+  ["'Nil '"],
+  ["'  Nothing '"],
+  ["' N/A '"],
+  ["'NA'"],
+  ["'-'"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_1615e2a3a3170f16 AS SELECT 1 AS ordinal, CAST(' NoNe ' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST(' nUlL' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('Nil ' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('  Nothing ' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST(' N/A ' AS VARCHAR) AS x UNION ALL SELECT 6 AS ordinal, CAST('NA' AS VARCHAR) AS x UNION ALL SELECT 7 AS ordinal, CAST('-' AS VARCHAR) AS x UNION ALL SELECT 8 AS ordinal, CAST(NULL AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.NULL_KEYWORD_PERCENT(SELECT x FROM sample_1615e2a3a3170f16) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s003_other"
+description = "NULL_KEYWORD_PERCENT with other text"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'na'"],
+  ["'N.A.'"],
+  ["'-'"],
+  ["NULL"],
+  ["''"],
+  ["'missing'"],
+]
+setup = ["CREATE TABLE sample_aadb03a51e6d5d4c AS SELECT 1 AS ordinal, CAST('na' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('N.A.' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('-' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST(NULL AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST('' AS VARCHAR) AS x UNION ALL SELECT 6 AS ordinal, CAST('missing' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.NULL_KEYWORD_PERCENT(SELECT x FROM sample_aadb03a51e6d5d4c) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]

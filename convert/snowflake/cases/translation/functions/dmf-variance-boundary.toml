@@ -1,0 +1,45 @@
+category = "translation"
+construct = "sf.functions.dmf-variance"
+session_profile = "utc-v1"
+
+[[case]]
+id = "s001_constant"
+description = "VARIANCE with constant input"
+columns = [{ name = "x", type = "NUMBER(12,2)" }]
+rows = [
+  ["42.25"],
+  ["42.25"],
+  ["42.25"],
+  ["42.25"],
+]
+setup = ["CREATE TABLE sample_030cb78259cf1351 AS SELECT 1 AS ordinal, CAST(42.25 AS NUMBER(12,2)) AS x UNION ALL SELECT 2 AS ordinal, CAST(42.25 AS NUMBER(12,2)) AS x UNION ALL SELECT 3 AS ordinal, CAST(42.25 AS NUMBER(12,2)) AS x UNION ALL SELECT 4 AS ordinal, CAST(42.25 AS NUMBER(12,2)) AS x"]
+query = "SELECT SNOWFLAKE.CORE.VARIANCE(SELECT x FROM sample_030cb78259cf1351) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s002_all_null"
+description = "VARIANCE with all_null input"
+columns = [{ name = "x", type = "NUMBER(12,2)" }]
+rows = [
+  ["NULL"],
+  ["NULL"],
+  ["NULL"],
+  ["NULL"],
+]
+setup = ["CREATE TABLE sample_a606983055758900 AS SELECT 1 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x UNION ALL SELECT 2 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x UNION ALL SELECT 4 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x"]
+query = "SELECT SNOWFLAKE.CORE.VARIANCE(SELECT x FROM sample_a606983055758900) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "s003_singleton"
+description = "VARIANCE with singleton input"
+columns = [{ name = "x", type = "NUMBER(12,2)" }]
+rows = [
+  ["7.50"],
+]
+setup = ["CREATE TABLE sample_8406364b6efb176a AS SELECT 1 AS ordinal, CAST(7.50 AS NUMBER(12,2)) AS x"]
+query = "SELECT SNOWFLAKE.CORE.VARIANCE(SELECT x FROM sample_8406364b6efb176a) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
