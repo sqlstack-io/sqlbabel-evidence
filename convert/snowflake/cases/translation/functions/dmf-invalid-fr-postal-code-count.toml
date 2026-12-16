@@ -1,0 +1,52 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-fr-postal-code-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "t001_type"
+description = "INVALID_FR_POSTAL_CODE_COUNT over VARCHAR: mixed inputs"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'75001'"],
+  ["''"],
+  ["'  '"],
+  ["'a b'"],
+  ["'A!'"],
+  ["'null'"],
+]
+setup = ["CREATE TABLE sample_01f81569f1dd2214 AS SELECT 1 AS ordinal, CAST('75001' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('  ' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('a b' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST('A!' AS VARCHAR) AS x UNION ALL SELECT 6 AS ordinal, CAST('null' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FR_POSTAL_CODE_COUNT(SELECT x FROM sample_01f81569f1dd2214) AS r"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_boundary"
+description = "INVALID_FR_POSTAL_CODE_COUNT over VARCHAR: boundary values and repeated observations"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'A'"],
+  ["'A'"],
+  ["'a'"],
+  ["' a '"],
+  ["'NULL'"],
+  ["'Å'"],
+]
+setup = ["CREATE TABLE sample_f6ab221a5349b5fb AS SELECT 1 AS ordinal, CAST('A' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('A' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('a' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST(' a ' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST('NULL' AS VARCHAR) AS x UNION ALL SELECT 6 AS ordinal, CAST('Å' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FR_POSTAL_CODE_COUNT(SELECT x FROM sample_f6ab221a5349b5fb) AS r"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t003_null"
+description = "INVALID_FR_POSTAL_CODE_COUNT over VARCHAR: NULL handling"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+  ["'75001'"],
+  ["NULL"],
+  ["'?'"],
+]
+setup = ["CREATE TABLE sample_e6fa733474393565 AS SELECT 1 AS ordinal, CAST(NULL AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('75001' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('?' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FR_POSTAL_CODE_COUNT(SELECT x FROM sample_e6fa733474393565) AS r"
+order = "ordered"
+tags = ["null"]

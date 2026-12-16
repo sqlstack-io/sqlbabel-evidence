@@ -1,0 +1,52 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-usa-state-code-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "t001_type"
+description = "INVALID_USA_STATE_CODE_COUNT over VARCHAR: mixed inputs"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'CA'"],
+  ["''"],
+  ["'  '"],
+  ["'a b'"],
+  ["'A!'"],
+  ["'null'"],
+]
+setup = ["CREATE TABLE sample_675d0cd847f623bd AS SELECT 1 AS ordinal, CAST('CA' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('  ' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('a b' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST('A!' AS VARCHAR) AS x UNION ALL SELECT 6 AS ordinal, CAST('null' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_USA_STATE_CODE_COUNT(SELECT x FROM sample_675d0cd847f623bd) AS r"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_boundary"
+description = "INVALID_USA_STATE_CODE_COUNT over VARCHAR: boundary values and repeated observations"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'A'"],
+  ["'A'"],
+  ["'a'"],
+  ["' a '"],
+  ["'NULL'"],
+  ["'Å'"],
+]
+setup = ["CREATE TABLE sample_9b379f8669efa297 AS SELECT 1 AS ordinal, CAST('A' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('A' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('a' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST(' a ' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST('NULL' AS VARCHAR) AS x UNION ALL SELECT 6 AS ordinal, CAST('Å' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_USA_STATE_CODE_COUNT(SELECT x FROM sample_9b379f8669efa297) AS r"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t003_null"
+description = "INVALID_USA_STATE_CODE_COUNT over VARCHAR: NULL handling"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+  ["'CA'"],
+  ["NULL"],
+  ["'?'"],
+]
+setup = ["CREATE TABLE sample_caa93206295be0bb AS SELECT 1 AS ordinal, CAST(NULL AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('CA' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('?' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_USA_STATE_CODE_COUNT(SELECT x FROM sample_caa93206295be0bb) AS r"
+order = "ordered"
+tags = ["null"]

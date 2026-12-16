@@ -1,0 +1,52 @@
+category = "translation"
+construct = "sf.functions.dmf-special-character-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "t001_type"
+description = "SPECIAL_CHARACTER_COUNT over VARCHAR: mixed inputs"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'sample'"],
+  ["''"],
+  ["'  '"],
+  ["'a b'"],
+  ["'A!'"],
+  ["'null'"],
+]
+setup = ["CREATE TABLE sample_5471e30858047856 AS SELECT 1 AS ordinal, CAST('sample' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('  ' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('a b' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST('A!' AS VARCHAR) AS x UNION ALL SELECT 6 AS ordinal, CAST('null' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.SPECIAL_CHARACTER_COUNT(SELECT x FROM sample_5471e30858047856) AS r"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_boundary"
+description = "SPECIAL_CHARACTER_COUNT over VARCHAR: boundary values and repeated observations"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'A'"],
+  ["'A'"],
+  ["'a'"],
+  ["' a '"],
+  ["'NULL'"],
+  ["'Å'"],
+]
+setup = ["CREATE TABLE sample_daef07776e214af1 AS SELECT 1 AS ordinal, CAST('A' AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('A' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST('a' AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST(' a ' AS VARCHAR) AS x UNION ALL SELECT 5 AS ordinal, CAST('NULL' AS VARCHAR) AS x UNION ALL SELECT 6 AS ordinal, CAST('Å' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.SPECIAL_CHARACTER_COUNT(SELECT x FROM sample_daef07776e214af1) AS r"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t003_null"
+description = "SPECIAL_CHARACTER_COUNT over VARCHAR: NULL handling"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+  ["'sample'"],
+  ["NULL"],
+  ["'?'"],
+]
+setup = ["CREATE TABLE sample_4de45115e3f41442 AS SELECT 1 AS ordinal, CAST(NULL AS VARCHAR) AS x UNION ALL SELECT 2 AS ordinal, CAST('sample' AS VARCHAR) AS x UNION ALL SELECT 3 AS ordinal, CAST(NULL AS VARCHAR) AS x UNION ALL SELECT 4 AS ordinal, CAST('?' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.SPECIAL_CHARACTER_COUNT(SELECT x FROM sample_4de45115e3f41442) AS r"
+order = "ordered"
+tags = ["null"]

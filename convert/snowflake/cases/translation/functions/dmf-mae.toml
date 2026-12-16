@@ -1,0 +1,49 @@
+category = "translation"
+construct = "sf.functions.dmf-mae"
+session_profile = "utc-v1"
+
+[[case]]
+id = "t001_type"
+description = "MAE over NUMBER(12,2): mixed inputs"
+columns = [{ name = "x", type = "NUMBER(12,2)" }, { name = "y", type = "NUMBER(12,2)" }]
+rows = [
+  ["1", "1"],
+  ["2", "4"],
+  ["5", "3"],
+  ["8", "8"],
+]
+setup = ["CREATE TABLE sample_a054fff0db05581c AS SELECT 1 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x, CAST(1 AS NUMBER(12,2)) AS y UNION ALL SELECT 2 AS ordinal, CAST(2 AS NUMBER(12,2)) AS x, CAST(4 AS NUMBER(12,2)) AS y UNION ALL SELECT 3 AS ordinal, CAST(5 AS NUMBER(12,2)) AS x, CAST(3 AS NUMBER(12,2)) AS y UNION ALL SELECT 4 AS ordinal, CAST(8 AS NUMBER(12,2)) AS x, CAST(8 AS NUMBER(12,2)) AS y"]
+query = "SELECT SNOWFLAKE.CORE.MAE(SELECT x, y FROM sample_a054fff0db05581c) AS r"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_boundary"
+description = "MAE over NUMBER(12,2): boundary values and repeated observations"
+columns = [{ name = "x", type = "NUMBER(12,2)" }, { name = "y", type = "NUMBER(12,2)" }]
+rows = [
+  ["2", "3"],
+  ["5", "5"],
+  ["7", "9"],
+  ["7", "9"],
+]
+setup = ["CREATE TABLE sample_f3d5c7bbb3999e3a AS SELECT 1 AS ordinal, CAST(2 AS NUMBER(12,2)) AS x, CAST(3 AS NUMBER(12,2)) AS y UNION ALL SELECT 2 AS ordinal, CAST(5 AS NUMBER(12,2)) AS x, CAST(5 AS NUMBER(12,2)) AS y UNION ALL SELECT 3 AS ordinal, CAST(7 AS NUMBER(12,2)) AS x, CAST(9 AS NUMBER(12,2)) AS y UNION ALL SELECT 4 AS ordinal, CAST(7 AS NUMBER(12,2)) AS x, CAST(9 AS NUMBER(12,2)) AS y"]
+query = "SELECT SNOWFLAKE.CORE.MAE(SELECT x, y FROM sample_f3d5c7bbb3999e3a) AS r"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t003_null"
+description = "MAE over NUMBER(12,2): NULL handling"
+columns = [{ name = "x", type = "NUMBER(12,2)" }, { name = "y", type = "NUMBER(12,2)" }]
+rows = [
+  ["1", "2"],
+  ["NULL", "3"],
+  ["4", "4"],
+  ["5", "NULL"],
+  ["6", "5"],
+]
+setup = ["CREATE TABLE sample_786cfcf0700fe0ec AS SELECT 1 AS ordinal, CAST(1 AS NUMBER(12,2)) AS x, CAST(2 AS NUMBER(12,2)) AS y UNION ALL SELECT 2 AS ordinal, CAST(NULL AS NUMBER(12,2)) AS x, CAST(3 AS NUMBER(12,2)) AS y UNION ALL SELECT 3 AS ordinal, CAST(4 AS NUMBER(12,2)) AS x, CAST(4 AS NUMBER(12,2)) AS y UNION ALL SELECT 4 AS ordinal, CAST(5 AS NUMBER(12,2)) AS x, CAST(NULL AS NUMBER(12,2)) AS y UNION ALL SELECT 5 AS ordinal, CAST(6 AS NUMBER(12,2)) AS x, CAST(5 AS NUMBER(12,2)) AS y"]
+query = "SELECT SNOWFLAKE.CORE.MAE(SELECT x, y FROM sample_786cfcf0700fe0ec) AS r"
+order = "ordered"
+tags = ["null"]
