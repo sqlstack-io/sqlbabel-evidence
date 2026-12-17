@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "case_hash": "f5d86d24b63c689d93084f863f770813b67b15a511454cd59478e3f6a58a6590",
+  "outcome": "error",
+  "recorder": "sqlbabel import-databricks 0.96.0",
+  "connector": "Databricks SQL Statement Execution API 2.0",
+  "query_id_sha256": "d0291720d2c89b34ba0707fa5bd6398d80e24ea3be8ed0941280f2d4cb5eca02",
+  "warehouse_version": "2026.48",
+  "duckdb_version": "v2.0.0",
+  "recorded_at": "2026-12-17T00:34:36.240992+00:00",
+  "session_parameters": {},
+  "columns": [],
+  "row_count": null,
+  "arrow_sha256": null,
+  "error": {
+    "errno": null,
+    "sqlstate": "22003",
+    "message": "[ARITHMETIC_OVERFLOW] overflow. Use 'try_multiply' to tolerate overflow and return NULL instead. If necessary set \"ansi_mode\" to \"false\" to bypass this error. SQLSTATE: 22003\n== SQL (line 1, position 238) ==\n...L, IF(`x1` = 0 OR `x2` = 0, 0L, (ABS(CAST(`x1` AS DECIMAL(19,0))) DIV AGGREGATE(SEQUENCE(1, 92), ARRAY(ABS(CAST(`x1` AS DECIMAL(19,0))), ABS(CAST(`x2` AS DECIMAL(19,0)))), (p, i) -> IF(p[1] = 0, p, ARRAY(p[1], p[0] % p[1])), p -> CAST(p[0] AS BIGINT))) * CAST(ABS(CAST(`x2` AS DECIMAL(19,0))) AS BIGINT))) AS `r` FROM `input` ORDER BY ...\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+  },
+  "source_dialect": "databricks"
+}
