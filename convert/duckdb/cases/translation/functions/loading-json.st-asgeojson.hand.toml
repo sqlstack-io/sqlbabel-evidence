@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.loading-json.st-asgeojson"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "CAST(st_asgeojson(CAST(x1 AS GEOMETRY)) AS VARCHAR) over VARCHAR input, returning VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [["'POINT (1 2)'"], ["'POINT (-2 0)'"], ["NULL"]]
+query = "SELECT CAST(st_asgeojson(CAST(x1 AS GEOMETRY)) AS VARCHAR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

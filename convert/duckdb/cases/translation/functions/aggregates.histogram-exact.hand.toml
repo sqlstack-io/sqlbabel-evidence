@@ -1,0 +1,21 @@
+category = "translation"
+construct = "dd.functions.aggregates.histogram-exact"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "map_extract_value(histogram_exact(x1, [2, 7]), 2) over INTEGER input, returning UBIGINT."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [["2"], ["7"], ["2"], ["2"], ["7"], ["NULL"]]
+query = "SELECT map_extract_value(histogram_exact(x1, [2, 7]), 2) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "CAST(map_extract_value(histogram_exact(x1, [2, 7]), 2) AS BIGINT) over INTEGER input, returning BIGINT."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [["2"], ["7"], ["2"], ["2"], ["7"], ["NULL"]]
+query = "SELECT CAST(map_extract_value(histogram_exact(x1, [2, 7]), 2) AS BIGINT) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

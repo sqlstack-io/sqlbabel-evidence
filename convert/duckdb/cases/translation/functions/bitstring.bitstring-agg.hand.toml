@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.bitstring.bitstring-agg"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "CAST(bitstring_agg(x1, 0, 7) AS VARCHAR) over INTEGER input, returning VARCHAR."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [["1"], ["4"], ["3"], ["NULL"]]
+query = "SELECT CAST(bitstring_agg(x1, 0, 7) AS VARCHAR) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

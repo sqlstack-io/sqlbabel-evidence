@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.union.union-value"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "CAST(union_value(i := x1) AS VARCHAR) over INTEGER input, returning VARCHAR."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [["3"], ["-2"], ["NULL"]]
+query = "SELECT CAST(union_value(i := x1) AS VARCHAR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

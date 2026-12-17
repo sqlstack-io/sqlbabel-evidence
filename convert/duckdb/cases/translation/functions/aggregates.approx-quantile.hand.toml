@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.aggregates.approx-quantile"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "approx_quantile(x1, 0.5) over INTEGER input, returning INTEGER."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [["2"], ["7"], ["2"], ["2"], ["7"], ["NULL"]]
+query = "SELECT approx_quantile(x1, 0.5) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

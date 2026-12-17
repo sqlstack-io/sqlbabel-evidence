@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.variant.variant-exists"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "variant_exists(CAST({'n': x1} AS VARIANT), 'n') over INTEGER input, returning BOOLEAN."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [["3"], ["-2"], ["NULL"]]
+query = "SELECT variant_exists(CAST({'n': x1} AS VARIANT), 'n') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

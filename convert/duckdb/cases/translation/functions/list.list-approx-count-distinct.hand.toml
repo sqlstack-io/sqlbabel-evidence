@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.list.list-approx-count-distinct"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "list_approx_count_distinct(x1) over INTEGER[] input, returning BIGINT."
+columns = [{ name = "x1", type = "INTEGER[]" }]
+rows = [["[2, 2, 7]"], ["[3, NULL]"], ["[]"], ["NULL"]]
+query = "SELECT list_approx_count_distinct(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.bitstring.get-bit"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "get_bit(CAST(x1 AS BIT), 1) over VARCHAR input, returning INTEGER."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [["'01011'"], ["'10100'"], ["NULL"]]
+query = "SELECT get_bit(CAST(x1 AS BIT), 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

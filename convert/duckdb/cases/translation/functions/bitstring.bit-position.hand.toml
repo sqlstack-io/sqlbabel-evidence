@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.bitstring.bit-position"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "bit_position(CAST('10' AS BIT), CAST(x1 AS BIT)) over VARCHAR input, returning INTEGER."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [["'01011'"], ["'10100'"], ["NULL"]]
+query = "SELECT bit_position(CAST('10' AS BIT), CAST(x1 AS BIT)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

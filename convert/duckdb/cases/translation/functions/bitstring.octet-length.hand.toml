@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.bitstring.octet-length"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "octet_length(CAST(x1 AS BIT)) over VARCHAR input, returning BIGINT."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [["'01011'"], ["'10100'"], ["NULL"]]
+query = "SELECT octet_length(CAST(x1 AS BIT)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
