@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.utility.prepare.execute"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Execute the same insert twice with distinct arguments."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (qty INTEGER, label VARCHAR)", "INSERT INTO items VALUES (2, 'blue'), (5, 'green'), (8, NULL)", "PREPARE add_item AS INSERT INTO items VALUES ($1, $2)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["EXECUTE add_item(4, 'pink')", "EXECUTE add_item(6, 'yellow')"]
+state = [{ table = "items" }]
