@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.utility.can-cast-implicitly"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "can_cast_implicitly(x1, x2) returns BOOLEAN over signed input including the maximum and NULL."
+columns = [{ name = "x1", type = "INTEGER" }, { name = "x2", type = "BIGINT" }]
+rows = [["-3", "4294967296"], ["2147483647", "NULL"], ["NULL", "7"]]
+query = "SELECT can_cast_implicitly(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

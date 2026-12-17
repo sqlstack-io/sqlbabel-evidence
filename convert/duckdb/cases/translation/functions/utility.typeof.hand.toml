@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.utility.typeof"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "typeof(x1) returns VARCHAR over signed input including the maximum and NULL."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [["-3"], ["2147483647"], ["NULL"]]
+query = "SELECT typeof(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

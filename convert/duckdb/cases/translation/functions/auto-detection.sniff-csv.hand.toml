@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.auto-detection.sniff-csv"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "sniff_csv returns VARCHAR in a DuckDB session."
+columns = []
+rows = [[]]
+query = "SELECT Delimiter AS r FROM sniff_csv('items.csv')"
+order = "bag"
+tags = ["type-combination", "hand-written"]

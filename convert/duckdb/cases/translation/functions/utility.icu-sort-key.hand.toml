@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.utility.icu-sort-key"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "icu_sort_key(CAST(x1 AS VARCHAR), 'de') returns VARCHAR over signed input including the maximum and NULL."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [["-3"], ["2147483647"], ["NULL"]]
+query = "SELECT icu_sort_key(CAST(x1 AS VARCHAR), 'de') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

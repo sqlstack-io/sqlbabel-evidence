@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.utility.hash"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "hash(x1) returns UBIGINT over signed input including the maximum and NULL."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [["-3"], ["2147483647"], ["NULL"]]
+query = "SELECT hash(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

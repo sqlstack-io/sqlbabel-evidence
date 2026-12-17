@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.metadata.parquet-metadata"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "parquet_metadata returns BIGINT in a DuckDB session."
+columns = []
+rows = [[]]
+query = "SELECT row_group_num_rows AS r FROM parquet_metadata('items.parquet')"
+order = "bag"
+tags = ["type-combination", "hand-written"]

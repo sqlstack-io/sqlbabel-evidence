@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.logging-overview.duckdb-logs-parsed"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "duckdb_logs_parsed returns UBIGINT,VARCHAR,UBIGINT,UBIGINT,UBIGINT,UBIGINT,TIMESTAMP WITH TIME ZONE,VARCHAR,VARCHAR,STRUCT(\"type\" VARCHAR, url VARCHAR, start_time TIMESTAMP WITH TIME ZONE, duration_ms BIGINT, request_body_length UBIGINT, headers MAP(VARCHAR, VARCHAR)),STRUCT(status VARCHAR, reason VARCHAR, headers MAP(VARCHAR, VARCHAR)) in a DuckDB session."
+columns = []
+rows = [[]]
+query = "SELECT * FROM duckdb_logs_parsed('HTTP')"
+order = "bag"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.utility.replace-type"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "replace_type(x1, NULL::INTEGER, NULL::BIGINT) returns BIGINT over signed input including the maximum and NULL."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [["-3"], ["2147483647"], ["NULL"]]
+query = "SELECT replace_type(x1, NULL::INTEGER, NULL::BIGINT) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

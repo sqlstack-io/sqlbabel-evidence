@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.metadata.parquet-full-metadata"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Read the row count from the file metadata list."
+columns = []
+rows = [[]]
+query = "SELECT parquet_file_metadata[1].num_rows AS r FROM parquet_full_metadata('items.parquet')"
+order = "bag"
+tags = ["type-combination", "hand-written"]
