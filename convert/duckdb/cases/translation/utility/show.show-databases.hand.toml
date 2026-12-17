@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.utility.show.show-databases"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "List databases in a fresh session."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [["42"]]
+query = "SELECT * FROM (SHOW DATABASES) AS details"
+order = "bag"
+tags = ["type-combination", "hand-written"]

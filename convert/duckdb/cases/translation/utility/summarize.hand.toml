@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.utility.summarize"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Summarize the projected quantity."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [["42"]]
+query = "SELECT * FROM (SUMMARIZE SELECT x1 AS qty FROM input) AS details"
+order = "bag"
+tags = ["type-combination", "hand-written"]

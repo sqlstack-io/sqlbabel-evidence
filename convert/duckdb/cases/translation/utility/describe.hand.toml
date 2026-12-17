@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.utility.describe"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Describe an integer quantity projection."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [["42"]]
+query = "SELECT * FROM (DESCRIBE SELECT x1 AS qty FROM input) AS details"
+order = "bag"
+tags = ["type-combination", "hand-written"]
