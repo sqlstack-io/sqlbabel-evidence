@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.ddl.create-macro"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Apply a typed quantity multiplier to each row."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (qty INTEGER, label VARCHAR)", "INSERT INTO items VALUES (2, 'blue'), (5, 'green'), (8, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE MACRO twice(n INTEGER) AS n * 2", "UPDATE items SET qty = twice(qty)"]
+state = [{ table = "items" }]
