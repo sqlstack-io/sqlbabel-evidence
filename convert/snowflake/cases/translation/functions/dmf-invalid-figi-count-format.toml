@@ -1,0 +1,147 @@
+category = "translation"
+construct = "sf.functions.dmf-invalid-figi-count"
+session_profile = "utc-v1"
+
+[[case]]
+id = "p1_format"
+description = "Check the FIGI prefix, alphabet and final digit one identifier at a time"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBGA00000001'"],
+]
+setup = ["CREATE TABLE sample_469504e6d268fe31 AS SELECT 1 AS ordinal, CAST('BBGA00000001' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_469504e6d268fe31) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p2_format"
+description = "Check the FIGI prefix, alphabet and final digit one identifier at a time"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBGE00000001'"],
+]
+setup = ["CREATE TABLE sample_6eeca902c2cb2f6f AS SELECT 1 AS ordinal, CAST('BBGE00000001' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_6eeca902c2cb2f6f) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p3_format"
+description = "Check the FIGI prefix, alphabet and final digit one identifier at a time"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBGI00000001'"],
+]
+setup = ["CREATE TABLE sample_84f9e1557ddbeb07 AS SELECT 1 AS ordinal, CAST('BBGI00000001' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_84f9e1557ddbeb07) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p4_format"
+description = "Check the FIGI prefix, alphabet and final digit one identifier at a time"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBGO00000001'"],
+]
+setup = ["CREATE TABLE sample_238c292a05c3fcdd AS SELECT 1 AS ordinal, CAST('BBGO00000001' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_238c292a05c3fcdd) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p5_format"
+description = "Check the FIGI prefix, alphabet and final digit one identifier at a time"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBGU00000001'"],
+]
+setup = ["CREATE TABLE sample_835ee0181c0f99d6 AS SELECT 1 AS ordinal, CAST('BBGU00000001' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_835ee0181c0f99d6) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p6_format"
+description = "Check the FIGI prefix, alphabet and final digit one identifier at a time"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBGY00000001'"],
+]
+setup = ["CREATE TABLE sample_e42fea1675553792 AS SELECT 1 AS ordinal, CAST('BBGY00000001' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_e42fea1675553792) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p7_format"
+description = "Check the FIGI prefix, alphabet and final digit one identifier at a time"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBGz00000001'"],
+]
+setup = ["CREATE TABLE sample_951cd97a382b5c52 AS SELECT 1 AS ordinal, CAST('BBGz00000001' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_951cd97a382b5c52) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p8_format"
+description = "Check the FIGI prefix, alphabet and final digit one identifier at a time"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'bbg000000001'"],
+]
+setup = ["CREATE TABLE sample_23a208323ea695ba AS SELECT 1 AS ordinal, CAST('bbg000000001' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_23a208323ea695ba) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p9_format"
+description = "Check the FIGI prefix, alphabet and final digit one identifier at a time"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBG_00000001'"],
+]
+setup = ["CREATE TABLE sample_b409c300471b2696 AS SELECT 1 AS ordinal, CAST('BBG_00000001' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_b409c300471b2696) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p10_format"
+description = "Check the FIGI prefix, alphabet and final digit one identifier at a time"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBGZ00000001'"],
+]
+setup = ["CREATE TABLE sample_c01c56c03a17d43d AS SELECT 1 AS ordinal, CAST('BBGZ00000001' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_c01c56c03a17d43d) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p11_format"
+description = "Check the FIGI prefix, alphabet and final digit one identifier at a time"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBGBBBBBBBB0'"],
+]
+setup = ["CREATE TABLE sample_765cd5cfa2a12496 AS SELECT 1 AS ordinal, CAST('BBGBBBBBBBB0' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_765cd5cfa2a12496) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "p12_format"
+description = "Check the FIGI prefix, alphabet and final digit one identifier at a time"
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'BBG00000000A'"],
+]
+setup = ["CREATE TABLE sample_3f04f0d32add760a AS SELECT 1 AS ordinal, CAST('BBG00000000A' AS VARCHAR) AS x"]
+query = "SELECT SNOWFLAKE.CORE.INVALID_FIGI_COUNT(SELECT x FROM sample_3f04f0d32add760a) AS r"
+order = "ordered"
+tags = ["type-combination", "boundary"]
