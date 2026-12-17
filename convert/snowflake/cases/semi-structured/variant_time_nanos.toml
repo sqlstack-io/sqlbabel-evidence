@@ -1,0 +1,18 @@
+category = "semi-structured-typed"
+construct = "node:cast"
+session_profile = "utc-v1"
+
+[[case]]
+id = "variant_time_nanos"
+description = "Read a clock back through TO_VARIANT, a VARIANT cast and a matching object key. Show all nine digits so adjacent nanoseconds stay distinct."
+columns = [{ name = "x", type = "TIME(9)" }]
+rows = [
+  ["'13:45:01.123456789'"],
+  ["'00:00:00'"],
+  ["NULL"],
+  ["'13:45:01.123456788'"],
+  ["'23:59:59.999999999'"],
+]
+query = "SELECT TO_VARCHAR(TO_VARIANT(x)::TIME(9), 'HH24:MI:SS.FF9') AS wrapped, TO_VARCHAR(x::VARIANT::TIME(9), 'HH24:MI:SS.FF9') AS cast_clock, TO_VARCHAR(OBJECT_CONSTRUCT('k', x):k::TIME(9), 'HH24:MI:SS.FF9') AS from_object FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "null"]
