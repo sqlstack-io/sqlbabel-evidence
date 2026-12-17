@@ -24,6 +24,7 @@ rows = [
 query = "SELECT TIMESTAMP_LTZ_FROM_PARTS(2024, 1, 1, 0, 0, 0, n) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination"]
+expected_divergence = "timestamp_tz_submicro"
 
 [[case]]
 id = "t003_carry"
@@ -121,6 +122,7 @@ rows = [
 query = "SELECT TIMESTAMP_LTZ_FROM_PARTS(2024, 1, 1, 0, 0, 0, v) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["null"]
+expected_divergence = "timestamp_tz_submicro"
 
 [[case]]
 id = "t011_leap"
