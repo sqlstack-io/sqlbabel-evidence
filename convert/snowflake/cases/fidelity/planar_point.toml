@@ -1,0 +1,12 @@
+category = "conversion"
+construct = "fn:TO_GEOMETRY"
+session_profile = "utc-v1"
+
+[[case]]
+id = "adjacent_sign_before_geography"
+description = "The planar reader sees a minus sign without coordinate whitespace before conversion to geography."
+columns = [{ name = "v", type = "VARCHAR" }]
+rows = [["'POINT(1-2)'"], ["NULL"]]
+query = "SELECT ordinal, ST_ASWKT(TO_GEOGRAPHY(TO_GEOMETRY(v, 4326))) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "invalid", "boundary", "error"]
