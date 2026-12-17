@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.timezones.pg-timezone-names"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Read name (VARCHAR) from pg_timezone_names. The time zone inventory depends on the source time zone database."
+columns = []
+rows = [[]]
+query = "SELECT name AS r FROM pg_timezone_names()"
+order = "bag"
+tags = ["type-combination", "hand-written"]
