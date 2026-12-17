@@ -49,3 +49,21 @@ rows = [
 query = "SELECT GET_IGNORE_CASE(PARSE_JSON(a), k) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["null"]
+
+[[case]]
+id = "integer_key"
+description = "Distinguish a numeric object key from an array index and a miss."
+columns = [{ name = "a", type = "VARCHAR" }]
+rows = [["'{\"1\":42}'"], ["'[17,23]'"], ["'{\"01\":9}'"], ["NULL"]]
+query = "SELECT GET_IGNORE_CASE(PARSE_JSON(a), 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "type-combination"]
+
+[[case]]
+id = "double_fields"
+description = "Read a FLOAT from an object without losing the DOUBLE type at whole values."
+columns = [{ name = "f", type = "FLOAT" }]
+rows = [["1.5"], ["2"], ["NULL"], ["-1e-7"]]
+query = "WITH b AS (SELECT ordinal AS o, OBJECT_CONSTRUCT('Weight', f) AS obj FROM input) SELECT o, GET_IGNORE_CASE(obj, 'weight') AS g, TYPEOF(GET_IGNORE_CASE(obj, 'WEIGHT')) AS t FROM b ORDER BY o"
+order = "ordered"
+tags = ["null", "type-combination"]

@@ -76,3 +76,12 @@ rows = [
 query = "SELECT ordinal, TO_CHAR(d, 'DY') AS dy, TO_CHAR(d, 'YYYY-MM') AS ym FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination"]
+
+[[case]]
+id = "single_letter_clock"
+description = "Distinguish standalone T and F from quoted literals and fractional seconds."
+columns = [{ name = "a", type = "TIMESTAMP_NTZ(9)" }]
+rows = [["'2024-05-01 13:04:05.123456789'"], ["NULL"]]
+query = "SELECT TO_CHAR(a, 'T') AS t, TO_CHAR(a, 'F') AS f FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "type-combination"]

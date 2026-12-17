@@ -72,3 +72,21 @@ rows = [
 query = "SELECT GET(PARSE_JSON(a), k) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["null"]
+
+[[case]]
+id = "literal_index_limit"
+description = "An in-range literal past the end of an array and the same numeric key on an object."
+columns = [{ name = "a", type = "VARCHAR" }]
+rows = [["'[12]'"], ["'{\"2147483647\":42}'"], ["NULL"]]
+query = "SELECT GET(PARSE_JSON(a), 2147483647) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "null", "type-combination"]
+
+[[case]]
+id = "literal_index_past_limit"
+description = "One step above the maximum array index."
+columns = [{ name = "a", type = "VARCHAR" }]
+rows = [["'[12]'"]]
+query = "SELECT GET(PARSE_JSON(a), 2147483648) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
