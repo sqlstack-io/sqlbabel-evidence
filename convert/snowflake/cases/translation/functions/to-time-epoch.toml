@@ -1,0 +1,44 @@
+category = "translation"
+construct = "sf.functions.to-time.to-time"
+session_profile = "utc-v1"
+
+[[case]]
+id = "epoch_clock_boundaries"
+description = "Read integer text immediately below, at and above each change of epoch unit. FF9 makes the last nanosecond visible."
+columns = [{ name = "a", type = "VARCHAR" }]
+rows = [
+  ["'0'"],
+  ["'000007'"],
+  ["'86461'"],
+  ["'31535999999'"],
+  ["'31536000000'"],
+  ["'31536000001'"],
+  ["'31535999999999'"],
+  ["'31536000000000'"],
+  ["'31536000000001'"],
+  ["'31535999999999999'"],
+  ["'31536000000000000'"],
+  ["'31536000000000001'"],
+  ["'999999999999999999'"],
+  ["NULL"],
+]
+query = "SELECT TO_VARCHAR(TO_TIME(a), 'HH24:MI:SS.FF9') AS direct_clock, TO_VARCHAR(TRY_TO_TIME(a), 'HH24:MI:SS.FF9') AS tried_clock, TO_VARCHAR(TIME(a), 'HH24:MI:SS.FF9') AS alias_clock FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "null", "type-combination"]
+
+[[case]]
+id = "clock_format_column"
+description = "A NULL format must not select AUTO. Twelve switches from midnight to noon with the period."
+columns = [{ name = "a", type = "VARCHAR" }, { name = "f", type = "VARCHAR" }]
+rows = [
+  ["'13:30'", "NULL"],
+  ["'13:30'", "'HH24:MI'"],
+  ["'0130'", "'HH24MI'"],
+  ["'12:30 AM'", "'HH12:MI AM'"],
+  ["'12:30 PM'", "'HH12:MI AM'"],
+  ["'01:30 PM'", "'HH12:MI AM'"],
+  ["NULL", "'HH12:MI AM'"],
+]
+query = "SELECT TO_TIME(a, f) AS direct_clock, TRY_TO_TIME(a, f) AS tried_clock FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary", "null", "type-combination"]
