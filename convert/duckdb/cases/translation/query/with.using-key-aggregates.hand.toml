@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.query.with.using-key-aggregates"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "using_key_aggregates returns INTEGER in a DuckDB session."
+columns = []
+rows = [[]]
+query = "WITH RECURSIVE totals(id, n) USING KEY (id, max(n)) AS (SELECT 1, 1 UNION ALL SELECT id,n+1 FROM totals WHERE n < 3) SELECT n AS r FROM totals"
+order = "bag"
+tags = ["type-combination", "hand-written"]

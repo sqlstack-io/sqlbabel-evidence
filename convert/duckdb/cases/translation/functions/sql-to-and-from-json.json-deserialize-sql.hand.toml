@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.sql-to-and-from-json.json-deserialize-sql"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Reconstruct a SELECT statement from a serialized DuckDB syntax tree."
+columns = []
+rows = [[]]
+query = "SELECT json_deserialize_sql('{\"error\":false,\"statements\":[{\"node\":{\"type\":\"SELECT_NODE\",\"cte_map\":{},\"select_list\":[{\"class\":\"CONSTANT\",\"type\":\"VALUE_CONSTANT\",\"query_location\":7,\"query_location_length\":1,\"literal\":{\"kind\":\"INTEGER\",\"text\":\"7\"}}],\"from_table\":{\"type\":\"EMPTY\"},\"aggregate_handling\":\"STANDARD_HANDLING\"}}]}') AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

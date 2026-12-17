@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.metadata.parquet-bloom-probe"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "parquet_bloom_probe returns BOOLEAN in a DuckDB session."
+columns = []
+rows = [[]]
+query = "SELECT bloom_filter_excludes AS r FROM parquet_bloom_probe('items.parquet', 'id', 7)"
+order = "bag"
+tags = ["type-combination", "hand-written"]

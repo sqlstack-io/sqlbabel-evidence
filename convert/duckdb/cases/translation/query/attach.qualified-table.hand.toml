@@ -1,0 +1,13 @@
+category = "translation"
+construct = "dd.query.attach.qualified-table"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "qualified_table returns INTEGER in a DuckDB session."
+columns = []
+rows = [[]]
+setup = ["CREATE TABLE items (id INTEGER)", "INSERT INTO items VALUES (7)"]
+query = "SELECT id AS r FROM memory.main.items"
+order = "bag"
+tags = ["type-combination", "hand-written"]

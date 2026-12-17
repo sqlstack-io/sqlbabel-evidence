@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.utility.is-histogram-other-bin"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "is_histogram_other_bin(x1) returns BOOLEAN over signed input including the maximum and NULL."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [["-3"], ["2147483647"], ["NULL"]]
+query = "SELECT is_histogram_other_bin(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]
