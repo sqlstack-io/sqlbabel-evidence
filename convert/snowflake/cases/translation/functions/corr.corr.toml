@@ -96,6 +96,7 @@ rows = [
 ]
 query = "SELECT CORR(y, x) AS r FROM input"
 order = "ordered"
+expected_divergence = "correlation_range"
 tags = ["type-combination"]
 
 [[case]]
@@ -109,4 +110,5 @@ rows = [
 ]
 query = "SELECT CORR(y, x) AS r, SYSTEM$TYPEOF(CORR(y, x)) AS t FROM input"
 order = "ordered"
+expected_divergence = "correlation_range"
 tags = ["type-combination"]
