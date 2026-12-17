@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.pragmas.pragma-database-size"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Read database_name (VARCHAR) from pragma_database_size. DuckDB engine metadata is local to the source connection."
+columns = []
+rows = [[]]
+query = "SELECT database_name AS r FROM pragma_database_size()"
+order = "bag"
+tags = ["type-combination", "hand-written"]

@@ -1,0 +1,13 @@
+category = "translation"
+construct = "dd.functions.pragmas.pragma-storage-info"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Read row_group_id (BIGINT) from pragma_storage_info. Storage segments describe the physical DuckDB table."
+columns = []
+rows = [[]]
+setup = ["CREATE TABLE items (id INTEGER)", "INSERT INTO items VALUES (1)"]
+query = "SELECT row_group_id AS r FROM pragma_storage_info('items')"
+order = "bag"
+tags = ["type-combination", "hand-written"]

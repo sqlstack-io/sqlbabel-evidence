@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.pragmas.pragma-version"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Read library_version (VARCHAR) from pragma_version. DuckDB engine metadata is local to the source connection."
+columns = []
+rows = [[]]
+query = "SELECT library_version AS r FROM pragma_version()"
+order = "bag"
+tags = ["type-combination", "hand-written"]

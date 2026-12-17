@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.collations.pragma-collations"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Read collname (VARCHAR) from pragma_collations. DuckDB engine metadata is local to the source connection."
+columns = []
+rows = [[]]
+query = "SELECT collname AS r FROM pragma_collations()"
+order = "bag"
+tags = ["type-combination", "hand-written"]
