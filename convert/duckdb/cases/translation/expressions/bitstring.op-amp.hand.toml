@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.expressions.bitstring.op-amp"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "CAST((CAST(x1 AS BIT) & CAST('11001' AS BIT)) AS VARCHAR) over VARCHAR input, returning VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [["'01011'"], ["'10100'"], ["NULL"]]
+query = "SELECT CAST((CAST(x1 AS BIT) & CAST('11001' AS BIT)) AS VARCHAR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

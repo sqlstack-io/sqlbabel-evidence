@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.expressions.data-types.variant"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "CAST(CAST(x1 AS VARIANT) AS INTEGER) over INTEGER input, returning INTEGER."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [["3"], ["-2"], ["NULL"]]
+query = "SELECT CAST(CAST(x1 AS VARIANT) AS INTEGER) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

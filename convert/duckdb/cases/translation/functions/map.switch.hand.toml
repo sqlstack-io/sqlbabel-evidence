@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.map.switch"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "switch(x1, MAP {3: 9, 4: 2}, 8) over INTEGER input, returning INTEGER."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [["3"], ["-2"], ["NULL"]]
+query = "SELECT switch(x1, MAP {3: 9, 4: 2}, 8) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

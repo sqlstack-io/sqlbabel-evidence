@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.geometry.st-intersects-extent"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "st_intersects_extent(CAST(x1 AS GEOMETRY), CAST('POINT (1 2)' AS GEOMETRY)) over VARCHAR input, returning BOOLEAN."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [["'POINT (1 2)'"], ["'POINT (-2 0)'"], ["NULL"]]
+query = "SELECT st_intersects_extent(CAST(x1 AS GEOMETRY), CAST('POINT (1 2)' AS GEOMETRY)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

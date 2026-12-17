@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.bitstring.bit-xor"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "CAST(bit_xor(CAST(x1 AS BIT)) AS VARCHAR) over VARCHAR input, returning VARCHAR."
+columns = [{ name = "x1", type = "VARCHAR" }]
+rows = [["'01011'"], ["'10100'"], ["NULL"]]
+query = "SELECT CAST(bit_xor(CAST(x1 AS BIT)) AS VARCHAR) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

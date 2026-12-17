@@ -1,0 +1,12 @@
+category = "translation"
+construct = "dd.functions.variant.variant-group-object"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "variant_extract_string(variant_group_object(CAST(ordinal AS VARCHAR), CAST(x1 AS VARIANT)), '1') over INTEGER input, returning VARCHAR."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [["3"], ["-2"], ["NULL"]]
+query = "SELECT variant_extract_string(variant_group_object(CAST(ordinal AS VARCHAR), CAST(x1 AS VARIANT)), '1') AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]

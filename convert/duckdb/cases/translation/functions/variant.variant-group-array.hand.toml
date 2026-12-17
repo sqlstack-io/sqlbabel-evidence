@@ -1,0 +1,21 @@
+category = "translation"
+construct = "dd.functions.variant.variant-group-array"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "variant_array_length(variant_group_array(x1)) over INTEGER input, returning UBIGINT."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [["3"], ["-2"], ["NULL"]]
+query = "SELECT variant_array_length(variant_group_array(x1)) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
+
+[[case]]
+id = "h002"
+description = "CAST(variant_array_length(variant_group_array(x1)) AS BIGINT) over INTEGER input, returning BIGINT."
+columns = [{ name = "x1", type = "INTEGER" }]
+rows = [["3"], ["-2"], ["NULL"]]
+query = "SELECT CAST(variant_array_length(variant_group_array(x1)) AS BIGINT) AS r FROM input"
+order = "bag"
+tags = ["type-combination", "hand-written"]
