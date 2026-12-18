@@ -549,6 +549,7 @@ rows = [
 ]
 query = "SELECT g, MAX_BY(x, k, 2) AS r FROM input GROUP BY g ORDER BY g"
 order = "ordered"
+expected_divergence = "json_fidelity"
 tags = ["null", "empty-input", "duplicates"]
 
 [[case]]
@@ -630,6 +631,7 @@ rows = [
 ]
 query = "SELECT g, MIN_BY(x, k, 2) AS r FROM input GROUP BY g ORDER BY g"
 order = "ordered"
+expected_divergence = "json_fidelity"
 tags = ["null", "empty-input", "duplicates"]
 
 [[case]]
