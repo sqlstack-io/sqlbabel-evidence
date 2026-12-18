@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.dml.copy.from"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Append the staged CSV using COPY from and preserve quoted newlines, doubled quotes, duplicates and missing quantities."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (qty INTEGER, label VARCHAR)", "INSERT INTO items VALUES (2, 'blue'), (5, 'green'), (8, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["COPY items FROM '/Volumes/workspace/default/sqlbabel_reader_7c92/5453754d2fb0a24ed5ea96cd14c305591b8d1e0f9a58132be1c34dbe926030e0.csv' (FORMAT CSV, HEADER TRUE)"]
+state = [{ table = "items" }]
