@@ -1,0 +1,28 @@
+category = "translation"
+construct = "sf.ddl.create-table-constraint.alter-table-add-column"
+session_profile = "utc-v1"
+
+
+[[case]]
+id = "state001"
+description = "Only one new column value changes and the unique constraint is named. Input: type-combination."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 4)", "INSERT INTO orders VALUES (2, -2)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["ALTER TABLE orders ADD COLUMN extra INT CONSTRAINT orders_key UNIQUE", "UPDATE orders SET extra = 3 WHERE id = 1"]
+state = [{ catalogue = "constraints", table = "orders", names = ["orders_key"] }, { table = "orders" }]
+
+[[case]]
+id = "state002"
+description = "Only one new column value changes and the unique constraint is named. Input: boundary."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, NULL)", "INSERT INTO orders VALUES (2, 2147483647)"]
+tags = ["effect", "boundary"]
+
+[case.effect]
+statements = ["ALTER TABLE orders ADD COLUMN extra INT CONSTRAINT orders_key UNIQUE", "UPDATE orders SET extra = 7 WHERE id = 1"]
+state = [{ catalogue = "constraints", table = "orders", names = ["orders_key"] }, { table = "orders" }]

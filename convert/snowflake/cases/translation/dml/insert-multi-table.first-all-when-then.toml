@@ -1,0 +1,28 @@
+category = "translation"
+construct = "sf.dml.insert-multi-table.first-all-when-then"
+session_profile = "utc-v1"
+
+
+[[case]]
+id = "state001"
+description = "The first matching branch wins for the row satisfying both conditions. Input: type-combination."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 4)", "INSERT INTO orders VALUES (2, -2)", "CREATE TABLE archived (id INT, units INT)", "CREATE TABLE snapshot (id INT, units INT)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["INSERT FIRST WHEN id = 1 THEN INTO archived VALUES (id, units) WHEN id > 0 THEN INTO snapshot VALUES (id, units) SELECT id, units FROM orders"]
+state = [{ table = "orders" }, { table = "archived" }, { table = "snapshot" }]
+
+[[case]]
+id = "state002"
+description = "The first matching branch wins for the row satisfying both conditions. Input: boundary."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, NULL)", "INSERT INTO orders VALUES (2, 2147483647)", "CREATE TABLE archived (id INT, units INT)", "CREATE TABLE snapshot (id INT, units INT)"]
+tags = ["effect", "boundary"]
+
+[case.effect]
+statements = ["INSERT FIRST WHEN id = 1 THEN INTO archived VALUES (id, units) WHEN id > 0 THEN INTO snapshot VALUES (id, units) SELECT id, units FROM orders"]
+state = [{ table = "orders" }, { table = "archived" }, { table = "snapshot" }]
