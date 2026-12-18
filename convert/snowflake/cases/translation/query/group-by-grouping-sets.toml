@@ -1,0 +1,45 @@
+category = "translation"
+construct = "sf.query.group-by-grouping-sets"
+session_profile = "utc-v1"
+
+[[case]]
+id = "t001_sets"
+description = "Compute both sets of subtotals and the grand total."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x", type = "NUMBER(10,0)" }]
+rows = [
+  ["'p'", "2"],
+  ["'p'", "1"],
+  ["'a'", "2"],
+  ["NULL", "3"],
+]
+query = "SELECT g, x, GROUPING(g,x) AS mask, COUNT(*) AS n FROM input GROUP BY GROUPING SETS ((g),(x),()) ORDER BY mask, g, x"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_repeat"
+description = "Observe the multiplicity of a repeated grouping set."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x", type = "NUMBER(10,0)" }]
+rows = [
+  ["'p'", "2"],
+  ["'p'", "1"],
+  ["'a'", "2"],
+  ["NULL", "3"],
+]
+query = "SELECT g, COUNT(*) AS n FROM input GROUP BY GROUPING SETS ((g),(g)) ORDER BY g"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t003_null"
+description = "Distinguish a missing key from the total row."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x", type = "NUMBER(10,0)" }]
+rows = [
+  ["'p'", "2"],
+  ["'p'", "1"],
+  ["'a'", "2"],
+  ["NULL", "3"],
+]
+query = "SELECT g, GROUPING(g) AS mask, COUNT(*) AS n FROM input GROUP BY GROUPING SETS ((g),()) ORDER BY mask, g"
+order = "ordered"
+tags = ["null"]

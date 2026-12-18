@@ -90,3 +90,16 @@ rows = [
 query = "SELECT BITAND_AGG(x) AS r FROM input WHERE ordinal < 0"
 order = "ordered"
 tags = ["empty-input"]
+
+[[case]]
+id = "t008_numeric_text"
+description = "Round numeric strings before combining their bits. Ignore the missing string."
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'6.6'"],
+  ["'3.1'"],
+  ["NULL"],
+]
+query = "SELECT BITAND_AGG(x) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
