@@ -28,7 +28,6 @@ rows = [
 ]
 query = "SELECT JAROWINKLER_SIMILARITY(a, b) AS s, JAROWINKLER_SIMILARITY(b, a) AS r, JAROWINKLER_SIMILARITY(a, b) >= 90 AS close FROM input ORDER BY ordinal"
 order = "ordered"
-expected_divergence = "text_similarity"
 tags = ["null", "empty", "whitespace", "unicode"]
 
 [[case]]
@@ -221,7 +220,6 @@ rows = [
 ]
 query = "SELECT JAROWINKLER_SIMILARITY(a, b) AS s FROM input ORDER BY ordinal"
 order = "ordered"
-expected_divergence = "text_similarity"
 tags = ["unicode", "whitespace", "null"]
 
 [[case]]
@@ -246,5 +244,4 @@ rows = [
 ]
 query = "SELECT JAROWINKLER_SIMILARITY(a, b) AS s FROM input ORDER BY ordinal"
 order = "ordered"
-expected_divergence = "text_similarity"
 tags = ["unicode", "whitespace", "null", "empty"]
