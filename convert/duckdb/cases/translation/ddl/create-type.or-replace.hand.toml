@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.ddl.create-type.or-replace"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Replace the enum to admit a new label."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (qty INTEGER, label VARCHAR)", "INSERT INTO items VALUES (2, 'blue'), (5, 'green'), (8, NULL)", "CREATE TYPE shade AS ENUM ('green', 'blue')"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE OR REPLACE TYPE shade AS ENUM ('blue', 'green', 'red')", "INSERT INTO items VALUES (4, 'red'::shade::VARCHAR)"]
+state = [{ table = "items" }]
