@@ -1,0 +1,14 @@
+category = "translation"
+construct = "sf.expressions.data-types-user-defined"
+session_profile = "utc-v1"
+
+
+[[case]]
+id = "t001_signed"
+description = "Read a negative value through a user-defined type."
+columns = []
+rows = [[]]
+setup = ["CREATE TYPE units_type AS NUMBER(10,0)"]
+query = "SELECT CAST('-8' AS units_type) AS r"
+order = "ordered"
+tags = ["type-combination"]
