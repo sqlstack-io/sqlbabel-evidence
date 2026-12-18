@@ -1,0 +1,28 @@
+category = "translation"
+construct = "sf.ddl.create-table-constraint.create-table"
+session_profile = "utc-v1"
+
+
+[[case]]
+id = "state001"
+description = "The new table has a named primary key and receives the source rows. Input: type-combination."
+columns = []
+rows = []
+setup = ["CREATE TABLE archived (id INT, units INT)", "INSERT INTO archived VALUES (1, 4)", "INSERT INTO archived VALUES (2, -2)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["CREATE TABLE orders (id INT, units INT, CONSTRAINT orders_key PRIMARY KEY (id))", "INSERT INTO orders SELECT * FROM archived"]
+state = [{ catalogue = "constraints", table = "orders", names = ["orders_key"] }, { catalogue = "tables" }]
+
+[[case]]
+id = "state002"
+description = "The new table has a named primary key and receives the source rows. Input: boundary."
+columns = []
+rows = []
+setup = ["CREATE TABLE archived (id INT, units INT)", "INSERT INTO archived VALUES (1, NULL)", "INSERT INTO archived VALUES (2, 2147483647)"]
+tags = ["effect", "boundary"]
+
+[case.effect]
+statements = ["CREATE TABLE orders (id INT, units INT, CONSTRAINT orders_key PRIMARY KEY (id))", "INSERT INTO orders SELECT * FROM archived"]
+state = [{ catalogue = "constraints", table = "orders", names = ["orders_key"] }, { catalogue = "tables" }]

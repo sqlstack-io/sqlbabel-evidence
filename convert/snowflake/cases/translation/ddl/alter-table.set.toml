@@ -1,0 +1,28 @@
+category = "translation"
+construct = "sf.ddl.alter-table.set"
+session_profile = "utc-v1"
+
+
+[[case]]
+id = "state001"
+description = "Set the relation comment without changing its rows. Input: type-combination."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 4)", "INSERT INTO orders VALUES (2, -2)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["ALTER TABLE orders SET COMMENT = 'current'"]
+state = [{ table = "orders" }, { catalogue = "comments", table = "orders" }]
+
+[[case]]
+id = "state002"
+description = "Set the relation comment without changing its rows. Input: boundary."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, NULL)", "INSERT INTO orders VALUES (2, 2147483647)"]
+tags = ["effect", "boundary"]
+
+[case.effect]
+statements = ["ALTER TABLE orders SET COMMENT = 'revised'"]
+state = [{ table = "orders" }, { catalogue = "comments", table = "orders" }]

@@ -1,0 +1,28 @@
+category = "translation"
+construct = "sf.dml.insert-multi-table.all-intoclause"
+session_profile = "utc-v1"
+
+
+[[case]]
+id = "state001"
+description = "Both destinations receive each row with different column orders. Input: type-combination."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 4)", "INSERT INTO orders VALUES (2, -2)", "CREATE TABLE archived (id INT, units INT)", "CREATE TABLE snapshot (id INT, units INT)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["INSERT ALL INTO archived VALUES (id, units) INTO snapshot VALUES (units, id) SELECT id, units FROM orders"]
+state = [{ table = "orders" }, { table = "archived" }, { table = "snapshot" }]
+
+[[case]]
+id = "state002"
+description = "Both destinations receive each row with different column orders. Input: boundary."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, NULL)", "INSERT INTO orders VALUES (2, 2147483647)", "CREATE TABLE archived (id INT, units INT)", "CREATE TABLE snapshot (id INT, units INT)"]
+tags = ["effect", "boundary"]
+
+[case.effect]
+statements = ["INSERT ALL INTO archived VALUES (id, units) INTO snapshot VALUES (units, id) SELECT id, units FROM orders"]
+state = [{ table = "orders" }, { table = "archived" }, { table = "snapshot" }]
