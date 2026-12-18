@@ -72,4 +72,6 @@ tags = ["effect"]
 
 [case.effect]
 statements = ["INSERT INTO k VALUES (2, 'n') ON CONFLICT DO NOTHING"]
+# The only candidate has primary key 2, already present in the setup, so DO NOTHING skips it.
+unchanged = true
 state = [{ table = "k" }]
