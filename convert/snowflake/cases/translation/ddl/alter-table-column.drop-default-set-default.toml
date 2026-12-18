@@ -1,0 +1,28 @@
+category = "translation"
+construct = "sf.ddl.alter-table-column.drop-default-set-default"
+session_profile = "utc-v1"
+
+
+[[case]]
+id = "state001"
+description = "The missing value no longer receives the old default. Input: type-combination."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT DEFAULT 3)", "INSERT INTO orders (id) VALUES (1)", "INSERT INTO orders VALUES (2, -2)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["ALTER TABLE orders ALTER COLUMN units DROP DEFAULT", "INSERT INTO orders (id) VALUES (3)"]
+state = [{ table = "orders" }]
+
+[[case]]
+id = "state002"
+description = "The missing value no longer receives the old default. Input: boundary."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT DEFAULT 7)", "INSERT INTO orders (id) VALUES (1)", "INSERT INTO orders VALUES (2, 2147483647)"]
+tags = ["effect", "boundary"]
+
+[case.effect]
+statements = ["ALTER TABLE orders ALTER COLUMN units DROP DEFAULT", "INSERT INTO orders (id) VALUES (3)"]
+state = [{ table = "orders" }]

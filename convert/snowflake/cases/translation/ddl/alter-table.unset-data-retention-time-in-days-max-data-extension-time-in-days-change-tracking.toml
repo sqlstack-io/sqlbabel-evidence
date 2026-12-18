@@ -1,0 +1,28 @@
+category = "translation"
+construct = "sf.ddl.alter-table.unset-data-retention-time-in-days-max-data-extension-time-in-days-change-tracking"
+session_profile = "utc-v1"
+
+
+[[case]]
+id = "state001"
+description = "Remove the relation comment without removing its rows. Input: type-combination."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 4)", "INSERT INTO orders VALUES (2, -2)", "ALTER TABLE orders SET COMMENT = 'current'"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["ALTER TABLE orders UNSET COMMENT"]
+state = [{ table = "orders" }, { catalogue = "comments", table = "orders" }]
+
+[[case]]
+id = "state002"
+description = "Remove the relation comment without removing its rows. Input: boundary."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, NULL)", "INSERT INTO orders VALUES (2, 2147483647)", "ALTER TABLE orders SET COMMENT = 'revised'"]
+tags = ["effect", "boundary"]
+
+[case.effect]
+statements = ["ALTER TABLE orders UNSET COMMENT"]
+state = [{ table = "orders" }, { catalogue = "comments", table = "orders" }]

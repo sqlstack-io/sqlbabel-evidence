@@ -1,0 +1,28 @@
+category = "translation"
+construct = "sf.ddl.alter-view.set"
+session_profile = "utc-v1"
+
+
+[[case]]
+id = "state001"
+description = "Set the relation comment without changing its rows. Input: type-combination."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 4)", "INSERT INTO orders VALUES (2, -2)", "CREATE VIEW quantities AS SELECT * FROM orders"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["ALTER VIEW quantities SET COMMENT = 'current'"]
+state = [{ table = "orders" }, { catalogue = "comments", table = "quantities" }]
+
+[[case]]
+id = "state002"
+description = "Set the relation comment without changing its rows. Input: boundary."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, NULL)", "INSERT INTO orders VALUES (2, 2147483647)", "CREATE VIEW quantities AS SELECT * FROM orders"]
+tags = ["effect", "boundary"]
+
+[case.effect]
+statements = ["ALTER VIEW quantities SET COMMENT = 'revised'"]
+state = [{ table = "orders" }, { catalogue = "comments", table = "quantities" }]

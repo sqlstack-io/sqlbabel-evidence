@@ -1,0 +1,28 @@
+category = "translation"
+construct = "sf.ddl.comment.column-is"
+session_profile = "utc-v1"
+
+
+[[case]]
+id = "state001"
+description = "Check which object carries the comment. Input: type-combination."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 4)", "INSERT INTO orders VALUES (2, -2)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["COMMENT ON COLUMN orders.units IS 'current'"]
+state = [{ table = "orders" }, { catalogue = "comments", table = "orders" }]
+
+[[case]]
+id = "state002"
+description = "Check which object carries the comment. Input: boundary."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, NULL)", "INSERT INTO orders VALUES (2, 2147483647)"]
+tags = ["effect", "boundary"]
+
+[case.effect]
+statements = ["COMMENT ON COLUMN orders.units IS 'revised'"]
+state = [{ table = "orders" }, { catalogue = "comments", table = "orders" }]

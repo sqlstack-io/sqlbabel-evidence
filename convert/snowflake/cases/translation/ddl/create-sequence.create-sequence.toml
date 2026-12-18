@@ -1,0 +1,28 @@
+category = "translation"
+construct = "sf.ddl.create-sequence.create-sequence"
+session_profile = "utc-v1"
+
+
+[[case]]
+id = "state001"
+description = "Check the initial value and increment without advancing the sequence. Input: type-combination."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 4)", "INSERT INTO orders VALUES (2, -2)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["CREATE SEQUENCE numbers START = 3 INCREMENT = 2 ORDER"]
+state = [{ catalogue = "sequences", names = ["numbers", "renamed"] }, { table = "orders" }]
+
+[[case]]
+id = "state002"
+description = "Check the initial value and increment without advancing the sequence. Input: boundary."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, NULL)", "INSERT INTO orders VALUES (2, 2147483647)"]
+tags = ["effect", "boundary"]
+
+[case.effect]
+statements = ["CREATE SEQUENCE numbers START = 7 INCREMENT = 2 ORDER"]
+state = [{ catalogue = "sequences", names = ["numbers", "renamed"] }, { table = "orders" }]
