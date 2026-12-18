@@ -17,14 +17,13 @@ tags = ["type-combination"]
 
 [[case]]
 id = "t002_permissive"
-description = "An unparseable URL with permissive 1. Catches: an error instead of an error object"
+description = "With permissive 1, an empty scheme preserves the host instead of returning an error object"
 columns = [{ name = "a", type = "VARCHAR" }]
 rows = [
   ["'://bad'"],
 ]
 query = "SELECT PARSE_URL(a, 1) AS r FROM input ORDER BY ordinal"
 order = "ordered"
-expected_divergence = "json_fidelity"
 tags = ["type-combination"]
 
 [[case]]
@@ -52,11 +51,11 @@ tags = ["null"]
 
 [[case]]
 id = "t005_strict"
-description = "An unparseable URL with permissive 0. Catches: an error object or NULL instead of an error"
+description = "With permissive 0, an empty scheme preserves the host instead of raising an error"
 columns = [{ name = "a", type = "VARCHAR" }]
 rows = [
   ["'://bad'"],
 ]
 query = "SELECT PARSE_URL(a, 0) AS r FROM input ORDER BY ordinal"
 order = "ordered"
-tags = ["error"]
+tags = ["type-combination"]
