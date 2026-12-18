@@ -1,0 +1,27 @@
+category = "translation"
+construct = "sf.expressions.data-types-datetime.timestamp-variations"
+session_profile = "utc-v1"
+
+[[case]]
+id = "t001_ntz"
+description = "Keep wall time and subsecond digits without an offset."
+columns = [{ name = "a", type = "VARCHAR" }]
+rows = [
+  ["'2024-02-29 23:59:59.123456789'"],
+  ["NULL"],
+]
+query = "SELECT ordinal, CAST(a AS TIMESTAMP_NTZ(9)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_ltz"
+description = "Convert a positive offset to the previous UTC day."
+columns = [{ name = "a", type = "VARCHAR" }]
+rows = [
+  ["'2024-03-01 01:12:13 +0530'"],
+  ["NULL"],
+]
+query = "SELECT ordinal, CAST(a AS TIMESTAMP_LTZ(9)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
