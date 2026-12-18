@@ -37,3 +37,39 @@ tags = ["effect", "null"]
 [case.effect]
 statements = ["CREATE TABLE customers_3 AS SELECT * FROM orders"]
 state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "rows001"
+description = "CTAS preserves the old values after an update and drop. The restored table also accepts a new row. Input: type-combination."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 4)", "INSERT INTO orders VALUES (2, -2)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["CREATE TABLE snapshot AS SELECT * FROM orders", "UPDATE orders SET units = 23 WHERE id = 1", "DROP TABLE orders", "ALTER TABLE snapshot RENAME TO orders", "INSERT INTO orders VALUES (3, 17)"]
+state = [{ table = "orders" }, { catalogue = "tables" }]
+
+[[case]]
+id = "rows002"
+description = "CTAS preserves the old values after an update and drop. The restored table also accepts a new row. Input: boundary."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 0)", "INSERT INTO orders VALUES (2, 2147483647)"]
+tags = ["effect", "boundary"]
+
+[case.effect]
+statements = ["CREATE TABLE snapshot AS SELECT * FROM orders", "UPDATE orders SET units = 23 WHERE id = 1", "DROP TABLE orders", "ALTER TABLE snapshot RENAME TO orders", "INSERT INTO orders VALUES (3, 17)"]
+state = [{ table = "orders" }, { catalogue = "tables" }]
+
+[[case]]
+id = "rows003"
+description = "CTAS preserves the old values after an update and drop. The restored table also accepts a new row. Input: null."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, NULL)", "INSERT INTO orders VALUES (2, 8)"]
+tags = ["effect", "null"]
+
+[case.effect]
+statements = ["CREATE TABLE snapshot AS SELECT * FROM orders", "UPDATE orders SET units = 23 WHERE id = 1", "DROP TABLE orders", "ALTER TABLE snapshot RENAME TO orders", "INSERT INTO orders VALUES (3, 17)"]
+state = [{ table = "orders" }, { catalogue = "tables" }]
