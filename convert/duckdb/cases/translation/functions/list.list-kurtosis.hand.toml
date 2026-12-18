@@ -1,0 +1,15 @@
+category = "translation"
+construct = "dd.functions.list.list-kurtosis"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Sample kurtosis of five distinct values, with and without a NULL element."
+columns = [{ name = "x1", type = "INTEGER[]" }]
+rows = [
+  ["[0, 2, 4, 8, 16]"],
+  ["[-3, -1, NULL, 2, 4, 8]"],
+]
+query = "SELECT list_kurtosis(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "hand-written"]

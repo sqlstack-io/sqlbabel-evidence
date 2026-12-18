@@ -1,0 +1,15 @@
+category = "translation"
+construct = "dd.functions.list.list-var-pop"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Finite list elements overflow the variance accumulator to positive infinity."
+columns = [{ name = "x1", type = "DOUBLE[]" }]
+rows = [
+  ["[1e200, 2e200]"],
+  ["[2e200, 2e200]"],
+]
+query = "SELECT list_var_pop(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary", "hand-written"]
