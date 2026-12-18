@@ -1,0 +1,27 @@
+category = "translation"
+construct = "sf.expressions.data-types-datetime.interval.interval-constants"
+session_profile = "utc-v1"
+
+[[case]]
+id = "t001_month"
+description = "Clip the end of January to the leap day and preserve a missing date."
+columns = [{ name = "d", type = "DATE" }]
+rows = [
+  ["'2024-01-31'"],
+  ["NULL"],
+]
+query = "SELECT ordinal, d + INTERVAL '1 month' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t002_day"
+description = "Subtract two days across the year boundary."
+columns = [{ name = "d", type = "DATE" }]
+rows = [
+  ["'2024-01-01'"],
+  ["'2000-03-01'"],
+]
+query = "SELECT ordinal, d - INTERVAL '2 days' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
