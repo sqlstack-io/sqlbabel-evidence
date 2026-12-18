@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.ddl.comment-on"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Record a column comment on a nullable label."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (qty INTEGER, label VARCHAR)", "INSERT INTO items VALUES (2, 'blue'), (5, 'green'), (8, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["COMMENT ON COLUMN items.label IS 'Shelf label'"]
+state = [{ catalogue = "comments", table = "items" }]

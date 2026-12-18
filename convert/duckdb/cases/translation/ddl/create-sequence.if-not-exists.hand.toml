@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.ddl.create-sequence.if-not-exists"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "A guarded create preserves the existing starting value."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (qty INTEGER, label VARCHAR)", "INSERT INTO items VALUES (2, 'blue'), (5, 'green'), (8, NULL)", "CREATE SEQUENCE shelf START 9"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE SEQUENCE IF NOT EXISTS shelf", "INSERT INTO items VALUES (nextval('shelf'), 'red')"]
+state = [{ table = "items" }]

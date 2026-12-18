@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.ddl.create-sequence.sequence"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Read two successive shelf numbers with a stride of three."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (qty INTEGER, label VARCHAR)", "INSERT INTO items VALUES (2, 'blue'), (5, 'green'), (8, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE SEQUENCE shelf INCREMENT BY 3 START WITH 4", "INSERT INTO items VALUES (nextval('shelf'), 'red')", "INSERT INTO items VALUES (nextval('shelf'), 'yellow')"]
+state = [{ table = "items" }]
