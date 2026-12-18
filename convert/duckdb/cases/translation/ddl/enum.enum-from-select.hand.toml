@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.ddl.enum.enum-from-select"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Derive an enum from non-null labels and write back its range."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (qty INTEGER, label VARCHAR)", "INSERT INTO items VALUES (2, 'blue'), (5, 'green'), (8, NULL)", "CREATE TABLE observed (value_text VARCHAR)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE TYPE shade AS ENUM (SELECT label FROM items WHERE label IS NOT NULL ORDER BY label)", "INSERT INTO observed SELECT unnest(enum_range(NULL::shade))::VARCHAR"]
+state = [{ table = "observed" }]
