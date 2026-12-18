@@ -1,0 +1,45 @@
+category = "translation"
+construct = "sf.query.order-by.all"
+session_profile = "utc-v1"
+
+[[case]]
+id = "t001_desc"
+description = "Sort both columns descending with a missing key first."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x", type = "NUMBER(10,0)" }]
+rows = [
+  ["'p'", "2"],
+  ["'p'", "1"],
+  ["'a'", "2"],
+  ["NULL", "3"],
+]
+query = "SELECT g, x FROM input ORDER BY ALL DESC"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "Place the missing key last when sorting both columns."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x", type = "NUMBER(10,0)" }]
+rows = [
+  ["'p'", "2"],
+  ["'p'", "1"],
+  ["'a'", "2"],
+  ["NULL", "3"],
+]
+query = "SELECT g, x FROM input ORDER BY ALL ASC NULLS LAST"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_position"
+description = "Sort by the projected number before the text."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x", type = "NUMBER(10,0)" }]
+rows = [
+  ["'p'", "2"],
+  ["'p'", "1"],
+  ["'a'", "2"],
+  ["NULL", "3"],
+]
+query = "SELECT x, g FROM input ORDER BY ALL"
+order = "ordered"
+tags = ["boundary"]

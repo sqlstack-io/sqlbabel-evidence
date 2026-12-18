@@ -43,3 +43,17 @@ rows = [
 query = "SELECT a, GROUPING_ID(a) AS r, COUNT(*) AS n FROM input GROUP BY ROLLUP (a) ORDER BY r, a"
 order = "ordered"
 tags = ["null"]
+
+[[case]]
+id = "t001_sets"
+description = "Distinguish the two subtotal masks and the grand total."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x", type = "NUMBER(10,0)" }]
+rows = [
+  ["'p'", "2"],
+  ["'p'", "1"],
+  ["'a'", "2"],
+  ["NULL", "3"],
+]
+query = "SELECT g, x, GROUPING_ID(g,x) AS mask FROM input GROUP BY GROUPING SETS ((g),(x),()) ORDER BY mask, g, x"
+order = "ordered"
+tags = ["type-combination"]

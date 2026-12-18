@@ -1,0 +1,27 @@
+category = "translation"
+construct = "sf.expressions.data-types-datetime.date"
+session_profile = "utc-v1"
+
+[[case]]
+id = "t001_calendar"
+description = "Read the leap day and the first day of the following month without shifting either date."
+columns = [{ name = "a", type = "VARCHAR" }]
+rows = [
+  ["'2024-02-29'"],
+  ["'2024-03-01'"],
+]
+query = "SELECT ordinal, CAST(a AS DATE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "t002_null"
+description = "Preserve a missing date alongside a date before the epoch."
+columns = [{ name = "a", type = "VARCHAR" }]
+rows = [
+  ["NULL"],
+  ["'1969-12-31'"],
+]
+query = "SELECT ordinal, CAST(a AS DATE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
