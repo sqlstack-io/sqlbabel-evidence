@@ -1,0 +1,28 @@
+category = "translation"
+construct = "sf.ddl.create-view.create-or-alter-view"
+session_profile = "utc-v1"
+
+
+[[case]]
+id = "state001"
+description = "Read through the new view after its source changes. Input: type-combination."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 4)", "INSERT INTO orders VALUES (2, -2)", "CREATE TABLE archived (id INT, units INT)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["CREATE OR ALTER VIEW quantities AS SELECT * FROM orders", "UPDATE orders SET units = 3 WHERE id = 2", "CREATE TABLE snapshot AS SELECT * FROM quantities", "DROP TABLE archived", "ALTER TABLE snapshot RENAME TO archived"]
+state = [{ catalogue = "tables" }, { table = "archived" }]
+
+[[case]]
+id = "state002"
+description = "Read through the new view after its source changes. Input: boundary."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, NULL)", "INSERT INTO orders VALUES (2, 2147483647)", "CREATE TABLE archived (id INT, units INT)"]
+tags = ["effect", "boundary"]
+
+[case.effect]
+statements = ["CREATE OR ALTER VIEW quantities AS SELECT * FROM orders", "UPDATE orders SET units = 7 WHERE id = 2", "CREATE TABLE snapshot AS SELECT * FROM quantities", "DROP TABLE archived", "ALTER TABLE snapshot RENAME TO archived"]
+state = [{ catalogue = "tables" }, { table = "archived" }]

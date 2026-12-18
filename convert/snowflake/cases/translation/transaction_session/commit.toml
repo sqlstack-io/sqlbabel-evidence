@@ -1,0 +1,40 @@
+category = "translation"
+construct = "sf.transaction_session.commit"
+session_profile = "utc-v1"
+
+
+[[case]]
+id = "rows001"
+description = "The committed insert survives a second transaction that rolls back a delete. Input: type-combination."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 4)", "INSERT INTO orders VALUES (2, -2)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["BEGIN TRANSACTION", "INSERT INTO orders VALUES (3, 17)", "COMMIT", "BEGIN", "DELETE FROM orders WHERE id = 2", "ROLLBACK"]
+state = [{ table = "orders" }]
+
+[[case]]
+id = "rows002"
+description = "The committed insert survives a second transaction that rolls back a delete. Input: boundary."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 0)", "INSERT INTO orders VALUES (2, 2147483647)"]
+tags = ["effect", "boundary"]
+
+[case.effect]
+statements = ["BEGIN TRANSACTION", "INSERT INTO orders VALUES (3, 17)", "COMMIT", "BEGIN", "DELETE FROM orders WHERE id = 2", "ROLLBACK"]
+state = [{ table = "orders" }]
+
+[[case]]
+id = "rows003"
+description = "The committed insert survives a second transaction that rolls back a delete. Input: null."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, NULL)", "INSERT INTO orders VALUES (2, 8)"]
+tags = ["effect", "null"]
+
+[case.effect]
+statements = ["BEGIN TRANSACTION", "INSERT INTO orders VALUES (3, 17)", "COMMIT", "BEGIN", "DELETE FROM orders WHERE id = 2", "ROLLBACK"]
+state = [{ table = "orders" }]
