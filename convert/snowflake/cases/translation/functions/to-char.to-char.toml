@@ -38,7 +38,7 @@ tags = ["type-combination"]
 
 [[case]]
 id = "t004_variant"
-description = "A VARIANT string, which the page keeps as is, and a JSON null, which becomes the text null. Catches: the string written with JSON quotes, or the JSON null returned as SQL NULL"
+description = "TO_CHAR keeps the VARIANT string unquoted and returns SQL NULL for the parsed JSON null, as the recorded IS NULL check confirms."
 columns = [{ name = "v", type = "VARCHAR" }]
 rows = [
   ["'\"a b\"'"],
