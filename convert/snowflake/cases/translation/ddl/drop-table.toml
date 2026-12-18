@@ -37,3 +37,39 @@ tags = ["effect", "null"]
 [case.effect]
 statements = ["DROP TABLE orders"]
 state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "rows001"
+description = "Dropping a table releases its name for a fresh table without old rows. Input: type-combination."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 4)", "INSERT INTO orders VALUES (2, -2)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["DROP TABLE orders", "CREATE TABLE orders (id INT, cost INT)", "INSERT INTO orders VALUES (3, 17)"]
+state = [{ table = "orders" }, { catalogue = "tables" }]
+
+[[case]]
+id = "rows002"
+description = "Dropping a table releases its name for a fresh table without old rows. Input: boundary."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 0)", "INSERT INTO orders VALUES (2, 2147483647)"]
+tags = ["effect", "boundary"]
+
+[case.effect]
+statements = ["DROP TABLE orders", "CREATE TABLE orders (id INT, cost INT)", "INSERT INTO orders VALUES (3, 17)"]
+state = [{ table = "orders" }, { catalogue = "tables" }]
+
+[[case]]
+id = "rows003"
+description = "Dropping a table releases its name for a fresh table without old rows. Input: null."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, NULL)", "INSERT INTO orders VALUES (2, 8)"]
+tags = ["effect", "null"]
+
+[case.effect]
+statements = ["DROP TABLE orders", "CREATE TABLE orders (id INT, cost INT)", "INSERT INTO orders VALUES (3, 17)"]
+state = [{ table = "orders" }, { catalogue = "tables" }]
