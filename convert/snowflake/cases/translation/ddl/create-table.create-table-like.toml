@@ -37,3 +37,39 @@ tags = ["effect", "null"]
 [case.effect]
 statements = ["CREATE TABLE customers_3 LIKE orders"]
 state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "rows001"
+description = "LIKE copies the column names and types but none of the source rows. Input: type-combination."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 4)", "INSERT INTO orders VALUES (2, -2)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["ALTER TABLE orders RENAME TO archived", "CREATE TABLE orders LIKE archived", "INSERT INTO orders VALUES (3, 17)"]
+state = [{ table = "orders" }, { catalogue = "tables" }]
+
+[[case]]
+id = "rows002"
+description = "LIKE copies the column names and types but none of the source rows. Input: boundary."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 0)", "INSERT INTO orders VALUES (2, 2147483647)"]
+tags = ["effect", "boundary"]
+
+[case.effect]
+statements = ["ALTER TABLE orders RENAME TO archived", "CREATE TABLE orders LIKE archived", "INSERT INTO orders VALUES (3, 17)"]
+state = [{ table = "orders" }, { catalogue = "tables" }]
+
+[[case]]
+id = "rows003"
+description = "LIKE copies the column names and types but none of the source rows. Input: null."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, NULL)", "INSERT INTO orders VALUES (2, 8)"]
+tags = ["effect", "null"]
+
+[case.effect]
+statements = ["ALTER TABLE orders RENAME TO archived", "CREATE TABLE orders LIKE archived", "INSERT INTO orders VALUES (3, 17)"]
+state = [{ table = "orders" }, { catalogue = "tables" }]

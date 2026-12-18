@@ -37,3 +37,39 @@ tags = ["effect", "null"]
 [case.effect]
 statements = ["ALTER VIEW quantities RENAME TO counts_by_order_3"]
 state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "rows001"
+description = "A renamed view stays live, and the original name is reusable. Input: type-combination."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 4)", "INSERT INTO orders VALUES (2, -2)", "CREATE VIEW quantities AS SELECT * FROM orders"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["ALTER VIEW quantities RENAME TO renamed", "UPDATE orders SET units = 23 WHERE id = 1", "CREATE VIEW quantities AS SELECT * FROM renamed"]
+state = [{ table = "orders" }, { table = "quantities" }, { catalogue = "tables" }]
+
+[[case]]
+id = "rows002"
+description = "A renamed view stays live, and the original name is reusable. Input: boundary."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, 0)", "INSERT INTO orders VALUES (2, 2147483647)", "CREATE VIEW quantities AS SELECT * FROM orders"]
+tags = ["effect", "boundary"]
+
+[case.effect]
+statements = ["ALTER VIEW quantities RENAME TO renamed", "UPDATE orders SET units = 23 WHERE id = 1", "CREATE VIEW quantities AS SELECT * FROM renamed"]
+state = [{ table = "orders" }, { table = "quantities" }, { catalogue = "tables" }]
+
+[[case]]
+id = "rows003"
+description = "A renamed view stays live, and the original name is reusable. Input: null."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (1, NULL)", "INSERT INTO orders VALUES (2, 8)", "CREATE VIEW quantities AS SELECT * FROM orders"]
+tags = ["effect", "null"]
+
+[case.effect]
+statements = ["ALTER VIEW quantities RENAME TO renamed", "UPDATE orders SET units = 23 WHERE id = 1", "CREATE VIEW quantities AS SELECT * FROM renamed"]
+state = [{ table = "orders" }, { table = "quantities" }, { catalogue = "tables" }]

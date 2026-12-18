@@ -104,3 +104,16 @@ rows = [
 query = "SELECT BITXOR_AGG(DISTINCT x) AS r, BITXOR_AGG(x) AS p FROM input"
 order = "ordered"
 tags = ["duplicates"]
+
+[[case]]
+id = "t009_numeric_text"
+description = "Round numeric strings before combining their bits. Ignore the missing string."
+columns = [{ name = "x", type = "VARCHAR" }]
+rows = [
+  ["'6.6'"],
+  ["'3.1'"],
+  ["NULL"],
+]
+query = "SELECT BITXOR_AGG(x) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
