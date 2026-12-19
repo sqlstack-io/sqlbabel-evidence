@@ -1,0 +1,241 @@
+{
+  "format": "sqlbabel-session-observations/1",
+  "duckdb_version": "2.0.0",
+  "scope": "One Snowflake session. PRODUCTS replaces the database name. Counts are cursor row counts. Both SHOW results were empty. The two immediate queries only read constants. No staged file or anonymous block ran.",
+  "comparison": "The first command for each observed form and each offline example was checked separately in default, strict and allow-differences modes. DuckDB parsing does not prove execution. No effect equivalence is inferred from a refusal.",
+  "offline_scope": "Offline examples refer to syntax/snowflake/cases/utility.jsonl and syntax/snowflake/receipts/utility.jsonl by case_id. Neither accepted syntax nor semantic errors establish a remote effect.",
+  "steps": [
+    {
+      "step": 1,
+      "sql": "USE DATABASE PRODUCTS",
+      "row_count": 1
+    },
+    {
+      "step": 2,
+      "sql": "SELECT CURRENT_DATABASE() = 'PRODUCTS'",
+      "row_count": 1,
+      "observation": [
+        [
+          "True"
+        ]
+      ]
+    },
+    {
+      "step": 3,
+      "sql": "USE SCHEMA PRODUCTS.INFORMATION_SCHEMA",
+      "row_count": 1
+    },
+    {
+      "step": 4,
+      "sql": "SELECT CURRENT_DATABASE() = 'PRODUCTS', CURRENT_SCHEMA() = 'INFORMATION_SCHEMA'",
+      "row_count": 1,
+      "observation": [
+        [
+          "True",
+          "True"
+        ]
+      ]
+    },
+    {
+      "step": 5,
+      "sql": "SHOW USER FUNCTIONS IN SCHEMA PRODUCTS.INFORMATION_SCHEMA",
+      "row_count": 0,
+      "observation": []
+    },
+    {
+      "step": 6,
+      "sql": "SELECT DAYOFWEEK(DATE '2024-01-07')",
+      "row_count": 1,
+      "observation": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "step": 7,
+      "sql": "ALTER SESSION SET WEEK_START = 3",
+      "row_count": 1
+    },
+    {
+      "step": 8,
+      "sql": "SELECT DAYOFWEEK(DATE '2024-01-07')",
+      "row_count": 1,
+      "observation": [
+        [
+          "5"
+        ]
+      ]
+    },
+    {
+      "step": 9,
+      "sql": "ALTER SESSION UNSET WEEK_START",
+      "row_count": 1
+    },
+    {
+      "step": 10,
+      "sql": "SELECT DAYOFWEEK(DATE '2024-01-07')",
+      "row_count": 1,
+      "observation": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "step": 11,
+      "sql": "SET (UNITS_A, UNITS_B) = (7, 11)",
+      "row_count": 1
+    },
+    {
+      "step": 12,
+      "sql": "SELECT $UNITS_A, $UNITS_B",
+      "row_count": 1,
+      "observation": [
+        [
+          "7",
+          "11"
+        ]
+      ]
+    },
+    {
+      "step": 13,
+      "sql": "UNSET (UNITS_A, UNITS_B)",
+      "row_count": 1
+    },
+    {
+      "step": 14,
+      "sql": "SHOW VARIABLES LIKE 'UNITS_%'",
+      "row_count": 0,
+      "observation": []
+    },
+    {
+      "step": 15,
+      "sql": "EXECUTE IMMEDIATE 'SELECT 17'",
+      "row_count": 1,
+      "observation": [
+        [
+          "17"
+        ]
+      ]
+    },
+    {
+      "step": 16,
+      "sql": "SET UNIT_QUERY = 'SELECT 23'",
+      "row_count": 1
+    },
+    {
+      "step": 17,
+      "sql": "EXECUTE IMMEDIATE $UNIT_QUERY",
+      "row_count": 1,
+      "observation": [
+        [
+          "23"
+        ]
+      ]
+    }
+  ],
+  "observed": {
+    "sf.security_admin.show-user-functions": {
+      "steps": [
+        5
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.transaction_session.alter-session.set-sessionparams": {
+      "steps": [
+        7,
+        8
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.transaction_session.alter-session.unset": {
+      "steps": [
+        9,
+        10
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.transaction_session.unset.unset.syntax": {
+      "steps": [
+        13,
+        14
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.transaction_session.use-database": {
+      "steps": [
+        1,
+        2
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.transaction_session.use-schema": {
+      "steps": [
+        3,
+        4
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.utility.execute-immediate.immediate": {
+      "steps": [
+        15
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.utility.execute-immediate.immediate-2": {
+      "steps": [
+        17
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    }
+  },
+  "offline": {
+    "sf.utility.execute-immediate-from": {
+      "case_id": "sf.utility.execute-immediate-from.k348bd81d0170",
+      "sql": "EXECUTE IMMEDIATE FROM @s1/p1/ ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "Executing a staged script requires a file and its source environment.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.utility.execute-immediate.immediate.syntax": {
+      "case_id": "sf.utility.execute-immediate.immediate.syntax.k862d12587c38",
+      "sql": "DECLARE v1 VARCHAR DEFAULT 'SELECT 1' ; BEGIN EXECUTE IMMEDIATE v1 ; END ;",
+      "source_phase": "accepted",
+      "outcome": "refused",
+      "reason": "A local scripting variable requires a Snowflake scripting block.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    }
+  }
+}
