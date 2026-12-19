@@ -39,7 +39,6 @@ columns = [{ name = "a", type = "VARCHAR" }, { name = "b", type = "VARCHAR" }]
 rows = [["'x'", "'y'"], ["'x'", "'x'"], ["NULL", "'x'"], ["''", "''"]]
 query = "SELECT ARRAYS_OVERLAP(ARRAY_CONSTRUCT(a, 'k'), ARRAY_CONSTRUCT(b)) AS o, ARRAY_INTERSECTION(ARRAY_CONSTRUCT(a, b), ARRAY_CONSTRUCT(b)) AS i, ARRAY_SIZE(ARRAY_DISTINCT(ARRAY_CONSTRUCT(a, b, a))) AS n FROM input ORDER BY ordinal"
 order = "ordered"
-expected_divergence = "json_fidelity"
 tags = ["null", "duplicates", "empty", "invalid"]
 
 [[case]]
