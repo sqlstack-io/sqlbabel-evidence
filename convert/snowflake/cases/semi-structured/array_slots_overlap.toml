@@ -1,0 +1,168 @@
+category = "semi-structured-array"
+construct = "fn:ARRAYS_OVERLAP"
+session_profile = "utc-v1"
+
+[[case]]
+id = "overlap_slots_whole"
+description = "Two missing values overlap, but a single missing side does not. Inputs: NUMBER(38,0)."
+columns = [{ name = "x", type = "NUMBER(38,0)" }, { name = "y", type = "NUMBER(38,0)" }]
+rows = [
+  ["NULL", "NULL"],
+  ["1", "NULL"],
+  ["NULL", "1"],
+  ["1", "1"],
+  ["-7", "1"],
+  ["1", "-7"],
+  ["0", "0"],
+]
+query = "SELECT ARRAYS_OVERLAP(ARRAY_CONSTRUCT(x,x),ARRAY_CONSTRUCT(y,y)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "overlap_slots_text"
+description = "Two missing values overlap, but a single missing side does not. Inputs: VARCHAR."
+columns = [{ name = "x", type = "VARCHAR" }, { name = "y", type = "VARCHAR" }]
+rows = [
+  ["NULL", "NULL"],
+  ["'A'", "NULL"],
+  ["NULL", "'A'"],
+  ["'A'", "'A'"],
+  ["'a'", "'A'"],
+  ["'A'", "'a'"],
+  ["''", "''"],
+]
+query = "SELECT ARRAYS_OVERLAP(ARRAY_CONSTRUCT(x,x),ARRAY_CONSTRUCT(y,y)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "overlap_slots_boolean"
+description = "Two missing values overlap, but a single missing side does not. Inputs: BOOLEAN."
+columns = [{ name = "x", type = "BOOLEAN" }, { name = "y", type = "BOOLEAN" }]
+rows = [
+  ["NULL", "NULL"],
+  ["TRUE", "NULL"],
+  ["NULL", "TRUE"],
+  ["TRUE", "TRUE"],
+  ["FALSE", "TRUE"],
+  ["TRUE", "FALSE"],
+  ["FALSE", "FALSE"],
+]
+query = "SELECT ARRAYS_OVERLAP(ARRAY_CONSTRUCT(x,x),ARRAY_CONSTRUCT(y,y)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "overlap_json_whole"
+description = "A JSON null cannot substitute for a missing slot in the other array. Inputs: NUMBER(38,0)."
+columns = [{ name = "x", type = "NUMBER(38,0)" }, { name = "y", type = "NUMBER(38,0)" }]
+rows = [
+  ["NULL", "NULL"],
+  ["1", "NULL"],
+  ["NULL", "1"],
+  ["1", "1"],
+  ["-7", "1"],
+  ["1", "-7"],
+  ["0", "0"],
+]
+query = "SELECT ARRAYS_OVERLAP(ARRAY_CONSTRUCT(x,PARSE_JSON('null')),ARRAY_CONSTRUCT(y)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "overlap_json_text"
+description = "A JSON null cannot substitute for a missing slot in the other array. Inputs: VARCHAR."
+columns = [{ name = "x", type = "VARCHAR" }, { name = "y", type = "VARCHAR" }]
+rows = [
+  ["NULL", "NULL"],
+  ["'A'", "NULL"],
+  ["NULL", "'A'"],
+  ["'A'", "'A'"],
+  ["'a'", "'A'"],
+  ["'A'", "'a'"],
+  ["''", "''"],
+]
+query = "SELECT ARRAYS_OVERLAP(ARRAY_CONSTRUCT(x,PARSE_JSON('null')),ARRAY_CONSTRUCT(y)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "overlap_json_boolean"
+description = "A JSON null cannot substitute for a missing slot in the other array. Inputs: BOOLEAN."
+columns = [{ name = "x", type = "BOOLEAN" }, { name = "y", type = "BOOLEAN" }]
+rows = [
+  ["NULL", "NULL"],
+  ["TRUE", "NULL"],
+  ["NULL", "TRUE"],
+  ["TRUE", "TRUE"],
+  ["FALSE", "TRUE"],
+  ["TRUE", "FALSE"],
+  ["FALSE", "FALSE"],
+]
+query = "SELECT ARRAYS_OVERLAP(ARRAY_CONSTRUCT(x,PARSE_JSON('null')),ARRAY_CONSTRUCT(y)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "overlap_compact_whole"
+description = "An empty compacted array does not overlap an undefined or populated slot. Inputs: NUMBER(38,0)."
+columns = [{ name = "x", type = "NUMBER(38,0)" }, { name = "y", type = "NUMBER(38,0)" }, { name = "z", type = "NUMBER(38,0)" }]
+rows = [
+  ["NULL", "NULL", "NULL"],
+  ["1", "NULL", "-7"],
+  ["NULL", "1", "NULL"],
+  ["NULL", "1", "-7"],
+  ["1", "1", "NULL"],
+  ["-7", "1", "-7"],
+  ["1", "-7", "0"],
+  ["0", "0", "1"],
+]
+query = "SELECT ARRAYS_OVERLAP(ARRAY_CONSTRUCT_COMPACT(x,y),ARRAY_CONSTRUCT(z)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "overlap_compact_text"
+description = "An empty compacted array does not overlap an undefined or populated slot. Inputs: VARCHAR."
+columns = [{ name = "x", type = "VARCHAR" }, { name = "y", type = "VARCHAR" }, { name = "z", type = "VARCHAR" }]
+rows = [
+  ["NULL", "NULL", "NULL"],
+  ["'A'", "NULL", "'a'"],
+  ["NULL", "'A'", "NULL"],
+  ["NULL", "'A'", "'a'"],
+  ["'A'", "'A'", "NULL"],
+  ["'a'", "'A'", "'a'"],
+  ["'A'", "'a'", "''"],
+  ["''", "''", "'A'"],
+]
+query = "SELECT ARRAYS_OVERLAP(ARRAY_CONSTRUCT_COMPACT(x,y),ARRAY_CONSTRUCT(z)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "overlap_compact_boolean"
+description = "An empty compacted array does not overlap an undefined or populated slot. Inputs: BOOLEAN."
+columns = [{ name = "x", type = "BOOLEAN" }, { name = "y", type = "BOOLEAN" }, { name = "z", type = "BOOLEAN" }]
+rows = [
+  ["NULL", "NULL", "NULL"],
+  ["TRUE", "NULL", "FALSE"],
+  ["NULL", "TRUE", "NULL"],
+  ["NULL", "TRUE", "FALSE"],
+  ["TRUE", "TRUE", "NULL"],
+  ["FALSE", "TRUE", "FALSE"],
+  ["TRUE", "FALSE", "FALSE"],
+  ["FALSE", "FALSE", "TRUE"],
+]
+query = "SELECT ARRAYS_OVERLAP(ARRAY_CONSTRUCT_COMPACT(x,y),ARRAY_CONSTRUCT(z)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "overlap_invalid_number"
+description = "Invalid numbers vanish during compaction. Two invalid numbers produce an empty array."
+columns = [{ name = "x", type = "VARCHAR" }, { name = "y", type = "VARCHAR" }]
+rows = [["'bad'", "'no'"], ["'bad'", "'1'"], ["'1'", "'1'"], ["'2'", "'1'"], ["NULL", "'0'"]]
+query = "SELECT ARRAYS_OVERLAP(ARRAY_CONSTRUCT_COMPACT(TRY_TO_NUMBER(x),TRY_TO_NUMBER(y)),ARRAY_CONSTRUCT(1)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["empty", "invalid"]

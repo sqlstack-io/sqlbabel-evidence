@@ -1,0 +1,168 @@
+category = "semi-structured-array"
+construct = "fn:ARRAY_CONTAINS"
+session_profile = "utc-v1"
+
+[[case]]
+id = "search_missing_whole"
+description = "A SQL NULL needle finds either missing slot, or returns NULL when absent. Inputs: NUMBER(38,0)."
+columns = [{ name = "x", type = "NUMBER(38,0)" }, { name = "y", type = "NUMBER(38,0)" }]
+rows = [
+  ["NULL", "NULL"],
+  ["1", "NULL"],
+  ["NULL", "1"],
+  ["1", "1"],
+  ["-7", "1"],
+  ["1", "-7"],
+  ["0", "0"],
+]
+query = "SELECT ARRAY_CONTAINS(NULL::VARIANT, ARRAY_CONSTRUCT(x,y,x)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "search_missing_text"
+description = "A SQL NULL needle finds either missing slot, or returns NULL when absent. Inputs: VARCHAR."
+columns = [{ name = "x", type = "VARCHAR" }, { name = "y", type = "VARCHAR" }]
+rows = [
+  ["NULL", "NULL"],
+  ["'A'", "NULL"],
+  ["NULL", "'A'"],
+  ["'A'", "'A'"],
+  ["'a'", "'A'"],
+  ["'A'", "'a'"],
+  ["''", "''"],
+]
+query = "SELECT ARRAY_CONTAINS(NULL::VARIANT, ARRAY_CONSTRUCT(x,y,x)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "search_missing_boolean"
+description = "A SQL NULL needle finds either missing slot, or returns NULL when absent. Inputs: BOOLEAN."
+columns = [{ name = "x", type = "BOOLEAN" }, { name = "y", type = "BOOLEAN" }]
+rows = [
+  ["NULL", "NULL"],
+  ["TRUE", "NULL"],
+  ["NULL", "TRUE"],
+  ["TRUE", "TRUE"],
+  ["FALSE", "TRUE"],
+  ["TRUE", "FALSE"],
+  ["FALSE", "FALSE"],
+]
+query = "SELECT ARRAY_CONTAINS(NULL::VARIANT, ARRAY_CONSTRUCT(x,y,x)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "search_json_whole"
+description = "SQL NULL slots do not satisfy a JSON null search. Inputs: NUMBER(38,0)."
+columns = [{ name = "x", type = "NUMBER(38,0)" }, { name = "y", type = "NUMBER(38,0)" }]
+rows = [
+  ["NULL", "NULL"],
+  ["1", "NULL"],
+  ["NULL", "1"],
+  ["1", "1"],
+  ["-7", "1"],
+  ["1", "-7"],
+  ["0", "0"],
+]
+query = "SELECT ARRAY_CONTAINS(PARSE_JSON('null'), ARRAY_CONSTRUCT(x,y)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "search_json_text"
+description = "SQL NULL slots do not satisfy a JSON null search. Inputs: VARCHAR."
+columns = [{ name = "x", type = "VARCHAR" }, { name = "y", type = "VARCHAR" }]
+rows = [
+  ["NULL", "NULL"],
+  ["'A'", "NULL"],
+  ["NULL", "'A'"],
+  ["'A'", "'A'"],
+  ["'a'", "'A'"],
+  ["'A'", "'a'"],
+  ["''", "''"],
+]
+query = "SELECT ARRAY_CONTAINS(PARSE_JSON('null'), ARRAY_CONSTRUCT(x,y)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "search_json_boolean"
+description = "SQL NULL slots do not satisfy a JSON null search. Inputs: BOOLEAN."
+columns = [{ name = "x", type = "BOOLEAN" }, { name = "y", type = "BOOLEAN" }]
+rows = [
+  ["NULL", "NULL"],
+  ["TRUE", "NULL"],
+  ["NULL", "TRUE"],
+  ["TRUE", "TRUE"],
+  ["FALSE", "TRUE"],
+  ["TRUE", "FALSE"],
+  ["FALSE", "FALSE"],
+]
+query = "SELECT ARRAY_CONTAINS(PARSE_JSON('null'), ARRAY_CONSTRUCT(x,y)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "search_value_whole"
+description = "A nullable needle distinguishes a missing value, a JSON null and a match. Inputs: NUMBER(38,0)."
+columns = [{ name = "x", type = "NUMBER(38,0)" }, { name = "y", type = "NUMBER(38,0)" }, { name = "z", type = "NUMBER(38,0)" }]
+rows = [
+  ["NULL", "NULL", "NULL"],
+  ["1", "NULL", "-7"],
+  ["NULL", "1", "NULL"],
+  ["NULL", "1", "-7"],
+  ["1", "1", "NULL"],
+  ["-7", "1", "-7"],
+  ["1", "-7", "0"],
+  ["0", "0", "1"],
+]
+query = "SELECT ARRAY_CONTAINS(x::VARIANT, ARRAY_CONSTRUCT(y,PARSE_JSON('null'),z)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "search_value_text"
+description = "A nullable needle distinguishes a missing value, a JSON null and a match. Inputs: VARCHAR."
+columns = [{ name = "x", type = "VARCHAR" }, { name = "y", type = "VARCHAR" }, { name = "z", type = "VARCHAR" }]
+rows = [
+  ["NULL", "NULL", "NULL"],
+  ["'A'", "NULL", "'a'"],
+  ["NULL", "'A'", "NULL"],
+  ["NULL", "'A'", "'a'"],
+  ["'A'", "'A'", "NULL"],
+  ["'a'", "'A'", "'a'"],
+  ["'A'", "'a'", "''"],
+  ["''", "''", "'A'"],
+]
+query = "SELECT ARRAY_CONTAINS(x::VARIANT, ARRAY_CONSTRUCT(y,PARSE_JSON('null'),z)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "search_value_boolean"
+description = "A nullable needle distinguishes a missing value, a JSON null and a match. Inputs: BOOLEAN."
+columns = [{ name = "x", type = "BOOLEAN" }, { name = "y", type = "BOOLEAN" }, { name = "z", type = "BOOLEAN" }]
+rows = [
+  ["NULL", "NULL", "NULL"],
+  ["TRUE", "NULL", "FALSE"],
+  ["NULL", "TRUE", "NULL"],
+  ["NULL", "TRUE", "FALSE"],
+  ["TRUE", "TRUE", "NULL"],
+  ["FALSE", "TRUE", "FALSE"],
+  ["TRUE", "FALSE", "FALSE"],
+  ["FALSE", "FALSE", "TRUE"],
+]
+query = "SELECT ARRAY_CONTAINS(x::VARIANT, ARRAY_CONSTRUCT(y,PARSE_JSON('null'),z)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "search_invalid_number"
+description = "Invalid numbers vanish during compaction. Two invalid numbers produce an empty array."
+columns = [{ name = "x", type = "VARCHAR" }, { name = "y", type = "VARCHAR" }]
+rows = [["'bad'", "'no'"], ["'bad'", "'1'"], ["'1'", "'1'"], ["'2'", "'1'"], ["NULL", "'0'"]]
+query = "SELECT ARRAY_CONTAINS(1::VARIANT,ARRAY_CONSTRUCT_COMPACT(TRY_TO_NUMBER(x),TRY_TO_NUMBER(y))) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["empty", "invalid"]
