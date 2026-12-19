@@ -1,0 +1,75 @@
+{
+  "decoded_arrow_sha256": "4783d2bec14d948c4cadd828429c37a86176fe8894b534b7091a6c514b4fe691",
+  "original": {
+    "case_hash": "6c724ad04a1509d91417c0e761ac745730fc05c7f4707e2f12a3a14c2e58da3c",
+    "case_reference": "generated/variant_typed/typed_values.toml#typed_time9_round_trip_as_type",
+    "duckdb_version": "v2.0.0",
+    "format": 1,
+    "pinned_parameters": {
+      "BINARY_INPUT_FORMAT": "HEX",
+      "BINARY_OUTPUT_FORMAT": "HEX",
+      "DATE_INPUT_FORMAT": "AUTO",
+      "DATE_OUTPUT_FORMAT": "YYYY-MM-DD",
+      "GEOGRAPHY_OUTPUT_FORMAT": "GeoJSON",
+      "GEOMETRY_OUTPUT_FORMAT": "GeoJSON",
+      "JSON_INDENT": 2,
+      "STRICT_JSON_OUTPUT": false,
+      "TIMESTAMP_DAY_IS_ALWAYS_24H": false,
+      "TIMESTAMP_INPUT_FORMAT": "AUTO",
+      "TIMESTAMP_LTZ_OUTPUT_FORMAT": "",
+      "TIMESTAMP_NTZ_OUTPUT_FORMAT": "YYYY-MM-DD HH24:MI:SS.FF3",
+      "TIMESTAMP_OUTPUT_FORMAT": "YYYY-MM-DD HH24:MI:SS.FF3 TZHTZM",
+      "TIMESTAMP_TZ_OUTPUT_FORMAT": "",
+      "TIME_INPUT_FORMAT": "AUTO",
+      "TIME_OUTPUT_FORMAT": "HH24:MI:SS",
+      "TWO_DIGIT_CENTURY_START": 1970
+    },
+    "session_parameters": {
+      "DEFAULT_NULL_ORDERING": "LAST",
+      "QUOTED_IDENTIFIERS_IGNORE_CASE": false,
+      "TIMESTAMP_TYPE_MAPPING": "TIMESTAMP_NTZ",
+      "TIMEZONE": "UTC",
+      "USE_CACHED_RESULT": false,
+      "WEEK_OF_YEAR_POLICY": 0,
+      "WEEK_START": 0
+    },
+    "source_dialect": "snowflake",
+    "source_sql": "WITH input AS (\n  SELECT 1 AS ordinal, CAST(TO_VARIANT(CAST('13:45:01.123456789' AS TIME(9))) AS VARIANT) AS v\n  UNION ALL\n  SELECT 2 AS ordinal, CAST(TO_VARIANT(CAST('00:00:00' AS TIME(9))) AS VARIANT) AS v\n)\nSELECT v::TIME(9) AS r FROM input ORDER BY ordinal"
+  },
+  "projection": {
+    "case_hash": "78fa9ec1741a227907c1c330ca9e706a6900177d89323899552db5ef72f211af",
+    "case_reference": "generated/variant_typed/typed_values.toml#typed_time9_round_trip_as_type",
+    "duckdb_version": "v2.0.0",
+    "format": 1,
+    "pinned_parameters": {
+      "BINARY_INPUT_FORMAT": "HEX",
+      "BINARY_OUTPUT_FORMAT": "HEX",
+      "DATE_INPUT_FORMAT": "AUTO",
+      "DATE_OUTPUT_FORMAT": "YYYY-MM-DD",
+      "GEOGRAPHY_OUTPUT_FORMAT": "GeoJSON",
+      "GEOMETRY_OUTPUT_FORMAT": "GeoJSON",
+      "JSON_INDENT": 2,
+      "STRICT_JSON_OUTPUT": false,
+      "TIMESTAMP_DAY_IS_ALWAYS_24H": false,
+      "TIMESTAMP_INPUT_FORMAT": "AUTO",
+      "TIMESTAMP_LTZ_OUTPUT_FORMAT": "",
+      "TIMESTAMP_NTZ_OUTPUT_FORMAT": "YYYY-MM-DD HH24:MI:SS.FF3",
+      "TIMESTAMP_OUTPUT_FORMAT": "YYYY-MM-DD HH24:MI:SS.FF3 TZHTZM",
+      "TIMESTAMP_TZ_OUTPUT_FORMAT": "",
+      "TIME_INPUT_FORMAT": "AUTO",
+      "TIME_OUTPUT_FORMAT": "HH24:MI:SS",
+      "TWO_DIGIT_CENTURY_START": 1970
+    },
+    "session_parameters": {
+      "DEFAULT_NULL_ORDERING": "LAST",
+      "QUOTED_IDENTIFIERS_IGNORE_CASE": false,
+      "TIMESTAMP_TYPE_MAPPING": "TIMESTAMP_NTZ",
+      "TIMEZONE": "UTC",
+      "USE_CACHED_RESULT": false,
+      "WEEK_OF_YEAR_POLICY": 0,
+      "WEEK_START": 0
+    },
+    "source_dialect": "snowflake",
+    "source_sql": "WITH input AS (\n  SELECT 1 AS ordinal, CAST(TO_VARIANT(CAST('13:45:01.123456789' AS TIME(9))) AS VARIANT) AS v\n  UNION ALL\n  SELECT 2 AS ordinal, CAST(TO_VARIANT(CAST('00:00:00' AS TIME(9))) AS VARIANT) AS v\n)\nSELECT TO_CHAR(v::TIME(9), 'HH24:MI:SS.FF9') AS r FROM input ORDER BY ordinal"
+  }
+}
