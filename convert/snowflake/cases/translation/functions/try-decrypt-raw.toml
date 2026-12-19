@@ -34,3 +34,12 @@ rows = [
 query = "SELECT TRY_DECRYPT_RAW(NULL::BINARY, k, AS_BINARY(GET(e, 'iv')), a, 'AES-GCM', AS_BINARY(GET(e, 'tag'))) IS NULL AS n FROM (SELECT ordinal, k, a, ENCRYPT_RAW(v, k, iv, a, 'AES-GCM') AS e FROM input)"
 order = "ordered"
 tags = ["null"]
+
+[[case]]
+id = "direct_block"
+description = "Read the standard AES-GCM zero block without computing the ciphertext in the query."
+columns = []
+rows = [[]]
+query = "SELECT TRY_DECRYPT_RAW('0388DACE60B6A392F328C2B971B2FE78'::BINARY, '00000000000000000000000000000000'::BINARY, '000000000000000000000000'::BINARY, ''::BINARY, 'AES-GCM', 'AB6E47D42CEC13BDF53A67B21257BDDF'::BINARY) AS r"
+order = "ordered"
+tags = ["type-combination"]

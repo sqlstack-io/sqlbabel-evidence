@@ -1,0 +1,14 @@
+category = "translation"
+construct = "sf.functions.get-path.colon.syntax"
+session_profile = "utc-v1"
+
+
+[[case]]
+id = "t001_colon"
+description = "Check the documented colon call on a nested array."
+columns = []
+rows = [[]]
+compile_error = true
+query = "SELECT :(v, 'a.b[1]') AS r FROM (SELECT PARSE_JSON('{\"a\":{\"b\":[3,7]}}') AS v)"
+order = "ordered"
+tags = ["type-combination"]

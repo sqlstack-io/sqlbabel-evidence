@@ -1,0 +1,14 @@
+category = "translation"
+construct = "sf.expressions.name-resolution"
+session_profile = "utc-v1"
+
+
+[[case]]
+id = "t001_local"
+description = "Read a local object by its unqualified name."
+columns = []
+rows = [[]]
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (2, NULL), (1, -9)"]
+query = "SELECT id, units FROM orders ORDER BY id"
+order = "ordered"
+tags = ["type-combination"]

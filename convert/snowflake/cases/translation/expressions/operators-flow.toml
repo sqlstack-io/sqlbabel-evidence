@@ -1,0 +1,31 @@
+category = "translation"
+construct = "sf.expressions.operators-flow"
+session_profile = "utc-v1"
+
+
+[[case]]
+id = "t001_filter"
+description = "Keep the filtered pair and reverse the column order."
+columns = []
+rows = [[]]
+query = "SELECT column1 AS id, column2 AS units FROM VALUES (1, 8), (2, -3) WHERE column1 = 2 ->> SELECT $2 AS units, $1 AS id FROM $1"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_back"
+description = "Count pipe results backward when choosing between two different values."
+columns = []
+rows = [[]]
+query = "SELECT 17 AS n ->> SELECT n + 4 AS n FROM $1 ->> SELECT a.n AS first_n, b.n AS second_n FROM $2 AS a CROSS JOIN $1 AS b"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t003_null"
+description = "Preserve a NULL and a negative value through a pipe."
+columns = []
+rows = [[]]
+query = "SELECT column1 AS id, column2 AS units FROM VALUES (1, NULL), (2, -9) ->> SELECT id, units FROM $1 ORDER BY id"
+order = "ordered"
+tags = ["type-combination"]
