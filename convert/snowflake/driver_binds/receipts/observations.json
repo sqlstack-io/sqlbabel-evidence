@@ -1,0 +1,22 @@
+{
+  "format": "sqlbabel-driver-bind-observations/1",
+  "scope": "One Snowflake session with the Python connector 4.7.2. Each statement received one integer through server-side binding. Observations record cell values as text.",
+  "comparison": "DuckDB 2.0.0 executed the same source SQL with the same parameter where its parser allowed it. SQLBabel refused both statements without emitting SQL in default, strict and allow-differences modes. No translation equivalence is claimed.",
+  "form": "sf.expressions.bind-variables",
+  "steps": [
+    {
+      "sql": "SELECT ?",
+      "parameters": [17],
+      "snowflake": [["17"]],
+      "duckdb": [["17"]],
+      "refusals": ["SBL0002"]
+    },
+    {
+      "sql": "SELECT :1",
+      "parameters": [17],
+      "snowflake": [["17"]],
+      "duckdb": "parser_error",
+      "refusals": ["SBL0003"]
+    }
+  ]
+}
