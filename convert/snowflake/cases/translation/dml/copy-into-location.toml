@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.dml.copy-into-location"
+session_profile = "utc-v1"
+
+[[case]]
+id = "internal001"
+description = "Read the signed integer pairs from the newly written CSV file."
+columns = []
+rows = []
+setup = ["CREATE STAGE inbox", "CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (7, -3)", "INSERT INTO orders VALUES (2, 11)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["COPY INTO @inbox/rows FROM orders FILE_FORMAT = (TYPE = CSV COMPRESSION = NONE) SINGLE = TRUE"]
+state = [{ catalogue = "stage_rows", table = "inbox" }]

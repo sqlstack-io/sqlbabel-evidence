@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.ddl.alter-file-format.rename-to"
+session_profile = "utc-v1"
+
+[[case]]
+id = "state001"
+description = "Compare the old and new names and the format options."
+columns = []
+rows = []
+setup = ["CREATE FILE FORMAT csv_in TYPE = CSV"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["ALTER FILE FORMAT csv_in RENAME TO bar_in"]
+state = [{ catalogue = "file_formats", names = ["csv_in", "bar_in"] }]

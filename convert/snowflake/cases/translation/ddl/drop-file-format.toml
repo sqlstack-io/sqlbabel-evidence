@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.ddl.drop-file-format"
+session_profile = "utc-v1"
+
+[[case]]
+id = "state001"
+description = "Check that the named format disappears."
+columns = []
+rows = []
+setup = ["CREATE FILE FORMAT csv_in TYPE = CSV"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["DROP FILE FORMAT csv_in"]
+state = [{ catalogue = "file_formats", names = ["csv_in", "bar_in"] }]
