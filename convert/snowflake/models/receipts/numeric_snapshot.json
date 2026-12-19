@@ -1,0 +1,67 @@
+{
+  "format": "sqlbabel-model-observations/1",
+  "duckdb_version": "2.0.0",
+  "scope": "First seven statements of one Snowflake session. All succeeded. PRODUCTS.INVENTORY and fixture replace the schema and ownership marker. The same numeric snapshot ID is represented by 123 in steps 4 and 7. Rows contain text values.",
+  "comparison": "After the second insert, the current read includes both rows. The earlier numeric version returns only the first. SQLBabel refused the standalone version read in default, strict and allow-differences modes.",
+  "sessions": [
+    {
+      "steps": [
+        {
+          "step": 1,
+          "sql": "CREATE TRANSIENT ICEBERG TABLE PRODUCTS.INVENTORY.PRICES (ID INT) EXTERNAL_VOLUME = 'SNOWFLAKE_MANAGED' CATALOG = 'SNOWFLAKE' COMMENT = 'fixture'"
+        },
+        {
+          "step": 2,
+          "sql": "INSERT INTO PRODUCTS.INVENTORY.PRICES VALUES (7)"
+        },
+        {
+          "step": 3,
+          "sql": "SELECT PARSE_JSON(SYSTEM$GET_ICEBERG_TABLE_INFORMATION('PRODUCTS.INVENTORY.PRICES')):status::VARCHAR",
+          "rows": [
+            [
+              "success"
+            ]
+          ]
+        },
+        {
+          "step": 4,
+          "sql": "SELECT VERSION_ID FROM TABLE(INFORMATION_SCHEMA.GET_TABLE_VERSIONS('PRODUCTS.INVENTORY.PRICES'))",
+          "rows": [
+            [
+              "123"
+            ]
+          ]
+        },
+        {
+          "step": 5,
+          "sql": "INSERT INTO PRODUCTS.INVENTORY.PRICES VALUES (13)"
+        },
+        {
+          "step": 6,
+          "sql": "SELECT ID FROM PRODUCTS.INVENTORY.PRICES ORDER BY 1",
+          "rows": [
+            [
+              "7"
+            ],
+            [
+              "13"
+            ]
+          ]
+        },
+        {
+          "step": 7,
+          "sql": "SELECT ID FROM PRODUCTS.INVENTORY.PRICES AT (VERSION => 123)",
+          "rows": [
+            [
+              "7"
+            ]
+          ],
+          "duckdb_parse": "parsed",
+          "refusals": [
+            "SBL0002"
+          ]
+        }
+      ]
+    }
+  ]
+}
