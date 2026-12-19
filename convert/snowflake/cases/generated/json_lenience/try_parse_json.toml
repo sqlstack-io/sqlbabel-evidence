@@ -58,7 +58,7 @@ origin = "generated: json_lenience@3"
 
 [[case]]
 id = "try_parse_json_lenient_guard_1"
-description = "TRY_PARSE_JSON of the text '{''a'':''x''}', which the JSON guard raises for."
+description = "TRY_PARSE_JSON reads the complete text '{''a'':''x''}'."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'{''a'':''x''}'"],
@@ -66,7 +66,6 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_2"
@@ -189,7 +188,7 @@ expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_12"
-description = "TRY_PARSE_JSON of the text '+1', which the JSON guard raises for."
+description = "TRY_PARSE_JSON reads the complete text '+1'."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'+1'"],
@@ -197,7 +196,6 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_13"
@@ -213,7 +211,7 @@ expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_14"
-description = "TRY_PARSE_JSON of the text '.5', which the JSON guard raises for."
+description = "TRY_PARSE_JSON reads the complete text '.5'."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'.5'"],
@@ -221,11 +219,10 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_15"
-description = "TRY_PARSE_JSON of the text '5.', which the JSON guard raises for."
+description = "TRY_PARSE_JSON reads the complete text '5.'."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'5.'"],
@@ -233,7 +230,6 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_16"
@@ -368,7 +364,7 @@ expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_27"
-description = "TRY_PARSE_JSON of the text 'TRUE', which the JSON guard raises for."
+description = "TRY_PARSE_JSON reads the complete text 'TRUE'."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'TRUE'"],
@@ -376,11 +372,10 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_28"
-description = "TRY_PARSE_JSON of the text 'Null', which the JSON guard raises for."
+description = "TRY_PARSE_JSON reads the complete text 'Null'."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'Null'"],
@@ -388,7 +383,6 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_29"
