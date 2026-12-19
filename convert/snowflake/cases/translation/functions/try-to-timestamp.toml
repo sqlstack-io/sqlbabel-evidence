@@ -46,3 +46,19 @@ rows = [
 query = "SELECT TO_VARCHAR(TRY_TO_TIMESTAMP(v), 'YYYY-MM-DD HH24:MI:SS.FF9') AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["null"]
+
+[[case]]
+id = "t002_magnitude"
+description = "Read both sides of each epoch-unit boundary at nanosecond precision."
+columns = [{ name = "v", type = "VARCHAR" }]
+rows = [
+  ["'31535999999'"],
+  ["'31536000000'"],
+  ["'31535999999999'"],
+  ["'31536000000000'"],
+  ["'31535999999999999'"],
+  ["'31536000000000000'"],
+]
+query = "SELECT ordinal, TO_VARCHAR(TRY_TO_TIMESTAMP(v), 'YYYY-MM-DD HH24:MI:SS.FF9') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

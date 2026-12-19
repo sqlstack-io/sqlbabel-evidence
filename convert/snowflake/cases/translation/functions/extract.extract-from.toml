@@ -87,3 +87,15 @@ rows = [
 query = "SELECT EXTRACT(epoch_second FROM t) AS epoch_second, EXTRACT(epoch_millisecond FROM t) AS epoch_millisecond FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "t005_quoted_part"
+compile_error = true
+description = "A quoted part before FROM is invalid."
+columns = [{ name = "d", type = "DATE" }]
+rows = [
+  ["'2024-02-03'"],
+]
+query = "SELECT EXTRACT('YEAR' FROM d) AS r FROM input"
+order = "ordered"
+tags = ["error"]

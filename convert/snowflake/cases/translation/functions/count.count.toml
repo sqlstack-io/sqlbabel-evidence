@@ -71,3 +71,48 @@ rows = [
 query = "SELECT COUNT(a) AS r FROM input WHERE ordinal < 0"
 order = "ordered"
 tags = ["empty-input"]
+
+[[case]]
+id = "t004_qualified"
+description = "Compare the selected non-NULL columns with the unfiltered row count."
+columns = [{ name = "a", type = "NUMBER(38,0)" }, { name = "b", type = "VARCHAR" }]
+rows = [
+  ["1", "'x'"],
+  ["1", "NULL"],
+  ["NULL", "'y'"],
+  ["2", "NULL"],
+  ["NULL", "NULL"],
+]
+query = "SELECT COUNT(input.*) AS r, COUNT(*) AS total FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t005_exclude"
+description = "Compare the selected non-NULL columns with the unfiltered row count."
+columns = [{ name = "a", type = "NUMBER(38,0)" }, { name = "b", type = "VARCHAR" }]
+rows = [
+  ["1", "'x'"],
+  ["1", "NULL"],
+  ["NULL", "'y'"],
+  ["2", "NULL"],
+  ["NULL", "NULL"],
+]
+query = "SELECT COUNT(* EXCLUDE b) AS r, COUNT(*) AS total FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t006_ilike"
+description = "Compare the selected non-NULL columns with the unfiltered row count."
+columns = [{ name = "a", type = "NUMBER(38,0)" }, { name = "b", type = "VARCHAR" }]
+rows = [
+  ["1", "'x'"],
+  ["1", "NULL"],
+  ["NULL", "'y'"],
+  ["2", "NULL"],
+  ["NULL", "NULL"],
+]
+query = "SELECT COUNT(* ILIKE 'b%') AS r, COUNT(*) AS total FROM input"
+order = "ordered"
+tags = ["type-combination"]

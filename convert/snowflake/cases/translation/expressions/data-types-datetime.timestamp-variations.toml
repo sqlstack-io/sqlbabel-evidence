@@ -25,3 +25,15 @@ rows = [
 query = "SELECT ordinal, CAST(a AS TIMESTAMP_LTZ(9)) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination"]
+
+[[case]]
+id = "t003_offset"
+description = "Two spellings of one instant preserve different wall clocks and offsets."
+columns = [{ name = "a", type = "VARCHAR" }]
+rows = [
+  ["'2024-03-01 00:15:01.125 -03:30'"],
+  ["'2024-03-01 03:45:01.125 +00:00'"],
+]
+query = "SELECT ordinal, TO_VARCHAR(a::TIMESTAMP_TZ(9), 'YYYY-MM-DD HH24:MI:SS.FF9 TZH:TZM') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
