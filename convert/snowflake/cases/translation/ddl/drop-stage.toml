@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.ddl.drop-stage"
+session_profile = "utc-v1"
+
+[[case]]
+id = "state001"
+description = "Check that the named stage disappears."
+columns = []
+rows = []
+setup = ["CREATE STAGE inbox DIRECTORY = (ENABLE = TRUE)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["DROP STAGE inbox"]
+state = [{ catalogue = "stages", names = ["inbox", "archive"] }]

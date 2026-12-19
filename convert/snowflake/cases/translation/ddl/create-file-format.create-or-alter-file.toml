@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.ddl.create-file-format.create-or-alter-file"
+session_profile = "utc-v1"
+
+[[case]]
+id = "state001"
+description = "Check the newly defined JSON format."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["CREATE OR ALTER FILE FORMAT csv_in TYPE = JSON"]
+state = [{ catalogue = "file_formats", names = ["csv_in", "bar_in"] }]

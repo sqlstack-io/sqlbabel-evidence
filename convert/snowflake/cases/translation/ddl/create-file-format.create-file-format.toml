@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.ddl.create-file-format.create-file-format"
+session_profile = "utc-v1"
+
+[[case]]
+id = "state001"
+description = "Read the created file format and its default delimiter."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["CREATE FILE FORMAT csv_in TYPE = CSV"]
+state = [{ catalogue = "file_formats", names = ["csv_in", "bar_in"] }]
