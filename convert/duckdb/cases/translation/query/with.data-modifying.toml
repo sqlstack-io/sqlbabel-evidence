@@ -14,3 +14,17 @@ tags = ["effect"]
 returning = true
 statements = ["WITH t1 AS (INSERT INTO t2 VALUES (7) RETURNING *) SELECT x + 2 FROM t1"]
 state = [{ table = "t2" }]
+
+[[case]]
+id = "e002"
+description = "A failing projection must roll back the successful insert."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (qty INTEGER)", "INSERT INTO items VALUES (0), (1)"]
+tags = ["effect"]
+
+[case.effect]
+returning = true
+unchanged = true
+statements = ["WITH added AS (INSERT INTO items VALUES (2147483647) RETURNING *) SELECT qty + 1 FROM added"]
+state = [{ table = "items" }]

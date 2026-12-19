@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.transaction_session.set.set-to"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Change the session time zone from UTC to New York."
+columns = []
+rows = []
+setup = ["SET timezone = 'UTC'"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET timezone TO 'America/New_York'"]
+state = [{ catalogue = "session", names = ["timezone"] }]

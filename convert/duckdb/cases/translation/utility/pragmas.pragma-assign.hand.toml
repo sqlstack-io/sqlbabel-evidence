@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.utility.pragmas.pragma-assign"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Use an assignment pragma to change the session time zone."
+columns = []
+rows = []
+setup = ["SET timezone = 'UTC'"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["PRAGMA timezone = 'Asia/Kolkata'"]
+state = [{ catalogue = "session", names = ["timezone"] }]

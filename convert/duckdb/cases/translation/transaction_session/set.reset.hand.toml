@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.transaction_session.set.reset"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Reset a nondefault time zone and read back the session default."
+columns = []
+rows = []
+setup = ["SET timezone = 'America/New_York'"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["RESET timezone"]
+state = [{ catalogue = "session", names = ["timezone"] }]
