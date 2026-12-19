@@ -1,0 +1,158 @@
+{
+  "format": "sqlbabel-plan-lifecycle/1",
+  "scope": "One Snowflake session. Database, schema, warehouse and marker names are placeholders. The plan and the lifecycle checks use separate objects. No DuckDB comparison.",
+  "plan": {
+    "definitions": [
+      "DEFINE DATABASE CATALOG COMMENT = 'inventory';",
+      "DEFINE SCHEMA CATALOG.ITEMS COMMENT = 'inventory';",
+      "DEFINE FUNCTION CATALOG.ITEMS.ADD_ONE(N INT) RETURNS INT LANGUAGE SQL AS 'N + 1';",
+      "DEFINE TABLE CATALOG.ITEMS.SAMPLES (N INT);",
+      "DEFINE DYNAMIC TABLE CATALOG.ITEMS.UNITS TARGET_LAG = DOWNSTREAM WAREHOUSE = EXAMPLE_COMPUTE AS SELECT N FROM CATALOG.ITEMS.SAMPLES;"
+    ],
+    "proposed": [
+      {
+        "domain": "ROLE",
+        "operation": "ALTER"
+      },
+      {
+        "domain": "DATABASE",
+        "operation": "CREATE"
+      },
+      {
+        "domain": "SCHEMA",
+        "operation": "CREATE"
+      },
+      {
+        "domain": "FUNCTION",
+        "operation": "CREATE"
+      },
+      {
+        "domain": "TABLE",
+        "operation": "CREATE"
+      },
+      {
+        "domain": "DYNAMIC_TABLE",
+        "operation": "CREATE"
+      },
+      {
+        "domain": "SCHEMA",
+        "operation": "CREATE"
+      }
+    ],
+    "deployments": 0,
+    "forms": {
+      "sf.ddl.create-database.define-database": 1,
+      "sf.ddl.create-schema.define-schema": 2,
+      "sf.ddl.create-function.define-function": 3,
+      "sf.ddl.create-table.define-table": 4,
+      "sf.ddl.create-dynamic-table.define-dynamic-table": 5
+    },
+    "limits": "One PLAN for all five files. Positions identify definitions, not separate plans. No deployment, function execution or refresh was tested."
+  },
+  "steps": [
+    {
+      "step": 1,
+      "sql": "CREATE TRANSIENT TABLE PRODUCTS.INVENTORY.SAMPLES (ID INT) COMMENT = 'EXAMPLE'"
+    },
+    {
+      "step": 2,
+      "sql": "SELECT COUNT(*) FROM PRODUCTS.INVENTORY.SAMPLES",
+      "rows": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "step": 3,
+      "sql": "CREATE TRANSIENT TABLE PRODUCTS.INVENTORY.RESTORED_EXAMPLE FROM ARCHIVE OF PRODUCTS.INVENTORY.SAMPLES WHERE FALSE",
+      "errno": 3005,
+      "sqlstate": "42000"
+    },
+    {
+      "step": 4,
+      "sql": "CREATE STORAGE LIFECYCLE POLICY PRODUCTS.INVENTORY.NEVER_EXPIRE AS (ID INT) RETURNS BOOLEAN -> FALSE COMMENT = 'EXAMPLE'"
+    },
+    {
+      "step": 5,
+      "sql": "ALTER TABLE PRODUCTS.INVENTORY.SAMPLES ADD STORAGE LIFECYCLE POLICY PRODUCTS.INVENTORY.NEVER_EXPIRE ON (ID)"
+    },
+    {
+      "step": 6,
+      "sql": "SELECT REF_ENTITY_NAME, POLICY_NAME FROM TABLE(PRODUCTS.INFORMATION_SCHEMA.POLICY_REFERENCES(POLICY_NAME => 'PRODUCTS.INVENTORY.NEVER_EXPIRE'))",
+      "rows": [
+        [
+          "SAMPLES",
+          "NEVER_EXPIRE"
+        ]
+      ]
+    },
+    {
+      "step": 7,
+      "sql": "ALTER TABLE PRODUCTS.INVENTORY.SAMPLES DROP STORAGE LIFECYCLE POLICY"
+    },
+    {
+      "step": 8,
+      "sql": "SELECT REF_ENTITY_NAME, POLICY_NAME FROM TABLE(PRODUCTS.INFORMATION_SCHEMA.POLICY_REFERENCES(POLICY_NAME => 'PRODUCTS.INVENTORY.NEVER_EXPIRE'))",
+      "rows": []
+    },
+    {
+      "step": 9,
+      "sql": "CREATE TRANSIENT DYNAMIC TABLE PRODUCTS.INVENTORY.TOTALS TARGET_LAG = DOWNSTREAM WAREHOUSE = EXAMPLE_COMPUTE REFRESH_MODE = FULL INITIALIZE = ON_CREATE COMMENT = 'EXAMPLE' AS SELECT ID FROM PRODUCTS.INVENTORY.SAMPLES"
+    },
+    {
+      "step": 10,
+      "sql": "ALTER DYNAMIC TABLE PRODUCTS.INVENTORY.TOTALS ADD STORAGE LIFECYCLE POLICY PRODUCTS.INVENTORY.NEVER_EXPIRE ON (ID)"
+    },
+    {
+      "step": 11,
+      "sql": "SELECT REF_ENTITY_NAME, POLICY_NAME FROM TABLE(PRODUCTS.INFORMATION_SCHEMA.POLICY_REFERENCES(POLICY_NAME => 'PRODUCTS.INVENTORY.NEVER_EXPIRE'))",
+      "rows": [
+        [
+          "TOTALS",
+          "NEVER_EXPIRE"
+        ]
+      ]
+    },
+    {
+      "step": 12,
+      "sql": "ALTER DYNAMIC TABLE PRODUCTS.INVENTORY.TOTALS DROP STORAGE LIFECYCLE POLICY"
+    },
+    {
+      "step": 13,
+      "sql": "SELECT REF_ENTITY_NAME, POLICY_NAME FROM TABLE(PRODUCTS.INFORMATION_SCHEMA.POLICY_REFERENCES(POLICY_NAME => 'PRODUCTS.INVENTORY.NEVER_EXPIRE'))",
+      "rows": []
+    }
+  ],
+  "forms": {
+    "sf.ddl.create-table.create-table-from-archive": [
+      1,
+      2,
+      3
+    ],
+    "sf.ddl.alter-table.add-storage-lifecycle-policy": [
+      1,
+      2,
+      4,
+      5,
+      6
+    ],
+    "sf.ddl.alter-table.drop-storage-lifecycle-policy": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "sf.ddl.alter-dynamic-table.storagelifecyclepolicyaction": [
+      1,
+      2,
+      4,
+      9,
+      10,
+      11,
+      12,
+      13
+    ]
+  },
+  "limits": "The empty source had no archive. Step 3 failed with 3005 and does not test a populated restore. Policy references show attachment and removal on empty tables only. The predicate is always false. No row expiry or archival was tested."
+}
