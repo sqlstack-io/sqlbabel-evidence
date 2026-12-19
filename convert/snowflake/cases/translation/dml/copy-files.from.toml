@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.dml.copy-files.from"
+session_profile = "utc-v1"
+
+[[case]]
+id = "internal001"
+description = "Check that both rows arrive at the second internal stage."
+columns = []
+rows = []
+setup = ["CREATE STAGE inbox", "CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (7, -3)", "INSERT INTO orders VALUES (2, 11)", "COPY INTO @inbox/rows FROM orders FILE_FORMAT = (TYPE = CSV COMPRESSION = NONE) SINGLE = TRUE", "CREATE STAGE archive"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["COPY FILES INTO @archive FROM @inbox"]
+state = [{ catalogue = "stage_rows", table = "archive" }]

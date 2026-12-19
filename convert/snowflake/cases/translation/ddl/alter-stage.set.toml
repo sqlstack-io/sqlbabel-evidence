@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.ddl.alter-stage.set"
+session_profile = "utc-v1"
+
+[[case]]
+id = "state001"
+description = "Read the updated stage comment."
+columns = []
+rows = []
+setup = ["CREATE STAGE inbox DIRECTORY = (ENABLE = TRUE)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["ALTER STAGE inbox SET COMMENT = 'new'"]
+state = [{ catalogue = "stages", names = ["inbox", "archive"] }]

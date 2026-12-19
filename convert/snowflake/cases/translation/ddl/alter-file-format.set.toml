@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.ddl.alter-file-format.set"
+session_profile = "utc-v1"
+
+[[case]]
+id = "state001"
+description = "Check that a pipe replaces the default CSV delimiter."
+columns = []
+rows = []
+setup = ["CREATE FILE FORMAT csv_in TYPE = CSV"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["ALTER FILE FORMAT csv_in SET FIELD_DELIMITER = '|'"]
+state = [{ catalogue = "file_formats", names = ["csv_in", "bar_in"] }]

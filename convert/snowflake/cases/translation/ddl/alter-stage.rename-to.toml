@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.ddl.alter-stage.rename-to"
+session_profile = "utc-v1"
+
+[[case]]
+id = "state001"
+description = "Read both stage names before and after the rename."
+columns = []
+rows = []
+setup = ["CREATE STAGE inbox DIRECTORY = (ENABLE = TRUE)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["ALTER STAGE inbox RENAME TO archive"]
+state = [{ catalogue = "stages", names = ["inbox", "archive"] }]

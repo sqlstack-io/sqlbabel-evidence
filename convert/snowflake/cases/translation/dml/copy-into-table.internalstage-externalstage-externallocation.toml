@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.dml.copy-into-table.internalstage-externalstage-externallocation"
+session_profile = "utc-v1"
+
+[[case]]
+id = "internal001"
+description = "Check that a direct CSV load restores both original integer pairs."
+columns = []
+rows = []
+setup = ["CREATE STAGE inbox", "CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (7, -3)", "INSERT INTO orders VALUES (2, 11)", "COPY INTO @inbox/rows FROM orders FILE_FORMAT = (TYPE = CSV COMPRESSION = NONE) SINGLE = TRUE", "TRUNCATE TABLE orders"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["COPY INTO orders FROM @inbox"]
+state = [{ table = "orders" }]

@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.dml.remove"
+session_profile = "utc-v1"
+
+[[case]]
+id = "internal001"
+description = "Check that the staged pairs disappear after removal."
+columns = []
+rows = []
+setup = ["CREATE STAGE inbox", "CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (7, -3)", "INSERT INTO orders VALUES (2, 11)", "COPY INTO @inbox/rows FROM orders FILE_FORMAT = (TYPE = CSV COMPRESSION = NONE) SINGLE = TRUE"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["REMOVE @inbox/rows"]
+state = [{ catalogue = "stage_rows", table = "inbox" }]

@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.ddl.create-stage.create-or-alter-stage"
+session_profile = "utc-v1"
+
+[[case]]
+id = "state001"
+description = "Check the creation comment on an internal stage."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["CREATE OR ALTER STAGE inbox COMMENT = 'new'"]
+state = [{ catalogue = "stages", names = ["inbox", "archive"] }]
