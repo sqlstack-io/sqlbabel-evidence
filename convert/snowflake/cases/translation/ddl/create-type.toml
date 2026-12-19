@@ -1,0 +1,14 @@
+category = "translation"
+construct = "sf.ddl.create-type"
+session_profile = "utc-v1"
+
+
+[[case]]
+id = "t001_cost"
+description = "Observe the scale of the new local decimal type."
+columns = []
+rows = [[]]
+setup = ["CREATE TYPE cost_type AS NUMBER(12,2)"]
+query = "SELECT CAST('12.345' AS cost_type) AS r"
+order = "ordered"
+tags = ["type-combination"]

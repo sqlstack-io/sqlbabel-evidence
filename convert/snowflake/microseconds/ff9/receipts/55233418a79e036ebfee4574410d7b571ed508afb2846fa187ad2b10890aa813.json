@@ -1,0 +1,75 @@
+{
+  "decoded_arrow_sha256": "f7beb18e95160a9aa08957aad83d8a181d95fb51cb5717976296f3ca54f7e3a7",
+  "original": {
+    "case_hash": "55233418a79e036ebfee4574410d7b571ed508afb2846fa187ad2b10890aa813",
+    "case_reference": "temporal/time_batch2.toml#time9_order",
+    "duckdb_version": "v2.0.0",
+    "format": 1,
+    "pinned_parameters": {
+      "BINARY_INPUT_FORMAT": "HEX",
+      "BINARY_OUTPUT_FORMAT": "HEX",
+      "DATE_INPUT_FORMAT": "AUTO",
+      "DATE_OUTPUT_FORMAT": "YYYY-MM-DD",
+      "GEOGRAPHY_OUTPUT_FORMAT": "GeoJSON",
+      "GEOMETRY_OUTPUT_FORMAT": "GeoJSON",
+      "JSON_INDENT": 2,
+      "STRICT_JSON_OUTPUT": false,
+      "TIMESTAMP_DAY_IS_ALWAYS_24H": false,
+      "TIMESTAMP_INPUT_FORMAT": "AUTO",
+      "TIMESTAMP_LTZ_OUTPUT_FORMAT": "",
+      "TIMESTAMP_NTZ_OUTPUT_FORMAT": "YYYY-MM-DD HH24:MI:SS.FF3",
+      "TIMESTAMP_OUTPUT_FORMAT": "YYYY-MM-DD HH24:MI:SS.FF3 TZHTZM",
+      "TIMESTAMP_TZ_OUTPUT_FORMAT": "",
+      "TIME_INPUT_FORMAT": "AUTO",
+      "TIME_OUTPUT_FORMAT": "HH24:MI:SS",
+      "TWO_DIGIT_CENTURY_START": 1970
+    },
+    "session_parameters": {
+      "DEFAULT_NULL_ORDERING": "LAST",
+      "QUOTED_IDENTIFIERS_IGNORE_CASE": false,
+      "TIMESTAMP_TYPE_MAPPING": "TIMESTAMP_NTZ",
+      "TIMEZONE": "UTC",
+      "USE_CACHED_RESULT": false,
+      "WEEK_OF_YEAR_POLICY": 0,
+      "WEEK_START": 0
+    },
+    "source_dialect": "snowflake",
+    "source_sql": "WITH input AS (\n  SELECT 1 AS ordinal, CAST('00:00:00' AS TIME(9)) AS t\n  UNION ALL\n  SELECT 2 AS ordinal, CAST('23:59:59.999999999' AS TIME(9)) AS t\n  UNION ALL\n  SELECT 3 AS ordinal, CAST('12:34:56.123456789' AS TIME(9)) AS t\n  UNION ALL\n  SELECT 4 AS ordinal, CAST('09:05:00.000000001' AS TIME(9)) AS t\n  UNION ALL\n  SELECT 5 AS ordinal, CAST('09:05:00.5' AS TIME(9)) AS t\n  UNION ALL\n  SELECT 6 AS ordinal, CAST(NULL AS TIME(9)) AS t\n)\nSELECT t FROM input ORDER BY t NULLS LAST"
+  },
+  "projection": {
+    "case_hash": "5697a0fe9e4378015d966df4aa123a019c6126ec3a3243597ead368286b5e7b6",
+    "case_reference": "temporal/time_batch2.toml#time9_order",
+    "duckdb_version": "v2.0.0",
+    "format": 1,
+    "pinned_parameters": {
+      "BINARY_INPUT_FORMAT": "HEX",
+      "BINARY_OUTPUT_FORMAT": "HEX",
+      "DATE_INPUT_FORMAT": "AUTO",
+      "DATE_OUTPUT_FORMAT": "YYYY-MM-DD",
+      "GEOGRAPHY_OUTPUT_FORMAT": "GeoJSON",
+      "GEOMETRY_OUTPUT_FORMAT": "GeoJSON",
+      "JSON_INDENT": 2,
+      "STRICT_JSON_OUTPUT": false,
+      "TIMESTAMP_DAY_IS_ALWAYS_24H": false,
+      "TIMESTAMP_INPUT_FORMAT": "AUTO",
+      "TIMESTAMP_LTZ_OUTPUT_FORMAT": "",
+      "TIMESTAMP_NTZ_OUTPUT_FORMAT": "YYYY-MM-DD HH24:MI:SS.FF3",
+      "TIMESTAMP_OUTPUT_FORMAT": "YYYY-MM-DD HH24:MI:SS.FF3 TZHTZM",
+      "TIMESTAMP_TZ_OUTPUT_FORMAT": "",
+      "TIME_INPUT_FORMAT": "AUTO",
+      "TIME_OUTPUT_FORMAT": "HH24:MI:SS",
+      "TWO_DIGIT_CENTURY_START": 1970
+    },
+    "session_parameters": {
+      "DEFAULT_NULL_ORDERING": "LAST",
+      "QUOTED_IDENTIFIERS_IGNORE_CASE": false,
+      "TIMESTAMP_TYPE_MAPPING": "TIMESTAMP_NTZ",
+      "TIMEZONE": "UTC",
+      "USE_CACHED_RESULT": false,
+      "WEEK_OF_YEAR_POLICY": 0,
+      "WEEK_START": 0
+    },
+    "source_dialect": "snowflake",
+    "source_sql": "WITH input AS (\n  SELECT 1 AS ordinal, CAST('00:00:00' AS TIME(9)) AS t\n  UNION ALL\n  SELECT 2 AS ordinal, CAST('23:59:59.999999999' AS TIME(9)) AS t\n  UNION ALL\n  SELECT 3 AS ordinal, CAST('12:34:56.123456789' AS TIME(9)) AS t\n  UNION ALL\n  SELECT 4 AS ordinal, CAST('09:05:00.000000001' AS TIME(9)) AS t\n  UNION ALL\n  SELECT 5 AS ordinal, CAST('09:05:00.5' AS TIME(9)) AS t\n  UNION ALL\n  SELECT 6 AS ordinal, CAST(NULL AS TIME(9)) AS t\n)\nSELECT TO_CHAR(t, 'HH24:MI:SS.FF9') AS time_text FROM input ORDER BY t NULLS LAST"
+  }
+}

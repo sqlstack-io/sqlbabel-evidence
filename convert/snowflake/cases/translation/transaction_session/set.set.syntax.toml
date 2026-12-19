@@ -1,0 +1,14 @@
+category = "translation"
+construct = "sf.transaction_session.set.set.syntax"
+session_profile = "utc-v1"
+
+
+[[case]]
+id = "t001_pair"
+description = "Read two variables in reverse assignment order."
+columns = []
+rows = [[]]
+setup = ["SET (item, units) = (2, -13)"]
+query = "SELECT $units AS units, $item AS item"
+order = "ordered"
+tags = ["type-combination"]

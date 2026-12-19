@@ -34,3 +34,13 @@ rows = [
 query = "SELECT HLL_ESTIMATE(st) OVER () AS r FROM (SELECT st FROM (SELECT g, HLL_ACCUMULATE(x) AS st FROM input GROUP BY g) UNION ALL SELECT NULL) ORDER BY r"
 order = "ordered"
 tags = ["null"]
+
+[[case]]
+id = "direct_state"
+description = "Read the direct result without an outer estimate, using duplicate and missing inputs."
+columns = []
+rows = [[]]
+compile_error = true
+query = "SELECT HLL_ESTIMATE(st) OVER (PARTITION BY g) AS r FROM (SELECT g, HLL_ACCUMULATE(x) AS st FROM (SELECT column1 AS g, column2 AS x FROM VALUES (1,3),(1,3),(1,-4),(2,7),(2,NULL)) GROUP BY g) ORDER BY g"
+order = "ordered"
+tags = ["type-combination"]

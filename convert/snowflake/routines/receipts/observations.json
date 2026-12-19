@@ -1,0 +1,928 @@
+{
+  "format": "sqlbabel-routine-observations/1",
+  "duckdb_version": "2.0.0",
+  "scope": "One synthetic Snowflake session. PRODUCTS.ORDERS replaces the scratch schema. Metadata retains the indicated columns. Counts are cursor row counts. Each step list starts with the command checked. SQL function metadata covers shared clauses only, not Java execution. Plain CREATE does not establish OR ALTER. The JavaScript scalar call returned a value; the JavaScript table call failed at step 31.",
+  "comparison": "The first command for each observed form and each offline example was checked separately in default, strict and allow-differences modes. DuckDB parsing does not prove execution. No effect equivalence is inferred from a refusal.",
+  "offline_scope": "Offline examples refer to syntax/snowflake/cases/ddl.jsonl and syntax/snowflake/receipts/ddl.jsonl by case_id. Neither accepted syntax nor semantic errors establish a remote effect.",
+  "steps": [
+    {
+      "step": 1,
+      "sql": "CREATE FUNCTION PRODUCTS.ORDERS.ADD_ONE(N NUMBER) RETURNS NUMBER LANGUAGE SQL AS 'N + 1'",
+      "row_count": 1
+    },
+    {
+      "step": 2,
+      "sql": "SELECT PRODUCTS.ORDERS.ADD_ONE(6), PRODUCTS.ORDERS.ADD_ONE(NULL)",
+      "row_count": 1,
+      "observation": [
+        [
+          "7",
+          null
+        ]
+      ]
+    },
+    {
+      "step": 3,
+      "sql": "DESC FUNCTION PRODUCTS.ORDERS.ADD_ONE(NUMBER)",
+      "row_count": 4,
+      "observation": {
+        "columns": [
+          "property",
+          "value"
+        ],
+        "rows": [
+          [
+            "signature",
+            "(N NUMBER)"
+          ],
+          [
+            "returns",
+            "NUMBER(38,0)"
+          ],
+          [
+            "language",
+            "SQL"
+          ],
+          [
+            "body",
+            "N + 1"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "sql": "SHOW FUNCTIONS LIKE 'ADD_ONE' IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "arguments",
+          "description",
+          "is_secure",
+          "language",
+          "is_table_function"
+        ],
+        "rows": [
+          [
+            "ADD_ONE",
+            "ADD_ONE(NUMBER) RETURN NUMBER",
+            "user-defined function",
+            "N",
+            "SQL",
+            "N"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "sql": "ALTER FUNCTION PRODUCTS.ORDERS.ADD_ONE(NUMBER) SET COMMENT = 'units'",
+      "row_count": 1
+    },
+    {
+      "step": 6,
+      "sql": "SHOW USER FUNCTIONS IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "arguments",
+          "description",
+          "is_secure",
+          "language",
+          "is_table_function"
+        ],
+        "rows": [
+          [
+            "ADD_ONE",
+            "ADD_ONE(NUMBER) RETURN NUMBER",
+            "units",
+            "N",
+            "SQL",
+            "N"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "sql": "ALTER FUNCTION PRODUCTS.ORDERS.ADD_ONE(NUMBER) UNSET COMMENT",
+      "row_count": 1
+    },
+    {
+      "step": 8,
+      "sql": "SHOW USER FUNCTIONS IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "arguments",
+          "description",
+          "is_secure",
+          "language",
+          "is_table_function"
+        ],
+        "rows": [
+          [
+            "ADD_ONE",
+            "ADD_ONE(NUMBER) RETURN NUMBER",
+            "user-defined function",
+            "N",
+            "SQL",
+            "N"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 9,
+      "sql": "ALTER FUNCTION PRODUCTS.ORDERS.ADD_ONE(NUMBER) SET SECURE",
+      "row_count": 1
+    },
+    {
+      "step": 10,
+      "sql": "SHOW USER FUNCTIONS IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "arguments",
+          "description",
+          "is_secure",
+          "language",
+          "is_table_function"
+        ],
+        "rows": [
+          [
+            "ADD_ONE",
+            "ADD_ONE(NUMBER) RETURN NUMBER",
+            "user-defined function",
+            "Y",
+            "SQL",
+            "N"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 11,
+      "sql": "ALTER FUNCTION PRODUCTS.ORDERS.ADD_ONE(NUMBER) UNSET SECURE",
+      "row_count": 1
+    },
+    {
+      "step": 12,
+      "sql": "SHOW USER FUNCTIONS IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "arguments",
+          "description",
+          "is_secure",
+          "language",
+          "is_table_function"
+        ],
+        "rows": [
+          [
+            "ADD_ONE",
+            "ADD_ONE(NUMBER) RETURN NUMBER",
+            "user-defined function",
+            "N",
+            "SQL",
+            "N"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 13,
+      "sql": "CREATE TAG PRODUCTS.ORDERS.LABEL",
+      "row_count": 1
+    },
+    {
+      "step": 14,
+      "sql": "ALTER FUNCTION PRODUCTS.ORDERS.ADD_ONE(NUMBER) SET TAG PRODUCTS.ORDERS.LABEL = 'local'",
+      "row_count": 1
+    },
+    {
+      "step": 15,
+      "sql": "SELECT SYSTEM$GET_TAG('PRODUCTS.ORDERS.LABEL', 'PRODUCTS.ORDERS.ADD_ONE(NUMBER)', 'FUNCTION')",
+      "row_count": 1,
+      "observation": [
+        [
+          "local"
+        ]
+      ]
+    },
+    {
+      "step": 16,
+      "sql": "ALTER FUNCTION PRODUCTS.ORDERS.ADD_ONE(NUMBER) UNSET TAG PRODUCTS.ORDERS.LABEL",
+      "row_count": 1
+    },
+    {
+      "step": 17,
+      "sql": "SELECT SYSTEM$GET_TAG('PRODUCTS.ORDERS.LABEL', 'PRODUCTS.ORDERS.ADD_ONE(NUMBER)', 'FUNCTION')",
+      "row_count": 1,
+      "observation": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "step": 18,
+      "sql": "ALTER FUNCTION PRODUCTS.ORDERS.ADD_ONE(NUMBER) RENAME TO PRODUCTS.ORDERS.NEXT_UNIT",
+      "row_count": 1
+    },
+    {
+      "step": 19,
+      "sql": "SELECT PRODUCTS.ORDERS.NEXT_UNIT(4)",
+      "row_count": 1,
+      "observation": [
+        [
+          "5"
+        ]
+      ]
+    },
+    {
+      "step": 20,
+      "sql": "SHOW USER FUNCTIONS IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "arguments",
+          "description",
+          "is_secure",
+          "language",
+          "is_table_function"
+        ],
+        "rows": [
+          [
+            "NEXT_UNIT",
+            "NEXT_UNIT(NUMBER) RETURN NUMBER",
+            "user-defined function",
+            "N",
+            "SQL",
+            "N"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 21,
+      "sql": "DROP FUNCTION PRODUCTS.ORDERS.NEXT_UNIT(NUMBER)",
+      "row_count": 1
+    },
+    {
+      "step": 22,
+      "sql": "SHOW USER FUNCTIONS IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 0,
+      "observation": {
+        "columns": [
+          "name",
+          "arguments",
+          "description",
+          "is_secure",
+          "language",
+          "is_table_function"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "step": 23,
+      "sql": "CREATE FUNCTION PRODUCTS.ORDERS.UNIT_PAIR(N NUMBER) RETURNS TABLE (UNITS NUMBER) LANGUAGE SQL AS 'SELECT N UNION ALL SELECT N + 2'",
+      "row_count": 1
+    },
+    {
+      "step": 24,
+      "sql": "SELECT UNITS FROM TABLE(PRODUCTS.ORDERS.UNIT_PAIR(3)) ORDER BY UNITS",
+      "row_count": 2,
+      "observation": [
+        [
+          "3"
+        ],
+        [
+          "5"
+        ]
+      ]
+    },
+    {
+      "step": 25,
+      "sql": "DESC FUNCTION PRODUCTS.ORDERS.UNIT_PAIR(NUMBER)",
+      "row_count": 4,
+      "observation": {
+        "columns": [
+          "property",
+          "value"
+        ],
+        "rows": [
+          [
+            "signature",
+            "(N NUMBER)"
+          ],
+          [
+            "returns",
+            "TABLE (UNITS NUMBER)"
+          ],
+          [
+            "language",
+            "SQL"
+          ],
+          [
+            "body",
+            "SELECT N UNION ALL SELECT N + 2"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 26,
+      "sql": "CREATE FUNCTION PRODUCTS.ORDERS.DOUBLE_UNITS(N DOUBLE) RETURNS DOUBLE LANGUAGE JAVASCRIPT AS 'return N * 2;'",
+      "row_count": 1
+    },
+    {
+      "step": 27,
+      "sql": "SELECT PRODUCTS.ORDERS.DOUBLE_UNITS(4)",
+      "row_count": 1,
+      "observation": [
+        [
+          "8.0"
+        ]
+      ]
+    },
+    {
+      "step": 28,
+      "sql": "ALTER FUNCTION PRODUCTS.ORDERS.DOUBLE_UNITS(DOUBLE) SET COMMENT = 'double'",
+      "row_count": 1
+    },
+    {
+      "step": 29,
+      "sql": "SHOW USER FUNCTIONS IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 2,
+      "observation": {
+        "columns": [
+          "name",
+          "arguments",
+          "description",
+          "is_secure",
+          "language",
+          "is_table_function"
+        ],
+        "rows": [
+          [
+            "DOUBLE_UNITS",
+            "DOUBLE_UNITS(FLOAT) RETURN FLOAT",
+            "double",
+            "N",
+            "JAVASCRIPT",
+            "N"
+          ],
+          [
+            "UNIT_PAIR",
+            "UNIT_PAIR(NUMBER) RETURN TABLE (UNITS NUMBER)",
+            "user-defined function",
+            "N",
+            "SQL",
+            "Y"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 30,
+      "sql": "CREATE FUNCTION PRODUCTS.ORDERS.UNIT_ROWS(N DOUBLE) RETURNS TABLE (UNITS DOUBLE) LANGUAGE JAVASCRIPT AS '({processRow: function(row, writer) {writer.writeRow({UNITS: row.N + 3});}})'",
+      "row_count": 1
+    },
+    {
+      "step": 31,
+      "sql": "SELECT UNITS FROM TABLE(PRODUCTS.ORDERS.UNIT_ROWS(4)) ORDER BY UNITS",
+      "error_number": 1044,
+      "sqlstate": "42P13",
+      "limit": "JavaScript table function read: creation succeeded at step 30, but the only invocation failed. No result rows verified."
+    },
+    {
+      "step": 32,
+      "sql": "CREATE TYPE PRODUCTS.ORDERS.UNITS_TYPE AS NUMBER(10,0)",
+      "row_count": 1
+    },
+    {
+      "step": 33,
+      "sql": "SHOW TYPES IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "type",
+          "comment"
+        ],
+        "rows": [
+          [
+            "UNITS_TYPE",
+            "NUMBER(10,0)",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "step": 34,
+      "sql": "ALTER TYPE PRODUCTS.ORDERS.UNITS_TYPE SET COMMENT = 'units'",
+      "row_count": 1
+    },
+    {
+      "step": 35,
+      "sql": "SHOW TYPES IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "type",
+          "comment"
+        ],
+        "rows": [
+          [
+            "UNITS_TYPE",
+            "NUMBER(10,0)",
+            "units"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 36,
+      "sql": "ALTER TYPE PRODUCTS.ORDERS.UNITS_TYPE UNSET COMMENT",
+      "row_count": 1
+    },
+    {
+      "step": 37,
+      "sql": "SHOW TYPES IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "type",
+          "comment"
+        ],
+        "rows": [
+          [
+            "UNITS_TYPE",
+            "NUMBER(10,0)",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "step": 38,
+      "sql": "DROP TYPE PRODUCTS.ORDERS.UNITS_TYPE",
+      "row_count": 1
+    },
+    {
+      "step": 39,
+      "sql": "SHOW TYPES IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 0,
+      "observation": {
+        "columns": [
+          "name",
+          "type",
+          "comment"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "step": 40,
+      "sql": "CREATE SEQUENCE PRODUCTS.ORDERS.NUMBERS START = 3 INCREMENT = 2 ORDER",
+      "row_count": 1
+    },
+    {
+      "step": 41,
+      "sql": "DESC SEQUENCE PRODUCTS.ORDERS.NUMBERS",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "next_value",
+          "interval",
+          "ordered"
+        ],
+        "rows": [
+          [
+            "NUMBERS",
+            "3",
+            "2",
+            "Y"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 42,
+      "sql": "SHOW SEQUENCES IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "next_value",
+          "interval",
+          "ordered"
+        ],
+        "rows": [
+          [
+            "NUMBERS",
+            "3",
+            "2",
+            "Y"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 43,
+      "sql": "SELECT PRODUCTS.ORDERS.NUMBERS.NEXTVAL",
+      "row_count": 1,
+      "observation": [
+        [
+          "3"
+        ]
+      ]
+    },
+    {
+      "step": 44,
+      "sql": "SHOW SEQUENCES IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "next_value",
+          "interval",
+          "ordered"
+        ],
+        "rows": [
+          [
+            "NUMBERS",
+            "5",
+            "2",
+            "Y"
+          ]
+        ]
+      }
+    }
+  ],
+  "observed": {
+    "sf.ddl.alter-function.rename-to": {
+      "steps": [
+        18,
+        19,
+        20
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-function.set": {
+      "steps": [
+        5,
+        6
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-function.set-secure": {
+      "steps": [
+        9,
+        10
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-function.set-tag": {
+      "steps": [
+        14,
+        15
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-function.set.javascript-handler": {
+      "steps": [
+        28,
+        29
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-function.unset-comment-headers-context-headers": {
+      "steps": [
+        7,
+        8
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-function.unset-secure-log-level-trace-level": {
+      "steps": [
+        11,
+        12
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-function.unset-tag": {
+      "steps": [
+        16,
+        17
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-type.set-comment": {
+      "steps": [
+        34,
+        35
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-type.unset-comment": {
+      "steps": [
+        36,
+        37
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-function.create-function": {
+      "steps": [
+        1,
+        2
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-function.create-function-returns-table.javascript-handler": {
+      "steps": [
+        30,
+        31,
+        26,
+        27
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-function.create-function-returns-table.sql-handler": {
+      "steps": [
+        23,
+        24,
+        25,
+        1,
+        2
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.desc-function": {
+      "steps": [
+        3,
+        25
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.desc-sequence": {
+      "steps": [
+        41
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.drop-function": {
+      "steps": [
+        21,
+        22
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.drop-type": {
+      "steps": [
+        38,
+        39
+      ],
+      "duckdb_parse": "parsed",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.show-functions": {
+      "steps": [
+        4
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.show-sequences": {
+      "steps": [
+        42,
+        43,
+        44
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    }
+  },
+  "offline": {
+    "sf.ddl.alter-function.set-api-integration": {
+      "case_id": "sf.ddl.alter-function.set-api-integration.k1d7720e3cd47",
+      "sql": "ALTER FUNCTION IF EXISTS v1 ( INT , INT ) SET API_INTEGRATION = v1 ;",
+      "source_phase": "accepted",
+      "outcome": "refused",
+      "reason": "A local function cannot attach the remote endpoint authorization policy.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-function.set-compression": {
+      "case_id": "sf.ddl.alter-function.set-compression.k9006f2c1e147",
+      "sql": "ALTER FUNCTION IF EXISTS v1 ( INT , INT ) SET COMPRESSION = NONE ;",
+      "source_phase": "accepted",
+      "outcome": "refused",
+      "reason": "The request compression option applies to remote calls. DuckDB has no corresponding transport here.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-function.set-context-headers": {
+      "case_id": "sf.ddl.alter-function-spcs.set-context-headers.k683bac29963c",
+      "sql": "ALTER FUNCTION IF EXISTS v1 ( INT , INT ) SET CONTEXT_HEADERS = ( CURRENT_USER , CURRENT_ROLE ) ;",
+      "source_phase": "accepted",
+      "outcome": "refused",
+      "reason": "A local macro does not forward Snowflake session context to a remote handler.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-function.set-headers": {
+      "case_id": "sf.ddl.alter-function.set-headers.k154343122b74",
+      "sql": "ALTER FUNCTION \"v1 Q\" ( ) SET HEADERS = ( ) ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "The command configures HTTP headers for remote calls. A local macro has no HTTP transport.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-function.set-max-batch-rows": {
+      "case_id": "sf.ddl.alter-function.set-max-batch-rows.kb2ba6523a874",
+      "sql": "ALTER FUNCTION IF EXISTS v1 ( INT , INT ) SET MAX_BATCH_ROWS = 1 ;",
+      "source_phase": "accepted",
+      "outcome": "refused",
+      "reason": "The remote service receives batches with a specified row limit. Local execution has no remote batches.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-function.set-request-translator-response-translator": {
+      "case_id": "sf.ddl.alter-function.set-request-translator-response-translator.k835cd6e34811",
+      "sql": "ALTER FUNCTION IF EXISTS v1 ( INT , INT ) SET REQUEST_TRANSLATOR = v1 ;",
+      "source_phase": "accepted",
+      "outcome": "refused",
+      "reason": "The request translator changes the wire representation of remote calls.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-function.create-function-returns-language": {
+      "case_id": "sf.ddl.create-function.create-function-returns-language.k057e30946c17",
+      "sql": "CREATE FUNCTION v1 ( ) RETURNS INT LANGUAGE SCALA RUNTIME_VERSION = m1 HANDLER = 'm' AS 'm' ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "The inline Scala handler needs its declared runtime and entry point.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-function.create-function-returns-language.scala-handler": {
+      "case_id": "sf.ddl.create-function.create-function-returns-language.scala-handler.k132392e0db7d",
+      "sql": "CREATE FUNCTION v1 ( ) RETURNS INT LANGUAGE SCALA VOLATILE IMPORTS = ( 'm' ) HANDLER = 'm' ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "The imported Scala handler depends on a staged artifact and JVM runtime.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-function.create-function-returns-table": {
+      "case_id": "sf.ddl.create-function.create-function-returns-table.k17934c0662ce",
+      "sql": "CREATE TEMPORARY FUNCTION v1 ( ) RETURNS TABLE ( v1 INT ) LANGUAGE JAVA HANDLER = 'm' AS 'm' ;",
+      "source_phase": "accepted",
+      "outcome": "refused",
+      "reason": "A Java table handler must execute its class to emit rows. Creating a macro does not load the class.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-function.create-function-returns-table-2": {
+      "case_id": "sf.ddl.create-function.create-function-returns-table-2.k09c9d4936de1",
+      "sql": "CREATE FUNCTION v1 ( \"v1Q\" INT ) RETURNS INT LANGUAGE PYTHON RUNTIME_VERSION = '3.10' IMPORTS = ( 'm' ) HANDLER = 'm1.run' ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "The imported Python handler requires the specified environment and module.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-function.create-function-returns-table.java-handler": {
+      "case_id": "sf.ddl.create-function.create-function-returns-table.java-handler.k0404e67c8653",
+      "sql": "CREATE FUNCTION v1 ( ) RETURNS INT LANGUAGE JAVA RETURNS NULL ON NULL INPUT IMPORTS = ( 'm' ) HANDLER = 'm' ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "The imported Java handler requires its staged code and declared null handling.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-function.create-function-returns-table.python-handler": {
+      "case_id": "sf.ddl.create-function.create-function-returns-table.python-handler.k59742784e8aa",
+      "sql": "CREATE TEMPORARY FUNCTION v1 ( ) RETURNS TABLE ( v1 INT ) LANGUAGE PYTHON RUNTIME_VERSION = '3.10' HANDLER = 'm' AS 'm' ;",
+      "source_phase": "accepted",
+      "outcome": "refused",
+      "reason": "Declaring a table result does not provide the Python handler that generates its rows.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-function.define-function": {
+      "case_id": "sf.ddl.create-function.define-function.k166190b75355",
+      "sql": "DEFINE FUNCTION d1.s1.v1 ( ) RETURNS TABLE ( v1 INT ) LANGUAGE JAVASCRIPT STRICT AS 'm' ;",
+      "source_phase": "accepted",
+      "outcome": "refused",
+      "reason": "A function definition belongs to a deployment plan. Immediate creation would change the catalogue early.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-sequence.define-sequence": {
+      "case_id": "sf.ddl.create-sequence.define-sequence.k10b5fbe15dc1",
+      "sql": "DEFINE SEQUENCE d1.s1.v1 ;",
+      "source_phase": "accepted",
+      "outcome": "refused",
+      "reason": "A sequence definition describes planned state. Creating a live counter does not evaluate the plan.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    }
+  }
+}

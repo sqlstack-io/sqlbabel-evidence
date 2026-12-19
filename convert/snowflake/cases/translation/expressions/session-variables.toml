@@ -1,0 +1,14 @@
+category = "translation"
+construct = "sf.expressions.session-variables"
+session_profile = "utc-v1"
+
+
+[[case]]
+id = "t001_use"
+description = "Read the later value of a replaced session variable."
+columns = []
+rows = [[]]
+setup = ["SET units = 4", "SET units = -8"]
+query = "SELECT $units + 1 AS r"
+order = "ordered"
+tags = ["type-combination"]
