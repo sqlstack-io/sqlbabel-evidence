@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.dml.copy.from-database-to-schema"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Copy the quantity and label definitions with their nullability but leave the new table empty."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (qty INTEGER NOT NULL, label VARCHAR)", "INSERT INTO items VALUES (7, 'sample')", "ATTACH ':memory:' AS archive"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["COPY FROM DATABASE memory TO archive (SCHEMA)"]
+state = [{ table = "archive.items" }, { catalogue = "columns", table = "archive.items" }]

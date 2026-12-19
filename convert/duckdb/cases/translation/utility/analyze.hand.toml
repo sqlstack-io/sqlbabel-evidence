@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.utility.analyze"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Collect optimizer statistics for the only table in a new database without changing its rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (qty INTEGER, code INTEGER)", "INSERT INTO items VALUES (2, 9), (2, 12), (5, 15), (NULL, 16)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["ANALYZE"]
+state = [{ table = "items" }]

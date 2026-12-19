@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.utility.vacuum"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Collect statistics for quantity alone and leave the code column and all rows intact."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (qty INTEGER, code INTEGER)", "INSERT INTO items VALUES (2, 9), (2, 12), (5, 15), (NULL, 16)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["VACUUM ANALYZE items(qty)"]
+state = [{ table = "items" }]
