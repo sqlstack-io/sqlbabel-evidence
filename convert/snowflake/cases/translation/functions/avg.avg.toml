@@ -81,3 +81,17 @@ rows = [
 query = "SELECT AVG(x) AS r FROM input WHERE ordinal < 0"
 order = "ordered"
 tags = ["empty-input"]
+
+[[case]]
+id = "t005_distinct"
+description = "A duplicate changes the average unless DISTINCT removes it."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x", type = "NUMBER(38,0)" }]
+rows = [
+  ["'p'", "1"],
+  ["'q'", "7"],
+  ["'p'", "2"],
+  ["'p'", "2"],
+]
+query = "SELECT g, AVG(DISTINCT x) AS r FROM input GROUP BY g ORDER BY g"
+order = "ordered"
+tags = ["type-combination"]

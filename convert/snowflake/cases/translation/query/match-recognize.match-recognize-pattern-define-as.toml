@@ -768,3 +768,83 @@ rows = [
 query = "SELECT c, mn, start_d, end_d FROM input MATCH_RECOGNIZE(PARTITION BY c ORDER BY d MEASURES MATCH_NUMBER() AS mn, FIRST(d) AS start_d, LAST(d) AS end_d ONE ROW PER MATCH PATTERN (start_row down | up up) DEFINE down AS price < LAG(price), up AS price > LAG(price)) ORDER BY c, mn"
 order = "ordered"
 tags = ["type-combination"]
+
+[[case]]
+id = "t005_overlap"
+description = "Overlapping rises reuse rows after the first match."
+columns = [{ name = "c", type = "VARCHAR" }, { name = "d", type = "NUMBER(38,0)" }, { name = "price", type = "NUMBER(38,0)" }]
+rows = [
+  ["'ABCD'", "1", "50"],
+  ["'ABCD'", "2", "36"],
+  ["'ABCD'", "3", "39"],
+  ["'ABCD'", "4", "42"],
+  ["'ABCD'", "5", "30"],
+  ["'ABCD'", "6", "47"],
+  ["'ABCD'", "7", "71"],
+  ["'ABCD'", "8", "80"],
+  ["'ABCD'", "9", "75"],
+  ["'ABCD'", "10", "63"],
+]
+query = "SELECT c, d, mn, cl FROM input MATCH_RECOGNIZE(PARTITION BY c ORDER BY d MEASURES MATCH_NUMBER() AS mn, CLASSIFIER() AS cl ALL ROWS PER MATCH AFTER MATCH SKIP TO NEXT ROW PATTERN (any_row up+) DEFINE up AS price > LAG(price)) ORDER BY c, mn, d"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t010_show_empty"
+description = "Empty matches have no classifier."
+columns = [{ name = "c", type = "VARCHAR" }, { name = "d", type = "NUMBER(38,0)" }, { name = "price", type = "NUMBER(38,0)" }]
+rows = [
+  ["'ABCD'", "1", "50"],
+  ["'ABCD'", "2", "36"],
+  ["'ABCD'", "3", "39"],
+  ["'ABCD'", "4", "42"],
+  ["'ABCD'", "5", "30"],
+  ["'ABCD'", "6", "47"],
+  ["'ABCD'", "7", "71"],
+  ["'ABCD'", "8", "80"],
+  ["'ABCD'", "9", "75"],
+  ["'ABCD'", "10", "63"],
+]
+query = "SELECT c, d, mn, cl FROM input MATCH_RECOGNIZE(PARTITION BY c ORDER BY d MEASURES MATCH_NUMBER() AS mn, CLASSIFIER() AS cl ALL ROWS PER MATCH SHOW EMPTY MATCHES  PATTERN (up*) DEFINE up AS price > LAG(price)) ORDER BY c, mn, d"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t014_skip_symbol"
+description = "An unqualified skip target uses the last rising row."
+columns = [{ name = "c", type = "VARCHAR" }, { name = "d", type = "NUMBER(38,0)" }, { name = "price", type = "NUMBER(38,0)" }]
+rows = [
+  ["'ABCD'", "1", "50"],
+  ["'ABCD'", "2", "36"],
+  ["'ABCD'", "3", "39"],
+  ["'ABCD'", "4", "42"],
+  ["'ABCD'", "5", "30"],
+  ["'ABCD'", "6", "47"],
+  ["'ABCD'", "7", "71"],
+  ["'ABCD'", "8", "80"],
+  ["'ABCD'", "9", "75"],
+  ["'ABCD'", "10", "63"],
+]
+query = "SELECT c, d, mn, cl FROM input MATCH_RECOGNIZE(PARTITION BY c ORDER BY d MEASURES MATCH_NUMBER() AS mn, CLASSIFIER() AS cl ALL ROWS PER MATCH AFTER MATCH SKIP TO up PATTERN (any_row up+) DEFINE up AS price > LAG(price)) ORDER BY c, mn, d"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t025_implicit_alias"
+description = "A measure alias can omit AS."
+columns = [{ name = "c", type = "VARCHAR" }, { name = "d", type = "NUMBER(38,0)" }, { name = "price", type = "NUMBER(38,0)" }]
+rows = [
+  ["'ABCD'", "1", "50"],
+  ["'ABCD'", "2", "36"],
+  ["'ABCD'", "3", "39"],
+  ["'ABCD'", "4", "42"],
+  ["'ABCD'", "5", "30"],
+  ["'ABCD'", "6", "47"],
+  ["'ABCD'", "7", "71"],
+  ["'ABCD'", "8", "80"],
+  ["'ABCD'", "9", "75"],
+  ["'ABCD'", "10", "63"],
+]
+query = "SELECT c, d, mn, cl FROM input MATCH_RECOGNIZE(PARTITION BY c ORDER BY d MEASURES MATCH_NUMBER() mn, CLASSIFIER() AS cl ALL ROWS PER MATCH  PATTERN (up+) DEFINE up AS price > LAG(price)) ORDER BY c, mn, d"
+order = "ordered"
+tags = ["type-combination"]
