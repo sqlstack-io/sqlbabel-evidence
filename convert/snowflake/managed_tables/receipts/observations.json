@@ -1,0 +1,811 @@
+{
+  "format": "sqlbabel-managed-table-observations/1",
+  "duckdb_version": "2.0.0",
+  "scope": "One synthetic Snowflake session. PRODUCTS.ORDERS and ANALYTICS replace the schema and warehouse. Metadata retains the indicated columns. Counts are cursor row counts. Both clone forms cite one clone. The leaves had no downstream consumers. The new base row appeared only after manual refresh. This does not verify timed refreshes or other warehouse settings.",
+  "comparison": "The first command for each observed form and each offline example was checked separately in default, strict and allow-differences modes. DuckDB parsing does not prove execution. No effect equivalence is inferred from a refusal.",
+  "offline_scope": "Offline examples refer to syntax/snowflake/cases/ddl.jsonl and syntax/snowflake/receipts/ddl.jsonl by case_id. Neither accepted syntax nor semantic errors establish a remote effect.",
+  "steps": [
+    {
+      "step": 1,
+      "sql": "CREATE TRANSIENT TABLE PRODUCTS.ORDERS.BASE_UNITS (ID INT, UNITS INT)",
+      "row_count": 1
+    },
+    {
+      "step": 2,
+      "sql": "INSERT INTO PRODUCTS.ORDERS.BASE_UNITS VALUES (2, 9), (1, 3)",
+      "row_count": 2
+    },
+    {
+      "step": 3,
+      "sql": "CREATE TRANSIENT DYNAMIC TABLE PRODUCTS.ORDERS.TOTALS TARGET_LAG = DOWNSTREAM WAREHOUSE = ANALYTICS REFRESH_MODE = FULL INITIALIZE = ON_CREATE AS SELECT ID, UNITS + 2 AS UNITS FROM PRODUCTS.ORDERS.BASE_UNITS",
+      "row_count": 1
+    },
+    {
+      "step": 4,
+      "sql": "SHOW DYNAMIC TABLES IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "target_lag",
+          "refresh_mode",
+          "scheduling_state",
+          "is_clone",
+          "comment"
+        ],
+        "rows": [
+          [
+            "TOTALS",
+            "DOWNSTREAM",
+            "FULL",
+            "ACTIVE",
+            "false",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "sql": "DESC DYNAMIC TABLE PRODUCTS.ORDERS.TOTALS",
+      "row_count": 2,
+      "observation": {
+        "columns": [
+          "name",
+          "type",
+          "comment"
+        ],
+        "rows": [
+          [
+            "ID",
+            "NUMBER(38,0)",
+            null
+          ],
+          [
+            "UNITS",
+            "NUMBER(38,0)",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "sql": "SELECT ID, UNITS FROM PRODUCTS.ORDERS.TOTALS ORDER BY ID",
+      "row_count": 2,
+      "observation": [
+        [
+          "1",
+          "5"
+        ],
+        [
+          "2",
+          "11"
+        ]
+      ]
+    },
+    {
+      "step": 7,
+      "sql": "INSERT INTO PRODUCTS.ORDERS.BASE_UNITS VALUES (3, 20)",
+      "row_count": 1
+    },
+    {
+      "step": 8,
+      "sql": "SELECT ID, UNITS FROM PRODUCTS.ORDERS.TOTALS ORDER BY ID",
+      "row_count": 2,
+      "observation": [
+        [
+          "1",
+          "5"
+        ],
+        [
+          "2",
+          "11"
+        ]
+      ]
+    },
+    {
+      "step": 9,
+      "sql": "ALTER DYNAMIC TABLE PRODUCTS.ORDERS.TOTALS REFRESH",
+      "row_count": 1
+    },
+    {
+      "step": 10,
+      "sql": "SELECT ID, UNITS FROM PRODUCTS.ORDERS.TOTALS ORDER BY ID",
+      "row_count": 3,
+      "observation": [
+        [
+          "1",
+          "5"
+        ],
+        [
+          "2",
+          "11"
+        ],
+        [
+          "3",
+          "22"
+        ]
+      ]
+    },
+    {
+      "step": 11,
+      "sql": "ALTER DYNAMIC TABLE PRODUCTS.ORDERS.TOTALS SET COMMENT = 'units'",
+      "row_count": 1
+    },
+    {
+      "step": 12,
+      "sql": "SHOW DYNAMIC TABLES IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "target_lag",
+          "refresh_mode",
+          "scheduling_state",
+          "is_clone",
+          "comment"
+        ],
+        "rows": [
+          [
+            "TOTALS",
+            "DOWNSTREAM",
+            "FULL",
+            "ACTIVE",
+            "false",
+            "units"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 13,
+      "sql": "ALTER DYNAMIC TABLE PRODUCTS.ORDERS.TOTALS UNSET COMMENT",
+      "row_count": 1
+    },
+    {
+      "step": 14,
+      "sql": "SHOW DYNAMIC TABLES IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "target_lag",
+          "refresh_mode",
+          "scheduling_state",
+          "is_clone",
+          "comment"
+        ],
+        "rows": [
+          [
+            "TOTALS",
+            "DOWNSTREAM",
+            "FULL",
+            "ACTIVE",
+            "false",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "step": 15,
+      "sql": "ALTER DYNAMIC TABLE PRODUCTS.ORDERS.TOTALS SUSPEND",
+      "row_count": 1
+    },
+    {
+      "step": 16,
+      "sql": "SHOW DYNAMIC TABLES IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "target_lag",
+          "refresh_mode",
+          "scheduling_state",
+          "is_clone",
+          "comment"
+        ],
+        "rows": [
+          [
+            "TOTALS",
+            "DOWNSTREAM",
+            "FULL",
+            "SUSPENDED",
+            "false",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "step": 17,
+      "sql": "ALTER DYNAMIC TABLE PRODUCTS.ORDERS.TOTALS RESUME",
+      "row_count": 1
+    },
+    {
+      "step": 18,
+      "sql": "SHOW DYNAMIC TABLES IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "target_lag",
+          "refresh_mode",
+          "scheduling_state",
+          "is_clone",
+          "comment"
+        ],
+        "rows": [
+          [
+            "TOTALS",
+            "DOWNSTREAM",
+            "FULL",
+            "ACTIVE",
+            "false",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "step": 19,
+      "sql": "ALTER DYNAMIC TABLE PRODUCTS.ORDERS.TOTALS RENAME TO PRODUCTS.ORDERS.QUANTITIES",
+      "row_count": 1
+    },
+    {
+      "step": 20,
+      "sql": "SELECT ID, UNITS FROM PRODUCTS.ORDERS.QUANTITIES ORDER BY ID",
+      "row_count": 3,
+      "observation": [
+        [
+          "1",
+          "5"
+        ],
+        [
+          "2",
+          "11"
+        ],
+        [
+          "3",
+          "22"
+        ]
+      ]
+    },
+    {
+      "step": 21,
+      "sql": "CREATE TRANSIENT DYNAMIC TABLE PRODUCTS.ORDERS.BACKUP CLONE PRODUCTS.ORDERS.QUANTITIES TARGET_LAG = DOWNSTREAM WAREHOUSE = ANALYTICS",
+      "row_count": 1
+    },
+    {
+      "step": 22,
+      "sql": "SHOW DYNAMIC TABLES IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 2,
+      "observation": {
+        "columns": [
+          "name",
+          "target_lag",
+          "refresh_mode",
+          "scheduling_state",
+          "is_clone",
+          "comment"
+        ],
+        "rows": [
+          [
+            "BACKUP",
+            "DOWNSTREAM",
+            "FULL",
+            "SUSPENDED",
+            "true",
+            ""
+          ],
+          [
+            "QUANTITIES",
+            "DOWNSTREAM",
+            "FULL",
+            "ACTIVE",
+            "false",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "step": 23,
+      "sql": "SELECT ID, UNITS FROM PRODUCTS.ORDERS.BACKUP ORDER BY ID",
+      "row_count": 3,
+      "observation": [
+        [
+          "1",
+          "5"
+        ],
+        [
+          "2",
+          "11"
+        ],
+        [
+          "3",
+          "22"
+        ]
+      ]
+    },
+    {
+      "step": 24,
+      "sql": "DROP DYNAMIC TABLE PRODUCTS.ORDERS.BACKUP",
+      "row_count": 1
+    },
+    {
+      "step": 25,
+      "sql": "SHOW DYNAMIC TABLES IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "target_lag",
+          "refresh_mode",
+          "scheduling_state",
+          "is_clone",
+          "comment"
+        ],
+        "rows": [
+          [
+            "QUANTITIES",
+            "DOWNSTREAM",
+            "FULL",
+            "ACTIVE",
+            "false",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "step": 26,
+      "sql": "ALTER DYNAMIC TABLE PRODUCTS.ORDERS.QUANTITIES ALTER COLUMN UNITS COMMENT 'quantity'",
+      "row_count": 1
+    },
+    {
+      "step": 27,
+      "sql": "DESC DYNAMIC TABLE PRODUCTS.ORDERS.QUANTITIES",
+      "row_count": 2,
+      "observation": {
+        "columns": [
+          "name",
+          "type",
+          "comment"
+        ],
+        "rows": [
+          [
+            "ID",
+            "NUMBER(38,0)",
+            null
+          ],
+          [
+            "UNITS",
+            "NUMBER(38,0)",
+            "quantity"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 28,
+      "sql": "ALTER DYNAMIC TABLE PRODUCTS.ORDERS.QUANTITIES SET TARGET_LAG = DOWNSTREAM",
+      "row_count": 1
+    },
+    {
+      "step": 29,
+      "sql": "SHOW DYNAMIC TABLES IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "target_lag",
+          "refresh_mode",
+          "scheduling_state",
+          "is_clone",
+          "comment"
+        ],
+        "rows": [
+          [
+            "QUANTITIES",
+            "DOWNSTREAM",
+            "FULL",
+            "ACTIVE",
+            "false",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "step": 30,
+      "sql": "DROP DYNAMIC TABLE PRODUCTS.ORDERS.QUANTITIES",
+      "row_count": 1
+    },
+    {
+      "step": 31,
+      "sql": "SHOW DYNAMIC TABLES IN SCHEMA PRODUCTS.ORDERS",
+      "row_count": 0,
+      "observation": {
+        "columns": [
+          "name",
+          "target_lag",
+          "refresh_mode",
+          "scheduling_state",
+          "is_clone",
+          "comment"
+        ],
+        "rows": []
+      }
+    }
+  ],
+  "observed": {
+    "sf.ddl.alter-dynamic-table.refresh": {
+      "steps": [
+        9,
+        6,
+        7,
+        8,
+        10
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-dynamic-table.rename-to": {
+      "steps": [
+        19,
+        20,
+        22
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-dynamic-table.set": {
+      "steps": [
+        28,
+        29
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-dynamic-table.set-unset-comment": {
+      "steps": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-dynamic-table.suspend-resume": {
+      "steps": [
+        15,
+        16,
+        17,
+        18
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-dynamic-table.tablecolumncommentaction": {
+      "steps": [
+        26,
+        27
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-clone.dynamic-table-clone": {
+      "steps": [
+        21,
+        22,
+        23
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-dynamic-table.create-dynamic-table-clone": {
+      "steps": [
+        21,
+        22,
+        23
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-dynamic-table.create-dynamic-table-target-lag": {
+      "steps": [
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.desc-dynamic-table": {
+      "steps": [
+        5,
+        27
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.drop-dynamic-table": {
+      "steps": [
+        24,
+        25,
+        30,
+        31
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.show-dynamic-tables": {
+      "steps": [
+        4,
+        12,
+        14,
+        16,
+        18,
+        22,
+        25,
+        29,
+        31
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    }
+  },
+  "offline": {
+    "sf.ddl.alter-dynamic-table.clusteringaction": {
+      "case_id": "sf.ddl.alter-dynamic-table.clusteringaction.k6632f5e18d7e",
+      "sql": "ALTER DYNAMIC TABLE v1 RESUME RECLUSTER ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "Reclustering requires background maintenance, not a local sort.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-dynamic-table.datagovnpolicytagaction": {
+      "case_id": "sf.ddl.alter-dynamic-table.datagovnpolicytagaction.kd63f8db9482e",
+      "sql": "ALTER DYNAMIC TABLE v1 ALTER v1 SET MASKING POLICY v1 ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "The policy binding requires Snowflake governance objects and enforcement.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-dynamic-table.searchoptimizationaction": {
+      "case_id": "sf.ddl.alter-dynamic-table.searchoptimizationaction.k00bd4e8ca9d8",
+      "sql": "ALTER DYNAMIC TABLE v1 ADD SEARCH OPTIMIZATION ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "A DuckDB index does not provide Snowflake search optimization maintenance.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-dynamic-table.storagelifecyclepolicyaction": {
+      "case_id": "sf.ddl.alter-dynamic-table.storagelifecyclepolicyaction.k9f03781594a3",
+      "sql": "ALTER DYNAMIC TABLE v1 DROP STORAGE LIFECYCLE POLICY ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "A local table has no Snowflake storage lifecycle policy binding.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-dynamic-table.swap-with": {
+      "case_id": "sf.ddl.alter-dynamic-table.swap-with.k9df94fe014eb",
+      "sql": "ALTER DYNAMIC TABLE v1 SWAP WITH \"v1 Q\" ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "Swapping two live refresh definitions also changes their dependency graph.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-dynamic-table.unset": {
+      "case_id": "sf.ddl.alter-dynamic-table.unset.k125db8631fae",
+      "sql": "ALTER DYNAMIC TABLE IF EXISTS v1 UNSET INITIALIZATION_WAREHOUSE ;",
+      "source_phase": "accepted",
+      "outcome": "refused",
+      "reason": "A DuckDB snapshot has no initialization warehouse to unset.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-dynamic-table.create-dynamic-iceberg-table": {
+      "case_id": "sf.ddl.create-dynamic-table.create-dynamic-iceberg-table.ka59f1c58eb75",
+      "sql": "CREATE DYNAMIC ICEBERG TABLE v1 ( v1 INT ) TARGET_LAG = m1 WAREHOUSE = v1 AS SELECT 1 ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "The definition needs a managed Iceberg catalogue and storage.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-dynamic-table.create-dynamic-iceberg-table.create-dynamic-iceberg-table": {
+      "case_id": "sf.ddl.create-dynamic-table.create-dynamic-iceberg-table.create-dynamic-iceberg-table.kcd6650e0f2be",
+      "sql": "CREATE DYNAMIC ICEBERG TABLE v1 CLONE v1 ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "Cloning a dynamic Iceberg table requires its managed snapshots and refresh state.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-dynamic-table.create-dynamic-table-from": {
+      "case_id": "sf.ddl.create-dynamic-table.create-dynamic-table-from.k5004c2f22437",
+      "sql": "CREATE DYNAMIC TABLE v1 FROM BACKUP SET v1 IDENTIFIER 'm' ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "A backup set and its restore point are not local query inputs.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-dynamic-table.create-or-alter-dynamic": {
+      "case_id": "sf.ddl.create-dynamic-table.create-or-alter-dynamic.k9ebb27ebc94b",
+      "sql": "CREATE OR ALTER DYNAMIC TABLE v1 ( v1 INT ) TARGET_LAG = m1 WAREHOUSE = v1 AS SELECT 1 ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "A replacement would discard the incremental state of an existing dynamic table.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-dynamic-table.create-or-alter-dynamic-iceberg-table": {
+      "case_id": "sf.ddl.create-dynamic-table.create-or-alter-dynamic-iceberg-table.k7938ff178177",
+      "sql": "CREATE OR ALTER DYNAMIC ICEBERG TABLE v1 ( v1 INT ) TARGET_LAG = m1 WAREHOUSE = v1 AS SELECT 1 ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "Reconciling an existing dynamic Iceberg table needs the managed catalogue.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-dynamic-table.define-dynamic-table": {
+      "case_id": "sf.ddl.create-dynamic-table.define-dynamic-table.keacc8eece5b3",
+      "sql": "DEFINE DYNAMIC TABLE d1.s1.v1 ( v1 INT ) TARGET_LAG = m1 WAREHOUSE = v1 AS SELECT 1 ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "A deployment plan does not create a live table immediately.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-hybrid-table.table": {
+      "case_id": "sf.ddl.create-hybrid-table.table.k96110b896c76",
+      "sql": "CREATE HYBRID TABLE v1 ( v1 INT ) ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "A standard table does not provide the hybrid storage engine or row locking.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-hybrid-table.table-as": {
+      "case_id": "sf.ddl.create-hybrid-table.table-as.kda461ba1bcd0",
+      "sql": "CREATE HYBRID TABLE v1 AS SELECT 1 ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "Materializing rows does not establish hybrid key enforcement and concurrency.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-hybrid-table.table-like": {
+      "case_id": "sf.ddl.create-hybrid-table.table-like.k7a31655d6940",
+      "sql": "CREATE HYBRID TABLE v1 LIKE v1 ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "Copying columns omits the source hybrid constraints and indexes.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-index": {
+      "case_id": "sf.ddl.create-index.k86ee142736d2",
+      "sql": "CREATE INDEX v1 ON v1 ( v1 ) ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "A Snowflake hybrid index assumes a hybrid table and its maintenance rules.",
+      "duckdb_parse": "parsed",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-materialized-view": {
+      "case_id": "sf.ddl.create-materialized-view.k23366745ecb9",
+      "sql": "CREATE MATERIALIZED VIEW v1 ( v1 ) AS SELECT 1 ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "A static snapshot does not track base changes as a maintained materialized view.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.drop-index": {
+      "case_id": "sf.ddl.drop-index.k1054077cf846",
+      "sql": "DROP INDEX v1 . v1 ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "Removing a table-scoped hybrid index cannot be inferred from a local index name.",
+      "duckdb_parse": "parsed",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.show-indexes-standard-tables": {
+      "case_id": "sf.ddl.show-indexes-standard-tables.kd026d270f105",
+      "sql": "SHOW INDEXES IN v1 ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "The source listing reports index metadata and scope unavailable in DuckDB.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.undrop-dynamic-table": {
+      "case_id": "sf.ddl.undrop-dynamic-table.k0a4bfa82b120",
+      "sql": "UNDROP DYNAMIC TABLE v1 ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "Restoring a dropped definition needs retained history, absent in this scratch schema.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    }
+  }
+}
