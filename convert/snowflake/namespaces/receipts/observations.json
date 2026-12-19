@@ -1,0 +1,1204 @@
+{
+  "format": "sqlbabel-namespace-observations/1",
+  "duckdb_version": "2.0.0",
+  "scope": "One synthetic Snowflake session. Database names and the database marker are placeholders. Metadata retains only the indicated columns. Counts are cursor row counts. Step references begin with the command tested and include related observations. The generic clone entry shares the two transient clone examples.",
+  "comparison": "The first command for each observed form and each offline example was checked separately in default, strict and allow-differences modes. DuckDB parsing does not prove execution. No effect equivalence is inferred from a refusal.",
+  "offline_scope": "Offline examples refer to syntax/snowflake/cases/ddl.jsonl and syntax/snowflake/receipts/ddl.jsonl by case_id. Semantic errors and accepted definition plans are syntax evidence only, not successful operations in this session.",
+  "steps": [
+    {
+      "step": 1,
+      "sql": "CREATE TRANSIENT DATABASE PRODUCTS DATA_RETENTION_TIME_IN_DAYS = 0 COMMENT = 'inventory'",
+      "row_count": 1
+    },
+    {
+      "step": 2,
+      "sql": "SHOW DATABASES LIKE 'PRODUCTS'",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "options",
+          "retention_time",
+          "kind"
+        ],
+        "rows": [
+          [
+            "PRODUCTS",
+            "TRANSIENT",
+            "0",
+            "STANDARD"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "sql": "DESC DATABASE PRODUCTS",
+      "row_count": 2,
+      "observation": {
+        "columns": [
+          "name",
+          "kind"
+        ],
+        "rows": [
+          [
+            "INFORMATION_SCHEMA",
+            "SCHEMA"
+          ],
+          [
+            "PUBLIC",
+            "SCHEMA"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "sql": "CREATE TRANSIENT SCHEMA PRODUCTS.ORDERS DATA_RETENTION_TIME_IN_DAYS = 0 COMMENT = 'orders'",
+      "row_count": 1
+    },
+    {
+      "step": 5,
+      "sql": "SHOW SCHEMAS IN DATABASE PRODUCTS",
+      "row_count": 3,
+      "observation": {
+        "columns": [
+          "name",
+          "comment",
+          "options",
+          "retention_time"
+        ],
+        "rows": [
+          [
+            "INFORMATION_SCHEMA",
+            "Views describing the contents of schemas in this database",
+            "",
+            "0"
+          ],
+          [
+            "ORDERS",
+            "orders",
+            "TRANSIENT",
+            "0"
+          ],
+          [
+            "PUBLIC",
+            "",
+            "TRANSIENT",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "sql": "DESC SCHEMA PRODUCTS.ORDERS",
+      "row_count": 0,
+      "observation": {
+        "columns": [
+          "name",
+          "kind"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "step": 7,
+      "sql": "CREATE TABLE PRODUCTS.ORDERS.ITEMS (ID INT)",
+      "row_count": 1
+    },
+    {
+      "step": 8,
+      "sql": "INSERT INTO PRODUCTS.ORDERS.ITEMS VALUES (1), (3)",
+      "row_count": 2
+    },
+    {
+      "step": 9,
+      "sql": "SELECT ID FROM PRODUCTS.ORDERS.ITEMS ORDER BY ID",
+      "row_count": 2,
+      "observation": [
+        [
+          "1"
+        ],
+        [
+          "3"
+        ]
+      ]
+    },
+    {
+      "step": 10,
+      "sql": "CREATE TRANSIENT SCHEMA PRODUCTS.ARCHIVE CLONE PRODUCTS.ORDERS",
+      "row_count": 1
+    },
+    {
+      "step": 11,
+      "sql": "INSERT INTO PRODUCTS.ORDERS.ITEMS VALUES (2)",
+      "row_count": 1
+    },
+    {
+      "step": 12,
+      "sql": "SELECT ID FROM PRODUCTS.ARCHIVE.ITEMS ORDER BY ID",
+      "row_count": 2,
+      "observation": [
+        [
+          "1"
+        ],
+        [
+          "3"
+        ]
+      ]
+    },
+    {
+      "step": 13,
+      "sql": "SELECT ID FROM PRODUCTS.ORDERS.ITEMS ORDER BY ID",
+      "row_count": 3,
+      "observation": [
+        [
+          "1"
+        ],
+        [
+          "2"
+        ],
+        [
+          "3"
+        ]
+      ]
+    },
+    {
+      "step": 14,
+      "sql": "ALTER SCHEMA PRODUCTS.ARCHIVE RENAME TO PRODUCTS.SNAPSHOT",
+      "row_count": 1
+    },
+    {
+      "step": 15,
+      "sql": "SHOW SCHEMAS IN DATABASE PRODUCTS",
+      "row_count": 4,
+      "observation": {
+        "columns": [
+          "name",
+          "comment",
+          "options",
+          "retention_time"
+        ],
+        "rows": [
+          [
+            "INFORMATION_SCHEMA",
+            "Views describing the contents of schemas in this database",
+            "",
+            "0"
+          ],
+          [
+            "ORDERS",
+            "orders",
+            "TRANSIENT",
+            "0"
+          ],
+          [
+            "PUBLIC",
+            "",
+            "TRANSIENT",
+            "0"
+          ],
+          [
+            "SNAPSHOT",
+            "orders",
+            "TRANSIENT",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 16,
+      "sql": "ALTER SCHEMA PRODUCTS.SNAPSHOT SWAP WITH PRODUCTS.ORDERS",
+      "row_count": 1
+    },
+    {
+      "step": 17,
+      "sql": "SELECT ID FROM PRODUCTS.SNAPSHOT.ITEMS ORDER BY ID",
+      "row_count": 3,
+      "observation": [
+        [
+          "1"
+        ],
+        [
+          "2"
+        ],
+        [
+          "3"
+        ]
+      ]
+    },
+    {
+      "step": 18,
+      "sql": "SELECT ID FROM PRODUCTS.ORDERS.ITEMS ORDER BY ID",
+      "row_count": 2,
+      "observation": [
+        [
+          "1"
+        ],
+        [
+          "3"
+        ]
+      ]
+    },
+    {
+      "step": 19,
+      "sql": "CREATE OR ALTER TRANSIENT SCHEMA PRODUCTS.ORDERS DATA_RETENTION_TIME_IN_DAYS = 0 COMMENT = 'changed'",
+      "row_count": 1
+    },
+    {
+      "step": 20,
+      "sql": "SHOW SCHEMAS IN DATABASE PRODUCTS",
+      "row_count": 4,
+      "observation": {
+        "columns": [
+          "name",
+          "comment",
+          "options",
+          "retention_time"
+        ],
+        "rows": [
+          [
+            "INFORMATION_SCHEMA",
+            "Views describing the contents of schemas in this database",
+            "",
+            "0"
+          ],
+          [
+            "ORDERS",
+            "changed",
+            "TRANSIENT",
+            "0"
+          ],
+          [
+            "PUBLIC",
+            "",
+            "TRANSIENT",
+            "0"
+          ],
+          [
+            "SNAPSHOT",
+            "orders",
+            "TRANSIENT",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 21,
+      "sql": "ALTER SCHEMA PRODUCTS.ORDERS SET COMMENT = 'current'",
+      "row_count": 1
+    },
+    {
+      "step": 22,
+      "sql": "SHOW SCHEMAS IN DATABASE PRODUCTS",
+      "row_count": 4,
+      "observation": {
+        "columns": [
+          "name",
+          "comment",
+          "options",
+          "retention_time"
+        ],
+        "rows": [
+          [
+            "INFORMATION_SCHEMA",
+            "Views describing the contents of schemas in this database",
+            "",
+            "0"
+          ],
+          [
+            "ORDERS",
+            "current",
+            "TRANSIENT",
+            "0"
+          ],
+          [
+            "PUBLIC",
+            "",
+            "TRANSIENT",
+            "0"
+          ],
+          [
+            "SNAPSHOT",
+            "orders",
+            "TRANSIENT",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 23,
+      "sql": "ALTER SCHEMA PRODUCTS.ORDERS UNSET COMMENT",
+      "row_count": 1
+    },
+    {
+      "step": 24,
+      "sql": "SHOW SCHEMAS IN DATABASE PRODUCTS",
+      "row_count": 4,
+      "observation": {
+        "columns": [
+          "name",
+          "comment",
+          "options",
+          "retention_time"
+        ],
+        "rows": [
+          [
+            "INFORMATION_SCHEMA",
+            "Views describing the contents of schemas in this database",
+            "",
+            "0"
+          ],
+          [
+            "ORDERS",
+            "",
+            "TRANSIENT",
+            "0"
+          ],
+          [
+            "PUBLIC",
+            "",
+            "TRANSIENT",
+            "0"
+          ],
+          [
+            "SNAPSHOT",
+            "orders",
+            "TRANSIENT",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 25,
+      "sql": "ALTER SCHEMA PRODUCTS.ORDERS ENABLE MANAGED ACCESS",
+      "row_count": 1
+    },
+    {
+      "step": 26,
+      "sql": "SHOW SCHEMAS IN DATABASE PRODUCTS",
+      "row_count": 4,
+      "observation": {
+        "columns": [
+          "name",
+          "comment",
+          "options",
+          "retention_time"
+        ],
+        "rows": [
+          [
+            "INFORMATION_SCHEMA",
+            "Views describing the contents of schemas in this database",
+            "",
+            "0"
+          ],
+          [
+            "ORDERS",
+            "",
+            "TRANSIENT, MANAGED ACCESS",
+            "0"
+          ],
+          [
+            "PUBLIC",
+            "",
+            "TRANSIENT",
+            "0"
+          ],
+          [
+            "SNAPSHOT",
+            "orders",
+            "TRANSIENT",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 27,
+      "sql": "ALTER SCHEMA PRODUCTS.ORDERS DISABLE MANAGED ACCESS",
+      "row_count": 1
+    },
+    {
+      "step": 28,
+      "sql": "SHOW SCHEMAS IN DATABASE PRODUCTS",
+      "row_count": 4,
+      "observation": {
+        "columns": [
+          "name",
+          "comment",
+          "options",
+          "retention_time"
+        ],
+        "rows": [
+          [
+            "INFORMATION_SCHEMA",
+            "Views describing the contents of schemas in this database",
+            "",
+            "0"
+          ],
+          [
+            "ORDERS",
+            "",
+            "TRANSIENT",
+            "0"
+          ],
+          [
+            "PUBLIC",
+            "",
+            "TRANSIENT",
+            "0"
+          ],
+          [
+            "SNAPSHOT",
+            "orders",
+            "TRANSIENT",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 29,
+      "sql": "CREATE OR ALTER TRANSIENT DATABASE PRODUCTS DATA_RETENTION_TIME_IN_DAYS = 0 COMMENT = 'inventory'",
+      "row_count": 1
+    },
+    {
+      "step": 30,
+      "sql": "SHOW DATABASES LIKE 'PRODUCTS'",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "options",
+          "retention_time",
+          "kind"
+        ],
+        "rows": [
+          [
+            "PRODUCTS",
+            "TRANSIENT",
+            "0",
+            "STANDARD"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 31,
+      "sql": "ALTER DATABASE PRODUCTS SET MAX_DATA_EXTENSION_TIME_IN_DAYS = 0",
+      "row_count": 1
+    },
+    {
+      "step": 32,
+      "sql": "SHOW PARAMETERS LIKE 'MAX_DATA_EXTENSION_TIME_IN_DAYS' IN DATABASE PRODUCTS",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "key",
+          "value",
+          "level"
+        ],
+        "rows": [
+          [
+            "MAX_DATA_EXTENSION_TIME_IN_DAYS",
+            "0",
+            "DATABASE"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 33,
+      "sql": "ALTER DATABASE PRODUCTS UNSET MAX_DATA_EXTENSION_TIME_IN_DAYS",
+      "row_count": 1
+    },
+    {
+      "step": 34,
+      "sql": "SHOW PARAMETERS LIKE 'MAX_DATA_EXTENSION_TIME_IN_DAYS' IN DATABASE PRODUCTS",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "key",
+          "value",
+          "level"
+        ],
+        "rows": [
+          [
+            "MAX_DATA_EXTENSION_TIME_IN_DAYS",
+            "14",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "step": 35,
+      "sql": "CREATE TRANSIENT DATABASE COPY_DB CLONE PRODUCTS DATA_RETENTION_TIME_IN_DAYS = 0 COMMENT = 'inventory'",
+      "row_count": 1
+    },
+    {
+      "step": 36,
+      "sql": "SELECT ID FROM COPY_DB.ORDERS.ITEMS ORDER BY ID",
+      "row_count": 2,
+      "observation": [
+        [
+          "1"
+        ],
+        [
+          "3"
+        ]
+      ]
+    },
+    {
+      "step": 37,
+      "sql": "DELETE FROM COPY_DB.ORDERS.ITEMS WHERE ID = 1",
+      "row_count": 1
+    },
+    {
+      "step": 38,
+      "sql": "SELECT ID FROM COPY_DB.ORDERS.ITEMS ORDER BY ID",
+      "row_count": 1,
+      "observation": [
+        [
+          "3"
+        ]
+      ]
+    },
+    {
+      "step": 39,
+      "sql": "SELECT ID FROM PRODUCTS.ORDERS.ITEMS ORDER BY ID",
+      "row_count": 2,
+      "observation": [
+        [
+          "1"
+        ],
+        [
+          "3"
+        ]
+      ]
+    },
+    {
+      "step": 40,
+      "sql": "ALTER DATABASE COPY_DB RENAME TO ARCHIVE_DB",
+      "row_count": 1
+    },
+    {
+      "step": 41,
+      "sql": "SHOW DATABASES LIKE 'ARCHIVE_DB'",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "options",
+          "retention_time",
+          "kind"
+        ],
+        "rows": [
+          [
+            "ARCHIVE_DB",
+            "TRANSIENT",
+            "0",
+            "STANDARD"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 42,
+      "sql": "ALTER DATABASE ARCHIVE_DB SWAP WITH PRODUCTS",
+      "row_count": 1
+    },
+    {
+      "step": 43,
+      "sql": "SELECT ID FROM PRODUCTS.ORDERS.ITEMS ORDER BY ID",
+      "row_count": 1,
+      "observation": [
+        [
+          "3"
+        ]
+      ]
+    },
+    {
+      "step": 44,
+      "sql": "SELECT ID FROM ARCHIVE_DB.ORDERS.ITEMS ORDER BY ID",
+      "row_count": 2,
+      "observation": [
+        [
+          "1"
+        ],
+        [
+          "3"
+        ]
+      ]
+    },
+    {
+      "step": 45,
+      "sql": "CREATE TAG PRODUCTS.PUBLIC.LABEL",
+      "row_count": 1
+    },
+    {
+      "step": 46,
+      "sql": "ALTER SCHEMA PRODUCTS.ORDERS SET TAG PRODUCTS.PUBLIC.LABEL = 'local'",
+      "row_count": 1
+    },
+    {
+      "step": 47,
+      "sql": "SELECT SYSTEM$GET_TAG('PRODUCTS.PUBLIC.LABEL', 'PRODUCTS.ORDERS', 'SCHEMA')",
+      "row_count": 1,
+      "observation": [
+        [
+          "local"
+        ]
+      ]
+    },
+    {
+      "step": 48,
+      "sql": "ALTER SCHEMA PRODUCTS.ORDERS UNSET TAG PRODUCTS.PUBLIC.LABEL",
+      "row_count": 1
+    },
+    {
+      "step": 49,
+      "sql": "SELECT SYSTEM$GET_TAG('PRODUCTS.PUBLIC.LABEL', 'PRODUCTS.ORDERS', 'SCHEMA')",
+      "row_count": 1,
+      "observation": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "step": 50,
+      "sql": "ALTER DATABASE PRODUCTS SET TAG PRODUCTS.PUBLIC.LABEL = 'local'",
+      "row_count": 1
+    },
+    {
+      "step": 51,
+      "sql": "SELECT SYSTEM$GET_TAG('PRODUCTS.PUBLIC.LABEL', 'PRODUCTS', 'DATABASE')",
+      "row_count": 1,
+      "observation": [
+        [
+          "local"
+        ]
+      ]
+    },
+    {
+      "step": 52,
+      "sql": "ALTER DATABASE PRODUCTS UNSET TAG PRODUCTS.PUBLIC.LABEL",
+      "row_count": 1
+    },
+    {
+      "step": 53,
+      "sql": "SELECT SYSTEM$GET_TAG('PRODUCTS.PUBLIC.LABEL', 'PRODUCTS', 'DATABASE')",
+      "row_count": 1,
+      "observation": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "step": 54,
+      "sql": "DROP SCHEMA PRODUCTS.ORDERS",
+      "row_count": 1
+    },
+    {
+      "step": 55,
+      "sql": "SHOW SCHEMAS IN DATABASE PRODUCTS",
+      "row_count": 3,
+      "observation": {
+        "columns": [
+          "name",
+          "comment",
+          "options",
+          "retention_time"
+        ],
+        "rows": [
+          [
+            "INFORMATION_SCHEMA",
+            "Views describing the contents of schemas in this database",
+            "",
+            "0"
+          ],
+          [
+            "PUBLIC",
+            "",
+            "TRANSIENT",
+            "0"
+          ],
+          [
+            "SNAPSHOT",
+            "orders",
+            "TRANSIENT",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 56,
+      "sql": "DROP DATABASE PRODUCTS",
+      "row_count": 1
+    },
+    {
+      "step": 57,
+      "sql": "SHOW DATABASES LIKE 'PRODUCTS'",
+      "row_count": 0,
+      "observation": {
+        "columns": [
+          "name",
+          "options",
+          "retention_time",
+          "kind"
+        ],
+        "rows": []
+      }
+    }
+  ],
+  "observed": {
+    "sf.ddl.alter-database.rename-to": {
+      "steps": [
+        40,
+        41
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-database.set": {
+      "steps": [
+        31,
+        32
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-database.set-tag": {
+      "steps": [
+        50,
+        51
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-database.swap-with": {
+      "steps": [
+        42,
+        43,
+        44
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-database.unset-data-retention-time-in-days-max-data-extension-time-in-days-stage-undrop-retention-time-in-days": {
+      "steps": [
+        33,
+        34
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-database.unset-tag": {
+      "steps": [
+        52,
+        53
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-schema.enable-disable-managed-access": {
+      "steps": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-schema.rename-to": {
+      "steps": [
+        14,
+        15
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-schema.set": {
+      "steps": [
+        21,
+        22
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-schema.set-tag": {
+      "steps": [
+        46,
+        47
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-schema.swap-with": {
+      "steps": [
+        16,
+        17,
+        18
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-schema.unset-data-retention-time-in-days-max-data-extension-time-in-days-stage-undrop-retention-time-in-days": {
+      "steps": [
+        23,
+        24
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-schema.unset-tag": {
+      "steps": [
+        48,
+        49
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-clone.database-schema-clone": {
+      "steps": [
+        10,
+        35
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-database.create-database": {
+      "steps": [
+        1,
+        2
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-database.create-database-clone": {
+      "steps": [
+        35,
+        36,
+        38,
+        39
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-database.create-or-alter-database": {
+      "steps": [
+        29,
+        30
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-schema.create-or-alter-schema": {
+      "steps": [
+        19,
+        20
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-schema.create-schema": {
+      "steps": [
+        4,
+        5
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-schema.create-schema-clone": {
+      "steps": [
+        10,
+        12,
+        13
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.desc-database": {
+      "steps": [
+        3
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.desc-schema": {
+      "steps": [
+        6
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.drop-database": {
+      "steps": [
+        56,
+        57
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.drop-schema": {
+      "steps": [
+        54,
+        55
+      ],
+      "duckdb_parse": "parsed",
+      "refusals": [
+        "SBL0001"
+      ]
+    },
+    "sf.ddl.show-databases": {
+      "steps": [
+        2,
+        30,
+        41,
+        57
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.show-schemas": {
+      "steps": [
+        5,
+        15,
+        20,
+        22,
+        24,
+        26,
+        28,
+        55
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    }
+  },
+  "offline": {
+    "sf.ddl.alter-database.disable-failover": {
+      "case_id": "sf.ddl.alter-database.disable-failover.k0207fc0a49d3",
+      "sql": "ALTER DATABASE v1 DISABLE FAILOVER TO ACCOUNTS o1.a1 , \"o 1\".\"a 1\" ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "Disabling failover changes promotion rights on another account. Detaching a local database does not revoke those rights.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-database.disable-replication": {
+      "case_id": "sf.ddl.alter-database.disable-replication.k0a449c2c8437",
+      "sql": "ALTER DATABASE \"v1 Q\" DISABLE REPLICATION ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "Disabling replication ends a sharing relationship with a peer. A local copy has no such relationship.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-database.enable-failover-to-accounts": {
+      "case_id": "sf.ddl.alter-database.enable-failover-to-accounts.k0572493285f8",
+      "sql": "ALTER DATABASE v1 ENABLE FAILOVER TO ACCOUNTS \"v1 Q\" ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "The named accounts acquire failover rights. DuckDB cannot grant those rights.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-database.enable-replication-to-accounts": {
+      "case_id": "sf.ddl.alter-database.enable-replication-to-accounts.k4bc0fb879b3b",
+      "sql": "ALTER DATABASE \"v1 Q\" ENABLE REPLICATION TO ACCOUNTS v1 ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "The named accounts become eligible replication targets. Copying tables grants no replication access.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-database.primary": {
+      "case_id": "sf.ddl.alter-database.primary.k94118283e395",
+      "sql": "ALTER DATABASE v1 PRIMARY ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "Promotion changes which replica accepts writes. A writable attachment is not a promoted replica.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-database.refresh": {
+      "case_id": "sf.ddl.alter-database.refresh.k114561e79d06",
+      "sql": "ALTER DATABASE \"SELECT\" REFRESH ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "Refreshing a secondary synchronizes it with its primary. No primary or replication position is available locally.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-database.set-feature-policy": {
+      "case_id": "sf.ddl.alter-database.set-feature-policy.k103e23b680d3",
+      "sql": "ALTER DATABASE \"SELECT\" SET FEATURE POLICY v1 ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "Attaching a feature policy changes which features are allowed. DuckDB cannot enforce the Snowflake policy.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-database.unset-feature-policy": {
+      "case_id": "sf.ddl.alter-database.unset-feature-policy.k47a797c70cc5",
+      "sql": "ALTER DATABASE IF EXISTS v1 UNSET FEATURE POLICY ;",
+      "source_phase": "accepted",
+      "outcome": "refused",
+      "reason": "Removing a policy binding is distinct from doing nothing. The accepted IF EXISTS case does not show removal on an existing database.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-database.create-database-as-replica": {
+      "case_id": "sf.ddl.create-database.create-database-as-replica.k0b11d0445eef",
+      "sql": "CREATE DATABASE v1 AS REPLICA OF \"SELECT\" . v1 ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "Creating a replica must retain the association with the named remote primary. An independent database does not.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-database.create-database-from-backup": {
+      "case_id": "sf.ddl.create-database.create-database-from-backup.k44c2d768bfe0",
+      "sql": "CREATE DATABASE \"SELECT\" FROM BACKUP SET v1 IDENTIFIER 'm' ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "The backup set and restore identifier refer to Snowflake-managed database versions, not a local database file.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-database.create-database-from-listing": {
+      "case_id": "sf.ddl.create-database.create-database-from-listing.k0690849c85b5",
+      "sql": "CREATE DATABASE v1 FROM LISTING 'm' ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "The listing identifies a published data product. No local attachment resolves the listing or its access rights.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-database.create-database-from-share": {
+      "case_id": "sf.ddl.create-database.create-database-from-share.k10e592e57efd",
+      "sql": "CREATE DATABASE v1 FROM SHARE v1 . v1 ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "The shared database depends on provider access and revocation. A local copy would survive revocation.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-database.define-database": {
+      "case_id": "sf.ddl.create-database.define-database.k0b1d8f5e8b09",
+      "sql": "DEFINE DATABASE v1 COMMENT = m1 ;",
+      "source_phase": "accepted",
+      "outcome": "refused",
+      "reason": "A definition plan declares the desired database state. Executing CREATE DATABASE would change state immediately.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-schema.create-schema-from-backup": {
+      "case_id": "sf.ddl.create-schema.create-schema-from-backup.k184bceeaf395",
+      "sql": "CREATE SCHEMA v1 FROM BACKUP SET v1 IDENTIFIER 'm' ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "Restoring a schema requires the selected backup and its contents. Creating an empty schema loses those objects.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-schema.define-schema": {
+      "case_id": "sf.ddl.create-schema.define-schema.k10dc88d62665",
+      "sql": "DEFINE SCHEMA d1.v1 ICEBERG_MERGE_ON_READ_BEHAVIOR = 'ENABLED' ;",
+      "source_phase": "accepted",
+      "outcome": "refused",
+      "reason": "A schema definition is evaluated in a deployment plan. An immediate CREATE SCHEMA does not reproduce plan evaluation.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    }
+  }
+}
