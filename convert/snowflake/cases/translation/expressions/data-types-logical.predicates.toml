@@ -1,0 +1,110 @@
+category = "translation"
+construct = "sf.expressions.data-types-logical"
+session_profile = "utc-v1"
+
+[[case]]
+id = "concat_less"
+compile_error = true
+description = "Check whether concatenation accepts 0 < 1 as its right operand."
+columns = [{name = "b", type = "BOOLEAN"}]
+rows = [["TRUE"], ["FALSE"], ["NULL"]]
+query = "SELECT ordinal, 'A' || (0 < 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error", "type-combination"]
+
+[[case]]
+id = "concat_greater"
+compile_error = true
+description = "Check whether concatenation accepts 0 > 1 as its right operand."
+columns = [{name = "b", type = "BOOLEAN"}]
+rows = [["TRUE"], ["FALSE"], ["NULL"]]
+query = "SELECT ordinal, 'A' || (0 > 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error", "type-combination"]
+
+[[case]]
+id = "concat_different"
+compile_error = true
+description = "Check whether concatenation accepts 0 <> 1 as its right operand."
+columns = [{name = "b", type = "BOOLEAN"}]
+rows = [["TRUE"], ["FALSE"], ["NULL"]]
+query = "SELECT ordinal, 'A' || (0 <> 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error", "type-combination"]
+
+[[case]]
+id = "concat_at_most"
+compile_error = true
+description = "Check whether concatenation accepts 0 <= 1 as its right operand."
+columns = [{name = "b", type = "BOOLEAN"}]
+rows = [["TRUE"], ["FALSE"], ["NULL"]]
+query = "SELECT ordinal, 'A' || (0 <= 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error", "type-combination"]
+
+[[case]]
+id = "concat_at_least"
+compile_error = true
+description = "Check whether concatenation accepts 0 >= 1 as its right operand."
+columns = [{name = "b", type = "BOOLEAN"}]
+rows = [["TRUE"], ["FALSE"], ["NULL"]]
+query = "SELECT ordinal, 'A' || (0 >= 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error", "type-combination"]
+
+[[case]]
+id = "concat_is_null"
+compile_error = true
+description = "Check whether concatenation accepts b IS NULL as its right operand."
+columns = [{name = "b", type = "BOOLEAN"}]
+rows = [["TRUE"], ["FALSE"], ["NULL"]]
+query = "SELECT ordinal, 'A' || (b IS NULL) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error", "type-combination"]
+
+[[case]]
+id = "concat_and"
+description = "Check whether concatenation accepts b AND TRUE as its right operand."
+columns = [{name = "b", type = "BOOLEAN"}]
+rows = [["TRUE"], ["FALSE"], ["NULL"]]
+query = "SELECT ordinal, 'A' || (b AND TRUE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "type-combination"]
+
+[[case]]
+id = "concat_or"
+description = "Check whether concatenation accepts b OR FALSE as its right operand."
+columns = [{name = "b", type = "BOOLEAN"}]
+rows = [["TRUE"], ["FALSE"], ["NULL"]]
+query = "SELECT ordinal, 'A' || (b OR FALSE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "type-combination"]
+
+[[case]]
+id = "concat_not"
+description = "Check whether concatenation accepts NOT b as its right operand."
+columns = [{name = "b", type = "BOOLEAN"}]
+rows = [["TRUE"], ["FALSE"], ["NULL"]]
+query = "SELECT ordinal, 'A' || (NOT b) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "type-combination"]
+
+[[case]]
+id = "concat_column_equal"
+compile_error = true
+description = "Check whether concatenation accepts b = TRUE as its right operand."
+columns = [{name = "b", type = "BOOLEAN"}]
+rows = [["TRUE"], ["FALSE"], ["NULL"]]
+query = "SELECT ordinal, 'A' || (b = TRUE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error", "type-combination"]
+
+[[case]]
+id = "concat_left_equal"
+compile_error = true
+description = "Check whether concatenation accepts 0 = 1 as its left operand."
+columns = [{name = "b", type = "BOOLEAN"}]
+rows = [["TRUE"], ["FALSE"], ["NULL"]]
+query = "SELECT ordinal, (0 = 1) || 'A' AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error", "type-combination"]
