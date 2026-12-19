@@ -1,0 +1,26 @@
+{
+  "format": "sqlbabel-stage-transfer/1",
+  "scope": "One synthetic file. PRODUCTS.INVENTORY and the input and output paths replace the test locations. PUT used an in-memory stream. The client checked both statuses and compared the downloaded bytes before cleanup.",
+  "steps": [
+    "CREATE STAGE PRODUCTS.INVENTORY.INBOX",
+    "PUT file:///input/pairs.csv @PRODUCTS.INVENTORY.INBOX AUTO_COMPRESS = FALSE PARALLEL = 1",
+    "GET @PRODUCTS.INVENTORY.INBOX/pairs.csv file:///output/ PARALLEL = 1",
+    "REMOVE @PRODUCTS.INVENTORY.INBOX/pairs.csv",
+    "LIST @PRODUCTS.INVENTORY.INBOX"
+  ],
+  "uploaded_utf8": "7,-3\n2,11\n",
+  "downloaded_utf8": "7,-3\n2,11\n",
+  "statuses": [
+    "UPLOADED",
+    "DOWNLOADED"
+  ],
+  "forms": {
+    "sf.dml.put": [
+      2,
+      3
+    ],
+    "sf.dml.get": [
+      3
+    ]
+  }
+}

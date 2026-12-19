@@ -1,0 +1,475 @@
+{
+  "format": "sqlbabel-stage-projections/1",
+  "scope": "Steps 1 through 33 of an incomplete session. PRODUCTS.INVENTORY replaces the test schema. Metadata retains selected properties and columns, LIST retains file names only. Compare metadata as unordered rows. No retention setting or zero-day recovery claim.",
+  "steps": [
+    {
+      "step": 1,
+      "sql": "CREATE FILE FORMAT PRODUCTS.INVENTORY.CSV_IN TYPE = CSV FIELD_DELIMITER = '|' SKIP_HEADER = 1 COMMENT = 'Pipe input'"
+    },
+    {
+      "step": 2,
+      "sql": "CREATE FILE FORMAT PRODUCTS.INVENTORY.JSON_IN TYPE = JSON"
+    },
+    {
+      "step": 3,
+      "sql": "DESC FILE FORMAT PRODUCTS.INVENTORY.CSV_IN",
+      "columns": [
+        "property",
+        "property_type",
+        "property_value",
+        "property_default"
+      ],
+      "rows": [
+        [
+          "TYPE",
+          "String",
+          "CSV",
+          "CSV"
+        ],
+        [
+          "FIELD_DELIMITER",
+          "String",
+          "|",
+          ","
+        ],
+        [
+          "SKIP_HEADER",
+          "Integer",
+          "1",
+          "0"
+        ]
+      ]
+    },
+    {
+      "step": 4,
+      "sql": "SHOW FILE FORMATS IN SCHEMA PRODUCTS.INVENTORY",
+      "columns": [
+        "name",
+        "type",
+        "comment"
+      ],
+      "rows": [
+        [
+          "CSV_IN",
+          "CSV",
+          "Pipe input"
+        ],
+        [
+          "JSON_IN",
+          "JSON",
+          ""
+        ]
+      ]
+    },
+    {
+      "step": 5,
+      "sql": "SHOW FILE FORMATS LIKE 'CSV%' IN SCHEMA PRODUCTS.INVENTORY",
+      "columns": [
+        "name",
+        "type",
+        "comment"
+      ],
+      "rows": [
+        [
+          "CSV_IN",
+          "CSV",
+          "Pipe input"
+        ]
+      ]
+    },
+    {
+      "step": 6,
+      "sql": "SHOW FILE FORMATS LIKE 'NONE%' IN SCHEMA PRODUCTS.INVENTORY",
+      "columns": [
+        "name",
+        "type",
+        "comment"
+      ],
+      "rows": []
+    },
+    {
+      "step": 7,
+      "sql": "CREATE STAGE PRODUCTS.INVENTORY.INBOX DIRECTORY = (ENABLE = TRUE) COMMENT = 'Input files'"
+    },
+    {
+      "step": 8,
+      "sql": "CREATE STAGE PRODUCTS.INVENTORY.LOCAL_OUT"
+    },
+    {
+      "step": 9,
+      "sql": "ALTER STAGE PRODUCTS.INVENTORY.INBOX SET STAGE_UNDROP_RETENTION_TIME_IN_DAYS = 1"
+    },
+    {
+      "step": 10,
+      "sql": "DESC STAGE PRODUCTS.INVENTORY.INBOX",
+      "columns": [
+        "parent_property",
+        "property",
+        "property_type",
+        "property_value",
+        "property_default"
+      ],
+      "rows": [
+        [
+          "STAGE_FILE_FORMAT",
+          "TYPE",
+          "String",
+          "CSV",
+          "CSV"
+        ],
+        [
+          "STAGE_FILE_FORMAT",
+          "FIELD_DELIMITER",
+          "String",
+          ",",
+          ","
+        ],
+        [
+          "STAGE_FILE_FORMAT",
+          "SKIP_HEADER",
+          "Integer",
+          "0",
+          "0"
+        ],
+        [
+          "DIRECTORY",
+          "ENABLE",
+          "Boolean",
+          "true",
+          "false"
+        ],
+        [
+          "DIRECTORY",
+          "AUTO_REFRESH",
+          "Boolean",
+          "false",
+          "false"
+        ]
+      ]
+    },
+    {
+      "step": 11,
+      "sql": "SHOW STAGES IN SCHEMA PRODUCTS.INVENTORY",
+      "columns": [
+        "name",
+        "type",
+        "comment",
+        "directory_enabled"
+      ],
+      "rows": [
+        [
+          "INBOX",
+          "INTERNAL",
+          "Input files",
+          "Y"
+        ],
+        [
+          "LOCAL_OUT",
+          "INTERNAL",
+          "",
+          "N"
+        ]
+      ]
+    },
+    {
+      "step": 12,
+      "sql": "SHOW STAGES LIKE 'IN%' IN SCHEMA PRODUCTS.INVENTORY",
+      "columns": [
+        "name",
+        "type",
+        "comment",
+        "directory_enabled"
+      ],
+      "rows": [
+        [
+          "INBOX",
+          "INTERNAL",
+          "Input files",
+          "Y"
+        ]
+      ]
+    },
+    {
+      "step": 13,
+      "sql": "COPY INTO @PRODUCTS.INVENTORY.INBOX/left.csv FROM (SELECT 7, -3) FILE_FORMAT = (TYPE = CSV COMPRESSION = NONE) SINGLE = TRUE"
+    },
+    {
+      "step": 14,
+      "sql": "COPY INTO @PRODUCTS.INVENTORY.INBOX/right.csv FROM (SELECT 2, 11) FILE_FORMAT = (TYPE = CSV COMPRESSION = NONE) SINGLE = TRUE"
+    },
+    {
+      "step": 15,
+      "sql": "COPY INTO @PRODUCTS.INVENTORY.INBOX/gone.csv FROM (SELECT 9, 8) FILE_FORMAT = (TYPE = CSV COMPRESSION = NONE) SINGLE = TRUE"
+    },
+    {
+      "step": 16,
+      "sql": "LIST @PRODUCTS.INVENTORY.INBOX",
+      "columns": [
+        "file"
+      ],
+      "rows": [
+        [
+          "gone.csv"
+        ],
+        [
+          "left.csv"
+        ],
+        [
+          "right.csv"
+        ]
+      ]
+    },
+    {
+      "step": 17,
+      "sql": "REMOVE @PRODUCTS.INVENTORY.INBOX/gone.csv"
+    },
+    {
+      "step": 18,
+      "sql": "LIST @PRODUCTS.INVENTORY.INBOX",
+      "columns": [
+        "file"
+      ],
+      "rows": [
+        [
+          "left.csv"
+        ],
+        [
+          "right.csv"
+        ]
+      ]
+    },
+    {
+      "step": 19,
+      "sql": "SELECT $1::INT, $2::INT FROM @PRODUCTS.INVENTORY.INBOX/left.csv",
+      "rows": [
+        [
+          "7",
+          "-3"
+        ]
+      ]
+    },
+    {
+      "step": 20,
+      "sql": "SELECT $1::INT, $2::INT FROM @PRODUCTS.INVENTORY.INBOX/right.csv",
+      "rows": [
+        [
+          "2",
+          "11"
+        ]
+      ]
+    },
+    {
+      "step": 21,
+      "sql": "SELECT $1::INT, $2::INT FROM @PRODUCTS.INVENTORY.INBOX ORDER BY 1, 2",
+      "rows": [
+        [
+          "2",
+          "11"
+        ],
+        [
+          "7",
+          "-3"
+        ]
+      ]
+    },
+    {
+      "step": 22,
+      "sql": "ALTER STAGE PRODUCTS.INVENTORY.INBOX REFRESH"
+    },
+    {
+      "step": 23,
+      "sql": "SELECT RELATIVE_PATH FROM DIRECTORY(@PRODUCTS.INVENTORY.INBOX) ORDER BY 1",
+      "rows": [
+        [
+          "left.csv"
+        ],
+        [
+          "right.csv"
+        ]
+      ]
+    },
+    {
+      "step": 24,
+      "sql": "DROP STAGE PRODUCTS.INVENTORY.INBOX"
+    },
+    {
+      "step": 25,
+      "sql": "SHOW STAGES LIKE 'IN%' IN SCHEMA PRODUCTS.INVENTORY",
+      "columns": [
+        "name",
+        "type",
+        "comment",
+        "directory_enabled"
+      ],
+      "rows": []
+    },
+    {
+      "step": 26,
+      "sql": "UNDROP STAGE PRODUCTS.INVENTORY.INBOX"
+    },
+    {
+      "step": 27,
+      "sql": "SHOW STAGES LIKE 'IN%' IN SCHEMA PRODUCTS.INVENTORY",
+      "columns": [
+        "name",
+        "type",
+        "comment",
+        "directory_enabled"
+      ],
+      "rows": [
+        [
+          "INBOX",
+          "INTERNAL",
+          "Input files",
+          "Y"
+        ]
+      ]
+    },
+    {
+      "step": 28,
+      "sql": "DESC STAGE PRODUCTS.INVENTORY.INBOX",
+      "columns": [
+        "parent_property",
+        "property",
+        "property_type",
+        "property_value",
+        "property_default"
+      ],
+      "rows": [
+        [
+          "STAGE_FILE_FORMAT",
+          "TYPE",
+          "String",
+          "CSV",
+          "CSV"
+        ],
+        [
+          "STAGE_FILE_FORMAT",
+          "FIELD_DELIMITER",
+          "String",
+          ",",
+          ","
+        ],
+        [
+          "STAGE_FILE_FORMAT",
+          "SKIP_HEADER",
+          "Integer",
+          "0",
+          "0"
+        ],
+        [
+          "DIRECTORY",
+          "ENABLE",
+          "Boolean",
+          "true",
+          "false"
+        ],
+        [
+          "DIRECTORY",
+          "AUTO_REFRESH",
+          "Boolean",
+          "false",
+          "false"
+        ]
+      ]
+    },
+    {
+      "step": 29,
+      "sql": "LIST @PRODUCTS.INVENTORY.INBOX",
+      "columns": [
+        "file"
+      ],
+      "rows": [
+        [
+          "left.csv"
+        ],
+        [
+          "right.csv"
+        ]
+      ]
+    },
+    {
+      "step": 30,
+      "sql": "SELECT $1::INT, $2::INT FROM @PRODUCTS.INVENTORY.INBOX ORDER BY 1, 2",
+      "rows": [
+        [
+          "2",
+          "11"
+        ],
+        [
+          "7",
+          "-3"
+        ]
+      ]
+    },
+    {
+      "step": 31,
+      "sql": "SELECT $1::INT, $2::INT FROM @PRODUCTS.INVENTORY.INBOX/left.csv",
+      "rows": [
+        [
+          "7",
+          "-3"
+        ]
+      ]
+    },
+    {
+      "step": 32,
+      "sql": "SELECT $1::INT, $2::INT FROM @PRODUCTS.INVENTORY.INBOX/right.csv",
+      "rows": [
+        [
+          "2",
+          "11"
+        ]
+      ]
+    },
+    {
+      "step": 33,
+      "sql": "SELECT RELATIVE_PATH FROM DIRECTORY(@PRODUCTS.INVENTORY.INBOX) ORDER BY 1",
+      "rows": [
+        [
+          "left.csv"
+        ],
+        [
+          "right.csv"
+        ]
+      ]
+    }
+  ],
+  "forms": {
+    "sf.ddl.desc-file-format": [
+      3
+    ],
+    "sf.ddl.show-file-formats": [
+      4,
+      5,
+      6
+    ],
+    "sf.ddl.desc-stage": [
+      10,
+      28
+    ],
+    "sf.ddl.show-stages": [
+      11,
+      12,
+      25,
+      27
+    ],
+    "sf.dml.list.internalstage-externalstage": [
+      16,
+      18,
+      29
+    ],
+    "sf.ddl.undrop-stage": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ]
+  }
+}
