@@ -313,7 +313,6 @@ query = "SELECT k, TO_JSON(v) AS j FROM input ORDER BY v NULLS LAST, k"
 order = "ordered"
 tags = ["null", "json-null", "ties", "mixed-types"]
 origin = "generated: variant_order@1"
-expected_divergence = "array_sort_order"
 
 [[case]]
 id = "order_by_desc_containers"
@@ -333,7 +332,6 @@ query = "SELECT k, TO_JSON(v) AS j FROM input ORDER BY v DESC NULLS FIRST, k"
 order = "ordered"
 tags = ["null", "json-null", "ties", "mixed-types"]
 origin = "generated: variant_order@1"
-expected_divergence = "array_sort_order"
 
 [[case]]
 id = "min_max_containers"
@@ -353,7 +351,6 @@ query = "SELECT TO_JSON(MIN(v)) AS mn, TO_JSON(MAX(v)) AS mx FROM input"
 order = "ordered"
 tags = ["null", "json-null"]
 origin = "generated: variant_order@1"
-expected_divergence = "array_sort_order"
 
 [[case]]
 id = "min_by_max_by_containers"
@@ -373,7 +370,6 @@ query = "SELECT MIN_BY(k, v) AS lo, MAX_BY(k, v) AS hi FROM input"
 order = "ordered"
 tags = ["null", "json-null"]
 origin = "generated: variant_order@1"
-expected_divergence = "array_sort_order"
 
 [[case]]
 id = "array_agg_ordered_containers"
@@ -393,7 +389,6 @@ query = "SELECT ARRAY_AGG(k) WITHIN GROUP (ORDER BY v, k) AS ks FROM input"
 order = "ordered"
 tags = ["null", "json-null"]
 origin = "generated: variant_order@1"
-expected_divergence = "array_sort_order"
 
 [[case]]
 id = "order_by_mixed"
@@ -415,7 +410,6 @@ query = "SELECT k, TO_JSON(v) AS j FROM input ORDER BY v NULLS LAST, k"
 order = "ordered"
 tags = ["null", "json-null", "ties", "mixed-types"]
 origin = "generated: variant_order@1"
-expected_divergence = "array_sort_order"
 
 [[case]]
 id = "order_by_desc_mixed"
@@ -437,7 +431,6 @@ query = "SELECT k, TO_JSON(v) AS j FROM input ORDER BY v DESC NULLS FIRST, k"
 order = "ordered"
 tags = ["null", "json-null", "ties", "mixed-types"]
 origin = "generated: variant_order@1"
-expected_divergence = "array_sort_order"
 
 [[case]]
 id = "min_max_mixed"
@@ -480,7 +473,6 @@ query = "SELECT MIN_BY(k, v) AS lo, MAX_BY(k, v) AS hi FROM input"
 order = "ordered"
 tags = ["null", "json-null"]
 origin = "generated: variant_order@1"
-expected_divergence = "array_sort_order"
 
 [[case]]
 id = "array_agg_ordered_mixed"
@@ -502,4 +494,3 @@ query = "SELECT ARRAY_AGG(k) WITHIN GROUP (ORDER BY v, k) AS ks FROM input"
 order = "ordered"
 tags = ["null", "json-null"]
 origin = "generated: variant_order@1"
-expected_divergence = "array_sort_order"
