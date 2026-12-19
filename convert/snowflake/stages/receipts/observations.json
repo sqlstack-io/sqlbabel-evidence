@@ -1,0 +1,362 @@
+{
+  "format": "sqlbabel-stage-observations/1",
+  "duckdb_version": "2.0.0",
+  "scope": "One synthetic Snowflake session. PRODUCTS.INVENTORY replaces the scratch schema. All 27 commands succeeded. Counts are cursor row counts. Only steps 11, 14, 19 and 21 retain values. Counts alone do not verify metadata, listing contents or retention settings.",
+  "comparison": "Each first observed command and each offline example refused separately in default, strict and allow-differences modes. DuckDB parsing does not establish equivalence.",
+  "offline_scope": "The case identifiers refer to the pinned Snowflake syntax cases and receipts. Source phases describe syntax checks only. No file transfer, deployment or schema inference is inferred from these examples.",
+  "steps": [
+    {
+      "step": 1,
+      "sql": "CREATE FILE FORMAT PRODUCTS.INVENTORY.CSV_IN TYPE = CSV FIELD_DELIMITER = '|'",
+      "row_count": 1
+    },
+    {
+      "step": 2,
+      "sql": "DESC FILE FORMAT PRODUCTS.INVENTORY.CSV_IN",
+      "row_count": 24
+    },
+    {
+      "step": 3,
+      "sql": "SHOW FILE FORMATS IN SCHEMA PRODUCTS.INVENTORY",
+      "row_count": 1
+    },
+    {
+      "step": 4,
+      "sql": "CREATE STAGE PRODUCTS.INVENTORY.INBOX",
+      "row_count": 1
+    },
+    {
+      "step": 5,
+      "sql": "ALTER STAGE PRODUCTS.INVENTORY.INBOX SET DIRECTORY = (ENABLE = TRUE)",
+      "row_count": 1
+    },
+    {
+      "step": 6,
+      "sql": "DESC STAGE PRODUCTS.INVENTORY.INBOX",
+      "row_count": 35
+    },
+    {
+      "step": 7,
+      "sql": "SHOW STAGES IN SCHEMA PRODUCTS.INVENTORY",
+      "row_count": 1
+    },
+    {
+      "step": 8,
+      "sql": "COPY INTO @PRODUCTS.INVENTORY.INBOX/rows.csv FROM (SELECT 7, -3) FILE_FORMAT = (TYPE = CSV COMPRESSION = NONE) SINGLE = TRUE",
+      "row_count": 1
+    },
+    {
+      "step": 9,
+      "sql": "LIST @PRODUCTS.INVENTORY.INBOX",
+      "row_count": 1
+    },
+    {
+      "step": 10,
+      "sql": "ALTER STAGE PRODUCTS.INVENTORY.INBOX REFRESH",
+      "row_count": 1
+    },
+    {
+      "step": 11,
+      "sql": "SELECT RELATIVE_PATH FROM DIRECTORY(@PRODUCTS.INVENTORY.INBOX)",
+      "row_count": 1,
+      "observation": [
+        [
+          "rows.csv"
+        ]
+      ]
+    },
+    {
+      "step": 12,
+      "sql": "CREATE STAGE PRODUCTS.INVENTORY.LOCAL_OUT",
+      "row_count": 1
+    },
+    {
+      "step": 13,
+      "sql": "COPY FILES INTO @PRODUCTS.INVENTORY.LOCAL_OUT FROM (SELECT FILE_URL, 'copy.csv' FROM DIRECTORY(@PRODUCTS.INVENTORY.INBOX))",
+      "row_count": 1
+    },
+    {
+      "step": 14,
+      "sql": "SELECT $1::INT, $2::INT FROM @PRODUCTS.INVENTORY.LOCAL_OUT/copy.csv",
+      "row_count": 1,
+      "observation": [
+        [
+          "7",
+          "-3"
+        ]
+      ]
+    },
+    {
+      "step": 15,
+      "sql": "REMOVE @PRODUCTS.INVENTORY.LOCAL_OUT/copy.csv",
+      "row_count": 1
+    },
+    {
+      "step": 16,
+      "sql": "REMOVE @PRODUCTS.INVENTORY.INBOX/rows.csv",
+      "row_count": 1
+    },
+    {
+      "step": 17,
+      "sql": "CREATE TAG PRODUCTS.INVENTORY.LABEL",
+      "row_count": 1
+    },
+    {
+      "step": 18,
+      "sql": "ALTER STAGE PRODUCTS.INVENTORY.INBOX SET TAG PRODUCTS.INVENTORY.LABEL = 'local'",
+      "row_count": 1
+    },
+    {
+      "step": 19,
+      "sql": "SELECT SYSTEM$GET_TAG('PRODUCTS.INVENTORY.LABEL', 'PRODUCTS.INVENTORY.INBOX', 'STAGE')",
+      "row_count": 1,
+      "observation": [
+        [
+          "local"
+        ]
+      ]
+    },
+    {
+      "step": 20,
+      "sql": "ALTER STAGE PRODUCTS.INVENTORY.INBOX UNSET TAG PRODUCTS.INVENTORY.LABEL",
+      "row_count": 1
+    },
+    {
+      "step": 21,
+      "sql": "SELECT SYSTEM$GET_TAG('PRODUCTS.INVENTORY.LABEL', 'PRODUCTS.INVENTORY.INBOX', 'STAGE') AS REMOVED",
+      "row_count": 1,
+      "observation": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "step": 22,
+      "sql": "CREATE STAGE PRODUCTS.INVENTORY.LOCAL_IN",
+      "row_count": 1
+    },
+    {
+      "step": 23,
+      "sql": "ALTER STAGE PRODUCTS.INVENTORY.LOCAL_IN SET STAGE_UNDROP_RETENTION_TIME_IN_DAYS = 1",
+      "row_count": 1
+    },
+    {
+      "step": 24,
+      "sql": "DROP STAGE PRODUCTS.INVENTORY.LOCAL_IN",
+      "row_count": 1
+    },
+    {
+      "step": 25,
+      "sql": "UNDROP STAGE PRODUCTS.INVENTORY.LOCAL_IN",
+      "row_count": 1
+    },
+    {
+      "step": 26,
+      "sql": "ALTER STAGE PRODUCTS.INVENTORY.LOCAL_IN UNSET STAGE_UNDROP_RETENTION_TIME_IN_DAYS",
+      "row_count": 1
+    },
+    {
+      "step": 27,
+      "sql": "SHOW STAGES LIKE 'LOCAL_IN' IN SCHEMA PRODUCTS.INVENTORY",
+      "row_count": 1
+    }
+  ],
+  "observed": {
+    "sf.ddl.desc-file-format": {
+      "steps": [
+        2
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.show-file-formats": {
+      "steps": [
+        3
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-stage.set-directory-enable-true": {
+      "steps": [
+        5,
+        6,
+        11
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.desc-stage": {
+      "steps": [
+        6
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.show-stages": {
+      "steps": [
+        7,
+        27
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.dml.list.internalstage-externalstage": {
+      "steps": [
+        9
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-stage.refresh": {
+      "steps": [
+        10,
+        11
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.dml.copy-files.from-select-from": {
+      "steps": [
+        13,
+        14
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-stage.set-tag": {
+      "steps": [
+        18,
+        19
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-stage.unset-tag": {
+      "steps": [
+        20,
+        21
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.undrop-stage": {
+      "steps": [
+        25,
+        27
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.alter-stage.unset-stage-undrop-retention-time-in-days": {
+      "steps": [
+        26
+      ],
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    }
+  },
+  "offline": {
+    "sf.ddl.alter-stage.set.syntax": {
+      "case_id": "sf.ddl.alter-stage.set.syntax.k325a8f3f1008",
+      "sql": "ALTER STAGE v1 SET STORAGE_INTEGRATION = i1 ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "A storage integration controls access to external files.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-external-table.cloudproviderparams-location-externalstage-partition-type.syntax": {
+      "case_id": "sf.ddl.create-external-table.cloudproviderparams-location-externalstage-partition-type.syntax.kfbd8afde6213",
+      "sql": "CREATE EXTERNAL TABLE v1 ( v1 INT AS 1 ) LOCATION = @s1 PARTITION_TYPE = USER_SPECIFIED FILE_FORMAT = ( FORMAT_NAME = 'm' ) TABLE_FORMAT = DELTA ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "Reading a local Parquet file cannot resolve Delta transaction history.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-file-format.define-file-format": {
+      "case_id": "sf.ddl.create-file-format.define-file-format.k4e9ef8ccd8fa",
+      "sql": "DEFINE FILE FORMAT d1.s1.v1 ;",
+      "source_phase": "accepted",
+      "outcome": "refused",
+      "reason": "A deployment declaration does not create a named reader in DuckDB.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.ddl.create-stage.define-stage": {
+      "case_id": "sf.ddl.create-stage.define-stage.ka9c98dab97d8",
+      "sql": "DEFINE STAGE d1.s1.v1 ;",
+      "source_phase": "accepted",
+      "outcome": "refused",
+      "reason": "The deployment plan controls stage creation and replacement.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.dml.get": {
+      "case_id": "sf.dml.get.k4d31e394faee",
+      "sql": "GET @~ file:///tmp/d1/ ;",
+      "source_phase": "accepted",
+      "outcome": "refused",
+      "reason": "GET writes client files from the user stage.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.dml.put": {
+      "case_id": "sf.dml.put.kd6504ed97cf6",
+      "sql": "PUT file:///tmp/d1/f1.csv @~ ;",
+      "source_phase": "accepted",
+      "outcome": "refused",
+      "reason": "PUT transfers client files to the user stage.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    "sf.functions.infer-schema": {
+      "case_id": "sf.functions.infer-schema.k58f38adc0b85",
+      "sql": "SELECT * FROM TABLE ( INFER_SCHEMA ( LOCATION => '@s1' , FILE_FORMAT => 'm' , FILES => ( 'm' ) , IGNORE_CASE => FALSE , MAX_FILE_COUNT => 1 , MAX_RECORDS_PER_FILE => 2 , KIND => 'm' ) ) ;",
+      "source_phase": "semantic_error",
+      "outcome": "refused",
+      "reason": "The standalone call requires staged files and a named format. A bound Parquet view does not return the schema report.",
+      "duckdb_parse": "parser_error",
+      "refusals": [
+        "SBL0002"
+      ]
+    }
+  }
+}
