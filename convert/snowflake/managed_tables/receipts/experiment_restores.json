@@ -1,0 +1,269 @@
+{
+  "format": "sqlbabel-source-observations/1",
+  "scope": "Snowflake rejected the listing in a separate session. Steps 2 through 38 share one session. Database names, warehouse, markers and backup identifiers are placeholders. Cleanup between examples is omitted. No DuckDB comparison.",
+  "limits": "The import errors describe only these invalid identifiers. The policy checks do not test enforcement. Each backup set held one manual backup and was removed before the next example. DESC retains only column names and types. Empty restores do not establish populated data recovery.",
+  "steps": [
+    {
+      "step": 1,
+      "sql": "CREATE DATABASE RESTORED FROM LISTING 'INVALID!EXAMPLE'",
+      "errno": 904,
+      "sqlstate": "42000"
+    },
+    {
+      "step": 2,
+      "sql": "CREATE DATABASE RESTORED FROM SHARE \"INVALID!EXAMPLE\".\"MISSING!EXAMPLE\"",
+      "errno": 2003,
+      "sqlstate": "02000"
+    },
+    {
+      "step": 3,
+      "sql": "CREATE DATABASE PRODUCTS DATA_RETENTION_TIME_IN_DAYS = 0 COMMENT = 'EXAMPLE'"
+    },
+    {
+      "step": 4,
+      "sql": "CREATE SCHEMA PRODUCTS.SAMPLES COMMENT = 'EXAMPLE'"
+    },
+    {
+      "step": 5,
+      "sql": "CREATE EXPERIMENT PRODUCTS.SAMPLES.ITEMS"
+    },
+    {
+      "step": 6,
+      "sql": "ALTER EXPERIMENT PRODUCTS.SAMPLES.ITEMS ADD RUN EXAMPLE_RUN"
+    },
+    {
+      "step": 7,
+      "sql": "ALTER EXPERIMENT PRODUCTS.SAMPLES.ITEMS MODIFY RUN EXAMPLE_RUN ADD PARAMETERS=$$[{\"name\":\"unit\",\"value\":\"box\"}]$$"
+    },
+    {
+      "step": 8,
+      "sql": "ALTER EXPERIMENT PRODUCTS.SAMPLES.ITEMS MODIFY RUN EXAMPLE_RUN ADD METRICS=$$[{\"name\":\"quantity\",\"value\":7.5,\"step\":0}]$$"
+    },
+    {
+      "step": 9,
+      "sql": "ALTER EXPERIMENT PRODUCTS.SAMPLES.ITEMS COMMIT RUN EXAMPLE_RUN WITH STATUS='FINISHED'"
+    },
+    {
+      "step": 10,
+      "sql": "SHOW RUN PARAMETERS IN EXPERIMENT PRODUCTS.SAMPLES.ITEMS RUN EXAMPLE_RUN",
+      "columns": [
+        "run_name",
+        "name",
+        "value"
+      ],
+      "rows": [
+        [
+          "EXAMPLE_RUN",
+          "unit",
+          "box"
+        ]
+      ]
+    },
+    {
+      "step": 11,
+      "sql": "SHOW RUN METRICS IN EXPERIMENT PRODUCTS.SAMPLES.ITEMS RUN EXAMPLE_RUN",
+      "columns": [
+        "run_name",
+        "name",
+        "step",
+        "value"
+      ],
+      "rows": [
+        [
+          "EXAMPLE_RUN",
+          "quantity",
+          "0",
+          "7.5"
+        ]
+      ]
+    },
+    {
+      "step": 12,
+      "sql": "CREATE FEATURE POLICY PRODUCTS.PUBLIC.BLOCK_TASKS BLOCKED_OBJECT_TYPES_FOR_CREATION = (TASKS) COMMENT = 'EXAMPLE'"
+    },
+    {
+      "step": 13,
+      "sql": "ALTER DATABASE PRODUCTS SET FEATURE POLICY PRODUCTS.PUBLIC.BLOCK_TASKS"
+    },
+    {
+      "step": 14,
+      "sql": "ALTER DATABASE PRODUCTS UNSET FEATURE POLICY"
+    },
+    {
+      "step": 15,
+      "sql": "CREATE DATABASE INVENTORY DATA_RETENTION_TIME_IN_DAYS = 0 COMMENT = 'EXAMPLE'"
+    },
+    {
+      "step": 16,
+      "sql": "CREATE SCHEMA INVENTORY.SAMPLES COMMENT = 'EXAMPLE'"
+    },
+    {
+      "step": 17,
+      "sql": "CREATE TABLE INVENTORY.SAMPLES.ITEMS (ID INT) COMMENT = 'EXAMPLE'"
+    },
+    {
+      "step": 18,
+      "sql": "CREATE BACKUP SET PRODUCTS.PUBLIC.SNAPSHOT FOR TABLE INVENTORY.SAMPLES.ITEMS COMMENT = 'EXAMPLE'"
+    },
+    {
+      "step": 19,
+      "sql": "ALTER BACKUP SET PRODUCTS.PUBLIC.SNAPSHOT ADD BACKUP"
+    },
+    {
+      "step": 20,
+      "sql": "SHOW BACKUPS IN BACKUP SET PRODUCTS.PUBLIC.SNAPSHOT",
+      "row_count": 1
+    },
+    {
+      "step": 21,
+      "sql": "CREATE TABLE PRODUCTS.PUBLIC.COPY_ITEMS FROM BACKUP SET PRODUCTS.PUBLIC.SNAPSHOT IDENTIFIER '12345678-1234-5678-90ab-1234567890ab'"
+    },
+    {
+      "step": 22,
+      "sql": "DESC TABLE PRODUCTS.PUBLIC.COPY_ITEMS",
+      "columns": [
+        "name",
+        "type"
+      ],
+      "rows": [
+        [
+          "ID",
+          "NUMBER(38,0)"
+        ]
+      ]
+    },
+    {
+      "step": 23,
+      "sql": "CREATE BACKUP SET PRODUCTS.PUBLIC.SNAPSHOT FOR SCHEMA INVENTORY.SAMPLES COMMENT = 'EXAMPLE'"
+    },
+    {
+      "step": 24,
+      "sql": "ALTER BACKUP SET PRODUCTS.PUBLIC.SNAPSHOT ADD BACKUP"
+    },
+    {
+      "step": 25,
+      "sql": "SHOW BACKUPS IN BACKUP SET PRODUCTS.PUBLIC.SNAPSHOT",
+      "row_count": 1
+    },
+    {
+      "step": 26,
+      "sql": "CREATE SCHEMA PRODUCTS.COPY_SCHEMA FROM BACKUP SET PRODUCTS.PUBLIC.SNAPSHOT IDENTIFIER '12345678-1234-5678-90ab-1234567890ab'"
+    },
+    {
+      "step": 27,
+      "sql": "DESC TABLE PRODUCTS.COPY_SCHEMA.ITEMS",
+      "columns": [
+        "name",
+        "type"
+      ],
+      "rows": [
+        [
+          "ID",
+          "NUMBER(38,0)"
+        ]
+      ]
+    },
+    {
+      "step": 28,
+      "sql": "CREATE BACKUP SET PRODUCTS.PUBLIC.SNAPSHOT FOR DATABASE INVENTORY COMMENT = 'EXAMPLE'"
+    },
+    {
+      "step": 29,
+      "sql": "ALTER BACKUP SET PRODUCTS.PUBLIC.SNAPSHOT ADD BACKUP"
+    },
+    {
+      "step": 30,
+      "sql": "SHOW BACKUPS IN BACKUP SET PRODUCTS.PUBLIC.SNAPSHOT",
+      "row_count": 1
+    },
+    {
+      "step": 31,
+      "sql": "CREATE DATABASE RESTORED FROM BACKUP SET PRODUCTS.PUBLIC.SNAPSHOT IDENTIFIER '12345678-1234-5678-90ab-1234567890ab'"
+    },
+    {
+      "step": 32,
+      "sql": "DESC TABLE RESTORED.SAMPLES.ITEMS",
+      "columns": [
+        "name",
+        "type"
+      ],
+      "rows": [
+        [
+          "ID",
+          "NUMBER(38,0)"
+        ]
+      ]
+    },
+    {
+      "step": 33,
+      "sql": "CREATE DYNAMIC TABLE INVENTORY.SAMPLES.TOTALS TARGET_LAG = DOWNSTREAM WAREHOUSE = EXAMPLE_COMPUTE REFRESH_MODE = FULL INITIALIZE = ON_CREATE COMMENT = 'EXAMPLE' AS SELECT ID FROM INVENTORY.SAMPLES.ITEMS"
+    },
+    {
+      "step": 34,
+      "sql": "CREATE BACKUP SET PRODUCTS.PUBLIC.SNAPSHOT FOR DYNAMIC TABLE INVENTORY.SAMPLES.TOTALS COMMENT = 'EXAMPLE'"
+    },
+    {
+      "step": 35,
+      "sql": "ALTER BACKUP SET PRODUCTS.PUBLIC.SNAPSHOT ADD BACKUP"
+    },
+    {
+      "step": 36,
+      "sql": "SHOW BACKUPS IN BACKUP SET PRODUCTS.PUBLIC.SNAPSHOT",
+      "row_count": 1
+    },
+    {
+      "step": 37,
+      "sql": "CREATE DYNAMIC TABLE PRODUCTS.PUBLIC.COPY_TOTALS FROM BACKUP SET PRODUCTS.PUBLIC.SNAPSHOT IDENTIFIER '12345678-1234-5678-90ab-1234567890ab'"
+    },
+    {
+      "step": 38,
+      "sql": "DESC TABLE PRODUCTS.PUBLIC.COPY_TOTALS",
+      "columns": [
+        "name",
+        "type"
+      ],
+      "rows": [
+        [
+          "ID",
+          "NUMBER(38,0)"
+        ]
+      ]
+    }
+  ],
+  "forms": {
+    "sf.ddl.alter-database.set-feature-policy": [
+      13
+    ],
+    "sf.ddl.alter-database.unset-feature-policy": [
+      14
+    ],
+    "sf.ddl.create-database.create-database-from-backup": [
+      31,
+      32
+    ],
+    "sf.ddl.create-database.create-database-from-listing": [
+      1
+    ],
+    "sf.ddl.create-database.create-database-from-share": [
+      2
+    ],
+    "sf.ddl.create-dynamic-table.create-dynamic-table-from": [
+      37,
+      38
+    ],
+    "sf.ddl.create-schema.create-schema-from-backup": [
+      26,
+      27
+    ],
+    "sf.ddl.create-table.create-table-from-backup": [
+      21,
+      22
+    ],
+    "sf.ddl.experiment.show-run-metrics-in": [
+      11
+    ],
+    "sf.ddl.experiment.show-run-parameters-in": [
+      10
+    ]
+  }
+}
