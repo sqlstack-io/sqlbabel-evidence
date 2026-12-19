@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.transaction_session.use"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Switch to a qualified schema where the same table name reads only the larger quantities."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (qty INTEGER)", "INSERT INTO items VALUES (1), (7), (9)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["CREATE SCHEMA archive", "CREATE TABLE archive.items AS SELECT qty FROM items WHERE qty > 5", "USE memory.archive"]
+state = [{ table = "items" }]
