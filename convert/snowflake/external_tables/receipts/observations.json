@@ -1,0 +1,582 @@
+{
+  "format": "sqlbabel-external-table-observations/1",
+  "duckdb_version": "2.0.0",
+  "scope": "Synthetic Snowflake session in statement order. Schema, storage URL and integration are placeholders. Only the named DESC and SHOW columns were retained. Counts are cursor row counts, not affected rows.",
+  "stage_type": "Snowflake INFORMATION_SCHEMA.STAGES reports External Named for the original and clone. Preserve both labels verbatim rather than shortening them to External.",
+  "comparison": "DuckDB parses each marked statement without execution. Refusal codes are from SQLBabel in default, strict and allow-differences modes. Reading the local Parquet fixture reproduces the rows at steps 16, 20 and 36, and projecting the partition label reproduces step 31. These controls do not establish remote effects or conversion equivalence.",
+  "fixture": {
+    "file": "one/orders.parquet",
+    "columns": {
+      "ID": [
+        1,
+        2,
+        3
+      ],
+      "UNITS": [
+        4,
+        null,
+        -7
+      ]
+    }
+  },
+  "steps": [
+    {
+      "step": 1,
+      "sql": "CREATE FILE FORMAT TEST_DATA.PUBLIC.FORMAT_PQ TYPE = PARQUET",
+      "row_count": 1
+    },
+    {
+      "step": 2,
+      "sql": "SELECT STAGE_NAME, STAGE_TYPE FROM INFORMATION_SCHEMA.STAGES WHERE STAGE_CATALOG || '.' || STAGE_SCHEMA = 'TEST_DATA.PUBLIC' ORDER BY 1",
+      "row_count": 0,
+      "observation": []
+    },
+    {
+      "step": 3,
+      "sql": "CREATE STAGE TEST_DATA.PUBLIC.LAKE URL = 's3://example.invalid/fixture/' STORAGE_INTEGRATION = fixture_read DIRECTORY = (ENABLE = FALSE) FILE_FORMAT = (TYPE = PARQUET)",
+      "row_count": 1,
+      "form": "sf.ddl.create-stage.create-stage-externalstageparams-directorytableparams",
+      "outcome": "refused",
+      "observed_at": [
+        2,
+        5
+      ],
+      "reason": "DuckDB has no named external stage with a storage integration and directory settings.",
+      "duckdb_parse": "rejected",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    {
+      "step": 4,
+      "sql": "LIST @TEST_DATA.PUBLIC.LAKE",
+      "row_count": 1
+    },
+    {
+      "step": 5,
+      "sql": "SELECT STAGE_NAME, STAGE_TYPE FROM INFORMATION_SCHEMA.STAGES WHERE STAGE_CATALOG || '.' || STAGE_SCHEMA = 'TEST_DATA.PUBLIC' ORDER BY 1",
+      "row_count": 1,
+      "observation": [
+        [
+          "LAKE",
+          "External Named"
+        ]
+      ]
+    },
+    {
+      "step": 6,
+      "sql": "CREATE STAGE TEST_DATA.PUBLIC.COPY_STAGE CLONE TEST_DATA.PUBLIC.LAKE",
+      "row_count": 1,
+      "form": "sf.ddl.create-stage.create-stage-clone",
+      "outcome": "refused",
+      "observed_at": [
+        5,
+        7
+      ],
+      "reason": "Cloning the external stage creates another named catalogue object, not a second file.",
+      "duckdb_parse": "rejected",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    {
+      "step": 7,
+      "sql": "SELECT STAGE_NAME, STAGE_TYPE FROM INFORMATION_SCHEMA.STAGES WHERE STAGE_CATALOG || '.' || STAGE_SCHEMA = 'TEST_DATA.PUBLIC' ORDER BY 1",
+      "row_count": 2,
+      "observation": [
+        [
+          "COPY_STAGE",
+          "External Named"
+        ],
+        [
+          "LAKE",
+          "External Named"
+        ]
+      ]
+    },
+    {
+      "step": 8,
+      "sql": "SELECT STAGE_NAME, COMMENT FROM INFORMATION_SCHEMA.STAGES WHERE STAGE_CATALOG || '.' || STAGE_SCHEMA = 'TEST_DATA.PUBLIC' ORDER BY 1",
+      "row_count": 2,
+      "observation": [
+        [
+          "COPY_STAGE",
+          null
+        ],
+        [
+          "LAKE",
+          null
+        ]
+      ]
+    },
+    {
+      "step": 9,
+      "sql": "CREATE OR ALTER STAGE TEST_DATA.PUBLIC.LAKE URL = 's3://example.invalid/fixture/' STORAGE_INTEGRATION = fixture_read FILE_FORMAT = (TYPE = PARQUET) COMMENT = 'orders'",
+      "row_count": 1,
+      "form": "sf.ddl.create-stage.create-or-alter-stage.create-or-alter-stage",
+      "outcome": "refused",
+      "observed_at": [
+        8,
+        10
+      ],
+      "reason": "A stage comment changes without modifying the clone or its files.",
+      "duckdb_parse": "rejected",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    {
+      "step": 10,
+      "sql": "SELECT STAGE_NAME, COMMENT FROM INFORMATION_SCHEMA.STAGES WHERE STAGE_CATALOG || '.' || STAGE_SCHEMA = 'TEST_DATA.PUBLIC' ORDER BY 1",
+      "row_count": 2,
+      "observation": [
+        [
+          "COPY_STAGE",
+          null
+        ],
+        [
+          "LAKE",
+          "orders"
+        ]
+      ]
+    },
+    {
+      "step": 11,
+      "sql": "SELECT TABLE_NAME, FILE_FORMAT_TYPE FROM INFORMATION_SCHEMA.EXTERNAL_TABLES WHERE TABLE_CATALOG || '.' || TABLE_SCHEMA = 'TEST_DATA.PUBLIC' ORDER BY 1",
+      "row_count": 0,
+      "observation": []
+    },
+    {
+      "step": 12,
+      "sql": "CREATE EXTERNAL TABLE TEST_DATA.PUBLIC.ORDERS (ID INT AS (VALUE:ID::INT), UNITS INT AS (VALUE:UNITS::INT)) LOCATION = @TEST_DATA.PUBLIC.LAKE REFRESH_ON_CREATE = FALSE AUTO_REFRESH = FALSE FILE_FORMAT = (TYPE = PARQUET)",
+      "row_count": 1,
+      "form": "sf.ddl.create-external-table.cloudproviderparams-location-externalstage-file-format",
+      "outcome": "measured_read",
+      "observed_at": [
+        13,
+        14,
+        16,
+        20
+      ],
+      "reason": "Measure the explicit integer projection after file registration and refresh. The view alone cannot preserve the initially empty registration.",
+      "duckdb_parse": "rejected",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    {
+      "step": 13,
+      "sql": "SELECT TABLE_NAME, FILE_FORMAT_TYPE FROM INFORMATION_SCHEMA.EXTERNAL_TABLES WHERE TABLE_CATALOG || '.' || TABLE_SCHEMA = 'TEST_DATA.PUBLIC' ORDER BY 1",
+      "row_count": 1,
+      "observation": [
+        [
+          "ORDERS",
+          "PARQUET"
+        ]
+      ]
+    },
+    {
+      "step": 14,
+      "sql": "SELECT ID, UNITS FROM TEST_DATA.PUBLIC.ORDERS ORDER BY ID",
+      "row_count": 0,
+      "observation": []
+    },
+    {
+      "step": 15,
+      "sql": "ALTER EXTERNAL TABLE TEST_DATA.PUBLIC.ORDERS ADD FILES ('one/orders.parquet')",
+      "row_count": 1,
+      "form": "sf.ddl.alter-external-table.add-files",
+      "outcome": "refused",
+      "observed_at": [
+        14,
+        16
+      ],
+      "reason": "Adding a file registers three rows without writing the file.",
+      "duckdb_parse": "rejected",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    {
+      "step": 16,
+      "sql": "SELECT ID, UNITS FROM TEST_DATA.PUBLIC.ORDERS ORDER BY ID",
+      "row_count": 3,
+      "observation": [
+        [
+          "1",
+          "4"
+        ],
+        [
+          "2",
+          null
+        ],
+        [
+          "3",
+          "-7"
+        ]
+      ]
+    },
+    {
+      "step": 17,
+      "sql": "ALTER EXTERNAL TABLE TEST_DATA.PUBLIC.ORDERS REMOVE FILES ('one/orders.parquet')",
+      "row_count": 1,
+      "form": "sf.ddl.alter-external-table.remove-files",
+      "outcome": "refused",
+      "observed_at": [
+        16,
+        18
+      ],
+      "reason": "Deregistering the file hides the rows while leaving the file intact.",
+      "duckdb_parse": "rejected",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    {
+      "step": 18,
+      "sql": "SELECT ID, UNITS FROM TEST_DATA.PUBLIC.ORDERS ORDER BY ID",
+      "row_count": 0,
+      "observation": []
+    },
+    {
+      "step": 19,
+      "sql": "ALTER EXTERNAL TABLE TEST_DATA.PUBLIC.ORDERS REFRESH",
+      "row_count": 1,
+      "form": "sf.ddl.alter-external-table.refresh",
+      "outcome": "refused",
+      "observed_at": [
+        18,
+        20
+      ],
+      "reason": "Refresh rediscovers the file after its registration was removed.",
+      "duckdb_parse": "rejected",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    {
+      "step": 20,
+      "sql": "SELECT ID, UNITS FROM TEST_DATA.PUBLIC.ORDERS ORDER BY ID",
+      "row_count": 3,
+      "observation": [
+        [
+          "1",
+          "4"
+        ],
+        [
+          "2",
+          null
+        ],
+        [
+          "3",
+          "-7"
+        ]
+      ]
+    },
+    {
+      "step": 21,
+      "sql": "SELECT REGEXP_INSTR(GET_DDL('TABLE', 'TEST_DATA.PUBLIC.ORDERS'), 'AUTO_REFRESH[ ]*=[ ]*FALSE', 1, 1, 0, 'i') > 0",
+      "row_count": 1,
+      "observation": [
+        [
+          "True"
+        ]
+      ]
+    },
+    {
+      "step": 22,
+      "sql": "ALTER EXTERNAL TABLE TEST_DATA.PUBLIC.ORDERS SET AUTO_REFRESH = FALSE",
+      "row_count": 1,
+      "form": "sf.ddl.alter-external-table.set",
+      "outcome": "refused",
+      "observed_at": [
+        21,
+        23
+      ],
+      "reason": "DuckDB has no managed refresh setting. Only disabling an already disabled setting was observed.",
+      "duckdb_parse": "rejected",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    {
+      "step": 23,
+      "sql": "SELECT REGEXP_INSTR(GET_DDL('TABLE', 'TEST_DATA.PUBLIC.ORDERS'), 'AUTO_REFRESH[ ]*=[ ]*FALSE', 1, 1, 0, 'i') > 0",
+      "row_count": 1,
+      "observation": [
+        [
+          "True"
+        ]
+      ]
+    },
+    {
+      "step": 24,
+      "sql": "DESC EXTERNAL TABLE TEST_DATA.PUBLIC.ORDERS",
+      "row_count": 3,
+      "observation": {
+        "columns": [
+          "name",
+          "type"
+        ],
+        "rows": [
+          [
+            "VALUE",
+            "VARIANT"
+          ],
+          [
+            "ID",
+            "NUMBER(38,0)"
+          ],
+          [
+            "UNITS",
+            "NUMBER(38,0)"
+          ]
+        ]
+      },
+      "form": "sf.ddl.desc-external-table",
+      "outcome": "refused",
+      "observed_at": [
+        24
+      ],
+      "reason": "Describing this external table exposes the virtual VALUE column alongside the two integer columns.",
+      "duckdb_parse": "rejected",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    {
+      "step": 25,
+      "sql": "SHOW EXTERNAL TABLES IN SCHEMA TEST_DATA.PUBLIC",
+      "row_count": 1,
+      "observation": {
+        "columns": [
+          "name",
+          "file_format_type"
+        ],
+        "rows": [
+          [
+            "ORDERS",
+            "PARQUET"
+          ]
+        ]
+      },
+      "form": "sf.ddl.show-external-tables",
+      "outcome": "refused",
+      "observed_at": [
+        25
+      ],
+      "reason": "The external table inventory returns a registered name and format, not a filesystem listing.",
+      "duckdb_parse": "rejected",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    {
+      "step": 26,
+      "sql": "SELECT TABLE_NAME, FILE_FORMAT_TYPE FROM INFORMATION_SCHEMA.EXTERNAL_TABLES WHERE TABLE_CATALOG || '.' || TABLE_SCHEMA = 'TEST_DATA.PUBLIC' ORDER BY 1",
+      "row_count": 1,
+      "observation": [
+        [
+          "ORDERS",
+          "PARQUET"
+        ]
+      ]
+    },
+    {
+      "step": 27,
+      "sql": "CREATE EXTERNAL TABLE TEST_DATA.PUBLIC.PARTS (REGION VARCHAR AS (PARSE_JSON(METADATA$EXTERNAL_TABLE_PARTITION):REGION::VARCHAR), ID INT AS (VALUE:ID::INT)) PARTITION BY (REGION) LOCATION = @TEST_DATA.PUBLIC.LAKE PARTITION_TYPE = USER_SPECIFIED FILE_FORMAT = (TYPE = PARQUET)",
+      "row_count": 1,
+      "form": "sf.ddl.create-external-table.cloudproviderparams-location-externalstage-partition-type",
+      "outcome": "measured_read",
+      "observed_at": [
+        28,
+        29,
+        31,
+        33
+      ],
+      "reason": "Measure the registered partition rows using the explicit west label. Local reads do not maintain membership.",
+      "duckdb_parse": "rejected",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    {
+      "step": 28,
+      "sql": "SELECT TABLE_NAME, FILE_FORMAT_TYPE FROM INFORMATION_SCHEMA.EXTERNAL_TABLES WHERE TABLE_CATALOG || '.' || TABLE_SCHEMA = 'TEST_DATA.PUBLIC' ORDER BY 1",
+      "row_count": 2,
+      "observation": [
+        [
+          "ORDERS",
+          "PARQUET"
+        ],
+        [
+          "PARTS",
+          "PARQUET"
+        ]
+      ]
+    },
+    {
+      "step": 29,
+      "sql": "SELECT REGION, ID FROM TEST_DATA.PUBLIC.PARTS ORDER BY ID",
+      "row_count": 0,
+      "observation": []
+    },
+    {
+      "step": 30,
+      "sql": "ALTER EXTERNAL TABLE TEST_DATA.PUBLIC.PARTS ADD PARTITION (REGION = 'west') LOCATION 'one'",
+      "row_count": 1,
+      "form": "sf.ddl.alter-external-table.add-partition-location",
+      "outcome": "refused",
+      "observed_at": [
+        29,
+        31
+      ],
+      "reason": "Registering a partition binds its label to an existing path without changing the file.",
+      "duckdb_parse": "rejected",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    {
+      "step": 31,
+      "sql": "SELECT REGION, ID FROM TEST_DATA.PUBLIC.PARTS ORDER BY ID",
+      "row_count": 3,
+      "observation": [
+        [
+          "west",
+          "1"
+        ],
+        [
+          "west",
+          "2"
+        ],
+        [
+          "west",
+          "3"
+        ]
+      ]
+    },
+    {
+      "step": 32,
+      "sql": "ALTER EXTERNAL TABLE TEST_DATA.PUBLIC.PARTS DROP PARTITION LOCATION 'one'",
+      "row_count": 1,
+      "form": "sf.ddl.alter-external-table.drop-partition-location",
+      "outcome": "refused",
+      "observed_at": [
+        31,
+        33
+      ],
+      "reason": "Dropping the partition removes that binding without deleting data.",
+      "duckdb_parse": "rejected",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    {
+      "step": 33,
+      "sql": "SELECT REGION, ID FROM TEST_DATA.PUBLIC.PARTS ORDER BY ID",
+      "row_count": 0,
+      "observation": []
+    },
+    {
+      "step": 34,
+      "sql": "SELECT TABLE_NAME, FILE_FORMAT_TYPE FROM INFORMATION_SCHEMA.EXTERNAL_TABLES WHERE TABLE_CATALOG || '.' || TABLE_SCHEMA = 'TEST_DATA.PUBLIC' ORDER BY 1",
+      "row_count": 2,
+      "observation": [
+        [
+          "ORDERS",
+          "PARQUET"
+        ],
+        [
+          "PARTS",
+          "PARQUET"
+        ]
+      ]
+    },
+    {
+      "step": 35,
+      "sql": "CREATE EXTERNAL TABLE TEST_DATA.PUBLIC.INFERRED USING TEMPLATE (SELECT ARRAY_AGG(OBJECT_CONSTRUCT(*)) FROM TABLE(INFER_SCHEMA(LOCATION=>'@TEST_DATA.PUBLIC.LAKE', FILE_FORMAT=>'TEST_DATA.PUBLIC.FORMAT_PQ'))) LOCATION=@TEST_DATA.PUBLIC.LAKE FILE_FORMAT=(TYPE=PARQUET) AUTO_REFRESH=FALSE",
+      "row_count": 1,
+      "form": "sf.ddl.create-external-table.using-template",
+      "outcome": "measured_read",
+      "observed_at": [
+        36,
+        37
+      ],
+      "reason": "Measure both inferred columns in order, including a missing and a negative value. Inference does not create a remote registration.",
+      "duckdb_parse": "rejected",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    {
+      "step": 36,
+      "sql": "SELECT ID, UNITS FROM TEST_DATA.PUBLIC.INFERRED ORDER BY ID",
+      "row_count": 3,
+      "observation": [
+        [
+          "1",
+          "4"
+        ],
+        [
+          "2",
+          null
+        ],
+        [
+          "3",
+          "-7"
+        ]
+      ]
+    },
+    {
+      "step": 37,
+      "sql": "SELECT TABLE_NAME, FILE_FORMAT_TYPE FROM INFORMATION_SCHEMA.EXTERNAL_TABLES WHERE TABLE_CATALOG || '.' || TABLE_SCHEMA = 'TEST_DATA.PUBLIC' ORDER BY 1",
+      "row_count": 3,
+      "observation": [
+        [
+          "INFERRED",
+          "PARQUET"
+        ],
+        [
+          "ORDERS",
+          "PARQUET"
+        ],
+        [
+          "PARTS",
+          "PARQUET"
+        ]
+      ]
+    },
+    {
+      "step": 38,
+      "sql": "DROP EXTERNAL TABLE TEST_DATA.PUBLIC.ORDERS",
+      "row_count": 1,
+      "form": "sf.ddl.drop-external-table",
+      "outcome": "refused",
+      "observed_at": [
+        37,
+        39
+      ],
+      "reason": "Dropping the registration leaves the other two external tables intact.",
+      "duckdb_parse": "rejected",
+      "refusals": [
+        "SBL0002"
+      ]
+    },
+    {
+      "step": 39,
+      "sql": "SELECT TABLE_NAME, FILE_FORMAT_TYPE FROM INFORMATION_SCHEMA.EXTERNAL_TABLES WHERE TABLE_CATALOG || '.' || TABLE_SCHEMA = 'TEST_DATA.PUBLIC' ORDER BY 1",
+      "row_count": 2,
+      "observation": [
+        [
+          "INFERRED",
+          "PARQUET"
+        ],
+        [
+          "PARTS",
+          "PARQUET"
+        ]
+      ]
+    }
+  ]
+}
