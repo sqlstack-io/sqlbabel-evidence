@@ -1,0 +1,16 @@
+category = "effect"
+construct = "dd.query.with.data-modifying"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "e001"
+description = "Return only the inserted row while retaining the existing row."
+columns = []
+rows = []
+setup = ["CREATE TABLE t2 (x INTEGER)", "INSERT INTO t2 VALUES (12)"]
+tags = ["effect"]
+
+[case.effect]
+returning = true
+statements = ["WITH t1 AS (INSERT INTO t2 VALUES (7) RETURNING *) SELECT x + 2 FROM t1"]
+state = [{ table = "t2" }]

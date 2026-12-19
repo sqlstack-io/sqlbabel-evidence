@@ -11,5 +11,6 @@ setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x')
 tags = ["effect"]
 
 [case.effect]
+returning = true
 statements = ["UPDATE t SET a = a + 1 RETURNING a, b"]
 state = [{ table = "t" }]
