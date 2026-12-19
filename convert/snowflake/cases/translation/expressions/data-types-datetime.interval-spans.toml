@@ -1,0 +1,21 @@
+category = "translation"
+construct = "sf.expressions.data-types-datetime.interval"
+session_profile = "utc-v1"
+
+[[case]]
+id = "t005_signed_months"
+description = "Subtract a negative span from leap day and apply the month-end clamp only once."
+columns = [{name = "d", type = "DATE"}]
+rows = [["'2024-02-29'"], ["'2024-03-31'"], ["NULL"]]
+query = "SELECT ordinal, d - INTERVAL '-1-1' YEAR TO MONTH AS later, d - INTERVAL '0-1' YEAR TO MONTH AS earlier FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary", "null"]
+
+[[case]]
+id = "t006_fractional_seconds"
+description = "Move across midnight without dropping the original timestamp's last three digits."
+columns = [{name = "t", type = "TIMESTAMP_NTZ(9)"}]
+rows = [["'2024-03-01 00:00:00.000000123'"], ["'1969-12-31 23:59:59.999999456'"], ["NULL"]]
+query = "SELECT ordinal, t + INTERVAL '-0 00:00:00.000001' DAY TO SECOND AS earlier, t - INTERVAL '-1 02:03:04.5' DAY TO SECOND AS later FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary", "null"]

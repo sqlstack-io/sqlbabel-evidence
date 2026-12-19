@@ -1,0 +1,21 @@
+category = "translation"
+construct = "sf.expressions.data-types-text.string"
+session_profile = "utc-v1"
+
+[[case]]
+id = "t001_number"
+description = "Convert signed decimals to STRING without losing scale."
+columns = [{name = "n", type = "NUMBER(8,2)"}]
+rows = [["-12.30"], ["0"], ["999999.99"]]
+query = "SELECT ordinal, n::STRING AS s FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "t002_text"
+description = "Distinguish NULL from empty text, spaces and Unicode."
+columns = [{name = "s", type = "VARCHAR"}]
+rows = [["NULL"], ["''"], ["'  '"], ["'café'"]]
+query = "SELECT ordinal, CAST(s AS STRING) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "empty", "unicode"]

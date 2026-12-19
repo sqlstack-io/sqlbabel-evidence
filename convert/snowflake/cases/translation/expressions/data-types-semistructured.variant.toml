@@ -1,0 +1,21 @@
+category = "translation"
+construct = "sf.expressions.data-types-semistructured.variant"
+session_profile = "utc-v1"
+
+[[case]]
+id = "t001_text"
+description = "Keep text as text in VARIANT even when it looks like JSON."
+columns = [{name = "s", type = "VARCHAR"}]
+rows = [["'true'"], ["'null'"], ["'42'"], ["''"], ["NULL"]]
+query = "SELECT ordinal, TYPEOF(s::VARIANT) AS t, TO_JSON(s::VARIANT) AS j, s::VARIANT::VARCHAR AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null"]
+
+[[case]]
+id = "t002_integer"
+description = "Keep the sign and low digits of an integer in VARIANT."
+columns = [{name = "n", type = "NUMBER(38,0)"}]
+rows = [["-9007199254740993"], ["0"], ["9007199254740993"], ["NULL"]]
+query = "SELECT ordinal, TYPEOF(n::VARIANT) AS t, n::VARIANT::NUMBER(38,0) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary", "null"]
