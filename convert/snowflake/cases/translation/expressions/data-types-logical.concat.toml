@@ -1,0 +1,22 @@
+category = "translation"
+construct = "sf.expressions.data-types-logical"
+session_profile = "utc-v1"
+
+[[case]]
+id = "t008_comparison"
+compile_error = true
+description = "Check whether concatenation accepts the result of a comparison."
+columns = [{name = "b", type = "BOOLEAN"}]
+rows = [["TRUE"], ["FALSE"], ["NULL"]]
+query = "SELECT ordinal, 'A' || (0 = 1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["error"]
+
+[[case]]
+id = "t010_column_and_literal"
+description = "Concatenate a BOOLEAN column and a literal with the same text prefix."
+columns = [{name = "b", type = "BOOLEAN"}]
+rows = [["TRUE"], ["FALSE"], ["NULL"]]
+query = "SELECT ordinal, 'A' || b AS col, 'A' || FALSE AS lit FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null"]

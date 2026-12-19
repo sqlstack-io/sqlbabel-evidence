@@ -1,0 +1,12 @@
+category = "translation"
+construct = "sf.functions.nullif"
+session_profile = "utc-v1"
+
+[[case]]
+id = "t003_first_null"
+description = "A NULL first argument stays NULL against both a value and NULL."
+columns = [{name = "a", type = "NUMBER(10,2)"}, {name = "b", type = "NUMBER(10,2)"}]
+rows = [["NULL", "7.25"], ["NULL", "NULL"], ["-2.50", "0"], ["7.25", "7.25"]]
+query = "SELECT ordinal, NULLIF(a, b) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null"]
