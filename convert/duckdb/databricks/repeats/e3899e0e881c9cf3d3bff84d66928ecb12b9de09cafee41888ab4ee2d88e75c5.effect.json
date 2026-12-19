@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "case_hash": "e3899e0e881c9cf3d3bff84d66928ecb12b9de09cafee41888ab4ee2d88e75c5",
+  "statements_sha256": "cdad1f3747883458a06cfa7b3a87a8197533e5c8205aeeac3034ea9741b52997",
+  "setup_sha256": "d983536a850a27485e7b6df73034b6f514a80eaa6e691f9018c05e58bfa877b5",
+  "state_sha256": "c1ed03eda7ebe691f0ead063d0730c2fd6d499b7ed1e57d1261df90a5cefe7de",
+  "parameters_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "outcomes": [
+    {
+      "outcome": "done",
+      "affected_rows": 2,
+      "command": "INSERT"
+    },
+    {
+      "outcome": "error",
+      "error": {
+        "errno": null,
+        "sqlstate": "23001",
+        "message": "[DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint positive ((qty IS NULL) OR (qty > 0)) violated by row with values:\n - qty : 0."
+      }
+    }
+  ],
+  "probes": [
+    {
+      "before": {
+        "columns": [
+          {
+            "name": "qty",
+            "type_code": null,
+            "type_name": "INT",
+            "precision": null,
+            "scale": null,
+            "internal_size": null,
+            "nullable": null
+          }
+        ],
+        "row_count": 0,
+        "arrow_sha256": "a665f96c6d8f3eca49eab3c7dbd9107267d8f28b916f84fa4ac550e27aa591e5"
+      },
+      "after": {
+        "columns": [
+          {
+            "name": "qty",
+            "type_code": null,
+            "type_name": "INT",
+            "precision": null,
+            "scale": null,
+            "internal_size": null,
+            "nullable": null
+          }
+        ],
+        "row_count": 2,
+        "arrow_sha256": "045ee6e570893b757fac1217e3a0b9d05f54517385cc331801a7c423c5f9b6be"
+      }
+    }
+  ]
+}

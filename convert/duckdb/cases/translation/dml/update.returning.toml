@@ -11,5 +11,20 @@ setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x')
 tags = ["effect"]
 
 [case.effect]
+returning = true
 statements = ["UPDATE t SET a = a + 1 RETURNING a, b"]
 state = [{ table = "t" }]
+
+[[case]]
+id = "e002"
+description = "Overflow on the second update must leave the first row untouched."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (qty INTEGER)", "INSERT INTO items VALUES (0), (1)"]
+tags = ["effect"]
+
+[case.effect]
+returning = true
+unchanged = true
+statements = ["UPDATE items SET qty = qty + 2147483647 RETURNING qty"]
+state = [{ table = "items" }]

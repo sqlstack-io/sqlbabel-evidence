@@ -1,0 +1,15 @@
+category = "effect"
+construct = "dd.ddl.create-table.named-check"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "A named check accepts a null and a positive value, then rejects zero."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (qty INTEGER, CONSTRAINT positive CHECK (qty > 0))"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["INSERT INTO items VALUES (NULL), (1)", "INSERT INTO items VALUES (0)"]
+state = [{ table = "items" }]

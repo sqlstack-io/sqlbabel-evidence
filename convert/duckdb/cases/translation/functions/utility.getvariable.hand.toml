@@ -1,0 +1,39 @@
+category = "effect"
+construct = "dd.functions.utility.getvariable"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "Read an integer through the upper-case variable name into a new row."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET VARIABLE v = 4", "INSERT INTO t VALUES (getvariable('V'), 'w')"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h002"
+description = "Read the last value through the upper-case name of a reassigned text variable."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET VARIABLE v TO 'p'", "SET VARIABLE v = 'q'", "INSERT INTO t VALUES (5, getvariable('V'))"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h003"
+description = "Read an upper-case name after reset and observe NULL."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INTEGER, b VARCHAR)", "INSERT INTO t VALUES (1, 'x'), (2, 'y'), (3, NULL)"]
+tags = ["effect", "hand-written"]
+
+[case.effect]
+statements = ["SET VARIABLE v = 4", "RESET VARIABLE v", "INSERT INTO t VALUES (getvariable('V'), 'w')"]
+state = [{ table = "t" }]
