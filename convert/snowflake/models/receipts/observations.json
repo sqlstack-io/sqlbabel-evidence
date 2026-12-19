@@ -1,0 +1,323 @@
+{
+  "format": "sqlbabel-model-observations/1",
+  "duckdb_version": "2.0.0",
+  "scope": "Two independent Snowflake sessions. PRODUCTS.INVENTORY and fixture replace the schema and ownership marker. Rows contain text values. Each step without a source_error succeeded. Only submitted steps appear.",
+  "comparison": "For steps with refusals, SQLBabel emitted no SQL in default, strict or allow-differences mode. DuckDB parsing alone does not establish equivalent behavior.",
+  "invalid_controls": {
+    "10935": "Snowflake rejected FACTS with DIMENSIONS.",
+    "10268": "Snowflake rejected METRICS with FACTS."
+  },
+  "metrics": "The first session used mismatched lambda names (510164) and a suspended schedule (510116). In the second session, all five associations succeeded. Neither metric table received DML. These observations measure association only, not metric results.",
+  "snapshots": "Both tag and reference returned the earlier row. Neither metadata query returned a snapshot ID. No numeric version query ran.",
+  "sessions": [
+    {
+      "steps": [
+        {
+          "step": 1,
+          "sql": "CREATE TRANSIENT TABLE PRODUCTS.INVENTORY.SALES (ID INT, AREA VARCHAR, UNITS INT) COMMENT = 'fixture'"
+        },
+        {
+          "step": 2,
+          "sql": "INSERT INTO PRODUCTS.INVENTORY.SALES VALUES (1, 'A', 2), (2, 'A', 5), (3, 'B', 11)"
+        },
+        {
+          "step": 3,
+          "sql": "CREATE SEMANTIC VIEW PRODUCTS.INVENTORY.SUMMARY TABLES (orders AS PRODUCTS.INVENTORY.SALES PRIMARY KEY (ID)) FACTS (orders.quantity AS units) DIMENSIONS (orders.region AS area) METRICS (orders.total AS SUM(units)) COMMENT = 'fixture'"
+        },
+        {
+          "step": 4,
+          "sql": "SELECT * FROM SEMANTIC_VIEW(PRODUCTS.INVENTORY.SUMMARY METRICS orders.total)",
+          "rows": [
+            [
+              "18"
+            ]
+          ],
+          "duckdb_parse": "parser_error",
+          "refusals": [
+            "SBL0002"
+          ]
+        },
+        {
+          "step": 5,
+          "sql": "SELECT * FROM SEMANTIC_VIEW(PRODUCTS.INVENTORY.SUMMARY DIMENSIONS orders.region) ORDER BY 1",
+          "rows": [
+            [
+              "A"
+            ],
+            [
+              "B"
+            ]
+          ],
+          "duckdb_parse": "parser_error",
+          "refusals": [
+            "SBL0002"
+          ]
+        },
+        {
+          "step": 6,
+          "sql": "SELECT * FROM SEMANTIC_VIEW(PRODUCTS.INVENTORY.SUMMARY FACTS orders.quantity) ORDER BY 1",
+          "rows": [
+            [
+              "2"
+            ],
+            [
+              "5"
+            ],
+            [
+              "11"
+            ]
+          ],
+          "duckdb_parse": "parser_error",
+          "refusals": [
+            "SBL0002"
+          ]
+        },
+        {
+          "step": 7,
+          "sql": "SELECT * FROM SEMANTIC_VIEW(PRODUCTS.INVENTORY.SUMMARY DIMENSIONS orders.region METRICS orders.total) ORDER BY 1",
+          "rows": [
+            [
+              "A",
+              "7"
+            ],
+            [
+              "B",
+              "11"
+            ]
+          ],
+          "duckdb_parse": "parser_error",
+          "refusals": [
+            "SBL0002"
+          ]
+        },
+        {
+          "step": 8,
+          "sql": "SELECT * FROM SEMANTIC_VIEW(PRODUCTS.INVENTORY.SUMMARY METRICS orders.total DIMENSIONS orders.region WHERE orders.region = 'A')",
+          "rows": [
+            [
+              "7",
+              "A"
+            ]
+          ],
+          "duckdb_parse": "parser_error",
+          "refusals": [
+            "SBL0002"
+          ]
+        },
+        {
+          "step": 9,
+          "sql": "SELECT * FROM SEMANTIC_VIEW(PRODUCTS.INVENTORY.SUMMARY FACTS orders.quantity DIMENSIONS orders.region WHERE orders.region = 'A') ORDER BY 1, 2",
+          "source_error": 10935,
+          "duckdb_parse": "parser_error",
+          "refusals": [
+            "SBL0002"
+          ]
+        },
+        {
+          "step": 11,
+          "sql": "CREATE TRANSIENT ICEBERG TABLE PRODUCTS.INVENTORY.PRICES (ID INT) EXTERNAL_VOLUME = 'SNOWFLAKE_MANAGED' CATALOG = 'SNOWFLAKE' COMMENT = 'fixture'"
+        },
+        {
+          "step": 12,
+          "sql": "INSERT INTO PRODUCTS.INVENTORY.PRICES VALUES (7)"
+        },
+        {
+          "step": 13,
+          "sql": "ALTER ICEBERG TABLE PRODUCTS.INVENTORY.PRICES CREATE VERSION_TAG \"m\""
+        },
+        {
+          "step": 14,
+          "sql": "INSERT INTO PRODUCTS.INVENTORY.PRICES VALUES (13)"
+        },
+        {
+          "step": 15,
+          "sql": "SELECT ID FROM PRODUCTS.INVENTORY.PRICES ORDER BY 1",
+          "rows": [
+            [
+              "7"
+            ],
+            [
+              "13"
+            ]
+          ]
+        },
+        {
+          "step": 16,
+          "sql": "SELECT ID FROM PRODUCTS.INVENTORY.PRICES AT (VERSION_TAG => 'm')",
+          "rows": [
+            [
+              "7"
+            ]
+          ],
+          "duckdb_parse": "parser_error",
+          "refusals": [
+            "SBL0002"
+          ]
+        },
+        {
+          "step": 17,
+          "sql": "SELECT ID FROM PRODUCTS.INVENTORY.PRICES AT (VERSION_REF => 'm')",
+          "rows": [
+            [
+              "7"
+            ]
+          ],
+          "duckdb_parse": "parser_error",
+          "refusals": [
+            "SBL0002"
+          ]
+        },
+        {
+          "step": 18,
+          "sql": "SELECT VERSION_ID FROM TABLE(INFORMATION_SCHEMA.GET_TABLE_VERSION_REFS('PRODUCTS.INVENTORY.PRICES')) WHERE REFERENCE_NAME = 'm' AND REFERENCE_TYPE = 'TAG'",
+          "rows": []
+        },
+        {
+          "step": 20,
+          "sql": "CREATE TRANSIENT TABLE PRODUCTS.INVENTORY.PARENT_KEYS (ID INT, PART INT) COMMENT = 'fixture'"
+        },
+        {
+          "step": 21,
+          "sql": "CREATE TRANSIENT TABLE PRODUCTS.INVENTORY.CHILD_KEYS (ID INT, PART INT) COMMENT = 'fixture'"
+        },
+        {
+          "step": 22,
+          "sql": "ALTER TABLE PRODUCTS.INVENTORY.CHILD_KEYS SET DATA_METRIC_SCHEDULE = ''"
+        },
+        {
+          "step": 23,
+          "sql": "ALTER TABLE PRODUCTS.INVENTORY.CHILD_KEYS ADD DATA METRIC FUNCTION SNOWFLAKE.CORE.ACCEPTED_VALUES ON (ID, x -> x > 0)",
+          "source_error": 510164,
+          "duckdb_parse": "parser_error",
+          "refusals": [
+            "SBL0002"
+          ]
+        },
+        {
+          "step": 24,
+          "sql": "ALTER TABLE PRODUCTS.INVENTORY.CHILD_KEYS ADD DATA METRIC FUNCTION SNOWFLAKE.CORE.ACCEPTED_VALUES_PERCENT ON (ID, x -> x > 0)",
+          "source_error": 510164,
+          "duckdb_parse": "parser_error",
+          "refusals": [
+            "SBL0002"
+          ]
+        },
+        {
+          "step": 25,
+          "sql": "ALTER TABLE PRODUCTS.INVENTORY.CHILD_KEYS ADD DATA METRIC FUNCTION SNOWFLAKE.CORE.REFERENTIAL_INTEGRITY_COUNT ON (ID, TABLE(PRODUCTS.INVENTORY.PARENT_KEYS(ID)))",
+          "source_error": 510116,
+          "duckdb_parse": "parser_error",
+          "refusals": [
+            "SBL0002"
+          ]
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "step": 1,
+          "sql": "CREATE TRANSIENT TABLE PRODUCTS.INVENTORY.SALES (ID INT, AREA VARCHAR, UNITS INT) COMMENT = 'fixture'"
+        },
+        {
+          "step": 2,
+          "sql": "INSERT INTO PRODUCTS.INVENTORY.SALES VALUES (1, 'A', 2), (2, 'A', 5), (3, 'B', 11)"
+        },
+        {
+          "step": 3,
+          "sql": "CREATE SEMANTIC VIEW PRODUCTS.INVENTORY.SUMMARY TABLES (orders AS PRODUCTS.INVENTORY.SALES PRIMARY KEY (ID)) FACTS (orders.quantity AS units) DIMENSIONS (orders.region AS area) METRICS (orders.total AS SUM(units)) COMMENT = 'fixture'"
+        },
+        {
+          "step": 4,
+          "sql": "SELECT * FROM SEMANTIC_VIEW(PRODUCTS.INVENTORY.SUMMARY METRICS orders.total FACTS orders.quantity)",
+          "source_error": 10268,
+          "duckdb_parse": "parser_error",
+          "refusals": [
+            "SBL0002"
+          ]
+        },
+        {
+          "step": 5,
+          "sql": "CREATE TRANSIENT ICEBERG TABLE PRODUCTS.INVENTORY.PRICES (ID INT) EXTERNAL_VOLUME = 'SNOWFLAKE_MANAGED' CATALOG = 'SNOWFLAKE' COMMENT = 'fixture'"
+        },
+        {
+          "step": 6,
+          "sql": "INSERT INTO PRODUCTS.INVENTORY.PRICES VALUES (7)"
+        },
+        {
+          "step": 7,
+          "sql": "SELECT VERSION_ID FROM TABLE(INFORMATION_SCHEMA.GET_TABLE_VERSIONS('PRODUCTS.INVENTORY.PRICES'))",
+          "rows": []
+        },
+        {
+          "step": 8,
+          "sql": "INSERT INTO PRODUCTS.INVENTORY.PRICES VALUES (13)"
+        },
+        {
+          "step": 9,
+          "sql": "SELECT ID FROM PRODUCTS.INVENTORY.PRICES ORDER BY 1",
+          "rows": [
+            [
+              "7"
+            ],
+            [
+              "13"
+            ]
+          ]
+        },
+        {
+          "step": 11,
+          "sql": "CREATE TRANSIENT TABLE PRODUCTS.INVENTORY.PARENT_KEYS (ID INT, PART INT) COMMENT = 'fixture'"
+        },
+        {
+          "step": 12,
+          "sql": "CREATE TRANSIENT TABLE PRODUCTS.INVENTORY.CHILD_KEYS (ID INT, PART INT) COMMENT = 'fixture'"
+        },
+        {
+          "step": 13,
+          "sql": "ALTER TABLE PRODUCTS.INVENTORY.CHILD_KEYS SET DATA_METRIC_SCHEDULE = 'TRIGGER_ON_CHANGES'"
+        },
+        {
+          "step": 14,
+          "sql": "ALTER TABLE PRODUCTS.INVENTORY.CHILD_KEYS ADD DATA METRIC FUNCTION SNOWFLAKE.CORE.ACCEPTED_VALUES ON (ID, ID -> ID > 0)",
+          "duckdb_parse": "parser_error",
+          "refusals": [
+            "SBL0002"
+          ]
+        },
+        {
+          "step": 15,
+          "sql": "ALTER TABLE PRODUCTS.INVENTORY.CHILD_KEYS ADD DATA METRIC FUNCTION SNOWFLAKE.CORE.ACCEPTED_VALUES_PERCENT ON (ID, ID -> ID > 0)",
+          "duckdb_parse": "parser_error",
+          "refusals": [
+            "SBL0002"
+          ]
+        },
+        {
+          "step": 16,
+          "sql": "ALTER TABLE PRODUCTS.INVENTORY.CHILD_KEYS ADD DATA METRIC FUNCTION SNOWFLAKE.CORE.REFERENTIAL_INTEGRITY_COUNT ON (ID, TABLE(PRODUCTS.INVENTORY.PARENT_KEYS(ID)))",
+          "duckdb_parse": "parser_error",
+          "refusals": [
+            "SBL0002"
+          ]
+        },
+        {
+          "step": 17,
+          "sql": "ALTER TABLE PRODUCTS.INVENTORY.CHILD_KEYS ADD DATA METRIC FUNCTION SNOWFLAKE.CORE.REFERENTIAL_INTEGRITY_COUNT ON (ID, PART, TABLE(PRODUCTS.INVENTORY.PARENT_KEYS(ID, PART)))",
+          "duckdb_parse": "parser_error",
+          "refusals": [
+            "SBL0002"
+          ]
+        },
+        {
+          "step": 18,
+          "sql": "ALTER TABLE PRODUCTS.INVENTORY.CHILD_KEYS ADD DATA METRIC FUNCTION SNOWFLAKE.CORE.ROW_COUNT_DIFFERENCE ON (ID, TABLE(PRODUCTS.INVENTORY.PARENT_KEYS(ID)))",
+          "duckdb_parse": "parser_error",
+          "refusals": [
+            "SBL0002"
+          ]
+        }
+      ]
+    }
+  ]
+}
