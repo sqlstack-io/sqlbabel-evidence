@@ -1,0 +1,165 @@
+category = "semi-structured-array"
+construct = "fn:ARRAY_DISTINCT"
+session_profile = "utc-v1"
+
+[[case]]
+id = "distinct_slots_whole"
+description = "Repeated missing slots count once, including an array of only missing values. Inputs: NUMBER(38,0)."
+columns = [{ name = "x", type = "NUMBER(38,0)" }, { name = "y", type = "NUMBER(38,0)" }]
+rows = [
+  ["NULL", "NULL"],
+  ["1", "NULL"],
+  ["NULL", "1"],
+  ["1", "1"],
+  ["-7", "1"],
+  ["1", "-7"],
+  ["0", "0"],
+]
+query = "SELECT ARRAY_SIZE(ARRAY_DISTINCT(ARRAY_CONSTRUCT(x,y,x))) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "distinct_slots_text"
+description = "Repeated missing slots count once, including an array of only missing values. Inputs: VARCHAR."
+columns = [{ name = "x", type = "VARCHAR" }, { name = "y", type = "VARCHAR" }]
+rows = [
+  ["NULL", "NULL"],
+  ["'A'", "NULL"],
+  ["NULL", "'A'"],
+  ["'A'", "'A'"],
+  ["'a'", "'A'"],
+  ["'A'", "'a'"],
+  ["''", "''"],
+]
+query = "SELECT ARRAY_SIZE(ARRAY_DISTINCT(ARRAY_CONSTRUCT(x,y,x))) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "distinct_slots_boolean"
+description = "Repeated missing slots count once, including an array of only missing values. Inputs: BOOLEAN."
+columns = [{ name = "x", type = "BOOLEAN" }, { name = "y", type = "BOOLEAN" }]
+rows = [
+  ["NULL", "NULL"],
+  ["TRUE", "NULL"],
+  ["NULL", "TRUE"],
+  ["TRUE", "TRUE"],
+  ["FALSE", "TRUE"],
+  ["TRUE", "FALSE"],
+  ["FALSE", "FALSE"],
+]
+query = "SELECT ARRAY_SIZE(ARRAY_DISTINCT(ARRAY_CONSTRUCT(x,y,x))) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "distinct_json_whole"
+description = "A JSON null and an undefined slot contribute separate distinct values. Inputs: NUMBER(38,0)."
+columns = [{ name = "x", type = "NUMBER(38,0)" }, { name = "y", type = "NUMBER(38,0)" }]
+rows = [
+  ["NULL", "NULL"],
+  ["1", "NULL"],
+  ["NULL", "1"],
+  ["1", "1"],
+  ["-7", "1"],
+  ["1", "-7"],
+  ["0", "0"],
+]
+query = "SELECT ARRAY_SIZE(ARRAY_DISTINCT(ARRAY_CONSTRUCT(x,PARSE_JSON('null'),x,y,PARSE_JSON('null')))) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "distinct_json_text"
+description = "A JSON null and an undefined slot contribute separate distinct values. Inputs: VARCHAR."
+columns = [{ name = "x", type = "VARCHAR" }, { name = "y", type = "VARCHAR" }]
+rows = [
+  ["NULL", "NULL"],
+  ["'A'", "NULL"],
+  ["NULL", "'A'"],
+  ["'A'", "'A'"],
+  ["'a'", "'A'"],
+  ["'A'", "'a'"],
+  ["''", "''"],
+]
+query = "SELECT ARRAY_SIZE(ARRAY_DISTINCT(ARRAY_CONSTRUCT(x,PARSE_JSON('null'),x,y,PARSE_JSON('null')))) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "distinct_json_boolean"
+description = "A JSON null and an undefined slot contribute separate distinct values. Inputs: BOOLEAN."
+columns = [{ name = "x", type = "BOOLEAN" }, { name = "y", type = "BOOLEAN" }]
+rows = [
+  ["NULL", "NULL"],
+  ["TRUE", "NULL"],
+  ["NULL", "TRUE"],
+  ["TRUE", "TRUE"],
+  ["FALSE", "TRUE"],
+  ["TRUE", "FALSE"],
+  ["FALSE", "FALSE"],
+]
+query = "SELECT ARRAY_SIZE(ARRAY_DISTINCT(ARRAY_CONSTRUCT(x,PARSE_JSON('null'),x,y,PARSE_JSON('null')))) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "distinct_compact_whole"
+description = "Compaction removes missing values before deduplication, including an empty result. Inputs: NUMBER(38,0)."
+columns = [{ name = "x", type = "NUMBER(38,0)" }, { name = "y", type = "NUMBER(38,0)" }]
+rows = [
+  ["NULL", "NULL"],
+  ["1", "NULL"],
+  ["NULL", "1"],
+  ["1", "1"],
+  ["-7", "1"],
+  ["1", "-7"],
+  ["0", "0"],
+]
+query = "SELECT ARRAY_SIZE(ARRAY_DISTINCT(ARRAY_CONSTRUCT_COMPACT(x,y,x))) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "distinct_compact_text"
+description = "Compaction removes missing values before deduplication, including an empty result. Inputs: VARCHAR."
+columns = [{ name = "x", type = "VARCHAR" }, { name = "y", type = "VARCHAR" }]
+rows = [
+  ["NULL", "NULL"],
+  ["'A'", "NULL"],
+  ["NULL", "'A'"],
+  ["'A'", "'A'"],
+  ["'a'", "'A'"],
+  ["'A'", "'a'"],
+  ["''", "''"],
+]
+query = "SELECT ARRAY_SIZE(ARRAY_DISTINCT(ARRAY_CONSTRUCT_COMPACT(x,y,x))) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "distinct_compact_boolean"
+description = "Compaction removes missing values before deduplication, including an empty result. Inputs: BOOLEAN."
+columns = [{ name = "x", type = "BOOLEAN" }, { name = "y", type = "BOOLEAN" }]
+rows = [
+  ["NULL", "NULL"],
+  ["TRUE", "NULL"],
+  ["NULL", "TRUE"],
+  ["TRUE", "TRUE"],
+  ["FALSE", "TRUE"],
+  ["TRUE", "FALSE"],
+  ["FALSE", "FALSE"],
+]
+query = "SELECT ARRAY_SIZE(ARRAY_DISTINCT(ARRAY_CONSTRUCT_COMPACT(x,y,x))) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null", "duplicates"]
+
+[[case]]
+id = "distinct_invalid_number"
+description = "Invalid numbers vanish during compaction. Two invalid numbers produce an empty array."
+columns = [{ name = "x", type = "VARCHAR" }, { name = "y", type = "VARCHAR" }]
+rows = [["'bad'", "'no'"], ["'bad'", "'1'"], ["'1'", "'1'"], ["'2'", "'1'"], ["NULL", "'0'"]]
+query = "SELECT ARRAY_SIZE(ARRAY_DISTINCT(ARRAY_CONSTRUCT_COMPACT(TRY_TO_NUMBER(x),TRY_TO_NUMBER(y)))) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["empty", "invalid"]
