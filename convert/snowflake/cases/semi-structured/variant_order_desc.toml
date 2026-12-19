@@ -1,0 +1,149 @@
+category = "comparison"
+construct = "node:ordered"
+session_profile = "utc-v1"
+
+[[case]]
+id = "desc_array_numbers"
+description = "Numeric versus text order of the first element."
+columns = [{ name = "k", type = "NUMBER(4,0)" }, { name = "v", type = "VARIANT" }]
+rows = [
+  ["0", "PARSE_JSON('[10]')"],
+  ["1", "PARSE_JSON('[2]')"],
+  ["2", "PARSE_JSON('[]')"],
+  ["3", "PARSE_JSON('[-3]')"],
+  ["4", "PARSE_JSON('[0]')"],
+  ["5", "PARSE_JSON('[1]')"],
+  ["6", "PARSE_JSON('null')"],
+  ["7", "NULL"],
+]
+query = "SELECT k FROM input ORDER BY v DESC NULLS FIRST, k"
+order = "ordered"
+tags = ["null", "mixed-types"]
+
+[[case]]
+id = "desc_array_prefix"
+description = "Common prefixes, length and later elements disagree."
+columns = [{ name = "k", type = "NUMBER(4,0)" }, { name = "v", type = "VARIANT" }]
+rows = [
+  ["0", "PARSE_JSON('[2]')"],
+  ["1", "PARSE_JSON('[1,9]')"],
+  ["2", "PARSE_JSON('[]')"],
+  ["3", "PARSE_JSON('[1]')"],
+  ["4", "PARSE_JSON('[1,2]')"],
+  ["5", "PARSE_JSON('[1,2,0]')"],
+  ["6", "PARSE_JSON('[1,10]')"],
+  ["7", "PARSE_JSON('null')"],
+  ["8", "NULL"],
+]
+query = "SELECT k FROM input ORDER BY v DESC NULLS FIRST, k"
+order = "ordered"
+tags = ["null", "mixed-types"]
+
+[[case]]
+id = "desc_array_kinds"
+description = "Kinds inside the first position, including a JSON null element."
+columns = [{ name = "k", type = "NUMBER(4,0)" }, { name = "v", type = "VARIANT" }]
+rows = [
+  ["0", "PARSE_JSON('[true]')"],
+  ["1", "PARSE_JSON('[2]')"],
+  ["2", "PARSE_JSON('[\"1\"]')"],
+  ["3", "PARSE_JSON('[]')"],
+  ["4", "PARSE_JSON('[false]')"],
+  ["5", "PARSE_JSON('[null]')"],
+  ["6", "PARSE_JSON('[-1]')"],
+  ["7", "PARSE_JSON('null')"],
+  ["8", "NULL"],
+]
+query = "SELECT k FROM input ORDER BY v DESC NULLS FIRST, k"
+order = "ordered"
+tags = ["null", "mixed-types"]
+
+[[case]]
+id = "desc_object_values"
+description = "Same key with different numeric values."
+columns = [{ name = "k", type = "NUMBER(4,0)" }, { name = "v", type = "VARIANT" }]
+rows = [
+  ["0", "PARSE_JSON('{\"a\":10}')"],
+  ["1", "PARSE_JSON('{\"a\":2}')"],
+  ["2", "PARSE_JSON('{}')"],
+  ["3", "PARSE_JSON('{\"a\":-1}')"],
+  ["4", "PARSE_JSON('{\"a\":0}')"],
+  ["5", "PARSE_JSON('null')"],
+  ["6", "NULL"],
+]
+query = "SELECT k FROM input ORDER BY v DESC NULLS FIRST, k"
+order = "ordered"
+tags = ["null", "mixed-types"]
+
+[[case]]
+id = "desc_object_keys"
+description = "Same numeric value with different case-sensitive key names."
+columns = [{ name = "k", type = "NUMBER(4,0)" }, { name = "v", type = "VARIANT" }]
+rows = [
+  ["0", "PARSE_JSON('{\"b\":1}')"],
+  ["1", "PARSE_JSON('{\"a\":1}')"],
+  ["2", "PARSE_JSON('{}')"],
+  ["3", "PARSE_JSON('{\"A\":1}')"],
+  ["4", "PARSE_JSON('{\"zz\":1}')"],
+  ["5", "PARSE_JSON('null')"],
+  ["6", "NULL"],
+]
+query = "SELECT k FROM input ORDER BY v DESC NULLS FIRST, k"
+order = "ordered"
+tags = ["null", "mixed-types"]
+
+[[case]]
+id = "desc_object_priority"
+description = "Object value order disagrees with key order."
+columns = [{ name = "k", type = "NUMBER(4,0)" }, { name = "v", type = "VARIANT" }]
+rows = [
+  ["0", "PARSE_JSON('{\"a\":2}')"],
+  ["1", "PARSE_JSON('{\"b\":1}')"],
+  ["2", "PARSE_JSON('{}')"],
+  ["3", "PARSE_JSON('{\"c\":0}')"],
+  ["4", "PARSE_JSON('{\"z\":10}')"],
+  ["5", "PARSE_JSON('null')"],
+  ["6", "NULL"],
+]
+query = "SELECT k FROM input ORDER BY v DESC NULLS FIRST, k"
+order = "ordered"
+tags = ["null", "mixed-types"]
+
+[[case]]
+id = "desc_mixed"
+description = "One object and array among scalar values of distinct types."
+columns = [{ name = "k", type = "NUMBER(4,0)" }, { name = "v", type = "VARIANT" }]
+rows = [
+  ["0", "PARSE_JSON('1')"],
+  ["1", "PARSE_JSON('\"1\"')"],
+  ["2", "PARSE_JSON('true')"],
+  ["3", "PARSE_JSON('{\"a\":1}')"],
+  ["4", "PARSE_JSON('[1]')"],
+  ["5", "PARSE_JSON('\"a\"')"],
+  ["6", "PARSE_JSON('-3')"],
+  ["7", "PARSE_JSON('false')"],
+  ["8", "PARSE_JSON('null')"],
+  ["9", "NULL"],
+]
+query = "SELECT k FROM input ORDER BY v DESC NULLS FIRST, k"
+order = "ordered"
+tags = ["null", "mixed-types"]
+
+[[case]]
+id = "desc_scalar"
+description = "Scalar control with tied interior numbers and unique extremes."
+columns = [{ name = "k", type = "NUMBER(4,0)" }, { name = "v", type = "VARIANT" }]
+rows = [
+  ["0", "PARSE_JSON('1')"],
+  ["1", "PARSE_JSON('\"1\"')"],
+  ["2", "PARSE_JSON('true')"],
+  ["3", "PARSE_JSON('\"a\"')"],
+  ["4", "PARSE_JSON('-3')"],
+  ["5", "PARSE_JSON('false')"],
+  ["6", "PARSE_JSON('1')"],
+  ["7", "PARSE_JSON('null')"],
+  ["8", "NULL"],
+]
+query = "SELECT k FROM input ORDER BY v DESC NULLS FIRST, k"
+order = "ordered"
+tags = ["null", "mixed-types", "ties"]
