@@ -107,8 +107,6 @@ rows = [
 query = "SELECT OBJECT_CONSTRUCT('k', n):k = PARSE_JSON('100') AS whole, OBJECT_CONSTRUCT('k', n):k = PARSE_JSON('87.5') AS fraction, OBJECT_CONSTRUCT('k', n):k = TO_VARIANT(0) AS zero, ARRAY_CONTAINS(PARSE_JSON('0'), ARRAY_CONSTRUCT(n)) AS contained FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["null", "zero"]
-# ARRAY_CONSTRUCT of the NULL row raises; decimal_whole_values_compare covers the others.
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "decimal_wide_values_in_object"
