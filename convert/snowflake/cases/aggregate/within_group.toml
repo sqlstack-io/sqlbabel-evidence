@@ -109,7 +109,6 @@ rows = [
 query = "SELECT g, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY x) AS median, PERCENTILE_CONT(0.25) WITHIN GROUP (ORDER BY x) AS q1 FROM input GROUP BY g ORDER BY g"
 order = "ordered"
 tags = ["null", "duplicates"]
-expected_divergence = "percentile_interpolation"
 
 [[case]]
 id = "percentile_disc"
@@ -146,7 +145,6 @@ rows = [
 query = "SELECT g, PERCENTILE_CONT(0.25) WITHIN GROUP (ORDER BY x DESC) AS q FROM input GROUP BY g ORDER BY g"
 order = "ordered"
 tags = ["null", "duplicates"]
-expected_divergence = "percentile_interpolation"
 
 [[case]]
 id = "array_agg_within_group"
