@@ -1,0 +1,97 @@
+{
+  "format": "sqlbabel-source-observations/1",
+  "scope": "One Snowflake table created from a supplied numeric template. PRODUCTS.INVENTORY replaces the schema. The two reads show the rows before and after inserting a NULL amount. DESC projects column names, types and nullability. No file inference or other template types were tested.",
+  "forms": {
+    "sf.ddl.create-table.create-table-using-template": [
+      48,
+      49,
+      50,
+      51,
+      52,
+      53
+    ]
+  },
+  "steps": [
+    {
+      "step": 48,
+      "sql": "CREATE TABLE PRODUCTS.INVENTORY.STOCK USING TEMPLATE '[{\"COLUMN_NAME\":\"SKU\",\"TYPE\":\"NUMBER(38, 0)\",\"NULLABLE\":false},{\"COLUMN_NAME\":\"AMOUNT\",\"TYPE\":\"NUMBER(38, 0)\",\"NULLABLE\":true}]'"
+    },
+    {
+      "step": 49,
+      "sql": "INSERT INTO PRODUCTS.INVENTORY.STOCK VALUES (2, 8), (1, 7), (2, -3)"
+    },
+    {
+      "step": 50,
+      "sql": "SELECT SKU, AMOUNT FROM PRODUCTS.INVENTORY.STOCK ORDER BY SKU, AMOUNT",
+      "columns": [
+        "SKU",
+        "AMOUNT"
+      ],
+      "rows": [
+        [
+          "1",
+          "7"
+        ],
+        [
+          "2",
+          "-3"
+        ],
+        [
+          "2",
+          "8"
+        ]
+      ]
+    },
+    {
+      "step": 51,
+      "sql": "INSERT INTO PRODUCTS.INVENTORY.STOCK VALUES (4,NULL)"
+    },
+    {
+      "step": 52,
+      "sql": "SELECT SKU, AMOUNT FROM PRODUCTS.INVENTORY.STOCK ORDER BY SKU, AMOUNT",
+      "columns": [
+        "SKU",
+        "AMOUNT"
+      ],
+      "rows": [
+        [
+          "1",
+          "7"
+        ],
+        [
+          "2",
+          "-3"
+        ],
+        [
+          "2",
+          "8"
+        ],
+        [
+          "4",
+          null
+        ]
+      ]
+    },
+    {
+      "step": 53,
+      "sql": "DESC TABLE PRODUCTS.INVENTORY.STOCK",
+      "columns": [
+        "name",
+        "type",
+        "null?"
+      ],
+      "rows": [
+        [
+          "SKU",
+          "NUMBER(38,0)",
+          "N"
+        ],
+        [
+          "AMOUNT",
+          "NUMBER(38,0)",
+          "Y"
+        ]
+      ]
+    }
+  ]
+}
