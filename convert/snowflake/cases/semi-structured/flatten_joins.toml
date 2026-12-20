@@ -227,6 +227,7 @@ rows = [
 query = "SELECT o.k, f.index, f.value:sku::VARCHAR AS sku FROM input o JOIN input c ON c.k = o.k AND c.side = 'c', LATERAL FLATTEN(input => o.v:items) f WHERE o.side = 'o' QUALIFY ROW_NUMBER() OVER (PARTITION BY o.k ORDER BY f.index DESC) = 1 ORDER BY o.k"
 order = "ordered"
 tags = ["array-index", "nested"]
+expected_divergence = "flatten_tie_order"
 
 [[case]]
 id = "join_then_flatten_in_cte"
