@@ -1,0 +1,76 @@
+{
+  "format": "sqlbabel-inline-functions/1",
+  "scope": "Four inline functions and their calls from one Snowflake session. PRODUCTS.INVENTORY replaces the scratch schema. Steps retain their source positions. Each result covers one numeric input. No imports or deployment behavior are inferred.",
+  "forms": {
+    "sf.ddl.create-function.create-function-returns-language": [
+      60,
+      61
+    ],
+    "sf.ddl.create-function.create-function-returns-table": [
+      58,
+      59
+    ],
+    "sf.ddl.create-function.create-function-returns-table.javascript-handler": [
+      54,
+      55
+    ],
+    "sf.ddl.create-function.create-function-returns-table.python-handler": [
+      56,
+      57
+    ]
+  },
+  "steps": [
+    {
+      "step": 54,
+      "sql": "CREATE FUNCTION PRODUCTS.INVENTORY.UNIT_ROWS(N DOUBLE) RETURNS TABLE (UNITS DOUBLE) LANGUAGE JAVASCRIPT AS '({processRow: function(row, writer, context) {writer.writeRow({UNITS: row.N + 3});}})'"
+    },
+    {
+      "step": 55,
+      "sql": "SELECT UNITS FROM TABLE(PRODUCTS.INVENTORY.UNIT_ROWS(4::DOUBLE)) ORDER BY UNITS",
+      "rows": [
+        [
+          "7.0"
+        ]
+      ]
+    },
+    {
+      "step": 56,
+      "sql": "CREATE FUNCTION PRODUCTS.INVENTORY.PY_ROWS(N INT) RETURNS TABLE (UNITS INT) LANGUAGE PYTHON RUNTIME_VERSION = '3.11' HANDLER = 'Rows' AS $$class Rows: \n    def process(self, n): yield (n + 4,)$$"
+    },
+    {
+      "step": 57,
+      "sql": "SELECT UNITS FROM TABLE(PRODUCTS.INVENTORY.PY_ROWS(4)) ORDER BY UNITS",
+      "rows": [
+        [
+          "8"
+        ]
+      ]
+    },
+    {
+      "step": 58,
+      "sql": "CREATE FUNCTION PRODUCTS.INVENTORY.JAVA_ROWS(N INT) RETURNS TABLE (UNITS INT) LANGUAGE JAVA HANDLER = 'Rows' AS $$class Rows {public static class Output {public int UNITS; public Output(int n) {UNITS=n;}} public static Class getOutputClass() {return Output.class;} public java.util.stream.Stream<Output> process(int n) {return java.util.stream.Stream.of(new Output(n+5));}}$$"
+    },
+    {
+      "step": 59,
+      "sql": "SELECT UNITS FROM TABLE(PRODUCTS.INVENTORY.JAVA_ROWS(4)) ORDER BY UNITS",
+      "rows": [
+        [
+          "9"
+        ]
+      ]
+    },
+    {
+      "step": 60,
+      "sql": "CREATE FUNCTION PRODUCTS.INVENTORY.SCALA_UNITS(N INT) RETURNS INT LANGUAGE SCALA RUNTIME_VERSION = '2.12' HANDLER = 'Units.add' AS $$object Units {def add(n: Int): Int = n + 6}$$"
+    },
+    {
+      "step": 61,
+      "sql": "SELECT PRODUCTS.INVENTORY.SCALA_UNITS(4)",
+      "rows": [
+        [
+          "10"
+        ]
+      ]
+    }
+  ]
+}
