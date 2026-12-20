@@ -41,7 +41,7 @@ origin = "generated: temporal_texts@7"
 
 [[case]]
 id = "try_to_date_auto_unspelled_1"
-description = "TRY_TO_DATE(x) of the text '2024.02.29 x', a spelling no recording shows, raises."
+description = "TRY_TO_DATE(x) of the text '2024.02.29 x' returns NULL."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'2024.02.29 x'"],
@@ -49,11 +49,10 @@ rows = [
 expression = "TRY_TO_DATE(x)"
 tags = ["invalid"]
 origin = "generated: temporal_texts@7"
-expected_divergence = "date_text_spelling"
 
 [[case]]
 id = "try_to_date_auto_unspelled_2"
-description = "TRY_TO_DATE(x) of the text 'not a date', without a digit, is NULL."
+description = "TRY_TO_DATE(x) of the text 'not a date' returns NULL."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'not a date'"],
