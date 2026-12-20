@@ -1,0 +1,545 @@
+{
+  "format": "sqlbabel-scoped-reads/1",
+  "scope": "Four isolated Snowflake scripts. Each uses a fresh schema, shown as PRODUCTS.INVENTORY, and the same warehouse, shown as fixture_compute. Reads describe the selected columns and rows only. No background scheduling, future retention or standalone command behavior is inferred.",
+  "forms": {
+    "sf.ddl.desc-table": [
+      4
+    ],
+    "sf.ddl.desc-view": [
+      5
+    ],
+    "sf.ddl.show-columns": [
+      6
+    ],
+    "sf.ddl.show-primary-keys": [
+      7
+    ],
+    "sf.ddl.show-objects": [
+      8
+    ],
+    "sf.ddl.show-tables": [
+      9
+    ],
+    "sf.ddl.show-views": [
+      10
+    ],
+    "sf.ddl.show-dynamic-tables": [
+      15,
+      18,
+      20,
+      25
+    ],
+    "sf.ddl.desc-dynamic-table": [
+      16,
+      23
+    ],
+    "sf.ddl.alter-dynamic-table.suspend-resume": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "sf.ddl.alter-dynamic-table.set": [
+      24,
+      25
+    ],
+    "sf.ddl.alter-dynamic-table.unset": [
+      30,
+      31,
+      35
+    ],
+    "sf.ddl.undrop-dynamic-table": [
+      33,
+      34,
+      35
+    ],
+    "sf.ddl.alter-dynamic-table.swap-with": [
+      42,
+      43,
+      45,
+      46,
+      47
+    ]
+  },
+  "scripts": [
+    {
+      "name": "relations",
+      "steps": [
+        {
+          "step": 1,
+          "sql": "CREATE TRANSIENT TABLE PRODUCTS.INVENTORY.ORDERS (ID INT NOT NULL PRIMARY KEY, UNITS INT COMMENT 'quantity')"
+        },
+        {
+          "step": 2,
+          "sql": "INSERT INTO PRODUCTS.INVENTORY.ORDERS VALUES (2, 9), (1, 3)"
+        },
+        {
+          "step": 3,
+          "sql": "CREATE VIEW PRODUCTS.INVENTORY.ITEMS AS SELECT ID, UNITS FROM PRODUCTS.INVENTORY.ORDERS"
+        },
+        {
+          "step": 4,
+          "sql": "DESC TABLE PRODUCTS.INVENTORY.ORDERS ->> SELECT \"name\", \"type\", \"comment\" FROM $1 ORDER BY \"name\"",
+          "columns": [
+            "name",
+            "type",
+            "comment"
+          ],
+          "rows": [
+            [
+              "ID",
+              "NUMBER(38,0)",
+              null
+            ],
+            [
+              "UNITS",
+              "NUMBER(38,0)",
+              "quantity"
+            ]
+          ]
+        },
+        {
+          "step": 5,
+          "sql": "DESC VIEW PRODUCTS.INVENTORY.ITEMS ->> SELECT \"name\", \"type\", \"comment\" FROM $1 ORDER BY \"name\"",
+          "columns": [
+            "name",
+            "type",
+            "comment"
+          ],
+          "rows": [
+            [
+              "ID",
+              "NUMBER(38,0)",
+              null
+            ],
+            [
+              "UNITS",
+              "NUMBER(38,0)",
+              null
+            ]
+          ]
+        },
+        {
+          "step": 6,
+          "sql": "SHOW COLUMNS IN TABLE PRODUCTS.INVENTORY.ORDERS ->> SELECT \"table_name\", \"column_name\", \"comment\" FROM $1 ORDER BY \"column_name\"",
+          "columns": [
+            "table_name",
+            "column_name",
+            "comment"
+          ],
+          "rows": [
+            [
+              "ORDERS",
+              "ID",
+              ""
+            ],
+            [
+              "ORDERS",
+              "UNITS",
+              "quantity"
+            ]
+          ]
+        },
+        {
+          "step": 7,
+          "sql": "SHOW PRIMARY KEYS IN TABLE PRODUCTS.INVENTORY.ORDERS ->> SELECT \"table_name\", \"column_name\" FROM $1",
+          "columns": [
+            "table_name",
+            "column_name"
+          ],
+          "rows": [
+            [
+              "ORDERS",
+              "ID"
+            ]
+          ]
+        },
+        {
+          "step": 8,
+          "sql": "SHOW OBJECTS IN SCHEMA PRODUCTS.INVENTORY ->> SELECT \"name\", \"kind\" FROM $1 WHERE \"name\" IN ('ORDERS', 'ITEMS') ORDER BY \"name\"",
+          "columns": [
+            "name",
+            "kind"
+          ],
+          "rows": [
+            [
+              "ITEMS",
+              "VIEW"
+            ],
+            [
+              "ORDERS",
+              "TABLE"
+            ]
+          ]
+        },
+        {
+          "step": 9,
+          "sql": "SHOW TABLES IN SCHEMA PRODUCTS.INVENTORY ->> SELECT \"name\", \"kind\", \"rows\" FROM $1 WHERE \"name\" = 'ORDERS'",
+          "columns": [
+            "name",
+            "kind",
+            "rows"
+          ],
+          "rows": [
+            [
+              "ORDERS",
+              "TRANSIENT",
+              "2"
+            ]
+          ]
+        },
+        {
+          "step": 10,
+          "sql": "SHOW VIEWS IN SCHEMA PRODUCTS.INVENTORY ->> SELECT \"name\", \"is_secure\", \"is_materialized\" FROM $1 WHERE \"name\" = 'ITEMS'",
+          "columns": [
+            "name",
+            "is_secure",
+            "is_materialized"
+          ],
+          "rows": [
+            [
+              "ITEMS",
+              "false",
+              "false"
+            ]
+          ]
+        },
+        {
+          "step": 11,
+          "sql": "SELECT ID, UNITS FROM PRODUCTS.INVENTORY.ITEMS ORDER BY ID",
+          "columns": [
+            "ID",
+            "UNITS"
+          ],
+          "rows": [
+            [
+              "1",
+              "3"
+            ],
+            [
+              "2",
+              "9"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "schedule",
+      "steps": [
+        {
+          "step": 12,
+          "sql": "CREATE TRANSIENT TABLE PRODUCTS.INVENTORY.BASE_UNITS (ID INT, UNITS INT)"
+        },
+        {
+          "step": 13,
+          "sql": "INSERT INTO PRODUCTS.INVENTORY.BASE_UNITS VALUES (2, 9), (1, 3)"
+        },
+        {
+          "step": 14,
+          "sql": "CREATE TRANSIENT DYNAMIC TABLE PRODUCTS.INVENTORY.TOTALS TARGET_LAG = DOWNSTREAM WAREHOUSE = \"fixture_compute\" REFRESH_MODE = FULL INITIALIZE = ON_CREATE AS SELECT ID, UNITS + 2 AS UNITS FROM PRODUCTS.INVENTORY.BASE_UNITS"
+        },
+        {
+          "step": 15,
+          "sql": "SHOW DYNAMIC TABLES IN SCHEMA PRODUCTS.INVENTORY ->> SELECT \"name\", \"target_lag\", \"refresh_mode\", \"scheduling_state\" FROM $1 WHERE \"name\" = 'TOTALS'",
+          "columns": [
+            "name",
+            "target_lag",
+            "refresh_mode",
+            "scheduling_state"
+          ],
+          "rows": [
+            [
+              "TOTALS",
+              "DOWNSTREAM",
+              "FULL",
+              "ACTIVE"
+            ]
+          ]
+        },
+        {
+          "step": 16,
+          "sql": "DESC DYNAMIC TABLE PRODUCTS.INVENTORY.TOTALS ->> SELECT \"name\", \"type\", \"comment\" FROM $1 ORDER BY \"name\"",
+          "columns": [
+            "name",
+            "type",
+            "comment"
+          ],
+          "rows": [
+            [
+              "ID",
+              "NUMBER(38,0)",
+              null
+            ],
+            [
+              "UNITS",
+              "NUMBER(38,0)",
+              null
+            ]
+          ]
+        },
+        {
+          "step": 17,
+          "sql": "ALTER DYNAMIC TABLE PRODUCTS.INVENTORY.TOTALS SUSPEND"
+        },
+        {
+          "step": 18,
+          "sql": "SHOW DYNAMIC TABLES IN SCHEMA PRODUCTS.INVENTORY ->> SELECT \"name\", \"target_lag\", \"refresh_mode\", \"scheduling_state\" FROM $1 WHERE \"name\" = 'TOTALS'",
+          "columns": [
+            "name",
+            "target_lag",
+            "refresh_mode",
+            "scheduling_state"
+          ],
+          "rows": [
+            [
+              "TOTALS",
+              "DOWNSTREAM",
+              "FULL",
+              "SUSPENDED"
+            ]
+          ]
+        },
+        {
+          "step": 19,
+          "sql": "ALTER DYNAMIC TABLE PRODUCTS.INVENTORY.TOTALS RESUME"
+        },
+        {
+          "step": 20,
+          "sql": "SHOW DYNAMIC TABLES IN SCHEMA PRODUCTS.INVENTORY ->> SELECT \"name\", \"target_lag\", \"refresh_mode\", \"scheduling_state\" FROM $1 WHERE \"name\" = 'TOTALS'",
+          "columns": [
+            "name",
+            "target_lag",
+            "refresh_mode",
+            "scheduling_state"
+          ],
+          "rows": [
+            [
+              "TOTALS",
+              "DOWNSTREAM",
+              "FULL",
+              "ACTIVE"
+            ]
+          ]
+        },
+        {
+          "step": 21,
+          "sql": "ALTER DYNAMIC TABLE PRODUCTS.INVENTORY.TOTALS RENAME TO PRODUCTS.INVENTORY.QUANTITIES"
+        },
+        {
+          "step": 22,
+          "sql": "ALTER DYNAMIC TABLE PRODUCTS.INVENTORY.QUANTITIES ALTER COLUMN UNITS COMMENT 'quantity'"
+        },
+        {
+          "step": 23,
+          "sql": "DESC DYNAMIC TABLE PRODUCTS.INVENTORY.QUANTITIES ->> SELECT \"name\", \"type\", \"comment\" FROM $1 ORDER BY \"name\"",
+          "columns": [
+            "name",
+            "type",
+            "comment"
+          ],
+          "rows": [
+            [
+              "ID",
+              "NUMBER(38,0)",
+              null
+            ],
+            [
+              "UNITS",
+              "NUMBER(38,0)",
+              "quantity"
+            ]
+          ]
+        },
+        {
+          "step": 24,
+          "sql": "ALTER DYNAMIC TABLE PRODUCTS.INVENTORY.QUANTITIES SET TARGET_LAG = DOWNSTREAM"
+        },
+        {
+          "step": 25,
+          "sql": "SHOW DYNAMIC TABLES IN SCHEMA PRODUCTS.INVENTORY ->> SELECT \"name\", \"target_lag\", \"refresh_mode\", \"scheduling_state\" FROM $1 WHERE \"name\" = 'QUANTITIES'",
+          "columns": [
+            "name",
+            "target_lag",
+            "refresh_mode",
+            "scheduling_state"
+          ],
+          "rows": [
+            [
+              "QUANTITIES",
+              "DOWNSTREAM",
+              "FULL",
+              "ACTIVE"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "retention",
+      "steps": [
+        {
+          "step": 26,
+          "sql": "CREATE TRANSIENT TABLE PRODUCTS.INVENTORY.INPUTS (ID INT, N INT)"
+        },
+        {
+          "step": 27,
+          "sql": "INSERT INTO PRODUCTS.INVENTORY.INPUTS VALUES (4, 3)"
+        },
+        {
+          "step": 28,
+          "sql": "CREATE OR ALTER TRANSIENT DYNAMIC TABLE PRODUCTS.INVENTORY.TOTALS (ID INT, N INT) TARGET_LAG = DOWNSTREAM WAREHOUSE = \"fixture_compute\" REFRESH_MODE = FULL INITIALIZE = ON_CREATE DATA_RETENTION_TIME_IN_DAYS = 1 AS SELECT ID, N + 5 AS N FROM PRODUCTS.INVENTORY.INPUTS"
+        },
+        {
+          "step": 29,
+          "sql": "INSERT INTO PRODUCTS.INVENTORY.INPUTS VALUES (1, 9)"
+        },
+        {
+          "step": 30,
+          "sql": "ALTER DYNAMIC TABLE PRODUCTS.INVENTORY.TOTALS UNSET INITIALIZATION_WAREHOUSE"
+        },
+        {
+          "step": 31,
+          "sql": "ALTER DYNAMIC TABLE PRODUCTS.INVENTORY.TOTALS REFRESH"
+        },
+        {
+          "step": 32,
+          "sql": "INSERT INTO PRODUCTS.INVENTORY.INPUTS VALUES (6, 18)"
+        },
+        {
+          "step": 33,
+          "sql": "DROP DYNAMIC TABLE PRODUCTS.INVENTORY.TOTALS"
+        },
+        {
+          "step": 34,
+          "sql": "UNDROP DYNAMIC TABLE PRODUCTS.INVENTORY.TOTALS"
+        },
+        {
+          "step": 35,
+          "sql": "SELECT ID, N FROM PRODUCTS.INVENTORY.TOTALS ORDER BY ID",
+          "columns": [
+            "ID",
+            "N"
+          ],
+          "rows": [
+            [
+              "1",
+              "14"
+            ],
+            [
+              "4",
+              "8"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "swap",
+      "steps": [
+        {
+          "step": 36,
+          "sql": "CREATE TRANSIENT TABLE PRODUCTS.INVENTORY.BASE_UNITS (ID INT, UNITS INT)"
+        },
+        {
+          "step": 37,
+          "sql": "INSERT INTO PRODUCTS.INVENTORY.BASE_UNITS VALUES (2, 9), (1, 3)"
+        },
+        {
+          "step": 38,
+          "sql": "CREATE TRANSIENT DYNAMIC TABLE PRODUCTS.INVENTORY.TOTALS TARGET_LAG = DOWNSTREAM WAREHOUSE = \"fixture_compute\" REFRESH_MODE = FULL INITIALIZE = ON_CREATE AS SELECT ID, UNITS + 2 AS UNITS FROM PRODUCTS.INVENTORY.BASE_UNITS"
+        },
+        {
+          "step": 39,
+          "sql": "CREATE TRANSIENT DYNAMIC TABLE PRODUCTS.INVENTORY.SAVED CLONE PRODUCTS.INVENTORY.TOTALS TARGET_LAG = DOWNSTREAM WAREHOUSE = \"fixture_compute\""
+        },
+        {
+          "step": 40,
+          "sql": "INSERT INTO PRODUCTS.INVENTORY.BASE_UNITS VALUES (4, 30)"
+        },
+        {
+          "step": 41,
+          "sql": "ALTER DYNAMIC TABLE PRODUCTS.INVENTORY.TOTALS REFRESH"
+        },
+        {
+          "step": 42,
+          "sql": "ALTER DYNAMIC TABLE PRODUCTS.INVENTORY.TOTALS SWAP WITH PRODUCTS.INVENTORY.SAVED"
+        },
+        {
+          "step": 43,
+          "sql": "SELECT ID, UNITS FROM PRODUCTS.INVENTORY.SAVED ORDER BY ID",
+          "columns": [
+            "ID",
+            "UNITS"
+          ],
+          "rows": [
+            [
+              "1",
+              "5"
+            ],
+            [
+              "2",
+              "11"
+            ],
+            [
+              "4",
+              "32"
+            ]
+          ]
+        },
+        {
+          "step": 44,
+          "sql": "INSERT INTO PRODUCTS.INVENTORY.BASE_UNITS VALUES (6, 50)"
+        },
+        {
+          "step": 45,
+          "sql": "ALTER DYNAMIC TABLE PRODUCTS.INVENTORY.SAVED REFRESH"
+        },
+        {
+          "step": 46,
+          "sql": "SELECT ID, UNITS FROM PRODUCTS.INVENTORY.TOTALS ORDER BY ID",
+          "columns": [
+            "ID",
+            "UNITS"
+          ],
+          "rows": [
+            [
+              "1",
+              "5"
+            ],
+            [
+              "2",
+              "11"
+            ]
+          ]
+        },
+        {
+          "step": 47,
+          "sql": "SELECT ID, UNITS FROM PRODUCTS.INVENTORY.SAVED ORDER BY ID",
+          "columns": [
+            "ID",
+            "UNITS"
+          ],
+          "rows": [
+            [
+              "1",
+              "5"
+            ],
+            [
+              "2",
+              "11"
+            ],
+            [
+              "4",
+              "32"
+            ],
+            [
+              "6",
+              "52"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
