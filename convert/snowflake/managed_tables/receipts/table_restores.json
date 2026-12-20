@@ -1,0 +1,189 @@
+{
+  "format": "sqlbabel-source-observations/1",
+  "scope": "Two sequential manual Snowflake backups. Database and warehouse names, comments and backup IDs are placeholders. SHOW projects the sole backup ID and DESC projects column name and type. The first backup, set and restored table were removed before step 14. The base table persisted.",
+  "limits": "One integer column. The dynamic table uses full refresh with downstream lag and one explicit refresh. Only the immediate restored rows were read. No subsequent refresh of the restored copy, scheduling or DuckDB comparison.",
+  "steps": [
+    {
+      "step": 1,
+      "sql": "CREATE DATABASE ARCHIVE DATA_RETENTION_TIME_IN_DAYS = 0 COMMENT = 'Example'"
+    },
+    {
+      "step": 2,
+      "sql": "CREATE DATABASE PRODUCTS DATA_RETENTION_TIME_IN_DAYS = 0 COMMENT = 'Example'"
+    },
+    {
+      "step": 3,
+      "sql": "CREATE SCHEMA PRODUCTS.SAMPLES COMMENT = 'Example'"
+    },
+    {
+      "step": 4,
+      "sql": "CREATE TABLE PRODUCTS.SAMPLES.ITEMS (ID INT) COMMENT = 'Example'"
+    },
+    {
+      "step": 5,
+      "sql": "INSERT INTO PRODUCTS.SAMPLES.ITEMS VALUES (-31), (17)"
+    },
+    {
+      "step": 6,
+      "sql": "CREATE BACKUP SET ARCHIVE.PUBLIC.SNAPSHOT FOR TABLE PRODUCTS.SAMPLES.ITEMS COMMENT = 'Example'"
+    },
+    {
+      "step": 7,
+      "sql": "ALTER BACKUP SET ARCHIVE.PUBLIC.SNAPSHOT ADD BACKUP"
+    },
+    {
+      "step": 8,
+      "sql": "SHOW BACKUPS IN BACKUP SET ARCHIVE.PUBLIC.SNAPSHOT",
+      "rows": [
+        [
+          "00000000-0000-4000-8000-000000000001"
+        ]
+      ]
+    },
+    {
+      "step": 9,
+      "sql": "INSERT INTO PRODUCTS.SAMPLES.ITEMS VALUES (43)"
+    },
+    {
+      "step": 10,
+      "sql": "CREATE TABLE ARCHIVE.PUBLIC.COPY_ITEMS FROM BACKUP SET ARCHIVE.PUBLIC.SNAPSHOT IDENTIFIER '00000000-0000-4000-8000-000000000001'"
+    },
+    {
+      "step": 11,
+      "sql": "DESC TABLE ARCHIVE.PUBLIC.COPY_ITEMS",
+      "rows": [
+        [
+          "ID",
+          "NUMBER(38,0)"
+        ]
+      ]
+    },
+    {
+      "step": 12,
+      "sql": "SELECT ID FROM PRODUCTS.SAMPLES.ITEMS ORDER BY ID",
+      "rows": [
+        [
+          "-31"
+        ],
+        [
+          "17"
+        ],
+        [
+          "43"
+        ]
+      ]
+    },
+    {
+      "step": 13,
+      "sql": "SELECT ID FROM ARCHIVE.PUBLIC.COPY_ITEMS ORDER BY ID",
+      "rows": [
+        [
+          "-31"
+        ],
+        [
+          "17"
+        ]
+      ]
+    },
+    {
+      "step": 14,
+      "sql": "CREATE DYNAMIC TABLE PRODUCTS.SAMPLES.TOTALS TARGET_LAG = DOWNSTREAM WAREHOUSE = EXAMPLE_WH REFRESH_MODE = FULL INITIALIZE = ON_CREATE COMMENT = 'Example' AS SELECT ID FROM PRODUCTS.SAMPLES.ITEMS"
+    },
+    {
+      "step": 15,
+      "sql": "CREATE BACKUP SET ARCHIVE.PUBLIC.SNAPSHOT FOR DYNAMIC TABLE PRODUCTS.SAMPLES.TOTALS COMMENT = 'Example'"
+    },
+    {
+      "step": 16,
+      "sql": "ALTER BACKUP SET ARCHIVE.PUBLIC.SNAPSHOT ADD BACKUP"
+    },
+    {
+      "step": 17,
+      "sql": "SHOW BACKUPS IN BACKUP SET ARCHIVE.PUBLIC.SNAPSHOT",
+      "rows": [
+        [
+          "00000000-0000-4000-8000-000000000002"
+        ]
+      ]
+    },
+    {
+      "step": 18,
+      "sql": "INSERT INTO PRODUCTS.SAMPLES.ITEMS VALUES (59)"
+    },
+    {
+      "step": 19,
+      "sql": "ALTER DYNAMIC TABLE PRODUCTS.SAMPLES.TOTALS REFRESH"
+    },
+    {
+      "step": 20,
+      "sql": "SELECT ID FROM PRODUCTS.SAMPLES.TOTALS ORDER BY ID",
+      "rows": [
+        [
+          "-31"
+        ],
+        [
+          "17"
+        ],
+        [
+          "43"
+        ],
+        [
+          "59"
+        ]
+      ]
+    },
+    {
+      "step": 21,
+      "sql": "CREATE DYNAMIC TABLE ARCHIVE.PUBLIC.COPY_TOTALS FROM BACKUP SET ARCHIVE.PUBLIC.SNAPSHOT IDENTIFIER '00000000-0000-4000-8000-000000000002'"
+    },
+    {
+      "step": 22,
+      "sql": "DESC TABLE ARCHIVE.PUBLIC.COPY_TOTALS",
+      "rows": [
+        [
+          "ID",
+          "NUMBER(38,0)"
+        ]
+      ]
+    },
+    {
+      "step": 23,
+      "sql": "SELECT ID FROM ARCHIVE.PUBLIC.COPY_TOTALS ORDER BY ID",
+      "rows": [
+        [
+          "-31"
+        ],
+        [
+          "17"
+        ],
+        [
+          "43"
+        ]
+      ]
+    }
+  ],
+  "forms": {
+    "sf.ddl.create-table.create-table-from-backup": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "sf.ddl.create-dynamic-table.create-dynamic-table-from": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  }
+}
