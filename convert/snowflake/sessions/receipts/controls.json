@@ -1,0 +1,75 @@
+{
+  "format": "sqlbabel-session-controls/1",
+  "scope": "Three separate Snowflake sessions. PRODUCTS.INVENTORY replaces each temporary schema. The stage held a constant SQL file. The schema projection only covers two integer columns from one Parquet file. The standard table had no indexes. No populated or hybrid index metadata was observed.",
+  "execution": {
+    "file": "constant.sql",
+    "text": "SELECT 31;",
+    "reads": [
+      {
+        "sql": "EXECUTE IMMEDIATE FROM @PRODUCTS.INVENTORY.LOCAL_IN/constant.sql",
+        "rows": [
+          [
+            "31"
+          ]
+        ]
+      },
+      {
+        "sql": "EXECUTE IMMEDIATE 'SELECT 37'",
+        "rows": [
+          [
+            "37"
+          ]
+        ]
+      }
+    ]
+  },
+  "inference": {
+    "fixture": {
+      "file": "one/orders.parquet",
+      "columns": {
+        "ID": [
+          1,
+          2,
+          3
+        ],
+        "UNITS": [
+          4,
+          null,
+          -7
+        ]
+      }
+    },
+    "sql": "SELECT COLUMN_NAME, TYPE FROM TABLE(INFER_SCHEMA(LOCATION=>'@PRODUCTS.INVENTORY.LAKE', FILE_FORMAT=>'PRODUCTS.INVENTORY.FORMAT_PQ')) ORDER BY ORDER_ID",
+    "rows": [
+      [
+        "ID",
+        "NUMBER(38, 0)"
+      ],
+      [
+        "UNITS",
+        "NUMBER(38, 0)"
+      ]
+    ]
+  },
+  "indexes": {
+    "sql": "SHOW INDEXES IN TABLE PRODUCTS.INVENTORY.SAMPLES",
+    "columns": [
+      "created_on",
+      "name",
+      "is_unique",
+      "table",
+      "key_expressions",
+      "included_expressions",
+      "database_name",
+      "schema_name",
+      "owner",
+      "status",
+      "status_info",
+      "owner_role_type",
+      "kind",
+      "progress_percentage",
+      "storage_bytes"
+    ],
+    "rows": []
+  }
+}

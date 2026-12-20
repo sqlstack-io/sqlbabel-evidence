@@ -1,0 +1,210 @@
+{
+  "format": "sqlbabel-session-context/1",
+  "scope": "One Snowflake session with the default search path. PRODUCTS and the database comment replace temporary identifiers. Rows use text for non-null cells. The two blocks return a single integer each.",
+  "steps": [
+    {
+      "step": 1,
+      "sql": "CREATE TRANSIENT DATABASE PRODUCTS DATA_RETENTION_TIME_IN_DAYS = 0 COMMENT = 'inventory'"
+    },
+    {
+      "step": 2,
+      "sql": "CREATE TRANSIENT SCHEMA PRODUCTS.ORDERS DATA_RETENTION_TIME_IN_DAYS = 0"
+    },
+    {
+      "step": 3,
+      "sql": "CREATE TRANSIENT SCHEMA PRODUCTS.\"ItemList\" DATA_RETENTION_TIME_IN_DAYS = 0"
+    },
+    {
+      "step": 4,
+      "sql": "USE DATABASE PRODUCTS"
+    },
+    {
+      "step": 5,
+      "sql": "SELECT CURRENT_DATABASE(), CURRENT_SCHEMA()",
+      "rows": [
+        [
+          "PRODUCTS",
+          "PUBLIC"
+        ]
+      ]
+    },
+    {
+      "step": 6,
+      "sql": "SELECT CURRENT_SCHEMAS()",
+      "rows": [
+        [
+          "[\"PRODUCTS.PUBLIC\"]"
+        ]
+      ]
+    },
+    {
+      "step": 7,
+      "sql": "USE SCHEMA PRODUCTS.ORDERS"
+    },
+    {
+      "step": 8,
+      "sql": "SELECT CURRENT_DATABASE(), CURRENT_SCHEMA()",
+      "rows": [
+        [
+          "PRODUCTS",
+          "ORDERS"
+        ]
+      ]
+    },
+    {
+      "step": 9,
+      "sql": "SELECT CURRENT_SCHEMAS()",
+      "rows": [
+        [
+          "[\"PRODUCTS.ORDERS\", \"PRODUCTS.PUBLIC\"]"
+        ]
+      ]
+    },
+    {
+      "step": 10,
+      "sql": "USE SCHEMA PRODUCTS.\"ItemList\""
+    },
+    {
+      "step": 11,
+      "sql": "SELECT CURRENT_DATABASE(), CURRENT_SCHEMA()",
+      "rows": [
+        [
+          "PRODUCTS",
+          "ItemList"
+        ]
+      ]
+    },
+    {
+      "step": 12,
+      "sql": "SELECT CURRENT_SCHEMAS()",
+      "rows": [
+        [
+          "[\"PRODUCTS.\\\"ItemList\\\"\", \"PRODUCTS.PUBLIC\"]"
+        ]
+      ]
+    },
+    {
+      "step": 13,
+      "sql": "SELECT GETVARIABLE('UNITS_A'), GETVARIABLE(NULL)",
+      "rows": [
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "step": 14,
+      "sql": "SET (UNITS_A, UNITS_B) = (7, -11)"
+    },
+    {
+      "step": 15,
+      "sql": "SELECT GETVARIABLE('UNITS_A'), GETVARIABLE('units_a')",
+      "rows": [
+        [
+          "7",
+          null
+        ]
+      ]
+    },
+    {
+      "step": 16,
+      "sql": "SELECT GETVARIABLE('UNITS_B'), GETVARIABLE(NULL)",
+      "rows": [
+        [
+          "-11",
+          null
+        ]
+      ]
+    },
+    {
+      "step": 17,
+      "sql": "SELECT $UNITS_A, $UNITS_B",
+      "rows": [
+        [
+          "7",
+          "-11"
+        ]
+      ]
+    },
+    {
+      "step": 18,
+      "sql": "UNSET (UNITS_A, UNITS_B)"
+    },
+    {
+      "step": 19,
+      "sql": "SELECT GETVARIABLE('UNITS_A'), GETVARIABLE('UNITS_B')",
+      "rows": [
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "step": 20,
+      "sql": "EXECUTE IMMEDIATE $$DECLARE stmt VARCHAR DEFAULT 'SELECT 41'; res RESULTSET; BEGIN res := (EXECUTE IMMEDIATE :stmt); RETURN TABLE(res); END;$$",
+      "rows": [
+        [
+          "41"
+        ]
+      ]
+    },
+    {
+      "step": 21,
+      "sql": "EXECUTE IMMEDIATE $$DECLARE stmt VARCHAR DEFAULT 'SELECT -53'; res RESULTSET; BEGIN res := (EXECUTE IMMEDIATE :stmt); RETURN TABLE(res); END;$$",
+      "rows": [
+        [
+          "-53"
+        ]
+      ]
+    }
+  ],
+  "forms": {
+    "sf.transaction_session.use-database": [
+      4,
+      5,
+      6
+    ],
+    "sf.transaction_session.use-schema": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "sf.functions.current-database": [
+      5,
+      8,
+      11
+    ],
+    "sf.functions.current-schema": [
+      5,
+      8,
+      11
+    ],
+    "sf.functions.current-schemas": [
+      6,
+      9,
+      12
+    ],
+    "sf.functions.getvariable": [
+      13,
+      14,
+      15,
+      16,
+      19
+    ],
+    "sf.transaction_session.unset.unset.syntax": [
+      14,
+      17,
+      18,
+      19
+    ],
+    "sf.utility.execute-immediate.immediate.syntax": [
+      20,
+      21
+    ]
+  }
+}
