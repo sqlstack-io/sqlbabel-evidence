@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.alter-stage.set-tag"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read the direct tag value on the local stage."
+columns = []
+rows = [[]]
+setup = ["CREATE STAGE INBOX", "CREATE TAG LABEL", "ALTER STAGE INBOX SET TAG LABEL = 'daily'"]
+query = "SELECT SYSTEM$GET_TAG('LABEL', 'INBOX', 'STAGE') AS TAG_VALUE"
+order = "ordered"
+tags = ["type-combination"]
