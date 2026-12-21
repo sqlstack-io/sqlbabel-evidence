@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.alter-dynamic-table.clusteringaction"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read the empty key after dropping the clustering key from a new empty dynamic table."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT TABLE BASE_KEYS (ID INT)", "SET LOCAL_WH = CURRENT_WAREHOUSE()", "CREATE TRANSIENT DYNAMIC TABLE EMPTY_KEYS TARGET_LAG = DOWNSTREAM WAREHOUSE = $LOCAL_WH CLUSTER BY (ID) REFRESH_MODE = FULL INITIALIZE = ON_CREATE AS SELECT ID FROM BASE_KEYS", "ALTER DYNAMIC TABLE EMPTY_KEYS DROP CLUSTERING KEY"]
+query = "SHOW TABLES IN SCHEMA ->> SELECT \"name\" AS TABLE_NAME, \"cluster_by\" AS KEY_COLUMNS FROM $1 WHERE \"name\" = 'EMPTY_KEYS'"
+order = "ordered"
+tags = ["type-combination"]
