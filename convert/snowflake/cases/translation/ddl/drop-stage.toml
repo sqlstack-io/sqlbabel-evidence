@@ -13,3 +13,15 @@ tags = ["effect", "type-combination"]
 [case.effect]
 statements = ["DROP STAGE inbox"]
 state = [{ catalogue = "stages", names = ["inbox", "archive"] }]
+
+[[case]]
+id = "rows002"
+description = "Reuse the name for a different file and load only the replacement rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (7, -3)", "INSERT INTO orders VALUES (2, 11)", "CREATE TABLE items (id INT, units INT)", "CREATE STAGE inbox DIRECTORY = (ENABLE = TRUE)", "COPY INTO @inbox/rows FROM orders FILE_FORMAT = (TYPE = CSV COMPRESSION = NONE) SINGLE = TRUE", "TRUNCATE TABLE orders", "INSERT INTO orders VALUES (4, 13)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["DROP STAGE inbox", "CREATE STAGE inbox", "COPY INTO @inbox/rows FROM orders FILE_FORMAT = (TYPE = CSV COMPRESSION = NONE) SINGLE = TRUE", "COPY INTO items FROM @inbox"]
+state = [{ catalogue = "stages", names = ["inbox", "archive"] }, { table = "items" }]

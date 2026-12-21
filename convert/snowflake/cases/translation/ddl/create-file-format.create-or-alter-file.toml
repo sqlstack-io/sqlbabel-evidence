@@ -13,3 +13,15 @@ tags = ["effect", "type-combination"]
 [case.effect]
 statements = ["CREATE OR ALTER FILE FORMAT csv_in TYPE = JSON"]
 state = [{ catalogue = "file_formats", names = ["csv_in", "bar_in"] }]
+
+[[case]]
+id = "rows002"
+description = "Load signed pairs with the new named CSV format."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (7, -3)", "INSERT INTO orders VALUES (2, 11)", "CREATE TABLE items (id INT, units INT)", "CREATE STAGE inbox", "COPY INTO @inbox/rows FROM orders FILE_FORMAT = (TYPE = CSV COMPRESSION = NONE) SINGLE = TRUE"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["CREATE OR ALTER FILE FORMAT csv_in TYPE = CSV", "COPY INTO items FROM @inbox FILE_FORMAT = (FORMAT_NAME = 'csv_in')"]
+state = [{ catalogue = "file_formats", names = ["csv_in", "bar_in"] }, { table = "items" }]
