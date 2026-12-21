@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.utility.execute-immediate-from"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Return the signed integer and column name from the sole SQL file created on a fresh internal stage."
+columns = []
+rows = [[]]
+setup = ["CREATE STAGE inbox", "COPY INTO @inbox/total.sql FROM (SELECT 'SELECT -43 AS TOTAL') FILE_FORMAT = (TYPE = CSV COMPRESSION = NONE) SINGLE = TRUE"]
+query = "EXECUTE IMMEDIATE FROM @inbox/total.sql"
+order = "ordered"
+tags = ["type-combination"]
