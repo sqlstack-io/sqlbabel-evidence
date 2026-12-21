@@ -1,0 +1,43 @@
+category = "translation"
+construct = "sf.query.semantic-view"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Group three item facts by category and sum units."
+columns = []
+rows = [[]]
+setup = ["CREATE TABLE ITEMS (ID INT, CATEGORY VARCHAR, UNITS INT) COMMENT = 'Products'", "INSERT INTO ITEMS VALUES (1, 'Books', 8), (2, 'Tools', 5), (3, 'Books', 3)", "CREATE SEMANTIC VIEW STOCK TABLES (I AS ITEMS PRIMARY KEY (ID)) FACTS (I.QTY AS UNITS) DIMENSIONS (I.GROUP_NAME AS CATEGORY) METRICS (I.TOTAL AS SUM(UNITS)) COMMENT = 'Inventory'"]
+query = "SELECT * FROM SEMANTIC_VIEW(STOCK DIMENSIONS I.GROUP_NAME METRICS I.TOTAL) ORDER BY 1"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "read002"
+description = "Read each fact without aggregation."
+columns = []
+rows = [[]]
+setup = ["CREATE TABLE ITEMS (ID INT, CATEGORY VARCHAR, UNITS INT) COMMENT = 'Products'", "INSERT INTO ITEMS VALUES (1, 'Books', 8), (2, 'Tools', 5), (3, 'Books', 3)", "CREATE SEMANTIC VIEW STOCK TABLES (I AS ITEMS PRIMARY KEY (ID)) FACTS (I.QTY AS UNITS) DIMENSIONS (I.GROUP_NAME AS CATEGORY) METRICS (I.TOTAL AS SUM(UNITS)) COMMENT = 'Inventory'"]
+query = "SELECT * FROM SEMANTIC_VIEW(STOCK FACTS I.QTY) ORDER BY 1"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "read003"
+description = "Read the two distinct categories."
+columns = []
+rows = [[]]
+setup = ["CREATE TABLE ITEMS (ID INT, CATEGORY VARCHAR, UNITS INT) COMMENT = 'Products'", "INSERT INTO ITEMS VALUES (1, 'Books', 8), (2, 'Tools', 5), (3, 'Books', 3)", "CREATE SEMANTIC VIEW STOCK TABLES (I AS ITEMS PRIMARY KEY (ID)) FACTS (I.QTY AS UNITS) DIMENSIONS (I.GROUP_NAME AS CATEGORY) METRICS (I.TOTAL AS SUM(UNITS)) COMMENT = 'Inventory'"]
+query = "SELECT * FROM SEMANTIC_VIEW(STOCK DIMENSIONS I.GROUP_NAME) ORDER BY 1"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "read004"
+description = "Sum all units without a dimension."
+columns = []
+rows = [[]]
+setup = ["CREATE TABLE ITEMS (ID INT, CATEGORY VARCHAR, UNITS INT) COMMENT = 'Products'", "INSERT INTO ITEMS VALUES (1, 'Books', 8), (2, 'Tools', 5), (3, 'Books', 3)", "CREATE SEMANTIC VIEW STOCK TABLES (I AS ITEMS PRIMARY KEY (ID)) FACTS (I.QTY AS UNITS) DIMENSIONS (I.GROUP_NAME AS CATEGORY) METRICS (I.TOTAL AS SUM(UNITS)) COMMENT = 'Inventory'"]
+query = "SELECT * FROM SEMANTIC_VIEW(STOCK METRICS I.TOTAL)"
+order = "ordered"
+tags = ["type-combination"]
