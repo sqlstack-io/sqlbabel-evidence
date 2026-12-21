@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.transaction_session.use-database"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Return to the public schema after creating an orders schema."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT DATABASE {{run_database}} DATA_RETENTION_TIME_IN_DAYS = 0", "CREATE TRANSIENT SCHEMA {{run_database}}.ORDERS DATA_RETENTION_TIME_IN_DAYS = 0", "USE DATABASE {{run_database}}"]
+query = "SELECT CURRENT_SCHEMA()"
+order = "ordered"
+tags = ["type-combination"]
