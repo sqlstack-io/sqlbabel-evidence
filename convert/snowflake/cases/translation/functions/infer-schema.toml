@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.functions.infer-schema"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Infer the column names and precisions from a single staged CSV row of signed integers."
+columns = []
+rows = [[]]
+setup = ["CREATE STAGE inbox", "CREATE FILE FORMAT pair_csv TYPE = CSV", "COPY INTO @inbox/part.csv FROM (SELECT 3, -10) FILE_FORMAT = (TYPE = CSV COMPRESSION = NONE) SINGLE = TRUE"]
+query = "SELECT COLUMN_NAME, TYPE, NULLABLE, ORDER_ID FROM TABLE(INFER_SCHEMA(LOCATION => '@inbox', FILE_FORMAT => 'pair_csv')) ORDER BY ORDER_ID"
+order = "ordered"
+tags = ["type-combination"]
