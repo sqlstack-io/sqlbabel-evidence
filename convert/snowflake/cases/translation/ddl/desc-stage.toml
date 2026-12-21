@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.desc-stage"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read the default file type and delimiter of an internal stage."
+columns = []
+rows = [[]]
+setup = ["CREATE STAGE EXPORTS COMMENT = 'Exports'"]
+query = "DESC STAGE EXPORTS ->> SELECT \"property\", \"property_value\" FROM $1 WHERE \"parent_property\" = 'STAGE_FILE_FORMAT' AND \"property\" IN ('FIELD_DELIMITER', 'TYPE') ORDER BY \"property\""
+order = "ordered"
+tags = ["type-combination"]
