@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.create-stage.create-stage-clone"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Check that the clone keeps its original comment after the source changes."
+columns = []
+rows = [[]]
+setup = ["CREATE STAGE ARCHIVE URL = 's3://example-bucket/orders/' DIRECTORY = (ENABLE = FALSE) COMMENT = 'Weekly files'", "CREATE STAGE SAVED CLONE ARCHIVE", "CREATE OR ALTER STAGE ARCHIVE URL = 's3://example-bucket/orders/' DIRECTORY = (ENABLE = FALSE) COMMENT = 'Monthly files'"]
+query = "SHOW STAGES IN SCHEMA ->> SELECT \"name\", \"type\", \"comment\" FROM $1 WHERE \"name\" = 'SAVED'"
+order = "ordered"
+tags = ["type-combination"]
