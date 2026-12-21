@@ -13,3 +13,13 @@ compile_error = true
 query = "SELECT $amount AS r"
 order = "ordered"
 tags = ["type-combination"]
+
+[[case]]
+id = "read001"
+description = "Remove the assigned amount without clearing a second variable."
+columns = []
+rows = [[]]
+setup = ["SET amount = 9", "SET retained = -43", "UNSET amount"]
+query = "SELECT GETVARIABLE('AMOUNT') AS removed, $retained AS remaining"
+order = "ordered"
+tags = ["type-combination"]
