@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.alter-stage.set.syntax"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read the new comment after replacing the original stage description."
+columns = []
+rows = [[]]
+setup = ["CREATE STAGE INBOX COMMENT = 'Daily files'", "ALTER STAGE INBOX SET COMMENT = 'Weekly files'"]
+query = "SHOW STAGES IN SCHEMA ->> SELECT \"name\", \"type\", \"comment\" FROM $1 WHERE \"name\" = 'INBOX'"
+order = "ordered"
+tags = ["type-combination"]
