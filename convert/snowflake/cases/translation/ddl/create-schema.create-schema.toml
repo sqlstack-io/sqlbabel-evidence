@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.create-schema.create-schema"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read both item identifiers from a new transient schema."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT DATABASE {{run_database}} DATA_RETENTION_TIME_IN_DAYS = 0", "CREATE TRANSIENT SCHEMA {{run_database}}.ORDERS DATA_RETENTION_TIME_IN_DAYS = 0", "CREATE TABLE {{run_database}}.ORDERS.ITEMS (ID INT)", "INSERT INTO {{run_database}}.ORDERS.ITEMS VALUES (7), (2)"]
+query = "SELECT ID FROM {{run_database}}.ORDERS.ITEMS ORDER BY ID"
+order = "ordered"
+tags = ["type-combination"]

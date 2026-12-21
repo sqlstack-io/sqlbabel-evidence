@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.create-clone.database-schema-clone"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read the source schema after inserting a distinct row into the clone."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT DATABASE {{run_database}} DATA_RETENTION_TIME_IN_DAYS = 0", "CREATE TRANSIENT SCHEMA {{run_database}}.ORDERS DATA_RETENTION_TIME_IN_DAYS = 0", "CREATE TABLE {{run_database}}.ORDERS.ITEMS (ID INT)", "INSERT INTO {{run_database}}.ORDERS.ITEMS VALUES (7), (2)", "CREATE TRANSIENT SCHEMA {{run_database}}.ARCHIVE CLONE {{run_database}}.ORDERS", "INSERT INTO {{run_database}}.ARCHIVE.ITEMS VALUES (8)"]
+query = "SELECT ID FROM {{run_database}}.ORDERS.ITEMS ORDER BY ID"
+order = "ordered"
+tags = ["type-combination"]
