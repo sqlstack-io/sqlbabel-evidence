@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.desc-function"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read the stored SQL body, language, result type and signature."
+columns = []
+rows = [[]]
+setup = ["CREATE FUNCTION CALC_EXTRA(N NUMBER) RETURNS NUMBER LANGUAGE SQL AS 'N + 7'"]
+query = "DESC FUNCTION CALC_EXTRA(NUMBER) ->> SELECT \"property\", \"value\" FROM $1 ORDER BY \"property\""
+order = "ordered"
+tags = ["type-combination"]
