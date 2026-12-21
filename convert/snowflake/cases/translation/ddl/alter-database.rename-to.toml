@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.alter-database.rename-to"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read both original items through the replacement database name."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT DATABASE {{run_database}} DATA_RETENTION_TIME_IN_DAYS = 0", "CREATE TABLE {{run_database}}.PUBLIC.ITEMS (ID INT)", "INSERT INTO {{run_database}}.PUBLIC.ITEMS VALUES (7), (2)", "ALTER DATABASE {{run_database}} RENAME TO {{run_database}}COPY"]
+query = "SELECT ID FROM {{run_database}}COPY.PUBLIC.ITEMS ORDER BY ID"
+order = "ordered"
+tags = ["type-combination"]

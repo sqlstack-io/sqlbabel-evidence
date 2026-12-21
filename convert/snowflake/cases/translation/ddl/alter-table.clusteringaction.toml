@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.alter-table.clusteringaction"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read the empty clustering key after dropping it from a new empty table."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT TABLE EMPTY_KEYS (ID INT) CLUSTER BY (ID)", "ALTER TABLE EMPTY_KEYS DROP CLUSTERING KEY"]
+query = "SHOW TABLES IN SCHEMA ->> SELECT \"name\" AS TABLE_NAME, \"cluster_by\" AS KEY_COLUMNS FROM $1 WHERE \"name\" = 'EMPTY_KEYS'"
+order = "ordered"
+tags = ["type-combination"]

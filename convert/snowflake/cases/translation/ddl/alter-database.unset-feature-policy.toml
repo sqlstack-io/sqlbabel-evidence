@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.alter-database.unset-feature-policy"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read the count and null policy name after clearing the database binding."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT DATABASE {{run_database}} DATA_RETENTION_TIME_IN_DAYS = 0", "CREATE FEATURE POLICY {{run_database}}.PUBLIC.BLOCK_TASKS BLOCKED_OBJECT_TYPES_FOR_CREATION = (TASKS)", "ALTER DATABASE {{run_database}} SET FEATURE POLICY {{run_database}}.PUBLIC.BLOCK_TASKS", "ALTER DATABASE {{run_database}} UNSET FEATURE POLICY"]
+query = "SELECT COUNT(*) AS N, MAX(POLICY_NAME) AS RULE_NAME FROM TABLE({{run_database}}.INFORMATION_SCHEMA.POLICY_REFERENCES(POLICY_NAME => '{{run_database}}.PUBLIC.BLOCK_TASKS'))"
+order = "ordered"
+tags = ["type-combination"]

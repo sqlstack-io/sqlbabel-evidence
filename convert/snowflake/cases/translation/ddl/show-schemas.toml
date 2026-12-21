@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.show-schemas"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Inspect a transient schema with an explicit comment."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT DATABASE {{run_database}} DATA_RETENTION_TIME_IN_DAYS = 0", "CREATE TRANSIENT SCHEMA {{run_database}}.ORDERS DATA_RETENTION_TIME_IN_DAYS = 0 COMMENT = 'inventory'"]
+query = "SHOW SCHEMAS IN DATABASE {{run_database}} ->> SELECT \"name\", \"options\", \"comment\" FROM $1 WHERE \"name\" = 'ORDERS'"
+order = "ordered"
+tags = ["type-combination"]

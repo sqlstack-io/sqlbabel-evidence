@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.alter-database.swap-with"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read the expanded clone through the original name after swapping databases."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT DATABASE {{run_database}} DATA_RETENTION_TIME_IN_DAYS = 0", "CREATE TABLE {{run_database}}.PUBLIC.ITEMS (ID INT)", "INSERT INTO {{run_database}}.PUBLIC.ITEMS VALUES (7), (2)", "CREATE TRANSIENT DATABASE {{run_database}}COPY CLONE {{run_database}} DATA_RETENTION_TIME_IN_DAYS = 0", "INSERT INTO {{run_database}}COPY.PUBLIC.ITEMS VALUES (8)", "ALTER DATABASE {{run_database}} SWAP WITH {{run_database}}COPY"]
+query = "SELECT ID FROM {{run_database}}.PUBLIC.ITEMS ORDER BY ID"
+order = "ordered"
+tags = ["type-combination"]

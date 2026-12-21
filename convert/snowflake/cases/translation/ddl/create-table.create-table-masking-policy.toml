@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.create-table.create-table-masking-policy"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read the visible identifier and masked quantity after filtering a new table."
+columns = []
+rows = [[]]
+setup = ["CREATE MASKING POLICY MASK_UNITS AS (N NUMBER) RETURNS NUMBER -> 4", "CREATE ROW ACCESS POLICY VISIBLE AS (N NUMBER) RETURNS BOOLEAN -> N = 2", "CREATE TRANSIENT TABLE ITEMS (ID NUMBER, UNITS NUMBER MASKING POLICY MASK_UNITS) ROW ACCESS POLICY VISIBLE ON (ID) AS SELECT COLUMN1, COLUMN2 FROM VALUES (1, 9), (2, 7)"]
+query = "SELECT ID, UNITS FROM ITEMS ORDER BY ID"
+order = "ordered"
+tags = ["type-combination"]

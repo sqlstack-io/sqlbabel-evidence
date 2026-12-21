@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.alter-dynamic-table.storagelifecyclepolicyaction"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read the downstream table name bound to a policy that never expires rows."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT TABLE SAMPLES (ID INT)", "CREATE STORAGE LIFECYCLE POLICY NEVER_EXPIRE AS (ID INT) RETURNS BOOLEAN -> FALSE", "SET LOCAL_WH = CURRENT_WAREHOUSE()", "CREATE TRANSIENT DYNAMIC TABLE TOTALS TARGET_LAG = DOWNSTREAM WAREHOUSE = $LOCAL_WH REFRESH_MODE = FULL INITIALIZE = ON_CREATE AS SELECT ID FROM SAMPLES", "ALTER DYNAMIC TABLE TOTALS ADD STORAGE LIFECYCLE POLICY NEVER_EXPIRE ON (ID)"]
+query = "SELECT COUNT(*) AS N, MAX(REF_ENTITY_NAME) AS OBJECT_NAME, MAX(POLICY_NAME) AS RULE_NAME FROM TABLE(INFORMATION_SCHEMA.POLICY_REFERENCES(POLICY_NAME => 'NEVER_EXPIRE'))"
+order = "ordered"
+tags = ["type-combination"]

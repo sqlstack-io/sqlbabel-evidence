@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.alter-database.set"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read a local data extension limit of zero."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT DATABASE {{run_database}} DATA_RETENTION_TIME_IN_DAYS = 0", "ALTER DATABASE {{run_database}} SET MAX_DATA_EXTENSION_TIME_IN_DAYS = 0"]
+query = "SHOW PARAMETERS LIKE 'MAX_DATA_EXTENSION_TIME_IN_DAYS' IN DATABASE {{run_database}} ->> SELECT \"key\", IFF(\"level\" = 'DATABASE', \"value\", NULL) AS \"override\" FROM $1 WHERE \"key\" = 'MAX_DATA_EXTENSION_TIME_IN_DAYS'"
+order = "ordered"
+tags = ["type-combination"]
