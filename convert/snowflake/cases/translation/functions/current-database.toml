@@ -24,3 +24,13 @@ rows = [
 query = "SELECT ordinal, v = CURRENT_DATABASE() AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["null"]
+
+[[case]]
+id = "read001"
+description = "Compare the selected database with its name and an unrelated name."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT DATABASE {{run_database}} DATA_RETENTION_TIME_IN_DAYS = 0", "CREATE TRANSIENT SCHEMA {{run_database}}.ORDERS DATA_RETENTION_TIME_IN_DAYS = 0", "USE DATABASE {{run_database}}"]
+query = "SELECT CURRENT_DATABASE() = '{{run_database}}' AS ACTIVE_DB, CURRENT_DATABASE() = 'OTHER' AS OTHER_DB"
+order = "ordered"
+tags = ["type-combination"]

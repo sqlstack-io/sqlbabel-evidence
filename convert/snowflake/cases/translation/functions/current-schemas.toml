@@ -24,3 +24,13 @@ rows = [
 query = "SELECT ordinal, v = CURRENT_SCHEMAS() AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["null"]
+
+[[case]]
+id = "read001"
+description = "Check the search path after switching from the default schema to orders."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT DATABASE {{run_database}} DATA_RETENTION_TIME_IN_DAYS = 0", "CREATE TRANSIENT SCHEMA {{run_database}}.ORDERS DATA_RETENTION_TIME_IN_DAYS = 0", "USE DATABASE {{run_database}}", "USE SCHEMA {{run_database}}.ORDERS"]
+query = "SELECT CURRENT_SCHEMAS() = '[\"{{run_database}}.ORDERS\", \"{{run_database}}.PUBLIC\"]' AS ACTIVE_PATH, CURRENT_SCHEMAS() = '[\"{{run_database}}.PUBLIC\"]' AS DEFAULT_PATH"
+order = "ordered"
+tags = ["type-combination"]
