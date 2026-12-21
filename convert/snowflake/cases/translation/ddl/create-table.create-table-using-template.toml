@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.create-table.create-table-using-template"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read ordered numeric pairs from a table declared by a literal template."
+columns = []
+rows = [[]]
+setup = ["CREATE TABLE STOCK USING TEMPLATE '[{\"COLUMN_NAME\":\"SKU\",\"TYPE\":\"NUMBER(38, 0)\",\"NULLABLE\":false},{\"COLUMN_NAME\":\"AMOUNT\",\"TYPE\":\"NUMBER(38, 0)\",\"NULLABLE\":true}]'", "INSERT INTO STOCK VALUES (2, 8), (1, 7), (2, 3)"]
+query = "SELECT SKU, AMOUNT FROM STOCK ORDER BY SKU, AMOUNT"
+order = "ordered"
+tags = ["type-combination"]
