@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.drop-type"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Check that the removed decimal type has no remaining entry."
+columns = []
+rows = [[]]
+setup = ["CREATE TYPE UNITS_TYPE AS NUMBER(10,0)", "DROP TYPE UNITS_TYPE"]
+query = "SHOW TYPES IN SCHEMA ->> SELECT COUNT(*) AS N, MAX(\"comment\") AS NOTE FROM $1 WHERE \"name\" = 'UNITS_TYPE'"
+order = "ordered"
+tags = ["type-combination"]

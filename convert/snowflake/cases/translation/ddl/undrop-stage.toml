@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.ddl.undrop-stage"
+session_profile = "utc-v1"
+
+[[case]]
+id = "rows002"
+description = "Restore the dropped stage and read both original rows."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (7, -3)", "INSERT INTO orders VALUES (2, 11)", "CREATE TABLE items (id INT, units INT)", "CREATE STAGE inbox DIRECTORY = (ENABLE = TRUE)", "COPY INTO @inbox/rows FROM orders FILE_FORMAT = (TYPE = CSV COMPRESSION = NONE) SINGLE = TRUE", "ALTER STAGE inbox SET STAGE_UNDROP_RETENTION_TIME_IN_DAYS = 1", "DROP STAGE inbox"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["UNDROP STAGE inbox", "COPY INTO items FROM @inbox"]
+state = [{ catalogue = "stages", names = ["inbox"] }, { table = "items" }]

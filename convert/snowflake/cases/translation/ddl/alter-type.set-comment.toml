@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.alter-type.set-comment"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read the mixed case comment on the new decimal type."
+columns = []
+rows = [[]]
+setup = ["CREATE TYPE UNITS_TYPE AS NUMBER(10,0)", "ALTER TYPE UNITS_TYPE SET COMMENT = 'ItemCount'"]
+query = "SHOW TYPES IN SCHEMA ->> SELECT COUNT(*) AS N, MAX(\"comment\") AS NOTE FROM $1 WHERE \"name\" = 'UNITS_TYPE'"
+order = "ordered"
+tags = ["type-combination"]

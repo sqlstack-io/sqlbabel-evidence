@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.ddl.alter-stage.unset-stage-undrop-retention-time-in-days"
+session_profile = "utc-v1"
+
+[[case]]
+id = "rows002"
+description = "Reset retention without losing the current staged file."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (7, -3)", "INSERT INTO orders VALUES (2, 11)", "CREATE TABLE items (id INT, units INT)", "CREATE STAGE inbox DIRECTORY = (ENABLE = TRUE)", "COPY INTO @inbox/rows FROM orders FILE_FORMAT = (TYPE = CSV COMPRESSION = NONE) SINGLE = TRUE", "ALTER STAGE inbox SET STAGE_UNDROP_RETENTION_TIME_IN_DAYS = 1"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["ALTER STAGE inbox UNSET STAGE_UNDROP_RETENTION_TIME_IN_DAYS", "COPY INTO items FROM @inbox"]
+state = [{ catalogue = "stages", names = ["inbox"] }, { table = "items" }]
