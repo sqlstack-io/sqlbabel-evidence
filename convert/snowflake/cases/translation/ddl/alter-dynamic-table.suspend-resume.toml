@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.alter-dynamic-table.suspend-resume"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read the suspended scheduling state of the downstream snapshot."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT TABLE BASE_UNITS (ID INT, UNITS INT)", "INSERT INTO BASE_UNITS VALUES (2, 9), (1, 3)", "SET LOCAL_WH = CURRENT_WAREHOUSE()", "CREATE TRANSIENT DYNAMIC TABLE TOTALS TARGET_LAG = DOWNSTREAM WAREHOUSE = $LOCAL_WH REFRESH_MODE = FULL INITIALIZE = ON_CREATE AS SELECT ID, UNITS + 2 AS UNITS FROM BASE_UNITS", "ALTER DYNAMIC TABLE TOTALS SUSPEND"]
+query = "SHOW DYNAMIC TABLES IN SCHEMA ->> SELECT \"name\", \"target_lag\", \"refresh_mode\", \"scheduling_state\" FROM $1 WHERE \"name\" = 'TOTALS'"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.show-sequences"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Find the ordered sequence and read its first value and step."
+columns = []
+rows = [[]]
+setup = ["CREATE SEQUENCE IDS START = 13 INCREMENT = 3 ORDER"]
+query = "SHOW SEQUENCES IN SCHEMA ->> SELECT \"name\", \"next_value\", \"interval\", \"ordered\" FROM $1 WHERE \"name\" = 'IDS'"
+order = "ordered"
+tags = ["type-combination"]

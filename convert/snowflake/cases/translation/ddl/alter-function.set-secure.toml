@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.alter-function.set-secure"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read the secure flag after setting it on the inline Java function."
+columns = []
+rows = [[]]
+setup = ["CREATE FUNCTION CALC_JAVA_ROWS(N INT) RETURNS TABLE (UNITS INT) LANGUAGE JAVA HANDLER = 'Rows' AS $$class Rows {public static class Output {public int UNITS; public Output(int n) {UNITS=n;}} public static Class getOutputClass() {return Output.class;} public java.util.stream.Stream<Output> process(int n) {return java.util.stream.Stream.of(new Output(n+5));}}$$", "ALTER FUNCTION CALC_JAVA_ROWS(INT) SET SECURE"]
+query = "SHOW USER FUNCTIONS IN SCHEMA ->> SELECT \"name\", \"is_secure\", \"language\" FROM $1 WHERE \"name\" = 'CALC_JAVA_ROWS'"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.create-stage.create-stage-externalstageparams-directorytableparams"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read the external stage type and original comment with directory listing disabled."
+columns = []
+rows = [[]]
+setup = ["CREATE STAGE ARCHIVE URL = 's3://example-bucket/orders/' DIRECTORY = (ENABLE = FALSE) COMMENT = 'Weekly files'"]
+query = "SHOW STAGES IN SCHEMA ->> SELECT \"name\", \"type\", \"comment\" FROM $1 WHERE \"name\" = 'ARCHIVE'"
+order = "ordered"
+tags = ["type-combination"]

@@ -13,3 +13,15 @@ tags = ["effect", "type-combination"]
 [case.effect]
 statements = ["CREATE STAGE inbox DIRECTORY = (ENABLE = TRUE)"]
 state = [{ catalogue = "stages", names = ["inbox", "archive"] }]
+
+[[case]]
+id = "rows002"
+description = "Load two distinct rows through the new stage."
+columns = []
+rows = []
+setup = ["CREATE TABLE orders (id INT, units INT)", "INSERT INTO orders VALUES (7, -3)", "INSERT INTO orders VALUES (2, 11)", "CREATE TABLE items (id INT, units INT)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["CREATE STAGE inbox DIRECTORY = (ENABLE = TRUE)", "COPY INTO @inbox/rows FROM orders FILE_FORMAT = (TYPE = CSV COMPRESSION = NONE) SINGLE = TRUE", "COPY INTO items FROM @inbox"]
+state = [{ catalogue = "stages", names = ["inbox", "archive"] }, { table = "items" }]

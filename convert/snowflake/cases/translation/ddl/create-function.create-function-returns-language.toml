@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.ddl.create-function.create-function-returns-language"
+session_profile = "utc-v1"
+
+[[case]]
+id = "rows001"
+description = "Check two calls to the inline Scala addition."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (id INT, units INT)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["CREATE FUNCTION calc_SCALA_UNITS(N INT) RETURNS INT LANGUAGE SCALA RUNTIME_VERSION = '2.12' HANDLER = 'Units.add' AS $$object Units {def add(n: Int): Int = n + 6}$$", "INSERT INTO items SELECT 4, calc_SCALA_UNITS(4)", "INSERT INTO items SELECT 17, calc_SCALA_UNITS(17)"]
+state = [{ table = "items" }]

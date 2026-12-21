@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.create-database.create-database"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read two sorted item identifiers from the default public schema of a new transient database."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT DATABASE {{run_database}} DATA_RETENTION_TIME_IN_DAYS = 0", "CREATE TABLE {{run_database}}.PUBLIC.ITEMS (ID INT)", "INSERT INTO {{run_database}}.PUBLIC.ITEMS VALUES (9), (3)"]
+query = "SELECT ID FROM {{run_database}}.PUBLIC.ITEMS ORDER BY ID"
+order = "ordered"
+tags = ["type-combination"]

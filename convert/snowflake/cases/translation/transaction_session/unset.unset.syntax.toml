@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.transaction_session.unset.unset.syntax"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Remove two variables and keep a third."
+columns = []
+rows = [[]]
+setup = ["SET (left_units, right_units, retained) = (7, -11, 19)", "UNSET (left_units, right_units)"]
+query = "SELECT GETVARIABLE('LEFT_UNITS') AS a, GETVARIABLE('RIGHT_UNITS') AS b, $retained AS c"
+order = "ordered"
+tags = ["type-combination"]

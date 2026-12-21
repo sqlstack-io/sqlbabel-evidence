@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.ddl.alter-stage.set-directory-enable-true"
+session_profile = "utc-v1"
+
+[[case]]
+id = "rows001"
+description = "Enable the directory before storing and copying a signed pair."
+columns = []
+rows = []
+setup = ["CREATE STAGE inbox", "CREATE STAGE archive"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["ALTER STAGE inbox SET DIRECTORY = (ENABLE = TRUE)", "COPY INTO @inbox/part.csv FROM (SELECT 3, -10) FILE_FORMAT = (TYPE = CSV COMPRESSION = NONE) SINGLE = TRUE", "ALTER STAGE inbox REFRESH", "COPY FILES INTO @archive FROM (SELECT FILE_URL, 'copy.csv' FROM DIRECTORY(@inbox))"]
+state = [{ catalogue = "stage_rows", table = "archive" }]

@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.alter-stage.unset-tag"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read a null tag value after removing the direct stage assignment."
+columns = []
+rows = [[]]
+setup = ["CREATE STAGE INBOX", "CREATE TAG LABEL", "ALTER STAGE INBOX SET TAG LABEL = 'daily'", "ALTER STAGE INBOX UNSET TAG LABEL"]
+query = "SELECT SYSTEM$GET_TAG('LABEL', 'INBOX', 'STAGE') AS TAG_VALUE"
+order = "ordered"
+tags = ["type-combination"]

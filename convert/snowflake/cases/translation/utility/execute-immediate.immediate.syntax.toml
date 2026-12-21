@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.utility.execute-immediate.immediate.syntax"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Return the rows read through a local statement variable."
+columns = []
+rows = [[]]
+setup = []
+query = "EXECUTE IMMEDIATE $$DECLARE stmt VARCHAR DEFAULT 'SELECT 41'; res RESULTSET; BEGIN res := (EXECUTE IMMEDIATE :stmt); RETURN TABLE(res); END;$$"
+order = "ordered"
+tags = ["type-combination"]

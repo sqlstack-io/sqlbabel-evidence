@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.create-dynamic-table.create-or-alter-dynamic"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read the two initialized rows of a typed snapshot after another base insert."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT TABLE BASE_UNITS (ID INT, UNITS INT)", "INSERT INTO BASE_UNITS VALUES (2, 9), (1, 3)", "SET LOCAL_WH = CURRENT_WAREHOUSE()", "CREATE OR ALTER TRANSIENT DYNAMIC TABLE TOTALS (ID INT, UNITS INT) TARGET_LAG = DOWNSTREAM WAREHOUSE = $LOCAL_WH REFRESH_MODE = FULL INITIALIZE = ON_CREATE AS SELECT ID, UNITS + 2 AS UNITS FROM BASE_UNITS", "INSERT INTO BASE_UNITS VALUES (3, 20)"]
+query = "SELECT ID, UNITS FROM TOTALS ORDER BY ID"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.create-dynamic-table.create-dynamic-table-clone"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read the clone after refreshing only the original snapshot."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT TABLE BASE_UNITS (ID INT, UNITS INT)", "INSERT INTO BASE_UNITS VALUES (2, 9), (1, 3)", "SET LOCAL_WH = CURRENT_WAREHOUSE()", "CREATE TRANSIENT DYNAMIC TABLE TOTALS TARGET_LAG = DOWNSTREAM WAREHOUSE = $LOCAL_WH REFRESH_MODE = FULL INITIALIZE = ON_CREATE AS SELECT ID, UNITS + 2 AS UNITS FROM BASE_UNITS", "CREATE TRANSIENT DYNAMIC TABLE BACKUP CLONE TOTALS TARGET_LAG = DOWNSTREAM WAREHOUSE = $LOCAL_WH", "INSERT INTO BASE_UNITS VALUES (3, 20)", "ALTER DYNAMIC TABLE TOTALS REFRESH"]
+query = "SELECT ID, UNITS FROM BACKUP ORDER BY ID"
+order = "ordered"
+tags = ["type-combination"]

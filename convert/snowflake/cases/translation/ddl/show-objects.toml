@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.show-objects"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read SHOW OBJECTS fields for the local inventory definitions."
+columns = []
+rows = [[]]
+setup = ["CREATE TABLE items (id INT NOT NULL PRIMARY KEY, units INT COMMENT 'quantity')", "INSERT INTO items VALUES (7, 4), (2, 11)", "CREATE VIEW stock AS SELECT id, units FROM items"]
+query = "SHOW OBJECTS IN SCHEMA ->> SELECT \"name\", \"kind\" FROM $1 WHERE \"name\" IN ('ITEMS', 'STOCK') ORDER BY \"name\""
+order = "ordered"
+tags = ["type-combination"]

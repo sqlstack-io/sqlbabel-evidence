@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.desc-file-format"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read the type and default delimiter of a CSV format."
+columns = []
+rows = [[]]
+setup = ["CREATE FILE FORMAT PAIRS TYPE = CSV"]
+query = "DESC FILE FORMAT PAIRS ->> SELECT \"property\", \"property_value\" FROM $1 WHERE \"property\" IN ('FIELD_DELIMITER', 'TYPE') ORDER BY \"property\""
+order = "ordered"
+tags = ["type-combination"]

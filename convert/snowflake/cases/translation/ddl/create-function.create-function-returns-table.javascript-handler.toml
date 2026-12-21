@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.ddl.create-function.create-function-returns-table.javascript-handler"
+session_profile = "utc-v1"
+
+[[case]]
+id = "rows001"
+description = "Check the rows emitted by two calls to the inline table function."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (id INT, units INT)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["CREATE FUNCTION calc_UNIT_ROWS(N DOUBLE) RETURNS TABLE (UNITS DOUBLE) LANGUAGE JAVASCRIPT AS '({processRow: function(row, writer, context) {writer.writeRow({UNITS: row.N + 3});}})'", "INSERT INTO items SELECT 4, UNITS FROM TABLE(calc_UNIT_ROWS(4::DOUBLE))", "INSERT INTO items SELECT 17, UNITS FROM TABLE(calc_UNIT_ROWS(17::DOUBLE))"]
+state = [{ table = "items" }]

@@ -80,7 +80,7 @@ origin = "generated: json_lenience@3"
 
 [[case]]
 id = "try_parse_json_lenient_guard_3"
-description = "TRY_PARSE_JSON of the text '{\"a\":1,}', which the JSON guard raises for."
+description = "TRY_PARSE_JSON reads the complete text '{\"a\":1,}'."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'{\"a\":1,}'"],
@@ -88,7 +88,6 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_4"
@@ -116,7 +115,7 @@ expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_6"
-description = "TRY_PARSE_JSON of the text '{,}', which the JSON guard raises for."
+description = "TRY_PARSE_JSON returns SQL NULL for malformed text '{,}'."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'{,}'"],
@@ -124,7 +123,6 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_7"
@@ -199,7 +197,7 @@ origin = "generated: json_lenience@3"
 
 [[case]]
 id = "try_parse_json_lenient_guard_13"
-description = "TRY_PARSE_JSON of the text '01', which the JSON guard raises for."
+description = "TRY_PARSE_JSON reads the complete text '01'."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'01'"],
@@ -207,7 +205,6 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_14"
@@ -233,7 +230,7 @@ origin = "generated: json_lenience@3"
 
 [[case]]
 id = "try_parse_json_lenient_guard_16"
-description = "TRY_PARSE_JSON of the text '0x1F', which the JSON guard raises for."
+description = "TRY_PARSE_JSON reads the complete text '0x1F'."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'0x1F'"],
@@ -241,7 +238,6 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_17"
@@ -268,7 +264,7 @@ expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_19"
-description = "TRY_PARSE_JSON of the text '{\"a\":undefined}', which the JSON guard raises for."
+description = "TRY_PARSE_JSON reads the complete text '{\"a\":undefined}'."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'{\"a\":undefined}'"],
@@ -276,11 +272,10 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_20"
-description = "TRY_PARSE_JSON of the text '1e', which the JSON guard raises for."
+description = "TRY_PARSE_JSON returns SQL NULL for malformed text '1e'."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'1e'"],
@@ -288,11 +283,10 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_21"
-description = "TRY_PARSE_JSON of the text '1e+', which the JSON guard raises for."
+description = "TRY_PARSE_JSON returns SQL NULL for malformed text '1e+'."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'1e+'"],
@@ -300,11 +294,10 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_22"
-description = "TRY_PARSE_JSON of the text '-', which the JSON guard raises for."
+description = "TRY_PARSE_JSON returns SQL NULL for malformed text '-'."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'-'"],
@@ -312,11 +305,10 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_23"
-description = "TRY_PARSE_JSON of the text '--1', which the JSON guard raises for."
+description = "TRY_PARSE_JSON returns SQL NULL for malformed text '--1'."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'--1'"],
@@ -324,7 +316,6 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_24"
@@ -386,7 +377,7 @@ origin = "generated: json_lenience@3"
 
 [[case]]
 id = "try_parse_json_lenient_guard_29"
-description = "TRY_PARSE_JSON of the text '{} {}', which the JSON guard raises for."
+description = "TRY_PARSE_JSON returns SQL NULL for malformed text '{} {}'."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'{} {}'"],
@@ -394,7 +385,6 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_30"
@@ -410,7 +400,7 @@ expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_31"
-description = "TRY_PARSE_JSON of the text '1 2', which the JSON guard raises for."
+description = "TRY_PARSE_JSON returns SQL NULL for malformed text '1 2'."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'1 2'"],
@@ -418,11 +408,10 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_32"
-description = "TRY_PARSE_JSON of the text '\"a\" \"b\"', which the JSON guard raises for."
+description = "TRY_PARSE_JSON returns SQL NULL for malformed text '\"a\" \"b\"'."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'\"a\" \"b\"'"],
@@ -430,11 +419,10 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_33"
-description = "TRY_PARSE_JSON of the text '[\"a\"\"b\"]', which the JSON guard raises for."
+description = "TRY_PARSE_JSON returns SQL NULL for malformed text '[\"a\"\"b\"]'."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'[\"a\"\"b\"]'"],
@@ -442,11 +430,10 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_34"
-description = "TRY_PARSE_JSON of the text '{\"a\" 1}', which the JSON guard raises for."
+description = "TRY_PARSE_JSON returns SQL NULL for malformed text '{\"a\" 1}'."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'{\"a\" 1}'"],
@@ -454,11 +441,10 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_35"
-description = "TRY_PARSE_JSON of the text '{\"a\":1 \"b\":2}', which the JSON guard raises for."
+description = "TRY_PARSE_JSON returns SQL NULL for malformed text '{\"a\":1 \"b\":2}'."
 columns = [{ name = "x", type = "VARCHAR" }]
 rows = [
   ["'{\"a\":1 \"b\":2}'"],
@@ -466,7 +452,6 @@ rows = [
 expression = "TYPEOF(TRY_PARSE_JSON(x))"
 tags = ["invalid"]
 origin = "generated: json_lenience@3"
-expected_divergence = "json_fidelity"
 
 [[case]]
 id = "try_parse_json_lenient_guard_36"

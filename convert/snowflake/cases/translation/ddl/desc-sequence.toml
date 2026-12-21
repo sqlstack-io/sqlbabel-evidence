@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.desc-sequence"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read the initial value and interval without advancing the sequence."
+columns = []
+rows = [[]]
+setup = ["CREATE SEQUENCE CODES START = 27 INCREMENT = 5 ORDER"]
+query = "DESC SEQUENCE CODES ->> SELECT \"name\", \"next_value\", \"interval\", \"ordered\" FROM $1"
+order = "ordered"
+tags = ["type-combination"]

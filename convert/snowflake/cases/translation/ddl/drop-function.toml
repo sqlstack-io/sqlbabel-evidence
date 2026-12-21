@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.ddl.drop-function"
+session_profile = "utc-v1"
+
+[[case]]
+id = "rows001"
+description = "Reuse the signature with a different offset after dropping the original function."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (id INT, units INT)", "CREATE FUNCTION calc_extra(N NUMBER) RETURNS NUMBER LANGUAGE SQL AS 'N + 7'"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["DROP FUNCTION calc_extra(NUMBER)", "CREATE FUNCTION calc_extra(N NUMBER) RETURNS NUMBER LANGUAGE SQL AS 'N + 2'", "INSERT INTO items SELECT 4, calc_extra(4)", "INSERT INTO items SELECT 17, calc_extra(17)"]
+state = [{ table = "items" }]
