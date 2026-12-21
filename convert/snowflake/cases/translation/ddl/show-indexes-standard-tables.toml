@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.show-indexes-standard-tables"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Count indexes on a new standard table with an informational primary key."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT TABLE ITEMS (ID INT PRIMARY KEY)"]
+query = "SHOW INDEXES IN TABLE ITEMS ->> SELECT COUNT(*) AS N FROM $1"
+order = "ordered"
+tags = ["type-combination"]

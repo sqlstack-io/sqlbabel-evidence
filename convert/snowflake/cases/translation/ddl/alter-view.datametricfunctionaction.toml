@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.alter-view.datametricfunctionaction"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read whether the new view still overrides the metric schedule after clearing it."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT TABLE ITEMS (ID INT)", "CREATE VIEW STOCK AS SELECT ID FROM ITEMS", "ALTER VIEW STOCK UNSET DATA_METRIC_SCHEDULE"]
+query = "SHOW PARAMETERS LIKE 'DATA_METRIC_SCHEDULE' IN TABLE STOCK ->> SELECT \"key\", \"level\" IN ('TABLE', 'VIEW') AS HAS_OVERRIDE FROM $1 WHERE \"key\" = 'DATA_METRIC_SCHEDULE'"
+order = "ordered"
+tags = ["type-combination"]
