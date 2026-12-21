@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.show-databases"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read the transient option and zero retention on the newly created database."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT DATABASE {{run_database}} DATA_RETENTION_TIME_IN_DAYS = 0"]
+query = "SHOW DATABASES LIKE '{{run_database}}' ->> SELECT \"options\", \"retention_time\", \"comment\" FROM $1 WHERE \"name\" = '{{run_database}}'"
+order = "ordered"
+tags = ["type-combination"]

@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.create-database.create-or-alter-database"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Update an existing transient database with a comment and read its options."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT DATABASE {{run_database}} DATA_RETENTION_TIME_IN_DAYS = 0", "CREATE OR ALTER TRANSIENT DATABASE {{run_database}} DATA_RETENTION_TIME_IN_DAYS = 0 COMMENT = 'inventory'"]
+query = "SHOW DATABASES LIKE '{{run_database}}' ->> SELECT \"options\", \"retention_time\", \"comment\" FROM $1 WHERE \"name\" = '{{run_database}}'"
+order = "ordered"
+tags = ["type-combination"]

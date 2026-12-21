@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.desc-database"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "List the created schema alongside the public schema."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT DATABASE {{run_database}} DATA_RETENTION_TIME_IN_DAYS = 0", "CREATE TRANSIENT SCHEMA {{run_database}}.ORDERS DATA_RETENTION_TIME_IN_DAYS = 0 COMMENT = 'inventory'"]
+query = "DESC DATABASE {{run_database}} ->> SELECT \"name\", \"kind\" FROM $1 WHERE \"name\" <> 'INFORMATION_SCHEMA' ORDER BY \"name\""
+order = "ordered"
+tags = ["type-combination"]
