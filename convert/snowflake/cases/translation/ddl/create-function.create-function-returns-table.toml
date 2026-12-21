@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.ddl.create-function.create-function-returns-table"
+session_profile = "utc-v1"
+
+[[case]]
+id = "rows001"
+description = "Check the rows emitted by two calls to the inline table function."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (id INT, units INT)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["CREATE FUNCTION calc_JAVA_ROWS(N INT) RETURNS TABLE (UNITS INT) LANGUAGE JAVA HANDLER = 'Rows' AS $$class Rows {public static class Output {public int UNITS; public Output(int n) {UNITS=n;}} public static Class getOutputClass() {return Output.class;} public java.util.stream.Stream<Output> process(int n) {return java.util.stream.Stream.of(new Output(n+5));}}$$", "INSERT INTO items SELECT 4, UNITS FROM TABLE(calc_JAVA_ROWS(4))", "INSERT INTO items SELECT 17, UNITS FROM TABLE(calc_JAVA_ROWS(17))"]
+state = [{ table = "items" }]

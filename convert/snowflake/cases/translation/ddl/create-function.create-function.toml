@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.ddl.create-function.create-function"
+session_profile = "utc-v1"
+
+[[case]]
+id = "rows001"
+description = "Create a new function with OR ALTER and read two distinct results."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (id INT, units INT)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["CREATE OR ALTER FUNCTION calc_extra(N NUMBER) RETURNS NUMBER LANGUAGE SQL AS 'N + 7'", "INSERT INTO items SELECT 4, calc_extra(4)", "INSERT INTO items SELECT 17, calc_extra(17)"]
+state = [{ table = "items" }]

@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.ddl.alter-function.rename-to"
+session_profile = "utc-v1"
+
+[[case]]
+id = "rows001"
+description = "Call the Java table function through its new name."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (id INT, units INT)", "CREATE FUNCTION calc_JAVA_ROWS(N INT) RETURNS TABLE (UNITS INT) LANGUAGE JAVA HANDLER = 'Rows' AS $$class Rows {public static class Output {public int UNITS; public Output(int n) {UNITS=n;}} public static Class getOutputClass() {return Output.class;} public java.util.stream.Stream<Output> process(int n) {return java.util.stream.Stream.of(new Output(n+5));}}$$"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["ALTER FUNCTION calc_JAVA_ROWS(INT) RENAME TO calc_renamed", "INSERT INTO items SELECT 4, UNITS FROM TABLE(calc_renamed(4))", "INSERT INTO items SELECT 17, UNITS FROM TABLE(calc_renamed(17))"]
+state = [{ table = "items" }]

@@ -1,0 +1,15 @@
+category = "translation"
+construct = "sf.ddl.create-function.create-function-returns-table.python-handler"
+session_profile = "utc-v1"
+
+[[case]]
+id = "rows001"
+description = "Check the rows emitted by two calls to the inline table function."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (id INT, units INT)"]
+tags = ["effect", "type-combination"]
+
+[case.effect]
+statements = ["CREATE FUNCTION calc_PY_ROWS(N INT) RETURNS TABLE (UNITS INT) LANGUAGE PYTHON RUNTIME_VERSION = '3.11' HANDLER = 'Rows' AS $$class Rows: \n    def process(self, n): yield (n + 4,)$$", "INSERT INTO items SELECT 4, UNITS FROM TABLE(calc_PY_ROWS(4))", "INSERT INTO items SELECT 17, UNITS FROM TABLE(calc_PY_ROWS(17))"]
+state = [{ table = "items" }]
