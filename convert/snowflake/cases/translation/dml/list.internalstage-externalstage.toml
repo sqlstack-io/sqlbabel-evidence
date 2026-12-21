@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.dml.list.internalstage-externalstage"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "List the two CSV file names in sorted order on a new internal stage."
+columns = []
+rows = [[]]
+setup = ["CREATE STAGE inbox", "COPY INTO @inbox/part.csv FROM (SELECT 3, -10) FILE_FORMAT = (TYPE = CSV COMPRESSION = NONE) SINGLE = TRUE", "COPY INTO @inbox/other.csv FROM (SELECT 3, -10) FILE_FORMAT = (TYPE = CSV COMPRESSION = NONE) SINGLE = TRUE"]
+query = "LIST @inbox ->> SELECT \"name\" AS FILE_NAME FROM $1 ORDER BY 1"
+order = "ordered"
+tags = ["type-combination"]
