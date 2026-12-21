@@ -1,0 +1,53 @@
+category = "effect"
+construct = "db.dml.merge-into"
+session_profile = "dbx-default-v1"
+
+[[case]]
+id = "h001"
+description = "MERGE whose source matches one target row twice, with an unconditional UPDATE: Delta rejects the second match."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE TABLE s (a INT, k INT, b STRING)", "INSERT INTO s VALUES (2, 1, 'm'), (2, 2, 'n'), (3, 1, 'o')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["MERGE INTO t USING s ON t.a = s.a WHEN MATCHED THEN UPDATE SET b = s.b"]
+state = [{ table = "t" }]
+unchanged = true
+
+[[case]]
+id = "h002"
+description = "MERGE whose source matches one target row twice, with a lone unconditional DELETE: Delta deletes the row once."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE TABLE s (a INT, k INT, b STRING)", "INSERT INTO s VALUES (2, 1, 'm'), (2, 2, 'n'), (3, 1, 'o')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["MERGE INTO t USING s ON t.a = s.a WHEN MATCHED THEN DELETE"]
+state = [{ table = "t" }]
+
+[[case]]
+id = "h003"
+description = "MERGE whose source matches one target row twice, with a conditional DELETE: Delta rejects the second match."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE TABLE s (a INT, k INT, b STRING)", "INSERT INTO s VALUES (2, 1, 'm'), (2, 2, 'n'), (3, 1, 'o')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["MERGE INTO t USING s ON t.a = s.a WHEN MATCHED AND s.k > 0 THEN DELETE"]
+state = [{ table = "t" }]
+unchanged = true
+
+[[case]]
+id = "h004"
+description = "MERGE whose source matches one target row twice, with an UPDATE whose condition holds for one match: Delta updates the row from that match."
+columns = []
+rows = []
+setup = ["CREATE TABLE t (a INT, b STRING)", "INSERT INTO t VALUES (1, 'x'), (2, 'y')", "CREATE TABLE s (a INT, k INT, b STRING)", "INSERT INTO s VALUES (2, 1, 'm'), (2, 2, 'n'), (3, 1, 'o')"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["MERGE INTO t USING s ON t.a = s.a WHEN MATCHED AND s.k = 1 THEN UPDATE SET b = s.b"]
+state = [{ table = "t" }]
