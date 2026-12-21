@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.alter-table.drop-storage-lifecycle-policy"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read zero bindings and null names after removing the policy from an empty table."
+columns = []
+rows = [[]]
+setup = ["CREATE TRANSIENT TABLE SAMPLES (ID INT)", "CREATE STORAGE LIFECYCLE POLICY NEVER_EXPIRE AS (ID INT) RETURNS BOOLEAN -> FALSE", "ALTER TABLE SAMPLES ADD STORAGE LIFECYCLE POLICY NEVER_EXPIRE ON (ID)", "ALTER TABLE SAMPLES DROP STORAGE LIFECYCLE POLICY"]
+query = "SELECT COUNT(*) AS N, MAX(REF_ENTITY_NAME) AS OBJECT_NAME, MAX(POLICY_NAME) AS RULE_NAME FROM TABLE(INFORMATION_SCHEMA.POLICY_REFERENCES(POLICY_NAME => 'NEVER_EXPIRE'))"
+order = "ordered"
+tags = ["type-combination"]
