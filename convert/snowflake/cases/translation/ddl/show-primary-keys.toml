@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.show-primary-keys"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read SHOW PRIMARY KEYS fields for the local inventory definitions."
+columns = []
+rows = [[]]
+setup = ["CREATE TABLE items (id INT NOT NULL PRIMARY KEY, units INT COMMENT 'quantity')", "INSERT INTO items VALUES (7, 4), (2, 11)", "CREATE VIEW stock AS SELECT id, units FROM items"]
+query = "SHOW PRIMARY KEYS IN TABLE items ->> SELECT \"table_name\", \"column_name\" FROM $1"
+order = "ordered"
+tags = ["type-combination"]

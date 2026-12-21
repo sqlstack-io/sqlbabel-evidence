@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.show-views"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read SHOW VIEWS fields for the local inventory definitions."
+columns = []
+rows = [[]]
+setup = ["CREATE TABLE items (id INT NOT NULL PRIMARY KEY, units INT COMMENT 'quantity')", "INSERT INTO items VALUES (7, 4), (2, 11)", "CREATE VIEW stock AS SELECT id, units FROM items"]
+query = "SHOW VIEWS IN SCHEMA ->> SELECT \"name\", \"is_secure\", \"is_materialized\" FROM $1 WHERE \"name\" = 'STOCK'"
+order = "ordered"
+tags = ["type-combination"]

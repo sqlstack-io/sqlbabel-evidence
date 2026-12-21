@@ -1,0 +1,13 @@
+category = "translation"
+construct = "sf.ddl.show-tables"
+session_profile = "utc-v1"
+
+[[case]]
+id = "read001"
+description = "Read SHOW TABLES fields for the local inventory definitions."
+columns = []
+rows = [[]]
+setup = ["CREATE TABLE items (id INT NOT NULL PRIMARY KEY, units INT COMMENT 'quantity')", "INSERT INTO items VALUES (7, 4), (2, 11)", "CREATE VIEW stock AS SELECT id, units FROM items"]
+query = "SHOW TABLES IN SCHEMA ->> SELECT \"name\", \"rows\" FROM $1 WHERE \"name\" = 'ITEMS'"
+order = "ordered"
+tags = ["type-combination"]
