@@ -1,0 +1,31 @@
+category = "translation"
+construct = "ch.functions.date-time.subtractmonths"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "subtractMonths with DateTime input."
+columns = [{ name = "x1", type = "DateTime" }, { name = "x2", type = "UInt8" }]
+rows = [
+  ["'1970-01-01 00:00:00'", "1"],
+  ["'2106-02-07 06:28:15'", "127"],
+  ["'2024-01-31 00:00:00'", "1"],
+  ["'2024-02-29 16:17:18'", "4"],
+  ["'2000-02-29 07:08:09'", "1"],
+]
+query = "SELECT subtractMonths(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "subtractMonths with Nullable(DateTime) input."
+columns = [{ name = "x1", type = "Nullable(DateTime)" }, { name = "x2", type = "Nullable(Int8)" }]
+rows = [
+  ["NULL", "1"],
+  ["'1970-01-01 00:00:00'", "NULL"],
+  ["'2106-02-07 06:28:15'", "-128"],
+]
+query = "SELECT subtractMonths(x1, x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

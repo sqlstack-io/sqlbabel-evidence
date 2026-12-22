@@ -1,0 +1,30 @@
+category = "translation"
+construct = "ch.functions.date-time.tomillisecond"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "toMillisecond with DateTime64(6) input."
+columns = [{ name = "x1", type = "DateTime64(6)" }]
+rows = [
+  ["'1969-12-31 23:59:59.999999'"],
+  ["'1970-01-01 00:00:00.000000'"],
+  ["'2024-02-29 16:17:18.123456'"],
+  ["'1900-01-01 00:00:00.001001'"],
+]
+query = "SELECT toMillisecond(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "toMillisecond with Nullable(DateTime64(6)) input."
+columns = [{ name = "x1", type = "Nullable(DateTime64(6))" }]
+rows = [
+  ["NULL"],
+  ["'1969-12-31 23:59:59.999999'"],
+  ["'1970-01-01 00:00:00.000000'"],
+]
+query = "SELECT toMillisecond(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

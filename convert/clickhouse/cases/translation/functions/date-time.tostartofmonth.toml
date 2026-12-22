@@ -1,0 +1,30 @@
+category = "translation"
+construct = "ch.functions.date-time.tostartofmonth"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "toStartOfMonth with DateTime input."
+columns = [{ name = "x1", type = "DateTime" }]
+rows = [
+  ["'2000-02-29 12:34:56'"],
+  ["'2021-01-01 23:59:59'"],
+  ["'2023-12-31 00:00:00'"],
+  ["'2024-03-04 16:17:18'"],
+  ["'1999-07-01 07:08:09'"],
+]
+query = "SELECT toStartOfMonth(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "toStartOfMonth with Nullable(DateTime) input."
+columns = [{ name = "x1", type = "Nullable(DateTime)" }]
+rows = [
+  ["NULL"],
+  ["'2000-02-29 12:34:56'"],
+]
+query = "SELECT toStartOfMonth(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

@@ -1,0 +1,33 @@
+category = "translation"
+construct = "ch.functions.hash.halfmd5"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "halfMD5 with String input."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'abc'"],
+  ["'ab'"],
+  ["'abcd'"],
+  ["'zde'"],
+  ["''"],
+  ["'a b'"],
+  ["'bbb'"],
+  ["'é'"],
+]
+query = "SELECT halfMD5(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "halfMD5 with Nullable(String) input."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'abc'"],
+]
+query = "SELECT halfMD5(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

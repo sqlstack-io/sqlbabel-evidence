@@ -1,0 +1,32 @@
+category = "translation"
+construct = "ch.functions.string-replace.regexpquotemeta"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "regexpQuoteMeta with String input."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'<é a=\"b\">&amp;'"],
+  ["'a''b'"],
+  ["''"],
+  ["'{}[]|^*+?.$:-()'"],
+  ["'🙂\\\\a🙂'"],
+  ["'B\\na'"],
+]
+query = "SELECT regexpQuoteMeta(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "regexpQuoteMeta with Nullable(String) input."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'<&.>'"],
+  ["''"],
+]
+query = "SELECT regexpQuoteMeta(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

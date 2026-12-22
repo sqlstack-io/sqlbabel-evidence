@@ -1,0 +1,30 @@
+category = "translation"
+construct = "ch.functions.date-time.from-unixtime"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "FROM_UNIXTIME with UInt32 input."
+columns = [{ name = "x1", type = "UInt32" }]
+rows = [
+  ["0"],
+  ["1"],
+  ["2147483647"],
+  ["2147483648"],
+  ["4294967295"],
+]
+query = "SELECT FROM_UNIXTIME(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "FROM_UNIXTIME with Nullable(UInt32) input."
+columns = [{ name = "x1", type = "Nullable(UInt32)" }]
+rows = [
+  ["NULL"],
+  ["0"],
+]
+query = "SELECT FROM_UNIXTIME(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
