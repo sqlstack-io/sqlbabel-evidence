@@ -1,0 +1,31 @@
+category = "translation"
+construct = "ch.functions.url.querystring"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "queryString with String input."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'https://www.example.com:8080/a?x=1&y=2#top'"],
+  ["'http://example.org/'"],
+  ["'https://docs.example.com/guide#start'"],
+  ["'https://example.net/index?q=text'"],
+  ["''"],
+]
+query = "SELECT queryString(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "queryString with Nullable(String) input."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'https://www.example.com:8080/a?x=1&y=2#top'"],
+  ["''"],
+]
+query = "SELECT queryString(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
