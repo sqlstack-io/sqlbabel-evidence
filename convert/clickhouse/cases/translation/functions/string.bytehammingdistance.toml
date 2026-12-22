@@ -1,0 +1,32 @@
+category = "translation"
+construct = "ch.functions.string.bytehammingdistance"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "byteHammingDistance with String input."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'éaé'"],
+  ["'èa'"],
+  ["''"],
+  ["'é'"],
+  ["'🙂a🙂'"],
+  ["'B\\na'"],
+]
+query = "SELECT byteHammingDistance(x1, 'éa') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "byteHammingDistance with Nullable(String) input."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'aa'"],
+  ["''"],
+]
+query = "SELECT byteHammingDistance(x1, 'éa') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
