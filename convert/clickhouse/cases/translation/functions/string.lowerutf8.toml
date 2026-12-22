@@ -1,0 +1,32 @@
+category = "translation"
+construct = "ch.functions.string.lowerutf8"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "lowerUTF8 with String input."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'aaaba'"],
+  ["'xy123456'"],
+  ["''"],
+  ["'  AbC  '"],
+  ["'ab'"],
+  ["'B\\na'"],
+]
+query = "SELECT lowerUTF8(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "lowerUTF8 with Nullable(String) input."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'aa'"],
+  ["''"],
+]
+query = "SELECT lowerUTF8(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

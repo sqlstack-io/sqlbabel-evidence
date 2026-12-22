@@ -1,0 +1,40 @@
+category = "translation"
+construct = "ch.functions.uuid.touuidordefault"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "t001_types"
+description = "toUUIDOrDefault with compact and hyphenated text."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'61F0C4045CB311E7907BA6006AD3DBA0'"],
+  ["'0193c45b-7a9e-7c1e-8d2a-3b4c5d6e7f80'"],
+  ["'123e4567-e89b-12d3-a456-426614174000'"],
+]
+query = "SELECT toUUIDOrDefault(x1, toUUID('abcdef01-2345-6789-abcd-0123456789ab')) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "t002_null"
+description = "toUUIDOrDefault with NULL in Nullable arguments."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'61F0C4045CB311E7907BA6006AD3DBA0'"],
+]
+query = "SELECT toUUIDOrDefault(x1, toUUID('abcdef01-2345-6789-abcd-0123456789ab')) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t003_boundary"
+description = "toUUIDOrDefault at type boundaries."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["''"],
+  ["'bad'"],
+]
+query = "SELECT toUUIDOrDefault(x1, toUUID('abcdef01-2345-6789-abcd-0123456789ab')) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
