@@ -1,0 +1,18 @@
+category = "translation"
+construct = "dd.functions.list.list-position"
+session_profile = "bigquery-default-v1"
+
+[[case]]
+id = "h001"
+description = "list_position of a NULL needle in a split, which has no NULL elements, is NULL. Hand-written."
+columns = [{ name = "x1", type = "VARCHAR" }, { name = "x2", type = "VARCHAR" }]
+rows = [
+  ["''", "NULL"],
+  ["'a,b'", "NULL"],
+  ["'a,b'", "'b'"],
+  ["'x,,y'", "''"],
+  ["'p'", "'q'"],
+]
+query = "SELECT list_position(string_split(x1, ','), x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "null", "hand-written"]
