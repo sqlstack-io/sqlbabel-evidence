@@ -1,0 +1,1 @@
+SELECT toString(if(JSONType(c0) = 'Array', toDecimal32(JSONLength(c0), 0), toDecimal32(0, 0))) FROM values('ordinal UInt32, c0 Nullable(String)', (0, '[1,2,3]'), (1, NULL), (2, 'null'), (3, '[]'), (4, '[[1,2],[3]]'), (5, '[null,null]'), (6, '{"a":1,"b":[1,2]}'), (7, '42'), (8, '"[1,2]"'), (9, '["x",{"y":[1]},true,1.5]')) ORDER BY ordinal FORMAT JSONCompactEachRow

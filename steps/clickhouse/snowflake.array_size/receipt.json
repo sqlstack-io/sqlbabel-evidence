@@ -1,0 +1,37 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.array_size",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "b58b8ebd3d30085c7994c4f7f664f5c65747197ecd9d195fb05263d294ac693d",
+  "lowering_sha256": "caecbf097f0c8592f649ada333d5662fa6546d828d73394e97ce7ede9977a827",
+  "duckdb": {
+    "2.0.1": "bc2b8752dca39f354886d3441bbd76f509ec07000bdf213a3c36635bb5444832"
+  },
+  "writer_results_sha256": "bc2b8752dca39f354886d3441bbd76f509ec07000bdf213a3c36635bb5444832",
+  "mutations": [
+    {
+      "name": "any JSON length",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "e6899cfd9274bb268d61230cb705394b33d4efdb537470a5914c4fdeba451b14",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "a3d26a330fad54a9ffb53d7bf5c909f81b95cc2e6126361d0503cba4eb404f5a"
+    },
+    {
+      "name": "zero for values other than arrays",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "00027aadf687362dded7006f20f773296d13efc8e94dcfe8026dfa869f69f2b7",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "379b1032d314e0bb2e122d42ac3b28c1f2882c3342320bd5ded82607776d1b94"
+    },
+    {
+      "name": "characters, not elements",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "ca670c9ebd93953c1ea71bf59e5ee376b4de66e8fd57032a1fedc25067b69da6",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "f7964f389228abd7a00d7b14eb7987644e69915f72cf7c3e17bcee3770b718e5"
+    }
+  ],
+  "receipt_sha256": "92e3fdb9b6f6d8c6bab45f16f6522bb3ca3edab75cf58bbf9174d8dd17587330"
+}

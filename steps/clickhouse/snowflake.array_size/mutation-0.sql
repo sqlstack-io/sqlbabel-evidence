@@ -1,0 +1,1 @@
+toDecimal32(JSONLength({array}), 0)
