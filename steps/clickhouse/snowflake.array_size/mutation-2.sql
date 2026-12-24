@@ -1,0 +1,1 @@
+if(JSONType({array}) = 'Array', toDecimal32(length({array}), 0), NULL)

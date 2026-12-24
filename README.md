@@ -165,3 +165,7 @@ Builder: 0123456789abcdef0123456789abcdef01234567
 ```
 
 Name the head of the SQLBabel pull request that pins this evidence when its builder change has not reached main yet. The commit must be on a SQLBabel branch; one reachable only through a pull request ref fails. A pull request that changes no `syntax/` directory passes at once.
+
+## Step proofs
+
+`steps/<writer>/<step>/` holds the proof that a writer's lowering of a named step gives DuckDB's results. `receipt.json` records the settings the writer's queries ran under and hashes every file beside it: the inputs, the step's DuckDB lowering, the writer's lowering and its results on the warehouse, each pinned DuckDB version's results, and at least three mutations of the lowering whose results differ. `steps/<writer>/refusals.toml` names each step a writer refuses instead. SQLBabel's `sqlbabel step-proofs prove` and `seal` write a proof, and `sqlbabel step-proofs --evidence` checks every proof against each writer's current lowering and settings and the step's current DuckDB lowering.
