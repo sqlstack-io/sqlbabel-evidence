@@ -1,0 +1,1 @@
+CAST(ARRAY_LENGTH(JSON_QUERY_ARRAY(PARSE_JSON({array}, wide_number_mode => 'round'))) AS NUMERIC)

@@ -1,0 +1,1 @@
+IF(STARTS_WITH({array}, '['), CAST(LENGTH({array}) AS NUMERIC), NULL)
