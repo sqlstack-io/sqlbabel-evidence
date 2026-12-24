@@ -1,0 +1,52 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.array_contains",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {
+    "allow_simdjson": "0"
+  },
+  "inputs_sha256": "de908abea123477d980fdec72afadda4a391d339f7afa2c8ce430e56a05c0f85",
+  "lowering_sha256": "94a9da812f4037aa29217320b95496a5dfec1dfb2aa4b92effcc91a6ee5e38dd",
+  "duckdb_lowering_sha256": "67303896597aaafaafa34448dc694012358a4a8bc5885720df017da5a60a7280",
+  "duckdb": {
+    "2.0.1": "c57c043fc8a896cbc037785269dcc718cb8bbaaf2839488aaf724c661393ed74"
+  },
+  "writer_results_sha256": "c57c043fc8a896cbc037785269dcc718cb8bbaaf2839488aaf724c661393ed74",
+  "mutations": [
+    {
+      "name": "a value other than an array gives false",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "265145fb538a10035da3e8dd0d466f951e65b2395992c79f66672fe7cd4b3b3f",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "c57c043fc8a896cbc037785269dcc718cb8bbaaf2839488aaf724c661393ed74",
+      "guards_sha256": "9c41d50f65fafb8cb31658e0292200b59d361b94d179f8ea08182cd0c4199b63"
+    },
+    {
+      "name": "decimal and nested values compared as text",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "5cf3b514da652433707716395e603f2a34a8b86cecd927b6d870695089f8b130",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "c57c043fc8a896cbc037785269dcc718cb8bbaaf2839488aaf724c661393ed74",
+      "guards_sha256": "edbdd8dceab4032bb6f36260c9d7463fb450d5007fcf26b3515bd333f9f8e038"
+    },
+    {
+      "name": "every double element raises",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "084b2702cd00f1da5ef725475e7b07422eac98639549f6c0e40661750400884e",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "03c480ac1394f4dd6a1c4bb7c09a4ab1eca57eab0304811195635d688f73fc4b",
+      "guards_sha256": "151812394062c76da290a9bd53367e74a7a7641f3508cfaf30d526ade34c5873"
+    }
+  ],
+  "guards": {
+    "array operand other than an array": "json_fidelity#?: ARRAY_CONTAINS of a value other than an array",
+    "decimal or nested comparison": "json_fidelity#?: ARRAY_CONTAINS comparing decimal or nested values"
+  },
+  "guard_rows_sha256": "40a4779fe9a33ddad386b0b53dbaeac56be25b5aefc5f507e1d4ee48584b05e1",
+  "duckdb_guards": {
+    "2.0.1": "f160eaa28574a1b6f8e675e1eb300dbe267df2b6ca6d35254b2172084837b367"
+  },
+  "writer_guards_sha256": "f160eaa28574a1b6f8e675e1eb300dbe267df2b6ca6d35254b2172084837b367",
+  "receipt_sha256": "04a6e1d5471c99084edbc32e8475a0719ffd412e011362f71b629f6841aa8dc5"
+}

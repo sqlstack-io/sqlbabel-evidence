@@ -1,0 +1,1 @@
+multiIf({array} IS NULL OR {value} IS NULL, NULL, NOT startsWith({array}, '['), toBool(throwIf(1, {guard.0})), false, toBool(throwIf(1, {guard.1})), has(JSONExtractArrayRaw(assumeNotNull({array})), {value}))
