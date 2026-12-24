@@ -1,0 +1,1 @@
+list_transform([{array}], lambda a: (CASE WHEN json_type(a) = 'ARRAY' THEN CAST(json_array_length(a) AS DECIMAL(9,0)) END))[1]

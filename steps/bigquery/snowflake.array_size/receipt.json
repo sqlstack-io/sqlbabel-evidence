@@ -1,0 +1,38 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.array_size",
+  "writer": "bigquery",
+  "engine": "bigquery v2 jobs.insert, location US, useLegacySql false",
+  "settings": {},
+  "inputs_sha256": "3f40bf425d2476dc8bf855bdd5c6ef85831a4d1190f17f9c37f62e5b1fc4c877",
+  "lowering_sha256": "9bbfaf72c9b3450323e4aafadfbe5821573a3148969261bdf8a358e8aa4c26e0",
+  "duckdb_lowering_sha256": "ca2a72ac233a7942e184f9bd9068068b24cab6a709b6285f1ebdd2cfc016b50b",
+  "duckdb": {
+    "2.0.1": "bf20fd2303a328d28b79c74b63da6742d95a1d8e0b6f7b179f0880e7dfc84b03"
+  },
+  "writer_results_sha256": "bf20fd2303a328d28b79c74b63da6742d95a1d8e0b6f7b179f0880e7dfc84b03",
+  "mutations": [
+    {
+      "name": "zero for values other than arrays",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "b699158408bf5888188ed70b52e4a501a9ee081a20630ed252e661dc66122d2e",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "5d7ff637a9cb1d46fa8167b52d2c880c895ca890b75a40515f4dec4b66c518d3"
+    },
+    {
+      "name": "characters, not elements",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "da40fe1555004beab1ff0494b3c5c57e9295a851edb027dd56d63a0e8990efcf",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "9fedb51eb5530a38c8e00224fa0bb12e22094f098e3488c80974e5bdc0846c77"
+    },
+    {
+      "name": "object keys counted as elements",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "19a63a59c6e84b36896612f9a8d998607f3a165daa41addc8926870dc1a6ed40",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "368062fe64577bf3bb20270104c2f783b884d6754562b1abf20a5e52881f053b"
+    }
+  ],
+  "receipt_sha256": "744ced9bb84c0b82937b91cdccfb262754b81eb3b0e1d8d91443957687107aa4"
+}

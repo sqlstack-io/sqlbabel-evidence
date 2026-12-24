@@ -1,0 +1,1 @@
+IF({array} IS NULL, NULL, CAST(IFNULL(ARRAY_LENGTH(JSON_QUERY_ARRAY(PARSE_JSON({array}, wide_number_mode => 'round'))), 0) AS NUMERIC))

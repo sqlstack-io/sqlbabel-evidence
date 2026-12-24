@@ -1,0 +1,1 @@
+IF(STARTSWITH({array}, '['), CAST(LENGTH({array}) AS DECIMAL(9,0)), NULL)

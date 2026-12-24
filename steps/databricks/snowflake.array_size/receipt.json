@@ -1,0 +1,38 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.array_size",
+  "writer": "databricks",
+  "engine": "Databricks SQL 2026.49",
+  "settings": {},
+  "inputs_sha256": "3f40bf425d2476dc8bf855bdd5c6ef85831a4d1190f17f9c37f62e5b1fc4c877",
+  "lowering_sha256": "40b8af31339b0165aae29e22e5edc7ca6dce4032084ef8c2a628f66385bb7b81",
+  "duckdb_lowering_sha256": "ca2a72ac233a7942e184f9bd9068068b24cab6a709b6285f1ebdd2cfc016b50b",
+  "duckdb": {
+    "2.0.1": "bf20fd2303a328d28b79c74b63da6742d95a1d8e0b6f7b179f0880e7dfc84b03"
+  },
+  "writer_results_sha256": "bf20fd2303a328d28b79c74b63da6742d95a1d8e0b6f7b179f0880e7dfc84b03",
+  "mutations": [
+    {
+      "name": "zero for values other than arrays",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "0fb38bac0b7a9434d54186d36009b9371bb11af3029ac1b429f695450f128557",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "5d7ff637a9cb1d46fa8167b52d2c880c895ca890b75a40515f4dec4b66c518d3"
+    },
+    {
+      "name": "characters, not elements",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "6b4cb02c2ef0ba1f5ba9c794a86b0cdc9c50e345be2ca9b359b07c4e7a185365",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "9fedb51eb5530a38c8e00224fa0bb12e22094f098e3488c80974e5bdc0846c77"
+    },
+    {
+      "name": "object keys counted as elements",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "f30be7e8f53231394f36d4a5993342bda3368a2d92bb44abf527190b1a4c5a47",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "d7fb3a33c8f423441c9dafcbef04ebaf11b317c36e26af7ee56fd6e5a0600d21"
+    }
+  ],
+  "receipt_sha256": "486ddc70f098fe05bd2b3d940045301bd93adb3db93bd2ba831a36562c4651f6"
+}
