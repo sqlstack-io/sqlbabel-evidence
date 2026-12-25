@@ -1,0 +1,1 @@
+CAST(BROUND(({left} * {right}), 12) AS DECIMAL(12,12))
