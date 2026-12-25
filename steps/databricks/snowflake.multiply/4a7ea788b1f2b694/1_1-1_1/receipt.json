@@ -1,0 +1,90 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.multiply",
+  "writer": "databricks",
+  "engine": "Databricks SQL 2026.49",
+  "settings": {},
+  "inputs_sha256": "14afc9e93a99f8aa7b08d94b8699400e904b0984b737cb83d766ca6a1b3dd160",
+  "lowering_sha256": "6d240d1df822ba7cdebdc1283ca680fd2985d9465931f89398e805d3bb0e8095",
+  "duckdb_lowering_sha256": "42993b5fd156b89ab93a908e818dd28aebc268e313171f8a873f08470db3b4f3",
+  "duckdb": {
+    "2.0.1": "62ec75cc75780d9004e2e90bd385e02c5c69c0edcee6cdac3b0259a6f1770281"
+  },
+  "writer_results_sha256": "62ec75cc75780d9004e2e90bd385e02c5c69c0edcee6cdac3b0259a6f1770281",
+  "mutations": [
+    {
+      "name": "sum for product",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "6a3dc98802840127e31ce2e0c848d8f8f062cc3ffc04982786421da704adefce",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "130c71e179cf47a29c0a8e76273bd25b79d1fb7c142e8f17c5394fe0dcf88e97"
+    },
+    {
+      "name": "result negated",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "03de1220aa3e56e645d87820ffbc9382fe1e51bc3ec627f6e5b4467d85238cba",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "780e81abda3bd42c117b77aeaf95376ce6743727bf2e215d61111e2dee77b617"
+    },
+    {
+      "name": "result scale one short",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "b6c9e32a55cc0b4f0fde895f24f34e37d9005c6aee559434f5136b08af166e0d",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "766ce682622c0b76803438115dd098f9705f2cc45c7b103a5097f75c3178004b"
+    },
+    {
+      "name": "result scale one long",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "9965f8f9152da11db3b2c0425f9c754a7f0e79965f5d61b4213264224f146de5",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "d9733cc3c890aecf36327bed1053f757241696bf1f6b67bf583d91cd069cf086"
+    }
+  ],
+  "runs": [
+    {
+      "query": "writer.run.sql",
+      "id_sha256": "b2112de5f5072b755760bd862de780c6c311df5e651e28a0e11e4816691a16ba",
+      "cached": false
+    },
+    {
+      "query": "mutation-0.run.sql",
+      "id_sha256": "b833410ef97a561525cb92411f46d894731780189c1e9cf3a4193d08fdd67fe0",
+      "cached": false
+    },
+    {
+      "query": "mutation-1.run.sql",
+      "id_sha256": "fadf4de5584e2e407a994eb1d65add664e5a715cac46908f03cb7dc00890f0d4",
+      "cached": false
+    },
+    {
+      "query": "mutation-2.run.sql",
+      "id_sha256": "cc8640744a83e37cdfec5a08670882633db0c92731a3d69eb4cecac8cbcc8eeb",
+      "cached": false
+    },
+    {
+      "query": "mutation-3.run.sql",
+      "id_sha256": "bd52062ecca02d61d9f47188db7bb3251e1008d604cbc98f9f0a2f4038f18911",
+      "cached": false
+    }
+  ],
+  "class": {
+    "types": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "key_sha256": "4a7ea788b1f2b694f880f21dc861566ed88d68845ea02e9f633fdc3abdcb212f",
+    "members_sha256": "13328f89f12f1ea3e2f452f87d84fe206cb9300bd176a80f9be9b41951fa328b"
+  },
+  "receipt_sha256": "75595dfda35207358148d35180b7d934ad6ec4050efe415d913225574e0f2836"
+}

@@ -1,0 +1,1 @@
+CAST(({left} * {right}) AS DECIMAL(1,0))

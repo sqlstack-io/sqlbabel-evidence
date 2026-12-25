@@ -1,0 +1,1 @@
+CAST((CAST({left} AS DECIMAL(38,0)) - CAST({right} AS DECIMAL(38,2))) AS DECIMAL(4,2))
