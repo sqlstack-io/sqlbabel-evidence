@@ -1,0 +1,57 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.json_output",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "c6b3be797facdf6d25beed0ed21cb55f07b89149dd9a2190a7be32a3be5b46f2",
+  "lowering_sha256": "5670bcb4cd523cf9922fe0b54238991ca8276d009c0fe6d95a80544ab8f32f04",
+  "duckdb_lowering_sha256": "c893845a0925b61cc3aba9a8e3e27c840eb0554766ade61766b0ef8c82994810",
+  "duckdb": {
+    "2.0.1": "b4c0033eec84924a4ce7abce9cf61df396b5a4a9845e04b6010d411b3ce78a5b"
+  },
+  "writer_results_sha256": "b4c0033eec84924a4ce7abce9cf61df396b5a4a9845e04b6010d411b3ce78a5b",
+  "mutations": [
+    {
+      "name": "keys left in their input order",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "390af6d9ebc9abc29ac69982284f53abf31153fdf6b274f691e74fc06b7eb033",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "426beeac9f6c4f26b160c44c4fa508edbdafae27a2d7355160ff03a3d6ca5597",
+      "guards_sha256": "9871e7d68f76481f9c5d9d174409016b9a13e827e4d0eaf631547a871898dbd1"
+    },
+    {
+      "name": "keys sorted by their JSON text, not their decoded bytes",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "15cfa9ccd82405185bb21a536e129e9c1b769b4e6677378704f384bce9bd7c65",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "ab1ef633da7be456f28aebc0d6c7de611b6ad5655fd742021e3df55dec7c3bfb",
+      "guards_sha256": "432a74d39ce48f0dd2ebd6673625c7851213d3cf67feda405b571058df6335ff"
+    },
+    {
+      "name": "the guard never raises",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "e6fdc1fb892f04d056eb15649868a90ef848d93832559e56b1823f1ae4dd4a8e",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "b4c0033eec84924a4ce7abce9cf61df396b5a4a9845e04b6010d411b3ce78a5b",
+      "guards_sha256": "54829db77b698e3374d9748c94444263ec14850f3497ae6e7095a97b511d3056"
+    },
+    {
+      "name": "Snowflake's escapes left out",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "9d7aebfec008f7eb983f5b73003ddac0d2f289ced232c17912fe6dcf7c134c84",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "78ddb5e0cbf46a7ba989fa6e952312659262630538268f483514632b17280bbc",
+      "guards_sha256": "432a74d39ce48f0dd2ebd6673625c7851213d3cf67feda405b571058df6335ff"
+    }
+  ],
+  "guards": {
+    "object whose keys DuckDB sorts only by rewriting a number": "json_fidelity#?: an object whose keys DuckDB could sort only by rewriting a number"
+  },
+  "guard_rows_sha256": "eec3a61223bfc8ca3f67719925b65c90c1e6baaf0d83aa1a3313fc9981d3a531",
+  "duckdb_guards": {
+    "2.0.1": "432a74d39ce48f0dd2ebd6673625c7851213d3cf67feda405b571058df6335ff"
+  },
+  "writer_guards_sha256": "432a74d39ce48f0dd2ebd6673625c7851213d3cf67feda405b571058df6335ff",
+  "receipt_sha256": "e69e42c47fcda9b6e64c81b3e8479ac0b84dcf4c26bd3a9e89501054edd8a408"
+}

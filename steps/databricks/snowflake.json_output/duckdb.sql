@@ -1,0 +1,1 @@
+CAST(sqlbabel.variant_json_text_v2('#?', {value}) AS JSON)
