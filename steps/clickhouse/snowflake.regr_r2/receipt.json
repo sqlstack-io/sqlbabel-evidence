@@ -1,0 +1,57 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.regr_r2",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "3b73f4fbc88769e66755d039706db3e0947a28347671f9d8912c32e13df73edd",
+  "lowering_sha256": "bb2a19fadbaf16551b818958f14e19948c92d5598884cd91f1198f5f526ad73e",
+  "duckdb_lowering_sha256": "7d087dec9f438e03611a50c52640ec4afbffa886f44ed9c0c16367afcaf0521c",
+  "duckdb": {
+    "2.0.1": "d1bc7088dc9465a81494601c90cd6628b3121a4d0c6db48368113ede96556584"
+  },
+  "writer_results_sha256": "d1bc7088dc9465a81494601c90cd6628b3121a4d0c6db48368113ede96556584",
+  "mutations": [
+    {
+      "name": "Ignores the range guard",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "cb2e01e59d08894c8ca4c8051b558f5b72f4f92e827a796d83ce903af8119138",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "d1bc7088dc9465a81494601c90cd6628b3121a4d0c6db48368113ede96556584",
+      "guards_sha256": "4032c52790f818bdfadbccee394a837269250f0f1aba7686ce9040acd9afc215"
+    },
+    {
+      "name": "Negates the result",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "2e374e5c3b6cd2ef01fc3bb87a399f702685913ab708fd8bb2aad91590a2b135",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "f64c981ae6242a41462ff9b17a382310b8312cc7f4ce80c327c4c0ddd14aca5e",
+      "guards_sha256": "13ac9e558817738a6c9ba563c27b63d8ae503837612b3c5583698c9075a8da88"
+    },
+    {
+      "name": "Treats missing coordinates as zero",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "7210b038677963787b9abe950886740290598d3f51bfdc89b70700e26e8e1d0e",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "3443ac297130cc0cc5f2bc53047c00b76c509cef09f5add589dd1b1d49111642",
+      "guards_sha256": "7c6a09e4d1b0e4188cd05296c63d0cafebd1bc8bace312aad031b9d184d787d1"
+    },
+    {
+      "name": "Returns a value for an empty group",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "0a583f750d23e2c5013edd44581642bd8802dbafd0a9ebfa01117a06b1326f86",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "0f4300a7971f82941df84b9ae806c1cd6a31f8563440a1607631cc959cb2d059",
+      "guards_sha256": "cb684f37a28a041c1f36bbb42261b7c603d5293108adf7ae0217ba0d11257542"
+    }
+  ],
+  "guards": {
+    "complete pairs outside the exact quarter grid or magnitude bound": "correlation_range#?: inexact pair moments"
+  },
+  "guard_rows_sha256": "d3155db60083fd5c40fa69e05afeb34f8200e29f4e58cc605d31902db6bd1369",
+  "duckdb_guards": {
+    "2.0.1": "1eba6b32e06aac2d98b4fa367314c3ea70857ffe22541bcf98b05939d2618eec"
+  },
+  "writer_guards_sha256": "1eba6b32e06aac2d98b4fa367314c3ea70857ffe22541bcf98b05939d2618eec",
+  "receipt_sha256": "eb285579c709f95568165178d56429f0f09c2cb9f956ba036de3246774b447ec"
+}
