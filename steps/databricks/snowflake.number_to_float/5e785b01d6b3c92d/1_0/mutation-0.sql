@@ -1,0 +1,1 @@
+CAST({value} AS DOUBLE) * (1D + POW(2D, -52))

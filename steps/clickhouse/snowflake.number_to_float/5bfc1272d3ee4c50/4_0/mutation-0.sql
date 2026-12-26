@@ -1,0 +1,1 @@
+toFloat64(toString({value})) * (1 + pow(2, -52))

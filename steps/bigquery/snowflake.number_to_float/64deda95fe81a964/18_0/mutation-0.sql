@@ -1,0 +1,1 @@
+CAST({value} AS FLOAT64) * (1 + POW(2, -52))

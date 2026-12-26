@@ -1,0 +1,1 @@
+COALESCE(CAST({value} AS DOUBLE), 0D)
