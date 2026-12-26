@@ -1,0 +1,1 @@
+CAST(round((CAST({left} AS Nullable(Decimal(76, 1))) + CAST({right} AS Nullable(Decimal(76, 12)))), 12) AS Nullable(Decimal(12, 12)))

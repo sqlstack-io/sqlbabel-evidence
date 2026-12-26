@@ -1,0 +1,1 @@
+CAST(roundBankers((CAST({left} AS Nullable(Decimal(76, 12))) * CAST({right} AS Nullable(Decimal(76, 1)))), 12) AS Nullable(Decimal(12, 12)))

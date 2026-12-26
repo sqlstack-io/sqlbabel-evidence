@@ -1,0 +1,56 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.multiply",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "41408a8775da5605a728a45635bd0d5c2a1777dfa5b147dd0f932a5891361f57",
+  "lowering_sha256": "f80601aad168af7a03deeccd4dd9411ad2decd797b9f00b7ae2f550338b9b0e5",
+  "duckdb_lowering_sha256": "9ccefc9a49760fa472dff0db906cde5d25d4cb27426a8eb157e2ade8bfa141db",
+  "duckdb": {
+    "2.0.1": "62d783387154798fcbc0d56b27634f27df8868bad2e91c6943df65e2d63d039a"
+  },
+  "writer_results_sha256": "62d783387154798fcbc0d56b27634f27df8868bad2e91c6943df65e2d63d039a",
+  "mutations": [
+    {
+      "name": "sum for product",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "99895489aa534ff11744a32bf3a584a1db2d80c7eab2f6f2be086bd41dcd5b06",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "288004bff4215a6c9f0f490e796e988d4055a2e38cfc295ed96515fc3fb19119"
+    },
+    {
+      "name": "result negated",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "4d1cbf5cdcba0afec5b402a4fae0736593b7bc3e346fae9841480c51cca89f1c",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "2f43fcf6e0688a05a9abbfb09e29b72b22325772a67be050593e2d6de46b8049"
+    },
+    {
+      "name": "right operand dropped",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "04d4dad044473e9929767e121d908a5b195e22c6452e6234f147404ad21faf49",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "c3da8265c4f3fb490e05f58de150afc6e7b033ac673c33059b8f2bc09d0f3eeb"
+    }
+  ],
+  "class": {
+    "types": [
+      [
+        1,
+        0
+      ],
+      [
+        37,
+        0
+      ],
+      [
+        38,
+        0
+      ]
+    ],
+    "key_sha256": "c586ba9b9ba0462ea2014ad785c16b31b9855ba87123c005cb8c1f40ff25efdd",
+    "members_sha256": "d4f7f9295a7a6ae93fc186903c963a96f18b010a5945b589a828350e8352102a"
+  },
+  "receipt_sha256": "fa5ee562bd268760544e04b6685cd462ce0f936dafab39c0765be6746215c919"
+}
