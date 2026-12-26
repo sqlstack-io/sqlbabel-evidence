@@ -1,0 +1,18 @@
+{
+  "step": "snowflake.regr_r2",
+  "writer": "clickhouse",
+  "duckdb": [
+    "2.0.1"
+  ],
+  "mutations": [
+    "Ignores the range guard",
+    "Negates the result",
+    "Treats missing coordinates as zero",
+    "Returns a value for an empty group"
+  ],
+  "engine": "",
+  "settings": {},
+  "guards": {
+    "complete pairs outside the exact quarter grid or magnitude bound": "correlation_range#?: inexact pair moments"
+  }
+}
