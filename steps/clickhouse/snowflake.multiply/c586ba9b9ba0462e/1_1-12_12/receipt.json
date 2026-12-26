@@ -1,0 +1,70 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.multiply",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "4e9541f9322bfe66acfe0f4a0fa1a4fd89f31b6d30baca379a81c9f8eecd116e",
+  "lowering_sha256": "ec083e4efa17193995d0c7e189a4c7f7fb4eec8bab949f1718dbb6eadd2e62c6",
+  "duckdb_lowering_sha256": "89088db47e4364d41657fb8d1d5d75a55cfc6732deea63e2032b2df113de307f",
+  "duckdb": {
+    "2.0.1": "8afc91abcf3c4813be31c865ade244c5c9d64e753bdd9835ab97942bb8b160d1"
+  },
+  "writer_results_sha256": "8afc91abcf3c4813be31c865ade244c5c9d64e753bdd9835ab97942bb8b160d1",
+  "mutations": [
+    {
+      "name": "sum for product",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "23c9b3abda2b879279109d32a9eaa28abe932a9e07aaa00ed3dfe16977695375",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "5e5f0d624370b0c8266a777c28ae95a6175e4aee4bd793c7130d404a30dc700f"
+    },
+    {
+      "name": "half rounded to even",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "6441eabbbe98d0dffd447cecabb5b563888ff5621852a86a23ad976b59ff25d5",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "31128989b71370430826466f1b4372e522bc06c92210b501ec379a4737dbb55c"
+    },
+    {
+      "name": "result negated",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "b176c9a1eb0b6e5103d9f70d25bd28490d6fb9e64acef279bf2fa1ddae8af552",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "16dbdefeed9ff47cfc1d4bc3f6f0f4bd3b0c2aca7dd5a8c3ded4fd8f694c8500"
+    },
+    {
+      "name": "result scale one short",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "eaf49673757a37abbd37d4f6c53b18e41379940cff483d33ba7537fdd2cf70f7",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "838f58e0819223c098ed712d7a007b2b65dd1f62b3b72a79e7e702e50846dc8e"
+    },
+    {
+      "name": "right operand dropped",
+      "lowering": "mutation-4.sql",
+      "lowering_sha256": "3164ab5925680737cc37f304a56c0366823fde0eae8716cf35b920933d812121",
+      "results": "mutation-4.jsonl",
+      "results_sha256": "ef74f79b1eee304f2036f57811558bba2ed9f8c628eae55466933c56ce53ccd6"
+    }
+  ],
+  "class": {
+    "types": [
+      [
+        1,
+        1
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        12,
+        12
+      ]
+    ],
+    "key_sha256": "c586ba9b9ba0462ea2014ad785c16b31b9855ba87123c005cb8c1f40ff25efdd",
+    "members_sha256": "d4f7f9295a7a6ae93fc186903c963a96f18b010a5945b589a828350e8352102a"
+  },
+  "receipt_sha256": "54b326efe6ffab9b472e9d6fca75494a7ce50b15e93ab9e4c6165573ed40de3c"
+}

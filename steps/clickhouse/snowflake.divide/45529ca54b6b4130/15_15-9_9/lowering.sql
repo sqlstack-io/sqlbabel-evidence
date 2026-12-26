@@ -1,0 +1,1 @@
+multiIf({left} IS NULL OR {right} IS NULL, NULL, {right} = 0, CAST(throwIf(1, {guard.0}) AS Nullable(Decimal(24, 15))), CAST(round((CAST({left} AS Nullable(Decimal(76, 16))) / CAST(nullIf({right}, 0) AS Nullable(Decimal(76, 9)))), 15) AS Nullable(Decimal(24, 15))))

@@ -1,0 +1,67 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.divide",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "220ec0fe39b545052b93f3283c04fae43d0610072482f9495335df7f64867e57",
+  "lowering_sha256": "72cd798e1d01a40457bd72c28166126164529f84c1d450ee1cf9b89c14119396",
+  "duckdb_lowering_sha256": "2d0b2a219c4996bbcc198dda720c30548d3cb6de16e7a00e23029ec82ab22960",
+  "duckdb": {
+    "2.0.1": "3ad28a6a77d37a067107f0de213045efdc9787bf3dc350c2dd98baeb3912b004"
+  },
+  "writer_results_sha256": "3ad28a6a77d37a067107f0de213045efdc9787bf3dc350c2dd98baeb3912b004",
+  "mutations": [
+    {
+      "name": "result negated",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "72df124578b1f31209b48c5f6efbf3805c7023c3ac23585b4f82ab9f281cee40",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "164264f74ddaeaea1d862fcb84bf081b7ed90305e542a35bbf86da905060d96f",
+      "guards_sha256": "4a3e504856922e2ad01a2f6d0baba9dc85e1bb4edb07191d07bd45259df26f3c"
+    },
+    {
+      "name": "right operand dropped",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "2677fe324580f2a87cb609c1206c91772f6f4f99c4b76cae992ae5355391ec94",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "6b758ea9f891db5e63084a2255995eb53edbd239abdac5ac68fc322f2b059eee",
+      "guards_sha256": "a417b862d0b8baf8ae762ae843326053060db3dd4f13c8b85191ccffe9449391"
+    },
+    {
+      "name": "zero divisor unguarded",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "2bf91bb240209602258517a743ee107bae7f4be5c0d309e8092907567888cd71",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "3ad28a6a77d37a067107f0de213045efdc9787bf3dc350c2dd98baeb3912b004",
+      "guards_sha256": "4946cc77f1b3d16ba75620ac496a77c6ab4dff2c223b5484e21346b4be067aec"
+    }
+  ],
+  "guards": {
+    "zero divisor": "sqlbabel:100051#?: Division by zero"
+  },
+  "guard_rows_sha256": "7cbb9c158831311969a17cee4f0752c3a048805c5693d4499e4548214ac4b12b",
+  "duckdb_guards": {
+    "2.0.1": "a417b862d0b8baf8ae762ae843326053060db3dd4f13c8b85191ccffe9449391"
+  },
+  "writer_guards_sha256": "a417b862d0b8baf8ae762ae843326053060db3dd4f13c8b85191ccffe9449391",
+  "class": {
+    "types": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        7,
+        7
+      ]
+    ],
+    "key_sha256": "89fa171cde18e87af7d5a0887a0cb8e3b3fa929a7baffa1c27241335b4c4e40b",
+    "members_sha256": "9fc0f36683ca7cb78eaf288bacdb05c7bd9fb38ea67c6046657d90c794d561fd"
+  },
+  "receipt_sha256": "b6a732172876aeef28592459cb94078a4788e2906361f4323b6e4fca1c5d4ad5"
+}

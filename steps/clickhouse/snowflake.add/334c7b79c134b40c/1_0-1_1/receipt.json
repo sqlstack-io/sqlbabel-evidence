@@ -1,0 +1,63 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.add",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "1e8bf9b29a55d09f4805645f4d05494d28a40688bce228656f77af4af84f9d3a",
+  "lowering_sha256": "72ea64af428e6b6fe1182b909bc80bac3c8afb53acaef61959a1f81949e96936",
+  "duckdb_lowering_sha256": "333a3916fcdfc067421d4e333dbf10ffcbeeb7f866bc317b14e4d9f125feb210",
+  "duckdb": {
+    "2.0.1": "2f12529f36275c6b40420ba189de23dbcc19e939c34d51307af9e581999cc723"
+  },
+  "writer_results_sha256": "2f12529f36275c6b40420ba189de23dbcc19e939c34d51307af9e581999cc723",
+  "mutations": [
+    {
+      "name": "sign swapped",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "041c80a71d89d3c6bbc12d29b8a093760556a7cad752ef62946add188107fa99",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "71d37f886cdbf6ddebb1f629d3646c161fe77b5307488db8ea73fea295fa071d"
+    },
+    {
+      "name": "result negated",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "83597e3125c1906b557a558439cf311b07922d2f1a0c7960595f34c114d44dc5",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "5648561ebfe3736d6cd2c0d611ed5bd8be2a0f988f20e95c22769dc6518541b0"
+    },
+    {
+      "name": "result scale one short",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "85eb4959b8abc4105ee93bf7f2f62f1645a3fe2cb8d572cd9b6029e15532bb27",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "a32086309c62a20cc84167d1eb2597fb8db7afab2cc7ee27745d6a6cbb2dd192"
+    },
+    {
+      "name": "right operand dropped",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "00faa39f233dcc81eb7d33c7290fd16363971eec6b2f2ccefde110e2b661995a",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "beeec142245a7005cb6f2d409d8ea216adcefdf2419a5ce3f2ed63113e7fd50d"
+    }
+  ],
+  "class": {
+    "types": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "key_sha256": "334c7b79c134b40cff5c470a8adcfbcc6cba113950eaffe5d02b86baf02adf62",
+    "members_sha256": "163d6ad86ec69b43b7f9eb8829edb60831c5dadd49aad365da246da8b1b4bb4f"
+  },
+  "receipt_sha256": "589555eaeae573c95f0140f70e3cebd0de50cb74e1db1e0a27bd61eb7f8d438b"
+}
