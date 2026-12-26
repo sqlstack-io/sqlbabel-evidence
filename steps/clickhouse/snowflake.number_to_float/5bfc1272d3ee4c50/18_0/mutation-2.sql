@@ -1,0 +1,1 @@
+coalesce(toFloat64(toString({value})), 0.)

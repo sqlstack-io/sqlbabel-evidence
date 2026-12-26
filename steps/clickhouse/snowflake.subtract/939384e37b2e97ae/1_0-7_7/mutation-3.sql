@@ -1,0 +1,1 @@
+CAST(round(CAST({left} AS Nullable(Decimal(38, 0))), 7) AS Nullable(Decimal(9, 7)))

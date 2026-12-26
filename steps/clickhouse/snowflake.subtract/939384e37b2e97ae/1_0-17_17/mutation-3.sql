@@ -1,0 +1,1 @@
+CAST(round(CAST({left} AS Nullable(Decimal(38, 0))), 17) AS Nullable(Decimal(19, 17)))

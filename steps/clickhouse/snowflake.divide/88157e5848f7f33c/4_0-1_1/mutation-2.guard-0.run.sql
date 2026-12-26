@@ -1,0 +1,1 @@
+SELECT toDecimalString(multiIf(c0 IS NULL OR c1 IS NULL, NULL, c1 = 0, NULL, CAST(round((CAST(c0 AS Nullable(Decimal(76, 7))) / CAST(nullIf(c1, 0) AS Nullable(Decimal(76, 1)))), 6) AS Nullable(Decimal(11, 6)))), 6) FROM values('ordinal UInt32, c0 Nullable(Decimal(4, 0)), c1 Nullable(Decimal(1, 1))', (0, '1', '0.0')) ORDER BY ordinal FORMAT JSONCompactEachRow

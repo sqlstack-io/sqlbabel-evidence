@@ -1,0 +1,1 @@
+COALESCE(CAST({value} AS FLOAT64), 0)

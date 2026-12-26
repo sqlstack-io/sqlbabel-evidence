@@ -1,0 +1,78 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.multiply",
+  "writer": "bigquery",
+  "engine": "bigquery v2 jobs.insert, location US, useLegacySql false",
+  "settings": {},
+  "inputs_sha256": "2d6894dd551b9d1ad1b2dc28602996f1b0c448b76ed03359d1bc33ce50321862",
+  "lowering_sha256": "7c9fb34fe3f2885a14139b0d12cb0782040bd450ec307cd1517f33ccb9d1316f",
+  "duckdb_lowering_sha256": "5d91212b58f6745f292dffb006b4e4b1eea8211503f67c08fb533b9f17b7cd98",
+  "duckdb": {
+    "2.0.1": "ad90b70b462757a3f05af7f557d6239525abec59c82c8d44ae029d2b5f310c88"
+  },
+  "writer_results_sha256": "ad90b70b462757a3f05af7f557d6239525abec59c82c8d44ae029d2b5f310c88",
+  "mutations": [
+    {
+      "name": "sum for product",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "4eef064b6002dbcf9750b75b89180142101ed452e4bc2d989fe76c4dda1dd8cd",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "7a92910e80347ae7fc23099d114866a37ecaa052f84868e40a0165614afdee05"
+    },
+    {
+      "name": "result negated",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "eed6ad0584401860c94f759d88e41754f7d77f8497af61af049eee3920b10073",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "0e65394d8b5d129abd8b60e5ca3b25e440ba0a9441031e7409324213955480e6"
+    },
+    {
+      "name": "right operand dropped",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "1e761db75b978733120c0d6db88f8cfa3eaffa3a05c8bbfec09e72302952ae84",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "c3da8265c4f3fb490e05f58de150afc6e7b033ac673c33059b8f2bc09d0f3eeb"
+    }
+  ],
+  "runs": [
+    {
+      "query": "writer.run.sql",
+      "id_sha256": "2c7aa1af06a344bb2fb607ec9f25afd6f89558e94638f5842d91bac4926deb49",
+      "cached": false
+    },
+    {
+      "query": "mutation-0.run.sql",
+      "id_sha256": "93a734ac688d59277bdee8ac26ffbe6bc92caca55e7e4feea18f89574ae0a839",
+      "cached": false
+    },
+    {
+      "query": "mutation-1.run.sql",
+      "id_sha256": "49a8ed7b0935fdc8b31809d4363448099b57a4b4bcc606cacd82abc6edded43d",
+      "cached": false
+    },
+    {
+      "query": "mutation-2.run.sql",
+      "id_sha256": "2c9623aea82f0b208855541190f368dfcf67bc3281811aec72cb6ff7ecba829f",
+      "cached": false
+    }
+  ],
+  "class": {
+    "types": [
+      [
+        1,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "key_sha256": "40c954a4aa99c3ed4a214d08cad6aa25b54a1aa95386d81d372a11ccee410379",
+    "members_sha256": "66fbc70e3ef5883ca37bacea3054c06fdc0c65c5eb36937c335561a0652f17d5"
+  },
+  "receipt_sha256": "c1ae3469e5abf94ae4a107e112ba24a46f6a15368e94eb8b07b17ae5de893056"
+}

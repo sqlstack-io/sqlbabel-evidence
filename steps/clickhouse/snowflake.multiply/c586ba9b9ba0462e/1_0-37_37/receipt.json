@@ -1,0 +1,63 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.multiply",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "8cc0618a467387c55f7d649c9c1ae4d670163980157cee7072cfc32f99123844",
+  "lowering_sha256": "a0389d928b9631f9006a467d80da538c70dd1c9eefe6a14a36ea7f94f596c5b6",
+  "duckdb_lowering_sha256": "dec566b80efff04dc6af3154b946d35599620ed154c19030f580cecfdb279a2a",
+  "duckdb": {
+    "2.0.1": "df1dbfcd85c1bed5cc865f3709898b73082395c1fcb5d0a02b7e16c523f7c398"
+  },
+  "writer_results_sha256": "df1dbfcd85c1bed5cc865f3709898b73082395c1fcb5d0a02b7e16c523f7c398",
+  "mutations": [
+    {
+      "name": "sum for product",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "1590e27cd5a3ddacf1a2ea23f43cbc03a3ecad54fc3b54262fbcb13fafb130ea",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "0a7a99e748e2d2dd94e21b6f4a04d9c31e7df5aa945c1cf10404365d760453f1"
+    },
+    {
+      "name": "result negated",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "053340187bf13fc5463affbaa0eb93444d09cedd885c4acffb52d2ecd6cd43e3",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "073f312a9b24094c6ab36f007cf572ee255f608fb86d1b4300cb72ce5f8adc4d"
+    },
+    {
+      "name": "result scale one short",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "b6615da7edac016e04238f6c642bdd9456da51db57c6f69207e5f9325155ab46",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "b74c32f3fec3b254fcb8ad90c24fa61bd3615889c5edd3aa429f9389a5e97e9e"
+    },
+    {
+      "name": "right operand dropped",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "833bca9ab25072512534b94adfa87e01e1015d26c35e425c6193f12d45e084db",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "ab5c606b844e5f5522c63ede0631b9787a23549cc82b35d0a06132070bbf9095"
+    }
+  ],
+  "class": {
+    "types": [
+      [
+        1,
+        0
+      ],
+      [
+        37,
+        37
+      ],
+      [
+        38,
+        37
+      ]
+    ],
+    "key_sha256": "c586ba9b9ba0462ea2014ad785c16b31b9855ba87123c005cb8c1f40ff25efdd",
+    "members_sha256": "d4f7f9295a7a6ae93fc186903c963a96f18b010a5945b589a828350e8352102a"
+  },
+  "receipt_sha256": "2022d57595a070eb0812d6a2ae985a428e85d770e1c6fe5d6634ab6d7d74fc20"
+}

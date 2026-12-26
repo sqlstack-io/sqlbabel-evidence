@@ -1,0 +1,1 @@
+CAST((CAST({left} AS DECIMAL(38,0)) + CAST({right} AS DECIMAL(38,7))) AS DECIMAL(9,7))

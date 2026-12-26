@@ -1,0 +1,1 @@
+CAST(-round((CAST({left} AS Nullable(Decimal(38, 0))) - CAST({right} AS Nullable(Decimal(38, 3)))), 3) AS Nullable(Decimal(5, 3)))

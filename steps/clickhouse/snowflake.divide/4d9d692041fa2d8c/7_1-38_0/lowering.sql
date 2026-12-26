@@ -1,0 +1,1 @@
+multiIf({left} IS NULL OR {right} IS NULL, NULL, {right} = 0, CAST(throwIf(1, {guard.0}) AS Nullable(Decimal(13, 7))), CAST(round((CAST({left} AS Nullable(Decimal(76, 8))) / CAST(nullIf({right}, 0) AS Nullable(Decimal(76, 0)))), 7) AS Nullable(Decimal(13, 7))))

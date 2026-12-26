@@ -1,0 +1,63 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.multiply",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "14afc9e93a99f8aa7b08d94b8699400e904b0984b737cb83d766ca6a1b3dd160",
+  "lowering_sha256": "fa7874035c0837ee97fd3a4c845cdc0e238d4689b8d3114d088d5db723798a57",
+  "duckdb_lowering_sha256": "42993b5fd156b89ab93a908e818dd28aebc268e313171f8a873f08470db3b4f3",
+  "duckdb": {
+    "2.0.1": "62ec75cc75780d9004e2e90bd385e02c5c69c0edcee6cdac3b0259a6f1770281"
+  },
+  "writer_results_sha256": "62ec75cc75780d9004e2e90bd385e02c5c69c0edcee6cdac3b0259a6f1770281",
+  "mutations": [
+    {
+      "name": "sum for product",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "b546c8c7bf3b722a8ae784b5988eeb495e07774a1b53239303b81195ed501d10",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "dd7f6829df8ea056fdac38d6d886884b913094ad353c02cf0386b4156d1a50c4"
+    },
+    {
+      "name": "result negated",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "b4e7054a817e1bcda2e186e93c9e51aecaf167409ab2a0185f9ad54a89dff067",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "780e81abda3bd42c117b77aeaf95376ce6743727bf2e215d61111e2dee77b617"
+    },
+    {
+      "name": "result scale one short",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "dd949c8bcc397891a62da2a3cdda6b22e55e91375821eb1d21b122c477f12497",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "527cd165dfe534d0f65aadb2efd857792496721378c80229a42ffeebde5c428f"
+    },
+    {
+      "name": "right operand dropped",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "08b6982ca9db519985ba04d375de024f79ad67214cfc60c7ec81093831354337",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "1ba782d9ffca57535968d8038fc38ab85035dcd232b6f76c7f484954c5da5e7f"
+    }
+  ],
+  "class": {
+    "types": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "key_sha256": "c586ba9b9ba0462ea2014ad785c16b31b9855ba87123c005cb8c1f40ff25efdd",
+    "members_sha256": "d4f7f9295a7a6ae93fc186903c963a96f18b010a5945b589a828350e8352102a"
+  },
+  "receipt_sha256": "28d966cce7332581bfd0ae8c743e89eb92b0be6928f652f8774d7962dfeed16a"
+}
