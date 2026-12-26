@@ -1,0 +1,1 @@
+coalesce(CAST(CAST(WEEKDAY({date}) + 1 AS BIGINT) AS DECIMAL(2,0)), 0)

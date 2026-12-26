@@ -1,0 +1,1 @@
+coalesce(CAST(EXTRACT(MONTH FROM {date}) AS NUMERIC), 0)

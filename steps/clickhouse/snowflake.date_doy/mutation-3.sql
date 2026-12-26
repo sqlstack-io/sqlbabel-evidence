@@ -1,0 +1,1 @@
+CAST(dateDiff('day', toDate32(concat(toString(toYear(if({date} = CAST('2024-01-01' AS Date32), CAST('2023-12-31' AS Date32), {date}))), '-01-01')), if({date} = CAST('2024-01-01' AS Date32), CAST('2023-12-31' AS Date32), {date})) + 1 AS Nullable(Decimal(4, 0)))

@@ -1,0 +1,1 @@
+coalesce(CAST(EXTRACT(QUARTER FROM {date}) AS NUMERIC), 0)

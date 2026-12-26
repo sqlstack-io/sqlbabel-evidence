@@ -1,0 +1,1 @@
+CAST(dayofweek({date}) AS DECIMAL(2,0))

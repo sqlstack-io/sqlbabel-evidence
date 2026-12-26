@@ -1,0 +1,1 @@
+coalesce(CAST(CAST(MONTH({date}) AS BIGINT) AS DECIMAL(2,0)), 0)

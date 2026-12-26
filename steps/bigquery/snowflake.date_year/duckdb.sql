@@ -1,0 +1,1 @@
+CAST(year({date}) AS DECIMAL(4,0))

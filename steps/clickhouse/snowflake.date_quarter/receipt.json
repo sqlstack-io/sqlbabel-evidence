@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.date_quarter",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "47d3580e422de5234c7a903afb59db9bc7af654ea90dec30f7bb8178ef0ce628",
+  "lowering_sha256": "3cb40079a606f311e521b242db95e0074674216ba639c75d852e3ae6702f4f9a",
+  "duckdb_lowering_sha256": "88574cf1e3e34402a9e81c8cb44a125edee1a71be145ce6062156c73d3618aec",
+  "duckdb": {
+    "2.0.1": "0120b864d256dd40cd504a12ba66a0c0d0dd5e2a359826a8a93851f93334eb3a"
+  },
+  "writer_results_sha256": "0120b864d256dd40cd504a12ba66a0c0d0dd5e2a359826a8a93851f93334eb3a",
+  "mutations": [
+    {
+      "name": "Uses the next day except at the upper bound",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "a016c93a7da573a79d5af3f040cc6598a72afeb99920a8bb93956ee03ba8197b",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "f74233d4356d6b7099a0968fefddfcf1dc9bbb8c0d06da56a67c6937af0649ff"
+    },
+    {
+      "name": "Counts from one earlier",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "5b2c60b7d623647a77bc3c3a54625239c79509e06f3035ec24a1e8320f830fe5",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "67f8a321e24e0342c154fefff6840a721bfc9974ad2a6f998db87f506976fe46"
+    },
+    {
+      "name": "Returns zero for a missing date",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "b2c38b53eb1f34ac7a57943299724a1631b7cb5726be873fcd839ace9eed9aa6",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "166c0e7093acf1446c22628c91ddeeb19eb9d4a1bfe65873e5c773bc4250a120"
+    },
+    {
+      "name": "Reads January 1 as the last day of the previous year",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "cf960b574bc5fdb320f6bf30915f5ce6e893295ea6ef2255d7aa2d5cbcefa064",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "1064e970e500619e21fdfeb674cbec3818ff66355faecf3fee2a2bc2cf8c2e60"
+    }
+  ],
+  "receipt_sha256": "ba9e111ec65d50454c7a0cc9886ccd8cd994ff96d46c20b96517c243f0ff99d7"
+}

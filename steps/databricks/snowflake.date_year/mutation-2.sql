@@ -1,0 +1,1 @@
+coalesce(CAST(CAST(YEAR({date}) AS BIGINT) AS DECIMAL(4,0)), 0)

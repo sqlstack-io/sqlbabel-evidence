@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.date_isoyear",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "47d3580e422de5234c7a903afb59db9bc7af654ea90dec30f7bb8178ef0ce628",
+  "lowering_sha256": "bbb2ebd8f76c57c6587c97b34b81ca99638de928e48ef3b3f32a854fedd0f38b",
+  "duckdb_lowering_sha256": "afc19d7f5ea06e164b22359696170d0ba1263f2b94321aca8869ae454277b55b",
+  "duckdb": {
+    "2.0.1": "ce0d87eba1e0daf49403f4f408fc78f7e3af3cc333aa5927772e39ac03eeef7b"
+  },
+  "writer_results_sha256": "ce0d87eba1e0daf49403f4f408fc78f7e3af3cc333aa5927772e39ac03eeef7b",
+  "mutations": [
+    {
+      "name": "Uses the next day except at the upper bound",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "aceca8b36c0de0cd048bcc39982704b4159f7e49d6b76dd349681d1bb811a260",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "9f70484a291fc73310f9f8cbf9ae51e28bed3cc7ab9133a690fd2ef00c51d159"
+    },
+    {
+      "name": "Counts from one earlier",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "e1173c800c519363196f648eccafc4b79910b611c95aac8a9568ca176f588b59",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "2b6f7dba3cf8b5360fda007070af99fe36b167ed699199d37db39608516260bc"
+    },
+    {
+      "name": "Returns zero for a missing date",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "eb331ed47572687a10bb38b5f8808c0c540db39370effe47ceae7a674e770fd3",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "6caabac906e74ceffe7a3527265b41fb4eac1458145f9a76a2676aef00df1473"
+    },
+    {
+      "name": "Reads January 1 as the last day of the previous year",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "23038fbb7a074e4ff81ab4567de43a135ffcfcbbc299fb67f3646229b6dcbf0d",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "9db5890f30a212ade9d8389e78b6feff62d2e77a526ce44bd4de7183239b10f2"
+    }
+  ],
+  "receipt_sha256": "0f459825ab1b09ba2cf27806971b2dfa3fb228f13a51666876fc55b2e2706e1c"
+}
