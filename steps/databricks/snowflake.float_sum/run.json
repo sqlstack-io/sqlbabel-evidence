@@ -1,0 +1,18 @@
+{
+  "step": "snowflake.float_sum",
+  "writer": "databricks",
+  "duckdb": [
+    "2.0.1"
+  ],
+  "mutations": [
+    "sums in any order without the guard",
+    "gives NULL for NaN",
+    "negates the sum",
+    "sums no value to zero"
+  ],
+  "engine": "",
+  "settings": {},
+  "guards": {
+    "sum depending on the order of addition": "float_sum_order#?: a FLOAT sum whose value depends on the order of addition"
+  }
+}
