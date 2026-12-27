@@ -1,1 +1,1 @@
-CAST(LEVENSHTEIN({a}, coalesce({b}, '')) AS BIGINT)
+CAST(LEVENSHTEIN({a}, coalesce({b}, '')) AS DECIMAL(9,0))

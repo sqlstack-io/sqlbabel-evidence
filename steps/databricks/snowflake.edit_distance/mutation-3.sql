@@ -1,1 +1,1 @@
-CAST(LEVENSHTEIN(lower({a}), {b}) AS BIGINT)
+CAST(LEVENSHTEIN(lower({a}), {b}) AS DECIMAL(9,0))
