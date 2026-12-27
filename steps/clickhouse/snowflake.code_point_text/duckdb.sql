@@ -1,0 +1,1 @@
+list_transform([{code}], lambda n: (CASE WHEN n IS NULL THEN NULL WHEN n < 0 OR n > 1114111 OR n BETWEEN 55296 AND 57343 THEN CAST(CAST(CAST('sqlbabel:100062#?: Invalid character code in the CHR input' AS INTEGER) AS "NULL") AS VARCHAR) ELSE chr(CAST(n AS INTEGER)) END))[1]

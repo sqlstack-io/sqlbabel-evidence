@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.hex_text",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "dea411a08734ceb9a2ce6fd0a03475e0aa4aeba851bc9a6e5eff87bd91e31dce",
+  "lowering_sha256": "e3d23209a9b49842b1246ab856467849a7d6ee635b9f2b0a6a88353882c94cbe",
+  "duckdb_lowering_sha256": "e3d23209a9b49842b1246ab856467849a7d6ee635b9f2b0a6a88353882c94cbe",
+  "duckdb": {
+    "2.0.1": "10e3c97c7338cc58664c88e063a05b4e23cd1ef0b37db98394c40668a848c8db"
+  },
+  "writer_results_sha256": "10e3c97c7338cc58664c88e063a05b4e23cd1ef0b37db98394c40668a848c8db",
+  "mutations": [
+    {
+      "name": "Lowercase digits",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "c622ca07e4b3160c15332a4a02cf951b1d43f9e5bd5cf8064f10350e42380517",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "bb4ff15f601e2cba9be7a919af8735d440b83adbadb3e927e1160a3cd0e4131f"
+    },
+    {
+      "name": "Missing text as empty",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "6bbad1f2c8f771447c5f2f20b40b4e967b2bb7d1f0c80c46f84dc1e45b632542",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "af43c402cabc1443b7f7aef68a27d4b157ac2816d91119ca2ac97ec90656102e"
+    },
+    {
+      "name": "Drops trailing bytes",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "46b543f48c9f9e0f73c7584909f92656f7dbd7a370a9f1fc926794b26987d9c1",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "7d0065e8cac3fb59a38a580a13527df66ae0b6a2878ce3c31f5ab4df336ac7a0"
+    },
+    {
+      "name": "Changes input case",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "44bfa0eaf3bd80f7a88635dec43bb6012e5e2699597fd4b0376b61b91071f51e",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "6dec35344d60eac0f7cf9caf068c75cd0931b1b31690700deee885898f051188"
+    }
+  ],
+  "receipt_sha256": "e87ed0b860470497ea895486032ea76461376aa707c5ee50c666ab2167bab3b5"
+}

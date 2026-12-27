@@ -1,0 +1,1 @@
+hex(substr({text},1,1))

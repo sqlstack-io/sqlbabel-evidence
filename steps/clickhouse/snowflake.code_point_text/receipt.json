@@ -1,0 +1,57 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.code_point_text",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "b8b22d976f6a57b7e8ab195db08a514827134a884c7ae110288e92d9f3e3265e",
+  "lowering_sha256": "536da20292f305b2738af5ff75265c6073e868bdd4c9f8773a5221e87ebe795e",
+  "duckdb_lowering_sha256": "7d10837f84e1ea70861bd3c84bd3d6397fe9a582d7987553fb48ad32f9162f3a",
+  "duckdb": {
+    "2.0.1": "6f1c99ccdf82bff678bc15efc3164aab76001a23a6cd5edc24c2b56576c0458e"
+  },
+  "writer_results_sha256": "6f1c99ccdf82bff678bc15efc3164aab76001a23a6cd5edc24c2b56576c0458e",
+  "mutations": [
+    {
+      "name": "Missing point as zero",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "2cba6dd0cf0578a4db2116464bdf74289a5c6c1272cb5e41e4d595124ed2aee6",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "2d6d3441ab2852a6fc37f4e06d0aac39c26f7085cb02b60ee9f400a0620d4f57",
+      "guards_sha256": "84708ab5d9b9d645280eabb72d533a73abc64c4a829e6aafd0ef16bb1ceee6fc"
+    },
+    {
+      "name": "NUL as space",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "e40189108c00d31b2565ce4d7f72a27c2559f69567285ad4f6f7240385bfc932",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "c458acc08d543fbe06f734130d9461bf4db2b923233ff891725b7e391a0cc31f",
+      "guards_sha256": "ff945101d88039b5956d866910216e3941a5c5eb60451f91766a269dea595bc9"
+    },
+    {
+      "name": "Drops supplementary plane",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "e70489d98be96df11448af0c47dc260ddf0c0aa75002a64da1f89b001f950f5d",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "22dba4f80e503f4c1664dc0939cafd4bf29b8ed12ded91f3ec383eda52862336",
+      "guards_sha256": "1be2517757a6450ce0eca28d6674fbb863fa1f68073ee8c8289060822b8d7493"
+    },
+    {
+      "name": "Replaces the byte order mark",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "0a81dcc2d4271511bd0b984b3d4d601cc05d4775d2441351b03429d3b4f48649",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "94d906b70d1359fe37538e1a576219d55dd660ccbe8e105c10ec65de4685e804",
+      "guards_sha256": "df252e3dc800e08e3a951ffb2eb1aac11d6b6532fdac733e8b6bf09065d6e521"
+    }
+  ],
+  "guards": {
+    "invalid Unicode scalar": "sqlbabel:100062#?: Invalid character code in the CHR input"
+  },
+  "guard_rows_sha256": "0b8d4df7fdbe1834bdbe5b1b23262234abc9bf2458b0119fcd857277fdc0931b",
+  "duckdb_guards": {
+    "2.0.1": "df252e3dc800e08e3a951ffb2eb1aac11d6b6532fdac733e8b6bf09065d6e521"
+  },
+  "writer_guards_sha256": "df252e3dc800e08e3a951ffb2eb1aac11d6b6532fdac733e8b6bf09065d6e521",
+  "receipt_sha256": "a9952b41049e3f40b41ec5568770c2ca8b328785e6cea60cded7bb383695dcbe"
+}

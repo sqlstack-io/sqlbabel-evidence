@@ -1,0 +1,1 @@
+hex(coalesce({text}, ''))

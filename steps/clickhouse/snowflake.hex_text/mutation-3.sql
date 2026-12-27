@@ -1,0 +1,1 @@
+hex(lower({text}))
