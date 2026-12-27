@@ -1,0 +1,1 @@
+multiIf({cell} IS NULL OR 0 IS NULL, NULL, 0 < 0, toString(throwIf(1, {guard.0})), 0 > 2, toString(throwIf(1, {guard.1})), concat('[', arrayStringConcat(arrayMap(c -> toString(c), h3kRing(toUInt64(assumeNotNull({cell})), toUInt32(if(0 BETWEEN 0 AND 2, assumeNotNull(0), 0)))), ','), ']'))

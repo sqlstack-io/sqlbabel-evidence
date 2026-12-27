@@ -1,0 +1,1 @@
+multiIf(617700169957507071 IS NULL OR {radius} IS NULL, NULL, {radius} < 0, toString(throwIf(1, {guard.0})), {radius} > 2, toString(throwIf(1, {guard.1})), toJSONString(arrayMap(c -> h3ToString(c), h3kRing(toUInt64(assumeNotNull(617700169957507071)), toUInt32(if({radius} BETWEEN 0 AND 2, assumeNotNull({radius}), 0))))))

@@ -1,0 +1,58 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.h3_grid_disk_strings",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "8abd36055f3bec7e86f8e0b74d17616860d5ff4bde440709802abeab4405b7a5",
+  "lowering_sha256": "c68f8a519fd4b19d8ef3246d9480e58cd4e946dcabd641ba9e078c671573c2e8",
+  "duckdb_lowering_sha256": "5e6100b69c84cda9f5503279b85d59f70614bb7a6bab8392ee4fc56630f7a1a9",
+  "duckdb": {
+    "2.0.1": "8af51232821bac607c356617edc40a8fae3ffb85d37f08e62c93fd3b464362e3"
+  },
+  "writer_results_sha256": "8af51232821bac607c356617edc40a8fae3ffb85d37f08e62c93fd3b464362e3",
+  "mutations": [
+    {
+      "name": "Only returns the center",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "65600b7868e72850934e193353ff2a29b6a6cac05554435f9d01d762b35c9929",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "53a9050edadcd5377002d5138c7095ed1dc98147ec894511728bdbd91ec0a966",
+      "guards_sha256": "020b7cd2270c8004505f405e435094fb929e07c35cab45d310475fe8f573fbd9"
+    },
+    {
+      "name": "Omits NULL radius",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "9481ae2ca1a2cf9281ac92679ca2fb9fe0daab29ae62743bd1dc88c25c8bcc25",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "8cb6c3900cee3881a81086a8ac28d7996b8d818485e29bf12ada96e2d111a2e2",
+      "guards_sha256": "299444614c6e602736dc46ff1ef63fff12b17898fb79d54eff9878a3197ebbd0"
+    },
+    {
+      "name": "Uses one center",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "b783dead63997076ad4244b23983f54e62a2f54132b3e1ac35086985bbd6261a",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "8f1e961cf235a695d24ee6bf4af7f8929f95587788b63ab0e03eca51c57ae7e6",
+      "guards_sha256": "c62166e3d77abbe3732fe5bd26e8adccbedc0e4c393d0a0c55f3e56827d4b37d"
+    },
+    {
+      "name": "Treats distance two as one",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "28e6bf6bb011f9c355160ef1e7e37936416956581447ed17a77d3a2ea9004869",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "6fcd1e2b79027f18217eacacb1ca9d9c1c2daee952f8ad27dce90748860ceb9f",
+      "guards_sha256": "a68d5d3661cd45d2a751682c040f9da7fe4325d0591add893353a635c7395ab2"
+    }
+  ],
+  "guards": {
+    "negative radius": "sqlbabel:100412#?: Negative H3 radius",
+    "radius above two": "Unproven H3 grid traversal"
+  },
+  "guard_rows_sha256": "5d201a381dd254a46c69563cb2607445951dbb335c4e686a3cbba7f35b2da7ce",
+  "duckdb_guards": {
+    "2.0.1": "1b67f51e3ea7e38342f69ea448db3af8e54734876f93a8c01a6065174b7798b3"
+  },
+  "writer_guards_sha256": "1b67f51e3ea7e38342f69ea448db3af8e54734876f93a8c01a6065174b7798b3",
+  "receipt_sha256": "60608575a0eaf365acdbc3ded50dcf3bb5b9316be1ebef31828e2afaeb9b2a5d"
+}

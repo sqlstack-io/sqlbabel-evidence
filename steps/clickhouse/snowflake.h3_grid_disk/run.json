@@ -1,0 +1,19 @@
+{
+  "step": "snowflake.h3_grid_disk",
+  "writer": "clickhouse",
+  "duckdb": [
+    "2.0.1"
+  ],
+  "mutations": [
+    "Only returns the center",
+    "Omits NULL radius",
+    "Uses one center",
+    "Treats distance two as one"
+  ],
+  "engine": "",
+  "settings": {},
+  "guards": {
+    "negative radius": "sqlbabel:100412#?: Negative H3 radius",
+    "radius above two": "Unproven H3 grid traversal"
+  }
+}

@@ -1,0 +1,1 @@
+list_transform([[{cell},{radius}]],lambda p: CASE WHEN p[1] IS NULL OR p[2] IS NULL THEN NULL WHEN p[2] <0 THEN CAST(CAST('sqlbabel:100412#?: Negative H3 radius' AS INTEGER) AS "NULL") WHEN p[2] >2 THEN CAST(CAST('Unproven H3 grid traversal' AS INTEGER) AS "NULL") ELSE to_json(h3_grid_disk(p[1]::BIGINT,p[2]::INTEGER)) END)[1]
