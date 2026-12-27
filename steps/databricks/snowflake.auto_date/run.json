@@ -1,0 +1,21 @@
+{
+  "step": "snowflake.auto_date",
+  "writer": "databricks",
+  "duckdb": [
+    "2.0.1"
+  ],
+  "mutations": [
+    "Always null",
+    "Drops null",
+    "Loses leap day",
+    "Swaps month and day",
+    "Drops microsecond scaling",
+    "Drops nanosecond scaling"
+  ],
+  "engine": "",
+  "settings": {},
+  "guards": {
+    "invalid date": "sqlbabel:100040#?: Date is not recognized",
+    "unrecorded spelling": "date_text_spelling#?: text in a spelling no recording shows Snowflake reading or rejecting"
+  }
+}
