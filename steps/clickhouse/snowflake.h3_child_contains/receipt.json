@@ -1,0 +1,59 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.h3_child_contains",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "1f77927f41931737c05897705fef615a7ab40e818e54025bb13bb57447b1c887",
+  "lowering_sha256": "0527f961e36bb55a58e8fd94200c29855e9a69f239c36d99e9b341b661d0d56a",
+  "duckdb_lowering_sha256": "405ddd3fc5442b3414af9d70df7787cb349a214d143963db0d6d55b179ae09d9",
+  "duckdb": {
+    "2.0.1": "576299a5b9353152984e2558cfa82c7830266f80d6060272426bdd148b48b8e9"
+  },
+  "writer_results_sha256": "576299a5b9353152984e2558cfa82c7830266f80d6060272426bdd148b48b8e9",
+  "mutations": [
+    {
+      "name": "Always null",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "f51ef3099ec1a4be50d2414ce9682578fe61e0186c6bcd1268065e068448c8e1",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "e092134f33ec399b03e9a6f758b54b8ac6eef427d27f4746f0d787adaa679b16",
+      "guards_sha256": "e4af9373dcc566b29d6b234ac51370a4ae365453270dafad7c5e8ffe0c141c92"
+    },
+    {
+      "name": "Drops null parent",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "0b345ebf2ecb04c1dae0bf8bbd8bdb4221b1e38a67fd7b7c4a6dd8fbd9a58275",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "153dda95bce6f071a70f6287cb9048489534e2de1666ac08a636fdd6490df4d7",
+      "guards_sha256": "2b4dbf278df97e9c7aa38b9040b8902eaf466a20b3af5690d59201f08402af93"
+    },
+    {
+      "name": "Changes resolution",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "bf8cc470793d166f89ae64377f87786bd63a9df750816ce6265a8796f96548c6",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "ba339ce154342f2807980a495104f08902b36a55f5d36cc9129bcf1f430a9350",
+      "guards_sha256": "2f387675402bb4547a60ff4c9b8f436c35b74f69a4b3ab8bfb0f10db2df0566b"
+    },
+    {
+      "name": "Misses every child",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "9ac5216a3eb0e947579c31c3648f2802286ebfc9c63403aee1eba3ec6fab0509",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "6dce11e8ce5689abc65823bad6f4dc691cc115804ff423074b14782850308ac8",
+      "guards_sha256": "2f387675402bb4547a60ff4c9b8f436c35b74f69a4b3ab8bfb0f10db2df0566b"
+    }
+  ],
+  "guards": {
+    "invalid cell": "Expected a valid H3 cell",
+    "invalid resolution": "sqlbabel:100415#?: Invalid H3 target resolution",
+    "too many levels": "Expected at most two H3 child levels"
+  },
+  "guard_rows_sha256": "0355be37f09b11ca42908708a5c10a484add6e58c124ca67ccb632d6faf87c50",
+  "duckdb_guards": {
+    "2.0.1": "2f387675402bb4547a60ff4c9b8f436c35b74f69a4b3ab8bfb0f10db2df0566b"
+  },
+  "writer_guards_sha256": "2f387675402bb4547a60ff4c9b8f436c35b74f69a4b3ab8bfb0f10db2df0566b",
+  "receipt_sha256": "1c7035227108d784dd78bc6b9936c6d32b40face65db2b4ed029a41865b97e62"
+}
