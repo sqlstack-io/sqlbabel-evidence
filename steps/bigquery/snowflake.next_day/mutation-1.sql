@@ -1,0 +1,1 @@
+CASE WHEN {date} IS NULL OR 'mo' IS NULL THEN NULL ELSE {date} + (1 + MOD(6 + ((CASE LOWER(LEFT(REGEXP_REPLACE('mo', r'^\p{Zs}+', ''), 2)) WHEN 'mo' THEN 1 WHEN 'tu' THEN 2 WHEN 'we' THEN 3 WHEN 'th' THEN 4 WHEN 'fr' THEN 5 WHEN 'sa' THEN 6 WHEN 'su' THEN 7 ELSE ERROR({guard.0}) END) - (1 + MOD(EXTRACT(DAYOFWEEK FROM {date}) + 5, 7))), 7)) END

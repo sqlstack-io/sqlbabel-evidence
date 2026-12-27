@@ -1,0 +1,1 @@
+coalesce(CAST(MOD(EXTRACT(DAYOFWEEK FROM {date}) + 5, 7) + 1 AS NUMERIC), 0)

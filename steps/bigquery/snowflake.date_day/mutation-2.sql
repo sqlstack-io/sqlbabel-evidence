@@ -1,0 +1,1 @@
+coalesce(CAST(EXTRACT(DAY FROM {date}) AS NUMERIC), 0)

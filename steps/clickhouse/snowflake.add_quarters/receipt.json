@@ -1,0 +1,57 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.add_quarters",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "3b6ad0c52b81f2108b597b29b9cfc45ecf785fe71c76da2b35a04865a4665e52",
+  "lowering_sha256": "26a4448046e28886582e7fd8daa0f97f8ad9378e77d2c63a611a8efcc21ff275",
+  "duckdb_lowering_sha256": "4767658eb25e81b5d57c8c9f1e2489a57a89192f78433c6bed4ec9f577a02526",
+  "duckdb": {
+    "2.0.1": "3d412ff42d29ea6d69aadbbf8e0b8754bbe4b430ff4e9d42ff73c572872a5cae"
+  },
+  "writer_results_sha256": "3d412ff42d29ea6d69aadbbf8e0b8754bbe4b430ff4e9d42ff73c572872a5cae",
+  "mutations": [
+    {
+      "name": "Reverses the amount",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "e5289cb0639a6b1c1d170b89ca6ed7afb5f550eeb059518a2f9f032854e3e346",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "119e64fe100e144088b413eacac822c20ea8d7c19369bdcc4dbbc2bafdad89b8",
+      "guards_sha256": "eadebdea08014a108309f4d87e5c3002af9123d515be08122932320ed9f5cedf"
+    },
+    {
+      "name": "Uses zero instead of a missing amount",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "d575232f62c8e24a6e20fdcd5aa1f9b524d77ba9bfa1b666a0d7e4d127c2787f",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "ba1d8397914aa2b854361801ff53e2673155dfd604f866bc35e67dd00263cd4a",
+      "guards_sha256": "9f90dfd39e6dc10a02f4cb81c9b60b555cf842c5bcfbe938c5b4c154c1c3e299"
+    },
+    {
+      "name": "Counts one more unit",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "36f3f2860ca9e125d60e7789da0ed9d02da45ee8ead3ebd275946cbe7e0067d7",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "e05778f95731a07f62204f882ad1a08485c59622c7f5781c3ed9519355a2fe54",
+      "guards_sha256": "7cfb9eaa92bb2196bb430b4fae4441fad9e19f6b30eb0f59aa6a2a703c8f3b2d"
+    },
+    {
+      "name": "Accepts one unit above the bound",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "195dbfda1268b40cc5dd136f247520f439a773703b99462adc14d92a73fdbf28",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "3d412ff42d29ea6d69aadbbf8e0b8754bbe4b430ff4e9d42ff73c572872a5cae",
+      "guards_sha256": "5027d2f8cc9e73a8555910eeff7c3f824871c0040c67622b7ec64abd04232d7d"
+    }
+  ],
+  "guards": {
+    "interval outside the calendar limit": "a DATEADD result beyond the range DuckDB holds, which no recording shows"
+  },
+  "guard_rows_sha256": "5e2a831d1b704c890bcf19580f2bf85a42067e070a24c5659cdf77259f22be01",
+  "duckdb_guards": {
+    "2.0.1": "db9e745dbfba7253abea742441914c1fbb81510be2e1f7593a6b8ea21d0fa3fb"
+  },
+  "writer_guards_sha256": "db9e745dbfba7253abea742441914c1fbb81510be2e1f7593a6b8ea21d0fa3fb",
+  "receipt_sha256": "0aa97d496e674d1f190965f1df1fac6de0e2f9500a2efff7f82e3dd10ba773fd"
+}

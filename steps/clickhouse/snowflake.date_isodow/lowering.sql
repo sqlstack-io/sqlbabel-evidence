@@ -1,0 +1,1 @@
+CAST(toInt64(toDayOfWeek({date})) AS Nullable(Decimal(2, 0)))

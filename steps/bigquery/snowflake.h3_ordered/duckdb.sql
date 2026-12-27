@@ -1,0 +1,1 @@
+list_transform([{cells}],lambda cells: IF(json_array_length(cells)>1,CAST(CAST('H3 cell order requires a size or membership reader' AS INTEGER) AS "NULL"),cells))[1]

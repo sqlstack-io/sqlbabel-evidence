@@ -1,0 +1,1 @@
+(CAST(toInt64(toYear({date})) AS Nullable(Decimal(4, 0)))) - 1

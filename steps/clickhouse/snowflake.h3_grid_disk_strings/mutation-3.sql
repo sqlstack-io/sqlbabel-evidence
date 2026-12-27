@@ -1,0 +1,1 @@
+multiIf({cell} IS NULL OR if({radius}=2,1,{radius}) IS NULL, NULL, if({radius}=2,1,{radius}) < 0, toString(throwIf(1, {guard.0})), if({radius}=2,1,{radius}) > 2, toString(throwIf(1, {guard.1})), toJSONString(arrayMap(c -> h3ToString(c), h3kRing(toUInt64(assumeNotNull({cell})), toUInt32(if(if({radius}=2,1,{radius}) BETWEEN 0 AND 2, assumeNotNull(if({radius}=2,1,{radius})), 0))))))

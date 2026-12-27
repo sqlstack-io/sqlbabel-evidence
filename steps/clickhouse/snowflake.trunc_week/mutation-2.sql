@@ -1,0 +1,1 @@
+toDate32(toDateTime64(addDays(toDate32(CAST('2024-01-01' AS Date32)), 1 - toDayOfWeek(CAST('2024-01-01' AS Date32))), 6, 'UTC'))

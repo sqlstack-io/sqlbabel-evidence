@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.time_diff_minute",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "ac01b8d399e643fb042c9c8c15c808c197a5f23d9e93d7eaec934fd5e0ac8fd1",
+  "lowering_sha256": "5c03c47df90b2a6888664ce70bac8c75282215c1a08441c2d43831d5bf50e312",
+  "duckdb_lowering_sha256": "e9570d55ef5d2e79e526dcf7e99fb2a100f14d0e4ea940e65e71aaead7f454cc",
+  "duckdb": {
+    "2.0.1": "1797b02723edad57bd9d0257101f8891a2a34a2ba078556eff29ab2019a0bb03"
+  },
+  "writer_results_sha256": "1797b02723edad57bd9d0257101f8891a2a34a2ba078556eff29ab2019a0bb03",
+  "mutations": [
+    {
+      "name": "Reverses the difference",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "db74d7b90161d0a62a443ee2842256d000e32ed028b14582e5601b66d8277be8",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "7bf95cae10b8ccb0c3040655c9ff9f72418c44e4470a30bc4c05706e7faad741"
+    },
+    {
+      "name": "Includes the first boundary",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "33289347b2f1e312a507314f10880917dba4f9aeb50545a3b4dffd185d613b39",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "ee9bb9a248633ac4b561fcd1ded5491135ef395a4ed2da1ea7985fdcd549874f"
+    },
+    {
+      "name": "Counts missing clocks as zero",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "79449286490e4925dd9233dbda6b802ab6c6cc8401220fb7e03cd16f6315c380",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "40dfd7f1f0cc4701679fa005057da7080966212dc4cea902313175691f6beb3f"
+    },
+    {
+      "name": "Takes the starting clock twice",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "21b7846aa8e9f4352964dd1b140cbb12a275183384837e3eea8680692641c04a",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "7d0115182b3d5335c36249fb3f27981eee4ea3a0f2d8aa74b5b6edda90409382"
+    }
+  ],
+  "receipt_sha256": "9dad8b3fefa61938ed86eac1e30ecc1045f33c0fbc7ffe8ac2859dbbbc9a931f"
+}

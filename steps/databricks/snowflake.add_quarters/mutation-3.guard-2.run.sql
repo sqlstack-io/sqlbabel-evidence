@@ -1,0 +1,1 @@
+SELECT CAST(CASE WHEN c1 NOT BETWEEN -800001 AND 800001 THEN CAST(RAISE_ERROR('a DATEADD result beyond the range DuckDB holds, which no recording shows') AS DATE) ELSE ADD_MONTHS(c0, CAST(c1 AS INT) * 3) END AS STRING) FROM (SELECT ordinal, CAST(c0 AS DATE) AS c0, CAST(c1 AS BIGINT) AS c1 FROM VALUES (0, '2024-01-31', '1') AS t(ordinal, c0, c1)) ORDER BY ordinal

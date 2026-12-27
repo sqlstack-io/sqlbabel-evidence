@@ -1,0 +1,1 @@
+coalesce(CAST(DATE_TRUNC('YEAR', {date}) AS DATE), CAST('2024-01-01' AS DATE))

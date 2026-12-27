@@ -1,0 +1,1 @@
+SELECT CAST('[]' AS STRING) FROM (SELECT ordinal, CAST(c0 AS STRING) AS c0 FROM VALUES (0, NULL), (1, '[]'), (2, '[617700169957507071]'), (3, '["89283082803ffff"]'), (4, '["8a2830828007fff"]'), (5, '[613196570331971583]') AS t(ordinal, c0)) ORDER BY ordinal

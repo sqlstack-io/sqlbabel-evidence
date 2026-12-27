@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.diff_quarter",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "a7c7186978e9fa737eceb7d2054374a3188b0cd3ab6b6dee365ccf40619b75c4",
+  "lowering_sha256": "ec64ea068263fa33839c78a25a068702c42255f9c6e21a5025b80c7eb956ec82",
+  "duckdb_lowering_sha256": "75a2c8ad635ceb5b85afeeefa761c22889a03e92a4e31200cb84457d8f58aecb",
+  "duckdb": {
+    "2.0.1": "7d705624416e742436cd9b9c498cc9ea4fdfddd8185837ef6000b0ad8d3a9faf"
+  },
+  "writer_results_sha256": "7d705624416e742436cd9b9c498cc9ea4fdfddd8185837ef6000b0ad8d3a9faf",
+  "mutations": [
+    {
+      "name": "Reverses the interval",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "9d878c2976b209767d9c20099c84c11ed3d81c3d88af3cda3b9ddace3d4dc04e",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "a2615d5e30e13b8cd29053edb8dc42a56b96546c63b08a5c1b4e1c541271441b"
+    },
+    {
+      "name": "Counts both ends",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "73873ed7f24d0163c3b177580cd8a60a83017af494f4daa3b0d445b7fe3d05f6",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "48d88225c6d56f2f5aa8bc5862ead2d9bf1faa5f0e7cef8409b43d60d2407ce1"
+    },
+    {
+      "name": "Returns zero for a missing endpoint",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "896eb5863a332a2abf41a4646e18db1de57a0a54e751db711569efdbe3fb9e3d",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "68a6f1a7317cfe0999f0480ba8afab00cd362863f79e7f7af5a1016b35513410"
+    },
+    {
+      "name": "Uses the start as the end",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "aa31ef976fddc4c69ac0815c5369cecd9c8461aa5422665e59fb66d34b8b2779",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "09ae94573d3ffad87536cca7071cf593441f8ddef3051efe11eb746733f63cf4"
+    }
+  ],
+  "receipt_sha256": "b1cfe1edaa39bec5156f02523bdc1c4a987d8a6ed3941ec4a7a2e8fadf35f35f"
+}

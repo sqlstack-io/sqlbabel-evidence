@@ -1,0 +1,57 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.recorded_zone",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "1427e460e979a5c552be6a488915ffc46729941ff90672b5e37d29dacb9b51dc",
+  "lowering_sha256": "e25a0d477b25fb140cfa724ee7e0da1663133e09d83658deb86d67037792443b",
+  "duckdb_lowering_sha256": "cc925edbfc43d14a031aaa5934385efa64b8892fb2447b5699d4cdd0523a9c6f",
+  "duckdb": {
+    "2.0.1": "1427e460e979a5c552be6a488915ffc46729941ff90672b5e37d29dacb9b51dc"
+  },
+  "writer_results_sha256": "1427e460e979a5c552be6a488915ffc46729941ff90672b5e37d29dacb9b51dc",
+  "mutations": [
+    {
+      "name": "Accepts any name",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "89de1930f73ee6988e866a6721bc193271c10ff7b0fd78a7452207b3e09b37c7",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "1427e460e979a5c552be6a488915ffc46729941ff90672b5e37d29dacb9b51dc",
+      "guards_sha256": "0f6a9666fad85a703e7d43f6fe3b7de3b7231c8152ff7c6d71265d99d3fc0837"
+    },
+    {
+      "name": "Folds case",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "cfbcc58245d5791bafb9da278f5f603328a207945213505b63ecf97744bdac67",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "a1269e8a261c1136f18e097a5f45ae121707a8ad957b7004f4189095330e08dc",
+      "guards_sha256": "23be648bcb91e07e295c3e86f360bc208f6975cf5d491e55df58725086d788db"
+    },
+    {
+      "name": "Trims whitespace",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "2bf59ac4f14a0db6f5d0d57fff1801207b516d2eadfbc220f2adffca0ec9ce00",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "1427e460e979a5c552be6a488915ffc46729941ff90672b5e37d29dacb9b51dc",
+      "guards_sha256": "18df09dc8377c7d68737c88921282dcf23d3a54dc5d7067ab78a3c29e6ad6d13"
+    },
+    {
+      "name": "Replaces NULL with UTC",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "7ebe0101160b980d9d31d03183ae06d8f1639497cf182802c08e6938ed863d15",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "8922a340b312cb2b20ea38302c1ca8df0cf65071debcf23cc38b81ce5987163e",
+      "guards_sha256": "6b4952c49d64844d06fd67555b9e7a21941d292d8f2f22c4dea15441d3a6eb80"
+    }
+  ],
+  "guards": {
+    "unrecorded zone": "time_zone_spelling#?: a time zone name whose spelling no recording shows Snowflake accepting"
+  },
+  "guard_rows_sha256": "74574b66138d23f1537924b46c7bcc5cb778eb19afbe536efa39e9be31f54dfb",
+  "duckdb_guards": {
+    "2.0.1": "ea9502e2c3f12ffbd020aa5302b5658d9fb78292c5d60d63ef51640d72a5ff3b"
+  },
+  "writer_guards_sha256": "ea9502e2c3f12ffbd020aa5302b5658d9fb78292c5d60d63ef51640d72a5ff3b",
+  "receipt_sha256": "ac9dc1ddda41fd763d88ca34d6673a0872026cb428635a43d262d12680b02169"
+}

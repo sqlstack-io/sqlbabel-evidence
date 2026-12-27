@@ -1,0 +1,1 @@
+CAST(quarter({date}) AS DECIMAL(2,0))

@@ -1,0 +1,1 @@
+strftime(CAST(regexp_replace({stamp}, ' [+-][0-9:]+$', '') AS TIMESTAMP_NS), '%Y-%m-%d %H:%M:%S.%n') || ' ' || list_transform([replace(split_part({stamp}, ' ', 3), ':', '')], lambda tz: CASE WHEN tz IN ('+0000','-0000') THEN 'Z' ELSE left(tz, 3) || ':' || right(tz, 2) END)[1]

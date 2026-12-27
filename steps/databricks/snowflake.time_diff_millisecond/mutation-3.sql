@@ -1,0 +1,1 @@
+CAST(CAST(((({start} - PMOD({start}, 1000L)) DIV 1000L) - (({start} - PMOD({start}, 1000L)) DIV 1000L)) AS BIGINT) AS DECIMAL(9,0))

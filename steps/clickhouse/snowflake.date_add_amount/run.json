@@ -1,0 +1,18 @@
+{
+  "step": "snowflake.date_add_amount",
+  "writer": "clickhouse",
+  "duckdb": [
+    "2.0.1"
+  ],
+  "mutations": [
+    "Reverses the amount",
+    "Uses zero instead of a missing amount",
+    "Counts one more unit",
+    "Accepts one unit above the bound"
+  ],
+  "engine": "",
+  "settings": {},
+  "guards": {
+    "amount beyond 2^53": "sqlbabel:100046#?: Numeric value out of range"
+  }
+}

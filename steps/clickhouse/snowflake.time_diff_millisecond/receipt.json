@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.time_diff_millisecond",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "ac01b8d399e643fb042c9c8c15c808c197a5f23d9e93d7eaec934fd5e0ac8fd1",
+  "lowering_sha256": "84ad8cee34c64a4629ae099c1a94587c573c7dff57f23d6ce34e8d732c0c5a5f",
+  "duckdb_lowering_sha256": "1e1d9d60f20a4d6a60f2bbea39469b88715c74b0daccd1c29288f26318e934ec",
+  "duckdb": {
+    "2.0.1": "dea486bf7deca3608e0d493c5d21a28c85f1ca75dd4b3d41a3fae61799859350"
+  },
+  "writer_results_sha256": "dea486bf7deca3608e0d493c5d21a28c85f1ca75dd4b3d41a3fae61799859350",
+  "mutations": [
+    {
+      "name": "Reverses the difference",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "4c3d785d7e14419723b7228fa8dca66fe6ab8c70c3dfa87dd5c97c98201c4678",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "083f696f5d410a4800e9ea78263f35f2c21cf2114a21b90073c4d44fe14da2a3"
+    },
+    {
+      "name": "Includes the first boundary",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "aefbca07087d7995e97e348c7b774f918744a934078cbd6744cdf4e232afcd91",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "55222e3956607c8ff5f8369a021bc27b890012d7db8c0b0a8407494118b66779"
+    },
+    {
+      "name": "Counts missing clocks as zero",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "20e08bc8cfbd67504bb31f9e150760d2871909209217117dd71cc45abfcde6e6",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "d5ac3833bad3797b2526f3a78ad02f996ffc8d93fb5d7ae82a5884f75fcad7ae"
+    },
+    {
+      "name": "Takes the starting clock twice",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "6eb2859ac379f295f1f4cd8106df9b862afb6ccf2288be99ec49391b5cd51dd0",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "7d0115182b3d5335c36249fb3f27981eee4ea3a0f2d8aa74b5b6edda90409382"
+    }
+  ],
+  "receipt_sha256": "87a97f455b805d5732242180b1c421caf51c34dc267b806681b32c9107510345"
+}

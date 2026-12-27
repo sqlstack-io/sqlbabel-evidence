@@ -1,0 +1,1 @@
+coalesce(CAST(TIME_DIFF({end}, {start}, MINUTE) AS NUMERIC),0)

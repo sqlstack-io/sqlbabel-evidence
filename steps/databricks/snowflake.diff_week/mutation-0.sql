@@ -1,0 +1,1 @@
+-(CAST(DATEDIFF(TRUNC({end}, 'WEEK'), TRUNC({start}, 'WEEK')) DIV 7 AS DECIMAL(9,0)))

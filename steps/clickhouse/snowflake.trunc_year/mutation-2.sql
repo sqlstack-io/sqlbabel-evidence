@@ -1,0 +1,1 @@
+toDate32(toDateTime64(makeDate32(toYear(CAST('2024-01-01' AS Date32)), 1, 1), 6, 'UTC'))

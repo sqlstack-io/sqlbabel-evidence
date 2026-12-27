@@ -1,0 +1,1 @@
+CAST((YEAR({end}) * 4 + QUARTER({end})) - (YEAR({start}) * 4 + QUARTER({start})) AS DECIMAL(9,0))

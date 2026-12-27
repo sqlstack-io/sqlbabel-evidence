@@ -1,0 +1,59 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.h3_polygon_to_cells",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "bbeb9942b91bf084e0218024afd50a3e87a79f793eb32afae97dd15dee84d3dc",
+  "lowering_sha256": "67b358b1dc44c9fe84390f1c35c474bcd91f4a04c78ca38a7fecc2ed7cf1cbcf",
+  "duckdb_lowering_sha256": "1ac90126f403f3798e2cf46c34bf26dec38ae21f37cdadc39768438dab2153c7",
+  "duckdb": {
+    "2.0.1": "609f41389e7234bc37e3097700fca54348fd2c164651f8d7f5b259ae9837477b"
+  },
+  "writer_results_sha256": "609f41389e7234bc37e3097700fca54348fd2c164651f8d7f5b259ae9837477b",
+  "mutations": [
+    {
+      "name": "Only level zero",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "d308a001a3ae68ffc161f9f37c662ab3ab0ca7a1b855206818d3d827f28f2acd",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "49290dd5ac017f5f694ca39aca5aa32dada27ca7fe19ab75d26894bc03063d11",
+      "guards_sha256": "117213241d938421de45e6659c91207b845e0ac9129f8659066b26df216cd460"
+    },
+    {
+      "name": "Masks every polygon",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "9fd597b317af5aea9a410f50ed126f850a757a1c31eaa22bbcb2df5dfd28b113",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "4298a28a42696cead9c642c76c6c40bb8e4c40af206286f4c8b53221f7cd8e29",
+      "guards_sha256": "4e5eed6ebb525eb18fc5c94f5e682baf95a0afdd02331375f3f38a2bb9755926"
+    },
+    {
+      "name": "Uses one rectangle",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "e1ed43bdc73b8f492f21848d73349ac3c0d4ee7d04840c8c1ab5dff9e4c97cc5",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "0ce0070b655a9420dc7c92cead403e6e8375a3294059c34c1f5a0c346bba75e8",
+      "guards_sha256": "0c3b786f1223d74a1c1e12c09325ddd47185a45c7e8fa190436cbc2877b36ca8"
+    },
+    {
+      "name": "Coarsens the finest level",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "86ac399c17c58bedaea3ac8d8b1447a16502bd4f1b347a31add0ac889bd6249e",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "b1b64e5cd14431d93e4c58632a03f8c2db465f75c12e7bc16b9406d4e89ee158",
+      "guards_sha256": "bd9431f43a301dd3da746467e7964aa7005e8970aeec7dc3fbd2a647009d8b24"
+    }
+  ],
+  "guards": {
+    "cell count exceeded": "sqlbabel:100418#?: H3 cell limit exceeded",
+    "invalid resolution": "sqlbabel:100410#?: Invalid H3 resolution",
+    "unsupported polygon": "Expected a small triangular or rectangular H3 polygon"
+  },
+  "guard_rows_sha256": "2f10dca0a4bcd0e5a1c58000491393affa7b53c060fc32cc28978e67838c38f1",
+  "duckdb_guards": {
+    "2.0.1": "2b25e949586d16c110e1003dc8b3a5221a1c7828da849a1febb869e9662d8f0a"
+  },
+  "writer_guards_sha256": "2b25e949586d16c110e1003dc8b3a5221a1c7828da849a1febb869e9662d8f0a",
+  "receipt_sha256": "de818300501ddff79111029a1db127e15a499527e0bdf38aadd305be6282563f"
+}

@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.time_diff_second",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "ac01b8d399e643fb042c9c8c15c808c197a5f23d9e93d7eaec934fd5e0ac8fd1",
+  "lowering_sha256": "8dd6bb481913db96b25deeb193de64000ab653175f534e2b5a5b3f24316d3772",
+  "duckdb_lowering_sha256": "19c8a2bb6f20faa661fdef89a25342058a70e87e6a96a4a0a6a4d3a6ffe8b508",
+  "duckdb": {
+    "2.0.1": "2fbf46d6fa7b04982d0996b8b6d8e9568b45087449a8bbe6aba5522cfc131b3b"
+  },
+  "writer_results_sha256": "2fbf46d6fa7b04982d0996b8b6d8e9568b45087449a8bbe6aba5522cfc131b3b",
+  "mutations": [
+    {
+      "name": "Reverses the difference",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "2e2df0211256404c6fa95f0ae4aa8e1e13fd2c6092cca41b976f71f73c035b4a",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "cb2ae9b493ffc97b9125c8b8abd8b0971bfca1bf5e2f6f0b36023831e0b5c715"
+    },
+    {
+      "name": "Includes the first boundary",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "f81dac19a57bcd21014e339a11af9e66fa8763c4b2f0ba77089d73c36a085ba8",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "f432ce0faff05f48ce5f690ca7373cda0f0a178fd76a07e825c158ab8f05c216"
+    },
+    {
+      "name": "Counts missing clocks as zero",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "d544c112c8c3931d3932a73002f1009a5dccdc13942281a639148210d2c802fb",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "c6f1a6292dd7d922a3c61ed89b9c6d4080a34342359bcc452274e5db06e84dc2"
+    },
+    {
+      "name": "Takes the starting clock twice",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "a03b5fcb6ca8c47b65677ffa7bc336d0ad04557f53b9414b01de4159b006f85c",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "7d0115182b3d5335c36249fb3f27981eee4ea3a0f2d8aa74b5b6edda90409382"
+    }
+  ],
+  "receipt_sha256": "c2bd9bc0a91a235db759ba8183aaae7111e3c6d3b58d5d11457f248178306f67"
+}

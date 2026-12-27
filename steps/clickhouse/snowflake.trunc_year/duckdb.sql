@@ -1,0 +1,1 @@
+CAST(date_trunc('year', {date}) AS DATE)

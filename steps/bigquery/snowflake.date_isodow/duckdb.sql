@@ -1,0 +1,1 @@
+CAST(isodow({date}) AS DECIMAL(2,0))

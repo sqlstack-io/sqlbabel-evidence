@@ -1,0 +1,1 @@
+IF({amount} NOT BETWEEN -200001 AND 200001, ERROR({guard.0}), DATE_ADD({date}, INTERVAL {amount} YEAR))

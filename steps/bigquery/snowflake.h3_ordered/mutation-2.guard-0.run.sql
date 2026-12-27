@@ -1,0 +1,1 @@
+SELECT CAST(IF(ARRAY_LENGTH(JSON_QUERY_ARRAY(coalesce(c0, '[]'))) > 1, ERROR('H3 cell order requires a size or membership reader'), coalesce(c0, '[]')) AS STRING) FROM UNNEST([STRUCT(0 AS ordinal, CAST('[617700169957507071,613196570331971583]' AS STRING) AS c0)]) ORDER BY ordinal

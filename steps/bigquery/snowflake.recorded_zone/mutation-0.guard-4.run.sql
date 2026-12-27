@@ -1,0 +1,1 @@
+SELECT CAST(c0 AS STRING) FROM UNNEST([STRUCT(0 AS ordinal, CAST('Unknown/Zone' AS STRING) AS c0)]) ORDER BY ordinal

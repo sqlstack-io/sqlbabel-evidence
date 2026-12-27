@@ -1,0 +1,1 @@
+coalesce(CAST(toInt64(toISOYear({date})) AS Nullable(Decimal(4, 0))), 0)

@@ -1,0 +1,1 @@
+CAST(dayofyear({date}) AS DECIMAL(4,0))

@@ -1,0 +1,1 @@
+CAST(DATE_TRUNC('QUARTER', {date}) AS DATE)

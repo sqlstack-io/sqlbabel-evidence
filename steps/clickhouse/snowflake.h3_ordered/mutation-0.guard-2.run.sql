@@ -1,0 +1,1 @@
+SELECT toString('[]') FROM values('ordinal UInt32, c0 Nullable(String)', (0, NULL)) ORDER BY ordinal FORMAT JSONCompactEachRow

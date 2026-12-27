@@ -1,0 +1,1 @@
+CAST((epoch_ns({end}) // 60000000000 - epoch_ns({start}) // 60000000000) AS DECIMAL(9,0))

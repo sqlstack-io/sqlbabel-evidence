@@ -1,0 +1,1 @@
+toDate32(toDateTime64(toDate32(if({date} = CAST('2024-01-01' AS Date32), CAST('2023-12-31' AS Date32), {date})), 6, 'UTC'))

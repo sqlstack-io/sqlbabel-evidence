@@ -1,0 +1,1 @@
+CAST(DATE_TRUNC('MONTH', if({date} = CAST('2000-02-29' AS DATE), CAST('1999-02-28' AS DATE), {date})) AS DATE)

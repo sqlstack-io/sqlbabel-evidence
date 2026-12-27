@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.time_diff_hour",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "ac01b8d399e643fb042c9c8c15c808c197a5f23d9e93d7eaec934fd5e0ac8fd1",
+  "lowering_sha256": "8a44f676af59c5d9d87fe06d485d81c5634fe167910b4e5f7703b35d3aa68824",
+  "duckdb_lowering_sha256": "6c6ea49bc205a1dce3cd098b82d189c95f321b3af4ba08e0958628fbadfcc618",
+  "duckdb": {
+    "2.0.1": "80912039815194f5c898d918af6405359f0a090b80e51d88a95ed093704f9a69"
+  },
+  "writer_results_sha256": "80912039815194f5c898d918af6405359f0a090b80e51d88a95ed093704f9a69",
+  "mutations": [
+    {
+      "name": "Reverses the difference",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "6c9f871cfdf205b57aa640efa30225ffde74d20b3d819ae596f6a3c50c609ff2",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "f172af5453a9748490246ac3106973e4b3cd0693a167e455f6f6ddc773bc816c"
+    },
+    {
+      "name": "Includes the first boundary",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "c252d3fc2dd51aaedd93c1c7f697f943e6c3ed0f61d12aa14d3c6c627019c243",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "fbca6c9671c4e9d799a9b95897021be630551dab0423cef6934efdd9f43beffe"
+    },
+    {
+      "name": "Counts missing clocks as zero",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "a094547aefd35e4e200e8fe28c3bcd0778d3ad465a17f8a780f3f36fdf3a2d23",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "c283db6dddea332e3254cc51d344e7753c28811c3f95cd78ed2dd73ec86b9ca2"
+    },
+    {
+      "name": "Takes the starting clock twice",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "34810c6d093b973dc6134dcf879df728b45052afd9411663d9e4506788d13d25",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "7d0115182b3d5335c36249fb3f27981eee4ea3a0f2d8aa74b5b6edda90409382"
+    }
+  ],
+  "receipt_sha256": "f86b585f21def64fcaba0e676527ab77b5d2e7ce5a3730e3edad21c85d9b3a41"
+}

@@ -1,0 +1,1 @@
+CAST(toInt64(toMonth(if({date} = CAST('2299-12-31' AS Date32), {date}, addDays({date}, 1)))) AS Nullable(Decimal(2, 0)))

@@ -1,0 +1,1 @@
+coalesce(DATE_TRUNC({date}, ISOWEEK), CAST('2024-01-01' AS DATE))

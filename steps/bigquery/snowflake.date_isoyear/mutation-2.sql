@@ -1,0 +1,1 @@
+coalesce(CAST(EXTRACT(ISOYEAR FROM {date}) AS NUMERIC), 0)

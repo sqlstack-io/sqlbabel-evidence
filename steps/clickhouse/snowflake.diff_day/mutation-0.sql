@@ -1,0 +1,1 @@
+-(CAST(dateDiff('DAY', {start}, {end}) AS Nullable(Decimal(9, 0))))

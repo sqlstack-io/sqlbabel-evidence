@@ -1,0 +1,1 @@
+SELECT CAST(TRANSFORM(ARRAY(nullif(c0, '[]')), cells -> IF(JSON_ARRAY_LENGTH(cells) > 1, CAST(RAISE_ERROR('H3 cell order requires a size or membership reader') AS STRING), cells))[0] AS STRING) FROM (SELECT ordinal, CAST(c0 AS STRING) AS c0 FROM VALUES (0, '[]') AS t(ordinal, c0)) ORDER BY ordinal

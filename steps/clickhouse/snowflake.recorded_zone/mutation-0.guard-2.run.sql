@@ -1,0 +1,1 @@
+SELECT toString(c0) FROM values('ordinal UInt32, c0 Nullable(String)', (0, 'UTC ')) ORDER BY ordinal FORMAT JSONCompactEachRow

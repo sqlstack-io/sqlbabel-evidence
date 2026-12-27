@@ -1,0 +1,1 @@
+coalesce(CAST(TIME_DIFF({end}, {start}, MICROSECOND) AS NUMERIC),0)

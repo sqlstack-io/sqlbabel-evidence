@@ -1,0 +1,1 @@
+coalesce(CAST(CAST(QUARTER({date}) AS BIGINT) AS DECIMAL(2,0)), 0)

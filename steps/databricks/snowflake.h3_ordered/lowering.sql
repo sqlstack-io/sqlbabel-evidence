@@ -1,0 +1,1 @@
+TRANSFORM(ARRAY({cells}), cells -> IF(JSON_ARRAY_LENGTH(cells) > 1, CAST(RAISE_ERROR({guard.0}) AS STRING), cells))[0]

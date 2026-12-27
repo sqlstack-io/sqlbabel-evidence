@@ -1,0 +1,1 @@
+(if(isNull({start}) OR isNull({end}), NULL, CAST(CAST(toInt64(intDiv(toInt64(CAST(assumeNotNull({end}) AS Decimal64(6)) * 1000000), 1) - intDiv(toInt64(CAST(assumeNotNull({start}) AS Decimal64(6)) * 1000000), 1)) AS Nullable(Int64)) AS Nullable(Decimal(18, 0)))))+1

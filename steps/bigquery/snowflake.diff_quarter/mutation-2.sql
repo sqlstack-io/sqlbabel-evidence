@@ -1,0 +1,1 @@
+coalesce(CAST(DATE_DIFF({end}, {start}, QUARTER) AS NUMERIC), 0)

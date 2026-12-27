@@ -1,0 +1,1 @@
+CASE WHEN coalesce({amount}, 0) NOT BETWEEN -800000 AND 800000 THEN CAST(RAISE_ERROR({guard.0}) AS DATE) ELSE ADD_MONTHS({date}, CAST(coalesce({amount}, 0) AS INT) * 3) END

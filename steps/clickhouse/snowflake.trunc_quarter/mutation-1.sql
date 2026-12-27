@@ -1,0 +1,1 @@
+coalesce(toDate32(toDateTime64(makeDate32(toYear({date}), toQuarter({date}) * 3 - 2, 1), 6, 'UTC')), CAST('2024-01-01' AS Date32))

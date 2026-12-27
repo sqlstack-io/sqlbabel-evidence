@@ -1,0 +1,1 @@
+(CAST(DATE_DIFF({end}, {start}, ISOWEEK) AS NUMERIC)) + 1

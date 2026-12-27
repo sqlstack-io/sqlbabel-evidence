@@ -1,0 +1,1 @@
+IF(ARRAY_LENGTH(JSON_QUERY_ARRAY(NULLIF('[]','[]'))) > 1, ERROR({guard.0}), NULLIF('[]','[]'))

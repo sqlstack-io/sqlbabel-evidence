@@ -1,0 +1,1 @@
+if(abs(({amount}+1)) > 9007199254740992, toDecimal128(throwIf(1, {guard.0}), 0), ({amount}+1))

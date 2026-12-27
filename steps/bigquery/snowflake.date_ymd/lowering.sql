@@ -1,0 +1,1 @@
+WITH(s AS {text}, CASE WHEN s IS NULL THEN NULL WHEN REGEXP_CONTAINS(s,r'^[0-9]{1,4}-[0-9]{1,2}-[0-9]{1,2} *$') AND NOT REGEXP_CONTAINS(s,r'^0{1,4}-[0-9]{1,2}-[0-9]{1,2} *$') THEN coalesce(SAFE.PARSE_DATE('%Y-%m-%d', RTRIM(s,' ')),ERROR({guard.1})) WHEN REGEXP_CONTAINS(s,r'^[0-9]{4}/[0-9]{2}/[0-9]{2}$') THEN ERROR({guard.1}) ELSE ERROR({guard.0}) END)

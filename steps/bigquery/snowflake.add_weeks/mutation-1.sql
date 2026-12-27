@@ -1,0 +1,1 @@
+IF(coalesce({amount}, 0) NOT BETWEEN -10428571 AND 10428571, ERROR({guard.0}), DATE_ADD({date}, INTERVAL coalesce({amount}, 0) WEEK))

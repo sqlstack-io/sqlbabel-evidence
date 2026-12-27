@@ -1,0 +1,18 @@
+{
+  "step": "snowflake.previous_day",
+  "writer": "clickhouse",
+  "duckdb": [
+    "2.0.1"
+  ],
+  "mutations": [
+    "Uses the following calendar day as input",
+    "Always chooses Monday",
+    "Treats a missing day as Monday",
+    "Accepts an unknown weekday"
+  ],
+  "engine": "",
+  "settings": {},
+  "guards": {
+    "unrecognized weekday with a non-NULL date": "sqlbabel:100059#?: Weekday is not recognized"
+  }
+}

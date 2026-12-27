@@ -1,0 +1,1 @@
+SELECT toString(if(abs((-c0)) > 9007199254740992, toDecimal128(throwIf(1, 'sqlbabel:100046#?: Numeric value out of range'), 0), (-c0))) FROM values('ordinal UInt32, c0 Nullable(Decimal(38, 0))', (0, NULL)) ORDER BY ordinal FORMAT JSONCompactEachRow

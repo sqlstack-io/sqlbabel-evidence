@@ -1,0 +1,1 @@
+coalesce(CAST(EXTRACT(DAYOFYEAR FROM {date}) AS NUMERIC), 0)

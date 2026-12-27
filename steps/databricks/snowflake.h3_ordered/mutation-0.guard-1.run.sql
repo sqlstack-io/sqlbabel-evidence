@@ -1,0 +1,1 @@
+SELECT CAST('[]' AS STRING) FROM (SELECT ordinal, CAST(c0 AS STRING) AS c0 FROM VALUES (0, '["8a2830828007fff","89283082803ffff"]') AS t(ordinal, c0)) ORDER BY ordinal

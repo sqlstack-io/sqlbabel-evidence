@@ -1,0 +1,57 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.previous_day",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "84fc087670807595efc4687d2c43a1b412d85e5c9ce56551b6f00bd172008412",
+  "lowering_sha256": "03bb1603b195a47a8ed4d111e8b6eb2b86d554a8e37c331b6c2044c414fca10f",
+  "duckdb_lowering_sha256": "2cd3c7be1f371fface60d786be929aeccf55de76de7ca1810a8c10f8d8099c13",
+  "duckdb": {
+    "2.0.1": "c7ab118fdff478c6b30421c9767ef92a7274c998c622e0dafba7afdfe616e065"
+  },
+  "writer_results_sha256": "c7ab118fdff478c6b30421c9767ef92a7274c998c622e0dafba7afdfe616e065",
+  "mutations": [
+    {
+      "name": "Uses the following calendar day as input",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "db21d22a21db2c7631760594d117cf286f934408e0af615d6cdb765435278aae",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "81892d50fb12909bb7361e2f2ae0ef5e17f9b8733e4068b377921863ed594231",
+      "guards_sha256": "d6de9f1a28594e3b1e0f09dc6de9df6dc8f474d1374da95b0916674686b94180"
+    },
+    {
+      "name": "Always chooses Monday",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "e87e3c6b47d212aca8192eb28a2788b9998c44dda2daace012e6cb09519a0096",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "d93029230604dcf58f3c670e14bebf5be3d1f9b7de0a7138c670e087da72253d",
+      "guards_sha256": "3e8f61d940e8a688d24c3b97329b328ca055e0348527231003e5bacd2872b986"
+    },
+    {
+      "name": "Treats a missing day as Monday",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "c35015b51f7ac84a0950897ccb113b63b5d206f5f7e36a81c71b1217c88a9346",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "20a53e0b25ec18a5d26afe13500bd48fb23a773281165424afeda80c81414927",
+      "guards_sha256": "cc042fab43410d8b74b3720a39fd64a4681ea7ffd0b265030bb74ab6c7b53c6c"
+    },
+    {
+      "name": "Accepts an unknown weekday",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "66824e463bc11b15e8e1b4669eed092a56f805e15f905f4c17500a6b677290e1",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "c7ab118fdff478c6b30421c9767ef92a7274c998c622e0dafba7afdfe616e065",
+      "guards_sha256": "d96c74360d7807e145d7e7c8252d4882e963738b6058fb3df724ca3c65c0fda6"
+    }
+  ],
+  "guards": {
+    "unrecognized weekday with a non-NULL date": "sqlbabel:100059#?: Weekday is not recognized"
+  },
+  "guard_rows_sha256": "ab840de139c3b36ff5137666634e293d65b41f670d24f8e679ba79f20c525e06",
+  "duckdb_guards": {
+    "2.0.1": "6c58038fd44003fb66358115c6087d8b9e8cefb2bd6e0ac7bd4e7802c17bfcfa"
+  },
+  "writer_guards_sha256": "6c58038fd44003fb66358115c6087d8b9e8cefb2bd6e0ac7bd4e7802c17bfcfa",
+  "receipt_sha256": "8517fe423ea64050d9e3556d02b4c0ea022f129999cd1307feba4f635707b66d"
+}

@@ -1,0 +1,1 @@
+TRANSFORM(ARRAY({cell}), c -> CASE WHEN c IS NULL THEN NULL WHEN NOT H3_ISVALID(c) THEN RAISE_ERROR({guard.0}) WHEN if({level}=10,9,{level}) NOT BETWEEN H3_RESOLUTION(c) AND 15 THEN RAISE_ERROR({guard.1}) WHEN if({level}=10,9,{level}) - H3_RESOLUTION(c) > 2 THEN RAISE_ERROR({guard.2}) ELSE ARRAY_CONTAINS(H3_TOCHILDREN(c, if({level}=10,9,{level})), {member}) END)[0]

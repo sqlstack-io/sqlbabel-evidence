@@ -1,0 +1,72 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.trunc_month",
+  "writer": "bigquery",
+  "engine": "bigquery v2 jobs.insert, location US, useLegacySql false",
+  "settings": {},
+  "inputs_sha256": "47d3580e422de5234c7a903afb59db9bc7af654ea90dec30f7bb8178ef0ce628",
+  "lowering_sha256": "d0b20843598042ad23e33634d9bf7612a13563a46d60856a78fd163ba4c931a0",
+  "duckdb_lowering_sha256": "3716786af5e8ef4e37a4448f5a3ef9c15354c9186ec2f4895461f324e3143fc9",
+  "duckdb": {
+    "2.0.1": "b9d1cdb85558de1cb185c8ff25f2e8c8b40d514d1c299c7623613a962386ad37"
+  },
+  "writer_results_sha256": "b9d1cdb85558de1cb185c8ff25f2e8c8b40d514d1c299c7623613a962386ad37",
+  "mutations": [
+    {
+      "name": "Reads January 1 as the last day of the previous year",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "0b64d80e4e46dda73f61b08c4586c93c2015e47b0f842fcc801eee99dd48fa54",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "82a51a1161201d6a5b06fd8267a1549328375e973ba980b572ce77860018651a"
+    },
+    {
+      "name": "Substitutes a date for a missing input",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "532e4346349f54fb8afe2a9ce0e476c65f22bf157f8287d06298040af8d2c815",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "9f75fb0f01a838ae2d7b461d2eb58ae9a2e3ec06ca148a6501c65c0f76ff4822"
+    },
+    {
+      "name": "Uses the start of a fixed period",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "76e14a61d6cb7d635678b5c2bfbab0b7d027063e255e4166a43a6a113bc079e2",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "56278bee32ae18a56b894ef8c85f8ec6eace019a206b765d05057d4791dbed16"
+    },
+    {
+      "name": "Uses the preceding year for the leap day",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "72e9ed9c0d23c26aea308cd875e75de0a43fa81bc0cf76d46fc95ef490c5b09a",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "3bb3432419bb78670b249ccd2ffc4eff2bdc51e634fa9045ae75cb52e920c407"
+    }
+  ],
+  "runs": [
+    {
+      "query": "writer.run.sql",
+      "id_sha256": "e3e2ae57d1a491951deee07e0338d03e943f83df3d22eefc852aa0242baa568f",
+      "cached": false
+    },
+    {
+      "query": "mutation-0.run.sql",
+      "id_sha256": "89e1a2486fcd64198e20f268ddcf902885f69e59afb9ae557ce287c071c25b26",
+      "cached": false
+    },
+    {
+      "query": "mutation-1.run.sql",
+      "id_sha256": "215c2e19ed39815158860753fec648eba2bfd8b6230f6f0680eac8547a3fc3ad",
+      "cached": false
+    },
+    {
+      "query": "mutation-2.run.sql",
+      "id_sha256": "67860d56539079d676ad26582f90c1a4e2aa216092defbd5c8bb4fe8bb6afb46",
+      "cached": false
+    },
+    {
+      "query": "mutation-3.run.sql",
+      "id_sha256": "a4ab85e734ebbb3e927b5d23ad6a3709ca7fbd19c528bda12f9d2170ec741c8a",
+      "cached": false
+    }
+  ],
+  "receipt_sha256": "d44f3793880d1b0de44b768ce4585c187da1e93a87a685e6e496e79375441f30"
+}

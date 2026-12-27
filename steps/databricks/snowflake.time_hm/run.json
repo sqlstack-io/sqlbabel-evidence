@@ -1,0 +1,20 @@
+{
+  "step": "snowflake.time_hm",
+  "writer": "databricks",
+  "duckdb": [
+    "2.0.1"
+  ],
+  "mutations": [
+    "Always null",
+    "Drops null",
+    "Loses noon",
+    "Drops minutes",
+    "Wraps evening"
+  ],
+  "engine": "",
+  "settings": {},
+  "guards": {
+    "invalid clock": "sqlbabel:100136#?: Can't parse as time with the format",
+    "unrecorded spelling": "date_text_spelling#?: text spelled as no recording shows Snowflake reading or rejecting as a time"
+  }
+}

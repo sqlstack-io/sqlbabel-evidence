@@ -1,0 +1,1 @@
+TRANSFORM(ARRAY(NAMED_STRUCT('d', {date}, 'w', LOWER(LEFT(REGEXP_REPLACE({day}, r'^\p{Zs}+', ''), 2)))), a -> CASE WHEN a.d IS NULL OR a.w IS NULL THEN NULL WHEN NOT ARRAY_CONTAINS(ARRAY('mo', 'tu', 'we', 'th', 'fr', 'sa', 'su'), a.w) THEN CAST(RAISE_ERROR({guard.0}) AS DATE) ELSE NEXT_DAY(a.d, a.w) END)[0]

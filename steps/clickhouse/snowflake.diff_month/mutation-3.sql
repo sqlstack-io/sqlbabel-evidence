@@ -1,0 +1,1 @@
+CAST(dateDiff('MONTH', {start}, {start}) AS Nullable(Decimal(9, 0)))

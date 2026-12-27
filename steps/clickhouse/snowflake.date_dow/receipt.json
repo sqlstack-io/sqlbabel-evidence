@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.date_dow",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "47d3580e422de5234c7a903afb59db9bc7af654ea90dec30f7bb8178ef0ce628",
+  "lowering_sha256": "068103f4456533e698bf98adf021a65eccfadcf674f145e7111e94e03afe6b4d",
+  "duckdb_lowering_sha256": "2b82cf69e95fbaadfb366c8d84256114c45ae09deab4c0c8ac14b06848c67c87",
+  "duckdb": {
+    "2.0.1": "52935af788742d0b1a7016c7bd0b8d464551014782391283b59f8639ba97304d"
+  },
+  "writer_results_sha256": "52935af788742d0b1a7016c7bd0b8d464551014782391283b59f8639ba97304d",
+  "mutations": [
+    {
+      "name": "Uses the next day except at the upper bound",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "7d32cc74eb002e22117d2beabb896819ae1ad49997d87753c34898575af836c6",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "3f738011d3041e77206ec8a1519e70175a61963c4cd1eb00858822d3a1818c18"
+    },
+    {
+      "name": "Counts from one earlier",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "6da6f99bc45a5a1e4ceb0bb335b5a3fecee8a417a47924bb67be907c6b31d78e",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "18f04363843790259299550542b15ac99957e452cad46f9ed600f08b6302b151"
+    },
+    {
+      "name": "Returns zero for a missing date",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "45b3cfc6ab7fba6c579ac091dd181c54c09c3d5f761f31c7dd125674a12334da",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "9a47de28a453af940af29845c111c72fd9bb765c6775b0ddb727619fd7d16dc5"
+    },
+    {
+      "name": "Reads January 1 as the last day of the previous year",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "4fe5b39acdde7dfefceee95d74c922c60c68030b68fd75b52ae585530f16f0b0",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "54c2870b3a1bd2a2d4d2910d8a2a0a1522b84540b8029c64a27706770f073aa6"
+    }
+  ],
+  "receipt_sha256": "c776a1b02659717623fb2b86c7a8bf0906477005d1f003f8116120798a58a536"
+}

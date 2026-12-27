@@ -1,0 +1,1 @@
+DATE_ADD(DATE_ADD(DATE({year}, 1, 1), INTERVAL ({month} - 1) MONTH), INTERVAL (coalesce({day}, 1) - 1) DAY)

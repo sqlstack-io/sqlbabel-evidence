@@ -1,0 +1,1 @@
+list_transform([struct_pack(d := {date}, w := lower(left(ltrim({day}), 2)))], lambda a: CASE WHEN a['d'] IS NULL OR a['w'] IS NULL THEN NULL ELSE a['d'] + CAST(1 + ((6 + (coalesce(list_position(['mo','tu','we','th','fr','sa','su'], a['w']), CAST(CAST('sqlbabel:100059#?: Weekday is not recognized' AS INTEGER) AS "NULL")) - isodow(a['d']))) % 7) AS INTEGER) END)[1]

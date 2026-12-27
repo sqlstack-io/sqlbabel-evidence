@@ -1,0 +1,1 @@
+coalesce(CAST(toInt64(toDayOfMonth({date})) AS Nullable(Decimal(2, 0))), 0)

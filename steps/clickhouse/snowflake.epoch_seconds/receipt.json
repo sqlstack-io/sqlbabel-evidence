@@ -1,0 +1,57 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.epoch_seconds",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "8d7bc779e6401cfd151c90f3be7e089f184b9ffadeaf407f3951d111f2acb10c",
+  "lowering_sha256": "69ae996fe053d03f9f363498497381949c017f1b01bf6ae30df9b3b69d692928",
+  "duckdb_lowering_sha256": "613ffbe649d5bde3bb7fef49b1846f1d2941a7c8a4d85395cb1c9db63627c5f8",
+  "duckdb": {
+    "2.0.1": "de87ea518dd0c1b9de9ef3b9d600534fbc15282a6a8c50c56c10751ed2204538"
+  },
+  "writer_results_sha256": "de87ea518dd0c1b9de9ef3b9d600534fbc15282a6a8c50c56c10751ed2204538",
+  "mutations": [
+    {
+      "name": "Reverses the count",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "c0cbb15d2f9d104238181d707a03312acb2d86af755bd3e4993ab6d2cc90172d",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "39542285257e9ca2621c6f75bb4d64d20fc314575f55fd59edf603eeb1ee1f6c",
+      "guards_sha256": "59a137e1a2cbc97771bfcdb98497ec4b133f497dd36069e4cc1f5962f1d9d72c"
+    },
+    {
+      "name": "Uses zero instead of a missing count",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "f4ee980343f5e10c08dd32a185515a9335cad8b5e81f5c75c1847f3b00007d5a",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "b537169ebc1010c07427cc33540dbbf568e0a1183755c74c07f67253fc60d6e3",
+      "guards_sha256": "db44fc7698a799863e1aa8de00fc6197fd7c1badc37aa5cba9ad3bb10cec98be"
+    },
+    {
+      "name": "Counts one more unit",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "1ea450e7555c0a8b2d28c315382bb0094cc4fefcf78254ddb83898ebc9f8194d",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "87241c29072f5b32f057fbd72ce294665ffa25ad9c64364c9ae538206ace5819",
+      "guards_sha256": "dedb36507814c40c998b175c0288722ba6c1849a47a69a903b67efbf99909443"
+    },
+    {
+      "name": "Drops the last second",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "d098c859ac6d5f0dda1f0ae6ad2a024044e6dd6d06d357d780cd7aec7d17ff73",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "1963900e6f84002897c54eb7c63574eec8799f4a41b3893b725a343f540df768",
+      "guards_sha256": "99b55c357f34671e47eb42d7bc709f476c57fcbe860ac61df2b4f0f0e04c49cb"
+    }
+  ],
+  "guards": {
+    "epoch outside years 1 to 9999": "timestamp_range#?: an epoch count outside the years 1 to 9999 or DuckDB's range"
+  },
+  "guard_rows_sha256": "772f51859eabb7fe2e5e1b33ea0b9dad3fb43b83e50496657f165e69ae6cf3db",
+  "duckdb_guards": {
+    "2.0.1": "77d7464c25378d658e957dd1b570640134f8920410a42ffc5ae526857746dca4"
+  },
+  "writer_guards_sha256": "77d7464c25378d658e957dd1b570640134f8920410a42ffc5ae526857746dca4",
+  "receipt_sha256": "277826bba8ac6ead00f08bbedc3b79ecc8662794204f608b762cd123ba30ddfb"
+}
