@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.timestamp_dow",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "88f23d161853d4573dafc71359357ef2f155dadf28aeeea05f57b94da0f52216",
+  "lowering_sha256": "b3ae1c9acd1f940412e992448dc168dbce9b6161fd3b6226885b77f626631031",
+  "duckdb_lowering_sha256": "2967b015808235a67221f8261374266946ffd7b525ea9bc5f5f8b2ef096adde0",
+  "duckdb": {
+    "2.0.1": "7f9f80904353fe31c65bb4adc0fa3ce1e6c43b55c1edc699cb7e45442605cb02"
+  },
+  "writer_results_sha256": "7f9f80904353fe31c65bb4adc0fa3ce1e6c43b55c1edc699cb7e45442605cb02",
+  "mutations": [
+    {
+      "name": "Starts one lower",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "47fd92ea0170b53399c17ba4f831a8f9db159354d571c0897180fe6a025985a5",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "558c1eae19f999ffb3baa2f1cacb60da71b0fb8a965f6a3d03fb1a4d9723b785"
+    },
+    {
+      "name": "Returns zero for NULL",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "fbde699042bad04fdfb1c6378931826215c626da0242738a6ad69cd715f53ed8",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "7c72bf744d9691916ee4be83369d9be68424716efaadf6346a642763ec3840ea"
+    },
+    {
+      "name": "Misreads the calendar day on 2021-01-01",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "58ccc79bd418d9831eb5198e027980daa260f59f1aaf8a403d28be9019fb35cb",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "9c432134880ce3573060eadd9ac68e045c323210214366205a768d508ac3f557"
+    },
+    {
+      "name": "Misreads the calendar day on 2024-12-30",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "267fcad8d176e2617cfe5173593bb8bf84bc55065355fef6687760c9e9231de8",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "5947da1402731c660bfb77c8b622af00ed5e7578db4fa97056d96ae5b3a3c3a1"
+    }
+  ],
+  "receipt_sha256": "717a63e0c80f54277272c81ef829db21900f0899420ca527383e8e6d4e41a4d8"
+}

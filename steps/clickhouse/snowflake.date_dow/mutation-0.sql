@@ -1,1 +1,1 @@
-CAST(toInt64(toDayOfWeek(if({date} = CAST('2299-12-31' AS Date32), {date}, addDays({date}, 1))) % 7) AS Nullable(Decimal(2, 0)))
+(toInt64(toDayOfWeek({date}) % 7)) - 1

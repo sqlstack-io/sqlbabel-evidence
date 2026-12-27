@@ -1,0 +1,1 @@
+EXTRACT(DAY FROM {date})

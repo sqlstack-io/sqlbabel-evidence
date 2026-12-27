@@ -1,0 +1,1 @@
+coalesce(CAST(DAYOFYEAR({date}) AS BIGINT), 0)

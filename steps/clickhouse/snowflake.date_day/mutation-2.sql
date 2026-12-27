@@ -1,1 +1,1 @@
-coalesce(CAST(toInt64(toDayOfMonth({date})) AS Nullable(Decimal(2, 0))), 0)
+toInt64(toDayOfMonth(if({date} = CAST('2021-01-01' AS Date32), CAST('2021-01-04' AS Date32), {date})))

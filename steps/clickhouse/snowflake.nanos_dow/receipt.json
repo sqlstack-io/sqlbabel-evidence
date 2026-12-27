@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.nanos_dow",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "f8bdd8496153e986c7dea7721965bd3a8d2e581fe54ae9caf3470e478a8d7cc5",
+  "lowering_sha256": "b3ae1c9acd1f940412e992448dc168dbce9b6161fd3b6226885b77f626631031",
+  "duckdb_lowering_sha256": "ce6c0412b9329267fd7d26fd71d71334a37baab426ba1bb15d15e896ffa71c79",
+  "duckdb": {
+    "2.0.1": "fb30901cc394f8c3311129c90819731c813e04514b0faa70ea58dfbaa090b010"
+  },
+  "writer_results_sha256": "fb30901cc394f8c3311129c90819731c813e04514b0faa70ea58dfbaa090b010",
+  "mutations": [
+    {
+      "name": "Starts one lower",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "47fd92ea0170b53399c17ba4f831a8f9db159354d571c0897180fe6a025985a5",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "67d6b605e3e48762eb3c5d7aec772c5863cb9037a3d439f7a1886f0312a28dd2"
+    },
+    {
+      "name": "Returns zero for NULL",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "fbde699042bad04fdfb1c6378931826215c626da0242738a6ad69cd715f53ed8",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "c4f96a11afca1b06fec89d604aa8fedf1ad647aaaa50a34f90e118424a907ce5"
+    },
+    {
+      "name": "Misreads the calendar day on 2021-01-01",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "58ccc79bd418d9831eb5198e027980daa260f59f1aaf8a403d28be9019fb35cb",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "7f1cf7f5650331bb3fc0f35cd688b968f1b2814a66914b9987f8c3e0cb3d659a"
+    },
+    {
+      "name": "Misreads the calendar day on 2024-12-30",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "267fcad8d176e2617cfe5173593bb8bf84bc55065355fef6687760c9e9231de8",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "03f72aaa972ab6de335e6cd23e0fdaa74bcc2dcfa8481b37a257c913902af1f4"
+    }
+  ],
+  "receipt_sha256": "32200021b0805bff8f26af717eefd46215ba1361a0437287157227f620c81e3a"
+}

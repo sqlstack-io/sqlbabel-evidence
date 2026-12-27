@@ -4,42 +4,42 @@
   "writer": "clickhouse",
   "engine": "ClickHouse 26.1.12.23",
   "settings": {},
-  "inputs_sha256": "47d3580e422de5234c7a903afb59db9bc7af654ea90dec30f7bb8178ef0ce628",
-  "lowering_sha256": "acb76e360eb2b5b1f706a74985ef4c57c23d1cd8d18abb2d2994330f6a6c3b12",
-  "duckdb_lowering_sha256": "c9390abc23f87d9687f032938d9777195940b6f6d9e83344959271fecd8335bc",
+  "inputs_sha256": "6d3cbf331670ad3558f593d5289fbc8aacec69e513eec79add1b6324996f8987",
+  "lowering_sha256": "fc73d51992f0d45d8dc496a8e5f93483a7caf4e80402776fbc1e9c55cc86eaa0",
+  "duckdb_lowering_sha256": "d0eee602d5bf00db70dd7474c835a0303f039c693a188614d48188739f16b527",
   "duckdb": {
-    "2.0.1": "5c4e70277b09b76b56fcec240151e824954b004d627bebc0cd90228dbe3c95dc"
+    "2.0.1": "e2dea001f66ae858c1bbfe25517727bda524398f1ba42d61b354ca0904b15c5c"
   },
-  "writer_results_sha256": "5c4e70277b09b76b56fcec240151e824954b004d627bebc0cd90228dbe3c95dc",
+  "writer_results_sha256": "e2dea001f66ae858c1bbfe25517727bda524398f1ba42d61b354ca0904b15c5c",
   "mutations": [
     {
-      "name": "Uses the next day except at the upper bound",
+      "name": "Starts one lower",
       "lowering": "mutation-0.sql",
-      "lowering_sha256": "0ad898f0674cd68fc347e427eeefcb97c9ff0687a1214c322470e1f44df4b264",
+      "lowering_sha256": "c40d19b934aa8dba6e4bdc2f48c7c88082d93b102be6345fdc302b795e174405",
       "results": "mutation-0.jsonl",
-      "results_sha256": "ef6b8359090fa0f8a48f16bb468ffad85fbdf1c8923bada03c5b77f5b5ce24de"
+      "results_sha256": "c2db9b1d3ca9fc496491c7d1d4ff075bc4cb32f043536e8f79d9686f1b1ffcef"
     },
     {
-      "name": "Counts from one earlier",
+      "name": "Returns zero for NULL",
       "lowering": "mutation-1.sql",
-      "lowering_sha256": "c3386db86c6c0e62cc4ade6e499ea15c95e0a605ee7fcb0e946c5958bf0e6241",
+      "lowering_sha256": "a2650341d3ad2610f6fceb80b0f10e3ac26c4ed60a78b861ea417d9eaba02928",
       "results": "mutation-1.jsonl",
-      "results_sha256": "136af64b645f148aa2b4bed45a0c57d73e218e4f985a1792ee14d6849ed02425"
+      "results_sha256": "fcd02c62712b7407c707c1e91fd2e97f8946fb815515eff002d46f532f38689e"
     },
     {
-      "name": "Returns zero for a missing date",
+      "name": "Misreads the calendar day on 2021-01-01",
       "lowering": "mutation-2.sql",
-      "lowering_sha256": "7533acbee37d92d1a25a680302ff12781933dd260e45911476ceb2fb539b3f8d",
+      "lowering_sha256": "d36d76c95abcf869793c789d5612d800b0e016e5d57c7822870c51b8eb95d438",
       "results": "mutation-2.jsonl",
-      "results_sha256": "be5d1534f81b8e8d805e5f84fc894d061573189da9cd84fd4612155dadb37933"
+      "results_sha256": "a351b982a55691987b3b5762a69283d7196cb83fd5218fc03ae778aa281a4625"
     },
     {
-      "name": "Reads January 1 as the last day of the previous year",
+      "name": "Misreads the calendar day on 2024-12-30",
       "lowering": "mutation-3.sql",
-      "lowering_sha256": "47148e05f93e79bccc070e2e8cf838ce474bc75eec5db3d8e0420ab0822ccd00",
+      "lowering_sha256": "8c6ce5a6dc0d3dbf03e7774972d2c4b82f379f5af00c8ff77113dd3fc5274f57",
       "results": "mutation-3.jsonl",
-      "results_sha256": "2630821fe272fa222827a6e936419198f9a022963929143cac3f116c3bf4064e"
+      "results_sha256": "90fb02981780f5b9bfaf50f209113d8e645525f367d5d97ae3c93b9b5043f629"
     }
   ],
-  "receipt_sha256": "cc4eafc7fe029728496a46094d82054d3779acde72a6e94d935fcd0cc7412f9e"
+  "receipt_sha256": "a8e0cbe3c2a2e3d9cc3a3e7973a6232ad7750dbe20b482a214912f56d22e705d"
 }

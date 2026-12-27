@@ -1,0 +1,1 @@
+dateDiff('day', toDate32(concat(toString(toYear(if({date} = CAST('2021-01-01 00:00:00' AS DateTime64(6, 'UTC')), CAST('2021-01-04 00:00:00' AS DateTime64(6, 'UTC')), {date}))), '-01-01')), if({date} = CAST('2021-01-01 00:00:00' AS DateTime64(6, 'UTC')), CAST('2021-01-04 00:00:00' AS DateTime64(6, 'UTC')), {date})) + 1

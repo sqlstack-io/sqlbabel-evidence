@@ -1,0 +1,1 @@
+(CAST(DAY({date}) AS BIGINT)) - 1

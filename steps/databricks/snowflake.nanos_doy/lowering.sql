@@ -1,0 +1,1 @@
+CAST(DAYOFYEAR({date}) AS BIGINT)

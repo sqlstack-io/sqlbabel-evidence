@@ -1,1 +1,1 @@
-CAST(CAST(DAYOFYEAR(if({date} = CAST('2299-12-31' AS DATE), {date}, DATE_ADD({date}, 1))) AS BIGINT) AS DECIMAL(4,0))
+(CAST(DAYOFYEAR({date}) AS BIGINT)) - 1

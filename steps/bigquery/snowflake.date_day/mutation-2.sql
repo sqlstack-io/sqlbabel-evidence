@@ -1,1 +1,1 @@
-coalesce(CAST(EXTRACT(DAY FROM {date}) AS NUMERIC), 0)
+EXTRACT(DAY FROM if({date} = CAST('2021-01-01' AS DATE), CAST('2021-01-04' AS DATE), {date}))

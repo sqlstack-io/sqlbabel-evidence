@@ -1,0 +1,1 @@
+EXTRACT(DAYOFYEAR FROM {date})

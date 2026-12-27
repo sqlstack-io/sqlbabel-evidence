@@ -1,0 +1,1 @@
+coalesce(EXTRACT(DAY FROM {date}), 0)

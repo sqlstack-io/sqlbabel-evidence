@@ -1,0 +1,1 @@
+(dateDiff('day', toDate32(concat(toString(toYear({date})), '-01-01')), {date}) + 1) - 1
