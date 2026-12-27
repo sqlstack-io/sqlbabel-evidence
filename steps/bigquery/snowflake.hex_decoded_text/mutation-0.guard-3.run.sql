@@ -1,0 +1,1 @@
+SELECT CAST(WITH(s AS CAST(coalesce(c0, '') AS STRING), IF(s IS NULL, NULL, COALESCE(IF(MOD(LENGTH(s), 2) = 0 AND NOT REGEXP_CONTAINS(s, r'[^0-9A-Fa-f]'), SAFE_CAST(FROM_HEX(s) AS STRING), NULL), ERROR('sqlbabel:100115#?: The following string is not a legal hex-encoded value')))) AS STRING) FROM UNNEST([STRUCT(0 AS ordinal, CAST('41\n' AS STRING) AS c0)]) ORDER BY ordinal
