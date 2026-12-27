@@ -1,0 +1,57 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.regr_avgy",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "d4fd1f00ff5203b290197692d84cba885cfbf9a3d9fa252fa513f8da08573b1f",
+  "lowering_sha256": "83ec1bdcb7cda44e7463c8e373e3b5bd6e6f16b45170555d67ccdf0ee33ee524",
+  "duckdb_lowering_sha256": "c39acba2230f0f3c214f73ca3f0e4bb38b4e590fcb960b8ee32ff20b4569da51",
+  "duckdb": {
+    "2.0.1": "47105b568fe98847132c94baa7c13d233ad1edc71ac79064ba7a495585cc7f73"
+  },
+  "writer_results_sha256": "47105b568fe98847132c94baa7c13d233ad1edc71ac79064ba7a495585cc7f73",
+  "mutations": [
+    {
+      "name": "Negates the result",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "4e2d38ccb39abdaf02a40b2410ad8050c5af21e79fefe76db524799108e75795",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "1a7ac1e530c49c899a203d603d607635e79eeaffb2158b1cb5126aa7c1f20327",
+      "guards_sha256": "d97ace397f42e8eccc42d112cb14ea49b02ea16a35bbf53b95d6657935302df0"
+    },
+    {
+      "name": "Treats missing coordinates as zero",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "d88fcbebe20539d83e254f102b1657758aecc745810a9b5a7d53fa183cf654a2",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "6b153211eb49750fd3fbe60a1e1c48719368d6a1697dce3d5cff9db35583580c",
+      "guards_sha256": "e1fbbfdc2037ea94f96930cc95ab3e11d0c43dbc7905f2b51d19a1842ea8c9b1"
+    },
+    {
+      "name": "Uses x for both coordinates",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "8bd60a59bff0c33e2cfb41a641da75a88c01690a4d729b92e1fde5b42889ba05",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "2ad9d419a5afa3484f8ec28c52831ad28986955f6cad5aab76d4e5a9a58dcef6",
+      "guards_sha256": "15a0758d97694ab0c1e58f6697db76478472a0a343ba58fcf69e79a041d89a2b"
+    },
+    {
+      "name": "Returns a value for an empty group",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "ef1230862768a23b790f8d06853d891b62fbfb694c27e000607a9b2790a561c7",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "8010db07637caf3592058b1f4b32296783d19f5661a59b88f1395ae1d36b110e",
+      "guards_sha256": "59d670c2c03398f5e6090b66bcf9126a2e0d35b209f885086c6660437dccb46a"
+    }
+  ],
+  "guards": {
+    "sum depending on the order of addition": "float_sum_order#?: a FLOAT sum whose value depends on the order of addition"
+  },
+  "guard_rows_sha256": "37657c8b637bc9269dd44efca23a65e6fe2bba1c327cf408d4971db2e914a306",
+  "duckdb_guards": {
+    "2.0.1": "c8c486a6327db065e82708bd0b3e0f0d646fb11cdf61a648c3032cbac89e7de9"
+  },
+  "writer_guards_sha256": "c8c486a6327db065e82708bd0b3e0f0d646fb11cdf61a648c3032cbac89e7de9",
+  "receipt_sha256": "c02330c4f88d07844cb819a88f1280b73ac79707bc34e8ce79a64b03ba6b7a13"
+}
