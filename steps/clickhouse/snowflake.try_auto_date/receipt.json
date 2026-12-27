@@ -1,0 +1,73 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.try_auto_date",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "f2bbf53f0094632d506d60a1581881fc073e28a3ce02d5cee2dbd3c5f79eb58d",
+  "lowering_sha256": "e245f626afabb4e66c4728d65429ff387a71d20dba0d1b6cff56f6b7e953e068",
+  "duckdb_lowering_sha256": "c08faba8d981296c8e037140c32697c0bb6c601f3fc84351ca549e658304c6f2",
+  "duckdb": {
+    "2.0.1": "0587b6123c518fb514474ba0ac91d3bcc4eae6dd1af02fc3b243743436a42b50"
+  },
+  "writer_results_sha256": "0587b6123c518fb514474ba0ac91d3bcc4eae6dd1af02fc3b243743436a42b50",
+  "mutations": [
+    {
+      "name": "Always null",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "097fc12afe653c234084357abb373a92f83e794e9aeade30c033a3abe43130b9",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "d85dfead93a4a202ea60592b2e3b259cee5efd52b9bd9b05436d7f3d9e398e0e",
+      "guards_sha256": "481eb61e5d3f2e4e63364212ad69225e0261fa3d03efc7be2b000611e4774fbb"
+    },
+    {
+      "name": "Drops null",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "5a470546da02cdcfcc42b2bbd6fee990586b4369d371de8823a62543f5060b98",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "0ba9ec77fbd04025d8dfcf9be6f23891199a3b2768fb2017581334bb348075c5",
+      "guards_sha256": "dd2602606b46f2539b8fcc84f72592f8c4109387619f3cd0084b367db5ca5f48"
+    },
+    {
+      "name": "Loses leap day",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "d6a8542dddb731f1e6ae58774295818d773a74d1da10d68cc25b7a37c713ee19",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "9d96af449d214259e68aa7e045f2a6d56f6da90c64fe6d0bea23636800a19c27",
+      "guards_sha256": "bdacad23b6d163484d6dc04975d0d8d42b3d5eeb789dcb83b11ed30f667643c1"
+    },
+    {
+      "name": "Swaps month and day",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "e75ee544e58a575ce2940a90f61d3b27222124cd82c684c977f8231a558e7339",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "4dbc055bc551a8e47d91f4bd7d8bf4993791952d6ecf547dfabaa5481f45942a",
+      "guards_sha256": "bdacad23b6d163484d6dc04975d0d8d42b3d5eeb789dcb83b11ed30f667643c1"
+    },
+    {
+      "name": "Drops microsecond scaling",
+      "lowering": "mutation-4.sql",
+      "lowering_sha256": "b1580fc441fd78d7c4d2bca7534171ecfcba07a392e3a3b0650d1818592901f0",
+      "results": "mutation-4.jsonl",
+      "results_sha256": "5fb437ca5083cd3183b8e7760ad4a08eaa8981f7733ecaaf1c9c35a6f43c131c",
+      "guards_sha256": "bdacad23b6d163484d6dc04975d0d8d42b3d5eeb789dcb83b11ed30f667643c1"
+    },
+    {
+      "name": "Drops nanosecond scaling",
+      "lowering": "mutation-5.sql",
+      "lowering_sha256": "2910050b6cc1f5858751e97526892a2b94b0744834ec6639b7b60c482851bab7",
+      "results": "mutation-5.jsonl",
+      "results_sha256": "69c5406e12277095f60aa121d927ebdcab5497c5ffa1357f24135c3fbd8d473d",
+      "guards_sha256": "bdacad23b6d163484d6dc04975d0d8d42b3d5eeb789dcb83b11ed30f667643c1"
+    }
+  ],
+  "guards": {
+    "unrecorded spelling": "date_text_spelling#?: text in a spelling no recording shows Snowflake reading or rejecting"
+  },
+  "guard_rows_sha256": "8084b46ca94070b2adc2d656f12d9624295678191affbb481038f92977ecfbf3",
+  "duckdb_guards": {
+    "2.0.1": "bdacad23b6d163484d6dc04975d0d8d42b3d5eeb789dcb83b11ed30f667643c1"
+  },
+  "writer_guards_sha256": "bdacad23b6d163484d6dc04975d0d8d42b3d5eeb789dcb83b11ed30f667643c1",
+  "receipt_sha256": "0875b14752ae9f0e38c7d69366a8b42b9c7861b6b26d04f7a5f1535c1dfd9a6e"
+}
