@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.nanos_week",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "f8bdd8496153e986c7dea7721965bd3a8d2e581fe54ae9caf3470e478a8d7cc5",
+  "lowering_sha256": "9e2487a724c28eb1fa0ec3ab8e1d108602418743572c777fe030a13d8b0cb46d",
+  "duckdb_lowering_sha256": "a06a75f4748079803157443eb592bb7830bff83e0279bc1f9133560bb6e534fb",
+  "duckdb": {
+    "2.0.1": "94395352a334a5633e482c9281b77b6c4357c677f66f5a9d5542c01263f1719b"
+  },
+  "writer_results_sha256": "94395352a334a5633e482c9281b77b6c4357c677f66f5a9d5542c01263f1719b",
+  "mutations": [
+    {
+      "name": "Starts one lower",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "8d55d7f98a5a72eae9e06b20e92ea83e86da0f6655af3ae9a4d0b955a39d8bb7",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "c479ad8fbb2d85cbb4c1de4e4fd8b2cb092f6c7bdbc18a06a1b1539852238fa9"
+    },
+    {
+      "name": "Returns zero for NULL",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "8957654b780261e6289daf5078f65245ac3b836792f2129fabd45f6be8f2f67c",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "892655ebdb7b985b1d7566d3a228d9ab093be63bfaaf9ec66c40afae47f382d7"
+    },
+    {
+      "name": "Misreads the ISO boundary on 2021-01-01",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "d93a3fa169f838ed4837a54155ee4d7001dff6b2393a73fd435ac9a90d198d62",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "293f085233417b7c6d66319d6c7612a26abf354f1b6144a7050f935f125f1359"
+    },
+    {
+      "name": "Misreads the ISO boundary on 2024-12-30",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "dde12d067bc7754aa8dd886f3c0aa48979341d18ab5ac29ed8113c3c30f26c20",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "e8d9eec2a819f5117a0c046a2db943a3d808f12f763620fabeece7c68cec0f74"
+    }
+  ],
+  "receipt_sha256": "f91455830c2ce1bf76728765058d45e57085144412b7984747de0262b6e60d2c"
+}

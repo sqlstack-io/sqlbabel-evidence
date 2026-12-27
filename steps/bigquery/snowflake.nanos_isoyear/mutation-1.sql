@@ -1,0 +1,1 @@
+coalesce(EXTRACT(ISOYEAR FROM {date}), 0)

@@ -1,0 +1,1 @@
+coalesce(toInt64(toISOYear({date})), 0)

@@ -1,0 +1,1 @@
+SELECT CAST((CAST(c0 AS DECIMAL(4,0))) - 1 AS STRING) FROM (SELECT ordinal, CAST(c0 AS BIGINT) AS c0 FROM VALUES (0, NULL), (1, '1'), (2, '2'), (3, '99'), (4, '100'), (5, '999'), (6, '1000'), (7, '1899'), (8, '1900'), (9, '1969'), (10, '1970'), (11, '1999'), (12, '2000'), (13, '2020'), (14, '2021'), (15, '2299'), (16, '9999') AS t(ordinal, c0)) ORDER BY ordinal

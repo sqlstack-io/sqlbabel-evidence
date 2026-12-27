@@ -1,1 +1,1 @@
-(CAST(EXTRACT(ISOWEEK FROM {date}) AS NUMERIC)) - 1
+coalesce(EXTRACT(ISOWEEK FROM {date}), 0)

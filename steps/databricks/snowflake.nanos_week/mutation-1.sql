@@ -1,0 +1,1 @@
+coalesce(CAST(WEEKOFYEAR({date}) AS BIGINT), 0)

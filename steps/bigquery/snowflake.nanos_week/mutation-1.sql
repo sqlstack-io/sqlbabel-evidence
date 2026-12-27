@@ -1,0 +1,1 @@
+coalesce(EXTRACT(ISOWEEK FROM {date}), 0)

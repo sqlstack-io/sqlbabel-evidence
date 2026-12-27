@@ -1,0 +1,1 @@
+CAST(NULLIF({part},1) AS Nullable(Decimal(2, 0)))

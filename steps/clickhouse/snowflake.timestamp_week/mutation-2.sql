@@ -1,0 +1,1 @@
+toInt64(toISOWeek(if({date} = CAST('2021-01-01 00:00:00' AS DateTime64(6, 'UTC')), CAST('2021-01-04 00:00:00' AS DateTime64(6, 'UTC')), {date})))

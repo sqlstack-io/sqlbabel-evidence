@@ -1,1 +1,1 @@
-CAST(week({date}) AS DECIMAL(2,0))
+week({date})

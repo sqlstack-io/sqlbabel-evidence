@@ -1,0 +1,1 @@
+(CAST(WEEKOFYEAR({date}) AS BIGINT)) - 1

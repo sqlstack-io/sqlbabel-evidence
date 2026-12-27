@@ -1,0 +1,1 @@
+(EXTRACT(ISOYEAR FROM {date})) - 1
