@@ -1,0 +1,1 @@
+toInt64(multiIf(lower({a}) = '', lengthUTF8({b}), {b} = '', lengthUTF8(lower({a})), editDistanceUTF8(lower({a}), {b})))

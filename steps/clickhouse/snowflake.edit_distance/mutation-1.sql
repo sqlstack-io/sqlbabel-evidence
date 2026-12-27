@@ -1,0 +1,1 @@
+toInt64(multiIf(coalesce({a}, '') = '', lengthUTF8({b}), {b} = '', lengthUTF8(coalesce({a}, '')), editDistanceUTF8(coalesce({a}, ''), {b})))

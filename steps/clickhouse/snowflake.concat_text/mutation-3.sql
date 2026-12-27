@@ -1,0 +1,1 @@
+concat(lower({a}), {b})
