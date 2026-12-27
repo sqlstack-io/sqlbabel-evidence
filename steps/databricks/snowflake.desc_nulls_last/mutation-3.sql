@@ -1,0 +1,1 @@
+COALESCE({key}, 0) DESC NULLS LAST

@@ -1,0 +1,1 @@
+SELECT CAST(ROW_NUMBER() OVER (ORDER BY COALESCE(c0, 0) ASC NULLS LAST, ordinal) AS STRING) FROM (SELECT ordinal, CAST(c0 AS DOUBLE) AS c0 FROM VALUES (0, NULL), (1, '4'), (2, '-3'), (3, '0'), (4, '2'), (5, '4'), (6, NULL), (7, '-9'), (8, '0'), (9, '2'), (10, '-1'), (11, NULL), (12, '-3'), (13, '9'), (14, '1'), (15, '-2') AS t(ordinal, c0)) ORDER BY ordinal
