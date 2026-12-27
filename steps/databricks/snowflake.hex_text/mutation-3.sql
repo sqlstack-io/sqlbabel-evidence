@@ -1,0 +1,1 @@
+HEX(CAST(lower({text}) AS STRING))

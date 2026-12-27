@@ -1,0 +1,1 @@
+HEX(CAST(coalesce({text}, '') AS STRING))
