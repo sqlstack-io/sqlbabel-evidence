@@ -1,1 +1,1 @@
-EDIT_DISTANCE({a}, coalesce({b}, ''))
+CAST(EDIT_DISTANCE(CAST({a} AS STRING), CAST(coalesce({b}, '') AS STRING)) AS NUMERIC)
