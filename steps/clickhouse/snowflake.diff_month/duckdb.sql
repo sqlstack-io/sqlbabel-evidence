@@ -1,0 +1,1 @@
+CAST(((year({end}) * 12 + month({end})) - (year({start}) * 12 + month({start}))) AS DECIMAL(9,0))

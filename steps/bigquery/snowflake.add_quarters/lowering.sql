@@ -1,0 +1,1 @@
+IF({amount} NOT BETWEEN -800000 AND 800000, ERROR({guard.0}), DATE_ADD({date}, INTERVAL {amount} QUARTER))

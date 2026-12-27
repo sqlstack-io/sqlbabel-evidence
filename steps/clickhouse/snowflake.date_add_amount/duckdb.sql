@@ -1,0 +1,1 @@
+list_transform([{amount}], lambda date_add_amount: CASE WHEN abs(date_add_amount) > 9007199254740992 THEN CAST(CAST('sqlbabel:100046#?: Numeric value out of range' AS INTEGER) AS "NULL") ELSE date_add_amount END)[1]

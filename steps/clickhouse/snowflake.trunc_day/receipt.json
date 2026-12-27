@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.trunc_day",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "47d3580e422de5234c7a903afb59db9bc7af654ea90dec30f7bb8178ef0ce628",
+  "lowering_sha256": "9cdb1a06c6b6bf2d24956e751e86b9d383329f8cde9485914178bc0c72783ab6",
+  "duckdb_lowering_sha256": "34b3427c5a75b50c3ce0f8ec5feb7820dd76a9d0de7ac4cde85491cc85c5d5b7",
+  "duckdb": {
+    "2.0.1": "47d3580e422de5234c7a903afb59db9bc7af654ea90dec30f7bb8178ef0ce628"
+  },
+  "writer_results_sha256": "47d3580e422de5234c7a903afb59db9bc7af654ea90dec30f7bb8178ef0ce628",
+  "mutations": [
+    {
+      "name": "Reads January 1 as the last day of the previous year",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "7628d761d9fb47d60e3cdb39691548bfa6ea1b346aa6aad4eae0d82ee89148f3",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "56a822cb020c2ac32a7a5168e88ade12d70b859ee974306a2c006d44f1f2878b"
+    },
+    {
+      "name": "Substitutes a date for a missing input",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "863311a937f84f85157b68786bc76dba3dba6fd40d2fdcbc7eb3cdc2d7980289",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "4c1818abb9baf36e7610323b0d65130daa62ccad21ea2047b93eb1952f41f393"
+    },
+    {
+      "name": "Uses the start of a fixed period",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "f2fe1fa5f61202d00f5c4e74ea7df8cfaaa00a9984270ea85ee326f586a37cb7",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "56278bee32ae18a56b894ef8c85f8ec6eace019a206b765d05057d4791dbed16"
+    },
+    {
+      "name": "Uses the preceding year for the leap day",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "7b3fa3aa412cae48819cd296e668ca9961de297da33caca29446ddb3be16a750",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "41a292f734a65ed2a68df1984663600365d8b1bff66511bef44d49126874a46f"
+    }
+  ],
+  "receipt_sha256": "f4609b9aec1c82bc07a5f7f31dc83e32e714304938189da579b42096d39d3810"
+}

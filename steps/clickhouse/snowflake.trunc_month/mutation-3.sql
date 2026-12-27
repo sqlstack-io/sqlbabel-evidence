@@ -1,0 +1,1 @@
+toDate32(toDateTime64(makeDate32(toYear(if({date} = CAST('2000-02-29' AS Date32), CAST('1999-02-28' AS Date32), {date})), toMonth(if({date} = CAST('2000-02-29' AS Date32), CAST('1999-02-28' AS Date32), {date})), 1), 6, 'UTC'))

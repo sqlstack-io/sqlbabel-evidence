@@ -1,0 +1,1 @@
+toDate32(toDateTime64(makeDate32(toYear({date}), toQuarter({date}) * 3 - 2, 1), 6, 'UTC'))

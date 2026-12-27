@@ -1,0 +1,1 @@
+multiIf((-{amount}) NOT BETWEEN -10428571 AND 10428571, toDate32(throwIf(1, {guard.0})), {date} IS NULL OR (-{amount}) IS NULL, NULL, (-{amount}) * 7 NOT BETWEEN dateDiff('day', {date}, toDate32('1900-01-01')) AND dateDiff('day', {date}, toDate32('2299-12-31')), toDate32(throwIf(1, 'Date32 out of range')), addDays({date}, (-{amount}) * 7))

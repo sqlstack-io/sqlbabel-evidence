@@ -1,0 +1,1 @@
+CAST((date_diff('day', date_trunc('week', {start}), date_trunc('week', {end})) // 7) AS DECIMAL(9,0))

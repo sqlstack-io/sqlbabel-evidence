@@ -1,0 +1,1 @@
+toDate32(toDateTime64(addDays(toDate32(if({date} = CAST('2000-02-29' AS Date32), CAST('1999-02-28' AS Date32), {date})), 1 - toDayOfWeek(if({date} = CAST('2000-02-29' AS Date32), CAST('1999-02-28' AS Date32), {date}))), 6, 'UTC'))

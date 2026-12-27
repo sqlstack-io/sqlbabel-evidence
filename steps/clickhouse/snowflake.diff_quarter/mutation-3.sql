@@ -1,0 +1,1 @@
+CAST(dateDiff('QUARTER', {start}, {start}) AS Nullable(Decimal(9, 0)))

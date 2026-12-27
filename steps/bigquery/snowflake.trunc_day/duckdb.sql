@@ -1,0 +1,1 @@
+CAST(date_trunc('day', {date}) AS DATE)

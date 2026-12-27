@@ -1,0 +1,1 @@
+IF({amount} NOT BETWEEN -73000001 AND 73000001, ERROR({guard.0}), DATE_ADD({date}, INTERVAL {amount} DAY))

@@ -1,0 +1,1 @@
+CAST(DATE_TRUNC('WEEK', if({date} = CAST('2024-01-01' AS DATE), CAST('2023-12-31' AS DATE), {date})) AS DATE)

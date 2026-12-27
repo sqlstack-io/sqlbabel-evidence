@@ -1,0 +1,1 @@
+SELECT CAST(IF(coalesce(c1, 0) NOT BETWEEN -2400000 AND 2400000, ERROR('a DATEADD result beyond the range DuckDB holds, which no recording shows'), DATE_ADD(c0, INTERVAL coalesce(c1, 0) MONTH)) AS STRING) FROM UNNEST([STRUCT(0 AS ordinal, CAST('2024-01-31' AS DATE) AS c0, CAST(NULL AS INT64) AS c1)]) ORDER BY ordinal

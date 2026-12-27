@@ -1,0 +1,1 @@
+CASE WHEN ABS(coalesce({amount}, 0)) > 9007199254740992 THEN CAST(RAISE_ERROR({guard.0}) AS DECIMAL(38,0)) ELSE coalesce({amount}, 0) END

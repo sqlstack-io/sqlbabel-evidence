@@ -1,0 +1,1 @@
+toDate32(toDateTime64(addDays(toDate32({date}), 1 - toDayOfWeek({date})), 6, 'UTC'))

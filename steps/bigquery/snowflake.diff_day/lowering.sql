@@ -1,0 +1,1 @@
+CAST(DATE_DIFF({end}, {start}, DAY) AS NUMERIC)

@@ -1,0 +1,1 @@
+IF(ABS(({amount}+1)) > 9007199254740992, ERROR({guard.0}), ({amount}+1))

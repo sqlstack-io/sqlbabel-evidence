@@ -1,0 +1,1 @@
+CAST(date_diff('day', {start}, {end}) AS DECIMAL(9,0))

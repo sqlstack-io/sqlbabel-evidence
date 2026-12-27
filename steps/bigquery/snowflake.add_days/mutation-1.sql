@@ -1,0 +1,1 @@
+IF(coalesce({amount}, 0) NOT BETWEEN -73000000 AND 73000000, ERROR({guard.0}), DATE_ADD({date}, INTERVAL coalesce({amount}, 0) DAY))

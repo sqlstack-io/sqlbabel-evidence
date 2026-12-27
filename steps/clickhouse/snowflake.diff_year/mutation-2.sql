@@ -1,0 +1,1 @@
+coalesce(CAST(dateDiff('YEAR', {start}, {end}) AS Nullable(Decimal(9, 0))), 0)

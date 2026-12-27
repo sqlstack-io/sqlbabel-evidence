@@ -1,0 +1,1 @@
+multiIf(({amount}+1) NOT BETWEEN -800000 AND 800000, toDate32(throwIf(1, {guard.0})), {date} IS NULL OR ({amount}+1) IS NULL, NULL, ({amount}+1) * 3 NOT BETWEEN dateDiff('month', {date}, toDate32('1900-01-01')) AND dateDiff('month', {date}, toDate32('2299-12-31')), toDate32(throwIf(1, 'Date32 out of range')), addMonths({date}, ({amount}+1) * 3))

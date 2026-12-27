@@ -1,0 +1,1 @@
+CASE WHEN coalesce({amount}, 0) NOT BETWEEN -73000000 AND 73000000 THEN CAST(RAISE_ERROR({guard.0}) AS DATE) ELSE DATE_ADD({date}, CAST(coalesce({amount}, 0) AS INT) * 1) END

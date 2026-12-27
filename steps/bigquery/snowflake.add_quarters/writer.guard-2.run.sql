@@ -1,0 +1,1 @@
+SELECT CAST(IF(c1 NOT BETWEEN -800000 AND 800000, ERROR('a DATEADD result beyond the range DuckDB holds, which no recording shows'), DATE_ADD(c0, INTERVAL c1 QUARTER)) AS STRING) FROM UNNEST([STRUCT(0 AS ordinal, CAST('2024-01-31' AS DATE) AS c0, CAST('1' AS INT64) AS c1)]) ORDER BY ordinal

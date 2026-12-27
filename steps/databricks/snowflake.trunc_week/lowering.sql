@@ -1,0 +1,1 @@
+CAST(DATE_TRUNC('WEEK', {date}) AS DATE)

@@ -1,0 +1,1 @@
+SELECT CAST(IF(ABS((-c0)) > 9007199254740992, ERROR('sqlbabel:100046#?: Numeric value out of range'), (-c0)) AS STRING) FROM UNNEST([STRUCT(0 AS ordinal, CAST('9007199254740993' AS NUMERIC) AS c0)]) ORDER BY ordinal

@@ -1,0 +1,1 @@
+IF(coalesce({amount}, 0) NOT BETWEEN -200000 AND 200000, ERROR({guard.0}), DATE_ADD({date}, INTERVAL coalesce({amount}, 0) YEAR))

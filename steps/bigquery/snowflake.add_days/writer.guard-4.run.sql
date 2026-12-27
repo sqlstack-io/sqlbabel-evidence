@@ -1,0 +1,1 @@
+SELECT CAST(IF(c1 NOT BETWEEN -73000000 AND 73000000, ERROR('a DATEADD result beyond the range DuckDB holds, which no recording shows'), DATE_ADD(c0, INTERVAL c1 DAY)) AS STRING) FROM UNNEST([STRUCT(0 AS ordinal, CAST(NULL AS DATE) AS c0, CAST('3' AS INT64) AS c1)]) ORDER BY ordinal

@@ -1,0 +1,1 @@
+IF(ABS(coalesce({amount}, 0)) > 9007199254740992, ERROR({guard.0}), coalesce({amount}, 0))

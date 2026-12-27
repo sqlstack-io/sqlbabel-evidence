@@ -1,0 +1,1 @@
+toDate32(toDateTime64(makeDate32(toYear({date}), 1, 1), 6, 'UTC'))

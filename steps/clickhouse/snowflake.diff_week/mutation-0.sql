@@ -1,0 +1,1 @@
+-(CAST(intDiv(toInt32({end}) - toInt32(toDate32('1900-01-01')), 7) - intDiv(toInt32({start}) - toInt32(toDate32('1900-01-01')), 7) AS Nullable(Decimal(9, 0))))

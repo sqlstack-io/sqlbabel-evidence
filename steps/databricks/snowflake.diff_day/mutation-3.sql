@@ -1,0 +1,1 @@
+CAST(DATEDIFF({start}, {start}) AS DECIMAL(9,0))

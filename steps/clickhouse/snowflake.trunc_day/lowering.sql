@@ -1,0 +1,1 @@
+toDate32(toDateTime64(toDate32({date}), 6, 'UTC'))

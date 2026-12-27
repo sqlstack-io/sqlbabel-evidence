@@ -1,0 +1,1 @@
+IF(({amount}+1) NOT BETWEEN -10428571 AND 10428571, ERROR({guard.0}), DATE_ADD({date}, INTERVAL ({amount}+1) WEEK))

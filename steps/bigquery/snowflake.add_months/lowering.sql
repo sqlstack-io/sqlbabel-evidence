@@ -1,0 +1,1 @@
+IF({amount} NOT BETWEEN -2400000 AND 2400000, ERROR({guard.0}), DATE_ADD({date}, INTERVAL {amount} MONTH))

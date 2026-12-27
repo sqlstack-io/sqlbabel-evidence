@@ -1,0 +1,1 @@
+CAST(({date} + list_transform([CAST({amount} AS HUGEINT) * 3], lambda date_add_steps: CASE WHEN abs(date_add_steps) > 2400000 THEN CAST(CAST(CAST('a DATEADD result beyond the range DuckDB holds, which no recording shows' AS INTEGER) AS "NULL") AS INTERVAL) ELSE to_months(CAST(date_add_steps AS INTEGER)) END)[1]) AS DATE)

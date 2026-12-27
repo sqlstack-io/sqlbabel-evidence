@@ -1,0 +1,1 @@
+CAST(DATE_TRUNC('MONTH', {date}) AS DATE)

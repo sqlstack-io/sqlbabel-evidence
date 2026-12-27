@@ -1,0 +1,1 @@
+if(abs(coalesce({amount}, 0)) > 9007199254740992, toDecimal128(throwIf(1, {guard.0}), 0), coalesce({amount}, 0))

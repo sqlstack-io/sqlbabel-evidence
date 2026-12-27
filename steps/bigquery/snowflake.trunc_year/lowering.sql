@@ -1,0 +1,1 @@
+DATE_TRUNC({date}, YEAR)

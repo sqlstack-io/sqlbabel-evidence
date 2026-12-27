@@ -1,0 +1,1 @@
+CAST((year({end}) - year({start})) AS DECIMAL(9,0))

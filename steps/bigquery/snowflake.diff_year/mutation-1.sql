@@ -1,0 +1,1 @@
+(CAST(DATE_DIFF({end}, {start}, YEAR) AS NUMERIC)) + 1

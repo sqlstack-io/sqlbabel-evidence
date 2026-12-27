@@ -1,0 +1,1 @@
+multiIf(coalesce({amount}, 0) NOT BETWEEN -73000000 AND 73000000, toDate32(throwIf(1, {guard.0})), {date} IS NULL OR coalesce({amount}, 0) IS NULL, NULL, coalesce({amount}, 0) * 1 NOT BETWEEN dateDiff('day', {date}, toDate32('1900-01-01')) AND dateDiff('day', {date}, toDate32('2299-12-31')), toDate32(throwIf(1, 'Date32 out of range')), addDays({date}, coalesce({amount}, 0) * 1))
