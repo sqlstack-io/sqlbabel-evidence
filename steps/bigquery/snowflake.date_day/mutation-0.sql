@@ -1,1 +1,1 @@
-CAST(EXTRACT(DAY FROM if({date} = CAST('2299-12-31' AS DATE), {date}, DATE_ADD({date}, INTERVAL 1 DAY))) AS NUMERIC)
+(EXTRACT(DAY FROM {date})) - 1

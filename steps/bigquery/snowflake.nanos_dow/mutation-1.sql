@@ -1,0 +1,1 @@
+coalesce(EXTRACT(DAYOFWEEK FROM {date}) - 1, 0)

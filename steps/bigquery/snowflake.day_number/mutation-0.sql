@@ -1,0 +1,1 @@
+(CAST({part} AS NUMERIC)) - 1

@@ -1,1 +1,1 @@
-CAST(day({date}) AS DECIMAL(2,0))
+day({date})

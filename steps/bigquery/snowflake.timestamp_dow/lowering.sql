@@ -1,0 +1,1 @@
+EXTRACT(DAYOFWEEK FROM {date}) - 1
