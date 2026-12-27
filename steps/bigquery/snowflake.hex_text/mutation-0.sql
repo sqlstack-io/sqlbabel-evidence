@@ -1,0 +1,1 @@
+lower(UPPER(TO_HEX(CAST({text} AS BYTES))))

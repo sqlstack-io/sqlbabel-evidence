@@ -1,0 +1,1 @@
+UPPER(TO_HEX(CAST(coalesce({text}, '') AS BYTES)))

@@ -1,0 +1,18 @@
+{
+  "step": "snowflake.code_point_text",
+  "writer": "bigquery",
+  "duckdb": [
+    "2.0.1"
+  ],
+  "mutations": [
+    "Missing point as zero",
+    "NUL as space",
+    "Drops supplementary plane",
+    "Replaces the byte order mark"
+  ],
+  "engine": "",
+  "settings": {},
+  "guards": {
+    "invalid Unicode scalar": "sqlbabel:100062#?: Invalid character code in the CHR input"
+  }
+}
