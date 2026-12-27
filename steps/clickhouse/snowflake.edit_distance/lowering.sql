@@ -1,1 +1,1 @@
-toInt64(multiIf({a} = '', lengthUTF8({b}), {b} = '', lengthUTF8({a}), editDistanceUTF8({a}, {b})))
+CAST(multiIf({a} = '', lengthUTF8({b}), {b} = '', lengthUTF8({a}), editDistanceUTF8({a}, {b})) AS Nullable(Decimal(9,0)))
