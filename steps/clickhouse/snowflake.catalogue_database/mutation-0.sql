@@ -1,0 +1,6 @@
+SELECT CAST('local' AS Nullable(String)) AS `TAG_VALUE` WHERE 1 = 0;
+SELECT CAST(NULL AS Nullable(String)) AS `TAG_VALUE` WHERE 1 = 0;
+SELECT CAST('local' AS Nullable(String)) AS `TAG_VALUE` WHERE 1 = 0;
+SELECT CAST(NULL AS Nullable(String)) AS `TAG_VALUE` WHERE 1 = 0;
+SELECT CAST('ORDERS' AS Nullable(String)) AS `CURRENT_SCHEMA()` WHERE 1 = 0;
+SELECT CAST('PUBLIC' AS Nullable(String)) AS `CURRENT_SCHEMA()` WHERE 1 = 0

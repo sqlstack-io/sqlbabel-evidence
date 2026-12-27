@@ -1,0 +1,7 @@
+SELECT 'Group42' AS `TAG_VALUE` WHERE 1 = 0;
+SELECT CAST(NULL AS STRING) AS `TAG_VALUE` WHERE 1 = 0;
+SELECT CAST(NULL AS STRING) AS `TAG_VALUE` WHERE 1 = 0;
+SELECT 'daily' AS `TAG_VALUE` WHERE 1 = 0;
+SELECT 'LINES' AS `name`, 'JSON' AS `type` WHERE 1 = 0;
+SELECT 'INBOX' AS `name`, 'INTERNAL' AS `type`, 'Daily files' AS `comment` WHERE 1 = 0;
+SELECT 'INBOX' AS `name`, 'INTERNAL' AS `type`, 'Weekly files' AS `comment` WHERE 1 = 0

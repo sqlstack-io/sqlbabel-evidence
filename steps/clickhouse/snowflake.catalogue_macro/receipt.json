@@ -1,0 +1,38 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.catalogue_macro",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "028b1c27fd181572e61b031167592a971c07669f9f5bdf64dd0acea3f532ff8d",
+  "lowering_sha256": "9c9605bebe320738b32d3877dbd24cf63b435c0589b1553d6be5ad24b1b87685",
+  "duckdb_lowering_sha256": "3198fdce6800db9979cb9b42ee9f76c0f70f5c5ac7b3a5dd6d7659b058466b59",
+  "duckdb": {
+    "2.0.1": "4a4d86f7f4e3518807442b4a87f2f55251b261e8bb610f40e9f880ab96722654"
+  },
+  "writer_results_sha256": "4a4d86f7f4e3518807442b4a87f2f55251b261e8bb610f40e9f880ab96722654",
+  "mutations": [
+    {
+      "name": "Omits the catalogue row",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "f94140be6a8cd55246380d182fd539dc66822cfa3545fecd3b5b0050d4ab6b26",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "Duplicates the catalogue row",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "a6e80b74b91be96ece1abf485eaf3cb0b9024b352ac77f5a15df6fbb29992eca",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "7efdd1195654b10cac31a5ec307ef04d5eb167e9df9fd8d227b6485a04d2de82"
+    },
+    {
+      "name": "Changes literal values",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "1b4bef6b62b8f2968332ed3395ec68d0d9d39562bb66ba7087a81b92cdfee0cd",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "b835c01bfbbcdbd83486e08a5f32d1817e82ecf671d17f143549db7916823358"
+    }
+  ],
+  "receipt_sha256": "c9ac3ea24de7193acbb42c9136d6fa999dbaa0b5064d1cdc3d63c34949ccf2e9"
+}
