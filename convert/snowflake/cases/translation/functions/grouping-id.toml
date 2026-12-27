@@ -57,3 +57,48 @@ rows = [
 query = "SELECT g, x, GROUPING_ID(g,x) AS mask FROM input GROUP BY GROUPING SETS ((g),(x),()) ORDER BY mask, g, x"
 order = "ordered"
 tags = ["type-combination"]
+
+[[case]]
+id = "total_empty"
+description = "A constant false predicate leaves no total row."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x", type = "NUMBER(10,0)" }]
+rows = [["'a'", "1"]]
+query = "SELECT g, x, GROUPING_ID(g,x) AS mask FROM input WHERE 1 = 0 GROUP BY ROLLUP (g,x) ORDER BY mask, g NULLS LAST, x NULLS LAST"
+order = "ordered"
+tags = ["boundary", "type-combination"]
+
+[[case]]
+id = "total_duplicates"
+description = "Repeated input rows contribute to one group."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x", type = "NUMBER(10,0)" }]
+rows = [["'a'", "1"], ["'a'", "1"], ["'b'", "2"]]
+query = "SELECT g, x, GROUPING_ID(g,x) AS mask FROM input GROUP BY ROLLUP (g,x) ORDER BY mask, g NULLS LAST, x NULLS LAST"
+order = "ordered"
+tags = ["boundary", "type-combination"]
+
+[[case]]
+id = "total_nullable"
+description = "Grouping bits separate a NULL detail row from the grand total."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x", type = "NUMBER(10,0)" }]
+rows = [["NULL", "NULL"], ["'a'", "NULL"], ["NULL", "2"]]
+query = "SELECT g, x, GROUPING_ID(g,x) AS mask FROM input GROUP BY ROLLUP (g,x) ORDER BY mask, g NULLS LAST, x NULLS LAST"
+order = "ordered"
+tags = ["boundary", "type-combination"]
+
+[[case]]
+id = "total_filtered"
+description = "Only rows that survive the filter contribute to the groups."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x", type = "NUMBER(10,0)" }]
+rows = [["'a'", "1"], ["'b'", "2"], ["'c'", "NULL"]]
+query = "SELECT g, x, GROUPING_ID(g,x) AS mask FROM input WHERE x > 1 GROUP BY ROLLUP (g,x) ORDER BY mask, g NULLS LAST, x NULLS LAST"
+order = "ordered"
+tags = ["boundary", "type-combination"]
+
+[[case]]
+id = "total_filtered_empty"
+description = "A filter on the input column removes every row."
+columns = [{ name = "g", type = "VARCHAR" }, { name = "x", type = "NUMBER(10,0)" }]
+rows = [["'a'", "1"], ["'b'", "2"], ["'c'", "NULL"]]
+query = "SELECT g, x, GROUPING_ID(g,x) AS mask FROM input WHERE x > 2 GROUP BY ROLLUP (g,x) ORDER BY mask, g NULLS LAST, x NULLS LAST"
+order = "ordered"
+tags = ["boundary", "type-combination"]
