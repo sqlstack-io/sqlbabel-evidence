@@ -1,0 +1,1 @@
+EDIT_DISTANCE(coalesce({a}, ''), {b})

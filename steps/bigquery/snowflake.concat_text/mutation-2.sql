@@ -1,0 +1,1 @@
+CONCAT({a}, coalesce({b}, ''))
