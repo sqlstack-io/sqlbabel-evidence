@@ -1,0 +1,1 @@
+SELECT CAST('[]' AS STRING) FROM UNNEST([STRUCT(0 AS ordinal, CAST('[]' AS STRING) AS c0)]) ORDER BY ordinal

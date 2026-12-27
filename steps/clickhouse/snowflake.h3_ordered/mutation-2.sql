@@ -1,0 +1,1 @@
+if(JSONLength(coalesce({cells}, '[]')) > 1, toString(throwIf(1, {guard.0})), coalesce({cells}, '[]'))

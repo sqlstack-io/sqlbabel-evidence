@@ -1,0 +1,1 @@
+IF(ARRAY_LENGTH(JSON_QUERY_ARRAY(coalesce({cells}, '[]'))) > 1, ERROR({guard.0}), coalesce({cells}, '[]'))

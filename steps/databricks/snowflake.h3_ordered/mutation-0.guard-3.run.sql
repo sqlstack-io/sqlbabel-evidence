@@ -1,0 +1,1 @@
+SELECT CAST('[]' AS STRING) FROM (SELECT ordinal, CAST(c0 AS STRING) AS c0 FROM VALUES (0, '[]') AS t(ordinal, c0)) ORDER BY ordinal

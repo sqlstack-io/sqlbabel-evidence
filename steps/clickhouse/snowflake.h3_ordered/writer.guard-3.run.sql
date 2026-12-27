@@ -1,0 +1,1 @@
+SELECT toString(if(JSONLength(c0) > 1, toString(throwIf(1, 'H3 cell order requires a size or membership reader')), c0)) FROM values('ordinal UInt32, c0 Nullable(String)', (0, '[]')) ORDER BY ordinal FORMAT JSONCompactEachRow

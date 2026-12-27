@@ -1,0 +1,20 @@
+{
+  "step": "snowflake.h3_polygon_to_cells_strings",
+  "writer": "clickhouse",
+  "duckdb": [
+    "2.0.1"
+  ],
+  "mutations": [
+    "Only level zero",
+    "Masks every polygon",
+    "Uses one rectangle",
+    "Coarsens the finest level"
+  ],
+  "engine": "",
+  "settings": {},
+  "guards": {
+    "cell count exceeded": "sqlbabel:100418#?: H3 cell limit exceeded",
+    "invalid resolution": "sqlbabel:100410#?: Invalid H3 resolution",
+    "unsupported polygon": "Expected a small triangular or rectangular H3 polygon"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.h3_try_polygon_to_cells_strings",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "876ab025c656a078f326a71832fa059ce8baebc1737d230618792abc9a5b956f",
+  "lowering_sha256": "00ac2304f719d19df6d6e87051c85c7bf86754b18fcdef3f312a44f497a1d1e7",
+  "duckdb_lowering_sha256": "4c38d9948a039214956cf6ff4e7a53c63626a55dc3accd9ba3301c1dcbf77952",
+  "duckdb": {
+    "2.0.1": "27a770626a3e432bcc8dd7e4c2e06cc5b933dbb03b4458d86600b45168e16633"
+  },
+  "writer_results_sha256": "27a770626a3e432bcc8dd7e4c2e06cc5b933dbb03b4458d86600b45168e16633",
+  "mutations": [
+    {
+      "name": "Only level zero",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "e67f8f5ab87851492ac2ea40696562e5d82caf8f976e435c12132147c9c7ed75",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "901fc869335b4801515c62090a8492efe841dfa2d326dc596a10c06a6c806e93",
+      "guards_sha256": "117213241d938421de45e6659c91207b845e0ac9129f8659066b26df216cd460"
+    },
+    {
+      "name": "Masks every polygon",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "e4a152033959de5f5ca0fbc4a58218ad6a02a0f134d830d8ea9c6a22b659f586",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "1a5b7dc059e27863be4027226796297da9ac923bf6f9c060c76729479fd583fb",
+      "guards_sha256": "4e5eed6ebb525eb18fc5c94f5e682baf95a0afdd02331375f3f38a2bb9755926"
+    },
+    {
+      "name": "Uses one rectangle",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "00fd71c5cd1b8b07eb47b32cc322d583ad6eb18356b794d022641d829a9b3409",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "f97779e4d8f173309bfbf0d7d5a0b8b8f5a1400127405cb8de6725b1e92017f8",
+      "guards_sha256": "6bd736bde19b816d42a34564c4a6f3dae997768d7d56e64e331c72680f888ff7"
+    },
+    {
+      "name": "Coarsens the finest level",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "bea1c004061dedc9c138075e671b7c6d8b017826597feb5bf68ac2f3f27085c1",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "4f2c0c013ec78f201c5d981ef01ab5ebb8e3b2cdc07d2e199659e7aef1553a1b",
+      "guards_sha256": "2c20a2afa39afd8529d9b3d49e4689f8850c598942b67fc0d470b4d2242d0359"
+    }
+  ],
+  "guards": {
+    "unsupported polygon": "Expected a small triangular or rectangular H3 polygon"
+  },
+  "guard_rows_sha256": "42e63780ac1aba427e5bb8b0942c30d8f3b1015c397d2c934293afe061f66c64",
+  "duckdb_guards": {
+    "2.0.1": "8e31e4bdcc8bc42985724951fb00e8413fc4d1344caa5df72cb842f82b776f3b"
+  },
+  "writer_guards_sha256": "8e31e4bdcc8bc42985724951fb00e8413fc4d1344caa5df72cb842f82b776f3b",
+  "receipt_sha256": "80d0898505b7a09d8d631ded8847ae935f6bd8c5c7ca99425e7c67c407e62442"
+}

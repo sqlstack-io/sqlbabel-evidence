@@ -1,0 +1,57 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.h3_ordered",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "3fea97e9e6388d4c2a5d12ddb8c036bbb5e2dfcc88a0998584a8f96f3c233e4a",
+  "lowering_sha256": "0771b43032fe9426e8731b8712ff0841681c27a241b6be7d1ee0940595c6d897",
+  "duckdb_lowering_sha256": "571c8a39a009840a7a096bfa0f9561fb2b99af2db49c1624ff39b9d97539478d",
+  "duckdb": {
+    "2.0.1": "3fea97e9e6388d4c2a5d12ddb8c036bbb5e2dfcc88a0998584a8f96f3c233e4a"
+  },
+  "writer_results_sha256": "3fea97e9e6388d4c2a5d12ddb8c036bbb5e2dfcc88a0998584a8f96f3c233e4a",
+  "mutations": [
+    {
+      "name": "Drops cells",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "47db3da7eb4c650ef6f4e46bd6851227257a9fa5c9ec2c67ff7919f2e5e2f42b",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "f67eb5e6740effae4dc6672a577c4c5e8a0d556d41a34395135b1715e36e81c8",
+      "guards_sha256": "2ebb6b0a08429fffddc8c0089af306d496e62d54b46fe067ee71d923825be1b8"
+    },
+    {
+      "name": "Nulls all cells",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "30c031180a4bbffc6bcf4de2745eec75961bea79ff53cbc61595e7b275d4fe1f",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "c71352fa052691dfef638dc7a078194eaea6c123c40d54c1d2dbe5cc51ee4f9d",
+      "guards_sha256": "5de4fde1fa9eb55246c0e54d3060927382b184f980b62444e69dbf8459e05da7"
+    },
+    {
+      "name": "Replaces NULL with empty",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "627b3372043ba2772f1d2e533a76a0f7c79afcd841d5c536f7cedd9de01fb2c0",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "bde42a99f7efedc44a7aba084dce6f0e3504d34fe275a19b00b6be91a0a3e3da",
+      "guards_sha256": "cc764fb1d7e8b29f83c9d29462e89103f14c25632731fa74a30fe2029af3810b"
+    },
+    {
+      "name": "Turns empty arrays into NULL",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "3c7d8d2c5d257502449a8be72083a38a6d664de5b803b56eb0ec6f2951bf7024",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "54b97fde2343d531c9022e44c84b6a423dc482b81a678cae144a840f6828a1b7",
+      "guards_sha256": "1eadfbd2bbfe866b621cf0ea7836abe0c626d7849e278e98cef17ccd9cfbeed2"
+    }
+  ],
+  "guards": {
+    "ambiguous cell order": "H3 cell order requires a size or membership reader"
+  },
+  "guard_rows_sha256": "43aeb6e2957aaf065faa50c774220690612ab6c2c70f69520b0a4a4010759296",
+  "duckdb_guards": {
+    "2.0.1": "396fc1f3c54198c84ed288106c3a597252ee251fbe21a51d7d58746b69dd1548"
+  },
+  "writer_guards_sha256": "396fc1f3c54198c84ed288106c3a597252ee251fbe21a51d7d58746b69dd1548",
+  "receipt_sha256": "4124a03d7938ff11a2de5e95d264d0b64ccc7f4b6322cb6c889bccb80925250b"
+}
