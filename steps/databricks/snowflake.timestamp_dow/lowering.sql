@@ -1,0 +1,1 @@
+CAST(DAYOFWEEK({date}) - 1 AS BIGINT)

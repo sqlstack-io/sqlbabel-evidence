@@ -1,1 +1,1 @@
-(CAST(CAST(DAY({date}) AS BIGINT) AS DECIMAL(2,0))) - 1
+coalesce(CAST(DAY({date}) AS BIGINT), 0)

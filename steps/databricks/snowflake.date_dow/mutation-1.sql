@@ -1,1 +1,1 @@
-(CAST(CAST(DAYOFWEEK({date}) - 1 AS BIGINT) AS DECIMAL(2,0))) - 1
+coalesce(CAST(DAYOFWEEK({date}) - 1 AS BIGINT), 0)

@@ -1,1 +1,1 @@
-(CAST(CAST(DAYOFYEAR({date}) AS BIGINT) AS DECIMAL(4,0))) - 1
+coalesce(CAST(DAYOFYEAR({date}) AS BIGINT), 0)

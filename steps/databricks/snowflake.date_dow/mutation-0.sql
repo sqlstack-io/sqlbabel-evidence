@@ -1,1 +1,1 @@
-CAST(CAST(DAYOFWEEK(if({date} = CAST('2299-12-31' AS DATE), {date}, DATE_ADD({date}, 1))) - 1 AS BIGINT) AS DECIMAL(2,0))
+(CAST(DAYOFWEEK({date}) - 1 AS BIGINT)) - 1

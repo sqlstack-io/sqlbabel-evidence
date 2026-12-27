@@ -1,1 +1,1 @@
-coalesce(CAST(CAST(DAY({date}) AS BIGINT) AS DECIMAL(2,0)), 0)
+CAST(DAY(if({date} = CAST('2021-01-01' AS DATE), CAST('2021-01-04' AS DATE), {date})) AS BIGINT)
