@@ -1,0 +1,1 @@
+CAST(({part} - abs({part}) % 10) AS DECIMAL(2,0))

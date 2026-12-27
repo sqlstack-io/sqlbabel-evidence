@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.timestamp_isoyear",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "88f23d161853d4573dafc71359357ef2f155dadf28aeeea05f57b94da0f52216",
+  "lowering_sha256": "90e8adf30b8de07dadf37010d749125bc9f7184dda7ad3f1f91fd44cd5c405e1",
+  "duckdb_lowering_sha256": "3be66766cc3b457e1bf48c39b0cd3e334496279a29a018db733b3df1cf1e656b",
+  "duckdb": {
+    "2.0.1": "b1dd3e48338ee37b591cd523479fbde2f8a5576698f515972edf064b75633764"
+  },
+  "writer_results_sha256": "b1dd3e48338ee37b591cd523479fbde2f8a5576698f515972edf064b75633764",
+  "mutations": [
+    {
+      "name": "Starts one lower",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "ee3f5f3b2e2992fe428bd0287c581a69b48b1113fc8398d8aac8aaf372788d9e",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "ca71c130e5bb3f69b660a4d6778a1edba29470dd7ba5274f8f257a08f1e276e0"
+    },
+    {
+      "name": "Returns zero for NULL",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "97e4b9a44f7a99e4581d08dc4952a16aafffe17f90472ce81cb19a66459b7c94",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "0eb84eb231606eb0f5ae1926cfa4bcd7e750b49a0458322ca33fc9db3ae0d8f6"
+    },
+    {
+      "name": "Misreads the ISO boundary on 2021-01-01",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "6916180b4a0c37cfb332fce66b31b83af790ea9b32e2fdcb19d6c2975dc0a2c5",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "23f53bea8f8306432becb8d97595c96621bd7f58bd7fb91185b55521a1448e0a"
+    },
+    {
+      "name": "Misreads the ISO boundary on 2024-12-30",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "b5ce38bea304268f934014f8216cab6b358410bd6e9c8f679484ca6aa6fbdce6",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "bdda6c0d1c7fa2d35bd1fcde16b5653f02df995de52f7db795d21a9a49885327"
+    }
+  ],
+  "receipt_sha256": "2be95f4e6489864c0f42b507d638710692f5d318be54db5ad363045b8468a15c"
+}

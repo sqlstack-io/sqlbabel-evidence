@@ -1,0 +1,1 @@
+coalesce(toInt64(toISOWeek({date})), 0)

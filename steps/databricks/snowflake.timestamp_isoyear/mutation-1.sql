@@ -1,0 +1,1 @@
+coalesce(CAST(EXTRACT(YEAROFWEEK FROM {date}) AS BIGINT), 0)

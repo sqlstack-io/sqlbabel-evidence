@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.week_number",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "c5a6bbe9946c79dc649df42e21e4e866a8a1b98b7a2bcd8ff3abdcc598d8f0ac",
+  "lowering_sha256": "c26ba9e2346c0b1faab8c6dc83d1af385451b66c4e190881ba8ea9ab2cc55525",
+  "duckdb_lowering_sha256": "d78781b586e2f708eeca38678ac00476757814b04c11f3d11701d2d28f0aefb6",
+  "duckdb": {
+    "2.0.1": "c5a6bbe9946c79dc649df42e21e4e866a8a1b98b7a2bcd8ff3abdcc598d8f0ac"
+  },
+  "writer_results_sha256": "c5a6bbe9946c79dc649df42e21e4e866a8a1b98b7a2bcd8ff3abdcc598d8f0ac",
+  "mutations": [
+    {
+      "name": "Starts one lower",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "2f1ede2587b8724a66ad80a5f4bc0eeaff361ef303b6ba74d6856935ca41689b",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "c076da53f860705bfce5516276d0bb838086f970f5d79557715b1c0324e3753a"
+    },
+    {
+      "name": "Returns zero for NULL",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "269add412f447b0d3d5c761ad9023734dd61f7cb9822ac7f12ded61d9d8d5994",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "30598acf17b7e5e0c439ac788d6397c92d578b2056f68fc8922394eb8d81555c"
+    },
+    {
+      "name": "Loses the units digit",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "258aa66b763d27d222ff42bfe0103f64f111de550d2c67e1a0037c6cc2cbdeb6",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "931cc70343f40c8f6ff3a9719dfd5775e99e0a067884da67f0cd1a87d99516b0"
+    },
+    {
+      "name": "Treats the first value as absent",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "f77a40221406471f75c39aee97b30a632fca54f6e0d72ca9a178a7bf6f4674e1",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "36796daf6d30b627cca2cb8ee3867a19a5a7f5c733e6b10015d549d152738162"
+    }
+  ],
+  "receipt_sha256": "4f85f1d8892e72ca0c5f80f0d6563922885c2f7ff484e314bc6b6eced2261a4f"
+}

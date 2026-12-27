@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.nanos_isoyear",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "f8bdd8496153e986c7dea7721965bd3a8d2e581fe54ae9caf3470e478a8d7cc5",
+  "lowering_sha256": "90e8adf30b8de07dadf37010d749125bc9f7184dda7ad3f1f91fd44cd5c405e1",
+  "duckdb_lowering_sha256": "19c2f93998f329620a7d842d4e7bc30baae29f8138f5f920b7205080c7edd06f",
+  "duckdb": {
+    "2.0.1": "68b5c609e0ae745d32343a2f8a29da5a46865251e75aab131ed6007bf8f47272"
+  },
+  "writer_results_sha256": "68b5c609e0ae745d32343a2f8a29da5a46865251e75aab131ed6007bf8f47272",
+  "mutations": [
+    {
+      "name": "Starts one lower",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "ee3f5f3b2e2992fe428bd0287c581a69b48b1113fc8398d8aac8aaf372788d9e",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "0dca8639b0048f89256a662eb89f46e9c2a302b3cfe5a52da1427482202f9e68"
+    },
+    {
+      "name": "Returns zero for NULL",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "97e4b9a44f7a99e4581d08dc4952a16aafffe17f90472ce81cb19a66459b7c94",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "c6b7f9491903860045e72c19ffb0891e4eaf140ee8cce2d6fec87ed686845c42"
+    },
+    {
+      "name": "Misreads the ISO boundary on 2021-01-01",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "6916180b4a0c37cfb332fce66b31b83af790ea9b32e2fdcb19d6c2975dc0a2c5",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "6244d46a8bdbf3b61eb29ce50d0062c6adeb4dabc720603980576ad601eb3ed0"
+    },
+    {
+      "name": "Misreads the ISO boundary on 2024-12-30",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "b5ce38bea304268f934014f8216cab6b358410bd6e9c8f679484ca6aa6fbdce6",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "f5e8fdd86a9fe7324f13ec6a24979309834dd0190bfee6acca9cebe60f040d91"
+    }
+  ],
+  "receipt_sha256": "1b0f71fcde4e1c876992654ba728326fefe53dc210f333b3da984202f8aaf524"
+}

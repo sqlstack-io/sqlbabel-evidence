@@ -1,0 +1,1 @@
+(EXTRACT(ISOWEEK FROM {date})) - 1

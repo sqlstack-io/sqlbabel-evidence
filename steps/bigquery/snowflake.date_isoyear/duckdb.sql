@@ -1,1 +1,1 @@
-CAST(isoyear({date}) AS DECIMAL(4,0))
+isoyear({date})

@@ -1,1 +1,1 @@
-(CAST(EXTRACT(ISOYEAR FROM {date}) AS NUMERIC)) - 1
+coalesce(EXTRACT(ISOYEAR FROM {date}), 0)

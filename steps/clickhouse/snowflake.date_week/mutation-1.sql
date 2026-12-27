@@ -1,1 +1,1 @@
-(CAST(toInt64(toISOWeek({date})) AS Nullable(Decimal(2, 0)))) - 1
+coalesce(toInt64(toISOWeek({date})), 0)

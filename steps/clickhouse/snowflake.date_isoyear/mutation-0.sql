@@ -1,1 +1,1 @@
-CAST(toInt64(toISOYear(if({date} = CAST('2299-12-31' AS Date32), {date}, addDays({date}, 1)))) AS Nullable(Decimal(4, 0)))
+(toInt64(toISOYear({date}))) - 1
