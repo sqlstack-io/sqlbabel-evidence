@@ -1,0 +1,1 @@
+list_transform([{text}], lambda hex_digits: CASE WHEN regexp_full_match(hex_digits, '(?:[0-9A-Fa-f]{2})*') THEN try(decode(unhex(hex_digits))) END)[1]

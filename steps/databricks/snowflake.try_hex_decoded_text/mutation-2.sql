@@ -1,0 +1,1 @@
+TRANSFORM(ARRAY(CAST(if({text}='efbbbf','',{text}) AS STRING)), s -> IF(s IS NULL, NULL, COALESCE(IF(LENGTH(s) % 2 = 0 AND NOT (s RLIKE '[^0-9A-Fa-f]'), TRY_VALIDATE_UTF8(CAST(UNHEX(s) AS STRING)), NULL), NULL)))[0]
