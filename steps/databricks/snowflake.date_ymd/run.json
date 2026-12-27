@@ -1,0 +1,19 @@
+{
+  "step": "snowflake.date_ymd",
+  "writer": "databricks",
+  "duckdb": [
+    "2.0.1"
+  ],
+  "mutations": [
+    "Always null",
+    "Drops null",
+    "Loses leap day",
+    "Swaps month and day"
+  ],
+  "engine": "",
+  "settings": {},
+  "guards": {
+    "invalid date": "sqlbabel:100097#?: Can't parse the text as date with the format",
+    "unrecorded spelling": "date_text_spelling#?: unrecorded date spelling"
+  }
+}
