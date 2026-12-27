@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.date_from_parts",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "92918a624b3fad23c724a848c7da568039bf32c028521c1704b52069bc70c12a",
+  "lowering_sha256": "98618bce85524cf9992e5f2eee710160ad3c60ec84a302aa061d1e646595aae2",
+  "duckdb_lowering_sha256": "530b0564a3bd40315d5631be92548799a03507a3eaa4520fbb56b17d709a6f25",
+  "duckdb": {
+    "2.0.1": "cceb3c83db8dbaaa6563a041fb6f40f906e160a7469836fdf7d0568a02218325"
+  },
+  "writer_results_sha256": "cceb3c83db8dbaaa6563a041fb6f40f906e160a7469836fdf7d0568a02218325",
+  "mutations": [
+    {
+      "name": "Always constructs January",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "d6a06a6ecfcd3620952c222e00574593f573f31901b70de2590d12c3fde5b817",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "82e7b56a0d671ad3875ed87006f133c0ba843bc2066b3cf35d8c9d3b5286d175"
+    },
+    {
+      "name": "Always uses the first day",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "90a592d0392038fea250c92193c77050cd9186ae1871a872c5ed4c2acd66a8d0",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "c774c7d1627a1092349f7182a9472c4616744744c50bbebfa483f4537be12d84"
+    },
+    {
+      "name": "Loses the leap year",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "3d8eddb3ca20a1fd926d0cb9a1a240212415450a99cff16d4b38f0d79137fe84",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "32f95f2ed0a07180162265c70d69bec3d0e2d7a89406e61d3ecb1d77417a2a60"
+    },
+    {
+      "name": "Replaces a missing day",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "2a19a5ed9f0815934f158cd9ed08af1aefa95c91fa45a99b93e0139aa73d1301",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "16054f0822f34edbe9c627528692fc0f60deb6eef9aa0745654753930ef3c24b"
+    }
+  ],
+  "receipt_sha256": "21da1172016dd1a9f75c49fb5ec0c21466f0cc5fbcc627ab60f004c00877a7bd"
+}

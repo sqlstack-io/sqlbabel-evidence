@@ -1,0 +1,1 @@
+DATE_ADD(ADD_MONTHS(MAKE_DATE(CAST((if({year}=2000, 1999, {year})) AS INT), 1, 1), CAST({month} - 1 AS INT)), CAST({day} - 1 AS INT))

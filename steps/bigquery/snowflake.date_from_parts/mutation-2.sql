@@ -1,0 +1,1 @@
+DATE_ADD(DATE_ADD(DATE((if({year}=2000, 1999, {year})), 1, 1), INTERVAL ({month} - 1) MONTH), INTERVAL ({day} - 1) DAY)

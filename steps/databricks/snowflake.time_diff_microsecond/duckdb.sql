@@ -1,0 +1,1 @@
+CAST((epoch_ns({end}) // 1000 - epoch_ns({start}) // 1000) AS DECIMAL(18,0))

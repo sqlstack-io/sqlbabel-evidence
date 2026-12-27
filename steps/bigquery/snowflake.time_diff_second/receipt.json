@@ -1,0 +1,72 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.time_diff_second",
+  "writer": "bigquery",
+  "engine": "bigquery v2 jobs.insert, location US, useLegacySql false",
+  "settings": {},
+  "inputs_sha256": "ac01b8d399e643fb042c9c8c15c808c197a5f23d9e93d7eaec934fd5e0ac8fd1",
+  "lowering_sha256": "94d52ecc6e28ade154de50bf712ee06add0da8986a5f19b3ecb7228f6aa366d0",
+  "duckdb_lowering_sha256": "19c8a2bb6f20faa661fdef89a25342058a70e87e6a96a4a0a6a4d3a6ffe8b508",
+  "duckdb": {
+    "2.0.1": "2fbf46d6fa7b04982d0996b8b6d8e9568b45087449a8bbe6aba5522cfc131b3b"
+  },
+  "writer_results_sha256": "2fbf46d6fa7b04982d0996b8b6d8e9568b45087449a8bbe6aba5522cfc131b3b",
+  "mutations": [
+    {
+      "name": "Reverses the difference",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "6ee7ff7ad8d22bbb981ff65760f65107bf74a21faf5f1fa0d24cd078769c93d1",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "cb2ae9b493ffc97b9125c8b8abd8b0971bfca1bf5e2f6f0b36023831e0b5c715"
+    },
+    {
+      "name": "Includes the first boundary",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "9f6f97e90296474646e766cdfd2d9aa66a0c0047888c2c4aef38f1691ab4fc3d",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "f432ce0faff05f48ce5f690ca7373cda0f0a178fd76a07e825c158ab8f05c216"
+    },
+    {
+      "name": "Counts missing clocks as zero",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "5a88a70b4cd9f60c2fd1eec67d97a77b0c0565a95dc3ce3006f3c7c27535b96c",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "c6f1a6292dd7d922a3c61ed89b9c6d4080a34342359bcc452274e5db06e84dc2"
+    },
+    {
+      "name": "Takes the starting clock twice",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "3904b4d86f322de45c29a503400bf01220184be299372c90d688aac86c3af24c",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "7d0115182b3d5335c36249fb3f27981eee4ea3a0f2d8aa74b5b6edda90409382"
+    }
+  ],
+  "runs": [
+    {
+      "query": "writer.run.sql",
+      "id_sha256": "c80fba1535bc93a1e904f8971d7d0ee3eeb8a600fe5a999ab1d92dde3762829b",
+      "cached": false
+    },
+    {
+      "query": "mutation-0.run.sql",
+      "id_sha256": "7e80687037985ea6987100e02232c53ad6dd195730f5aab9331d5d9835115e7e",
+      "cached": false
+    },
+    {
+      "query": "mutation-1.run.sql",
+      "id_sha256": "38087fb67ed23cbd9d1c61b4b22765c934459928edb82475a38a8abb3119d599",
+      "cached": false
+    },
+    {
+      "query": "mutation-2.run.sql",
+      "id_sha256": "38d062a4355b70f96db84b6f2a845c1686ed60cc78034c740a6453c73e3bdac3",
+      "cached": false
+    },
+    {
+      "query": "mutation-3.run.sql",
+      "id_sha256": "cf5afdadb3776a16aebdaedf6f5f8fbee1d087a175f70fcb9c1e9581ba2a9076",
+      "cached": false
+    }
+  ],
+  "receipt_sha256": "2a702ff8ca61d98a597247ef2cf05f2ae26090b877e7f69fe4723d229aac1936"
+}

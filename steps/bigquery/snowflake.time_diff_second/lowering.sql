@@ -1,0 +1,1 @@
+CAST(TIME_DIFF({end}, {start}, SECOND) AS NUMERIC)

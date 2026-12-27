@@ -1,0 +1,1 @@
+(CAST(CAST(((({end} - PMOD({end}, 1L)) DIV 1L) - (({start} - PMOD({start}, 1L)) DIV 1L)) AS BIGINT) AS DECIMAL(18,0)))+1
