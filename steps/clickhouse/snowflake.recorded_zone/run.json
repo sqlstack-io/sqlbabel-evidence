@@ -1,0 +1,18 @@
+{
+  "step": "snowflake.recorded_zone",
+  "writer": "clickhouse",
+  "duckdb": [
+    "2.0.1"
+  ],
+  "mutations": [
+    "Accepts any name",
+    "Folds case",
+    "Trims whitespace",
+    "Replaces NULL with UTC"
+  ],
+  "engine": "",
+  "settings": {},
+  "guards": {
+    "unrecorded zone": "time_zone_spelling#?: a time zone name whose spelling no recording shows Snowflake accepting"
+  }
+}
