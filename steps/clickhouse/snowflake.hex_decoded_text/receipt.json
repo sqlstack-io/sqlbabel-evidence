@@ -1,0 +1,57 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.hex_decoded_text",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "6b407e43b657090e4b71277514f15cc611612795ff987449a71d55235c4f8de9",
+  "lowering_sha256": "ebe88451e28881430785de1dc12a8cac04e76154476fd7bfe0c0f407fca8df53",
+  "duckdb_lowering_sha256": "b85da0e87fd3c4029b51018f78a58e5b77da69dd3d1f3241718da1c8c51dcd3d",
+  "duckdb": {
+    "2.0.1": "5279913fd2d833b3a95629d4bf88a712a927fb6c2c027cb2fec6b9aac809a8a7"
+  },
+  "writer_results_sha256": "5279913fd2d833b3a95629d4bf88a712a927fb6c2c027cb2fec6b9aac809a8a7",
+  "mutations": [
+    {
+      "name": "Missing digits as empty",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "4477165faca1064e495945e1918e15029ca2b531f14fe3e701031b3c07e18a51",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "77baf49a1badbcfaa008579a0a77c575218f506981c6bb9402f99601990cc926",
+      "guards_sha256": "50c01b695f27336dd39aa083064a779fa63a7931e837dab5575714671d97c7be"
+    },
+    {
+      "name": "Drops trailing bytes",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "18e38ec497bd9430040330b5c60d227448002e14dc9aa9605860083ab69e50a8",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "d6e68d0150727dd4b7ededa6a019bb7eed0f7b741bdcbc76d7e7f231c5e002c3",
+      "guards_sha256": "ccb9da384fd1bfed74943793b99efbfccd4c4424956aa03c5e941087e5313a98"
+    },
+    {
+      "name": "Drops byte order mark",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "ef6df55455bbcf9a5f244a2da1b174ad2f56fb5ebc2712e6d952b72feec3aae4",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "df1b284de580a67c0b03b7b99e45cc21aa093b571c1607cf10abcf8839028e64",
+      "guards_sha256": "ccb9da384fd1bfed74943793b99efbfccd4c4424956aa03c5e941087e5313a98"
+    },
+    {
+      "name": "Replaces NUL",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "ae7bcfcf9233ec4010843655d929e546697946d17105a0caee42bdc5dadf9b62",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "9250d7df66a1b4cb629ca788fddf0cc20133256329374a3890e5a241f72ed322",
+      "guards_sha256": "ccb9da384fd1bfed74943793b99efbfccd4c4424956aa03c5e941087e5313a98"
+    }
+  ],
+  "guards": {
+    "invalid hex text": "sqlbabel:100115#?: The following string is not a legal hex-encoded value"
+  },
+  "guard_rows_sha256": "09817defa9aa2ede26efa7ab7cdfb40e34c74d88cf3b979eca0976188bed95c1",
+  "duckdb_guards": {
+    "2.0.1": "ccb9da384fd1bfed74943793b99efbfccd4c4424956aa03c5e941087e5313a98"
+  },
+  "writer_guards_sha256": "ccb9da384fd1bfed74943793b99efbfccd4c4424956aa03c5e941087e5313a98",
+  "receipt_sha256": "cf778757ae59cf66e790761a5471b59e14647eafbde1d1d273820cbe4401b117"
+}

@@ -1,0 +1,18 @@
+{
+  "step": "snowflake.hex_decoded_text",
+  "writer": "clickhouse",
+  "duckdb": [
+    "2.0.1"
+  ],
+  "mutations": [
+    "Missing digits as empty",
+    "Drops trailing bytes",
+    "Drops byte order mark",
+    "Replaces NUL"
+  ],
+  "engine": "",
+  "settings": {},
+  "guards": {
+    "invalid hex text": "sqlbabel:100115#?: The following string is not a legal hex-encoded value"
+  }
+}

@@ -1,0 +1,1 @@
+arrayMap(s -> if(isNull(s), NULL, if(modulo(length(s), 2) = 0 AND NOT match(s, '[^0-9A-Fa-f]') AND isValidUTF8(unhex(s)), unhex(s), toString(throwIf(ifNull(modulo(length(s), 2) != 0 OR match(s, '[^0-9A-Fa-f]') OR NOT isValidUTF8(unhex(s)), 0), {guard.0})))), [coalesce({text}, '')])[1]

@@ -1,0 +1,1 @@
+arrayMap(s -> if(isNull(s), NULL, if(modulo(length(s), 2) = 0 AND NOT match(s, '[^0-9A-Fa-f]') AND isValidUTF8(unhex(s)), unhex(s), NULL)), [{text}])[1]

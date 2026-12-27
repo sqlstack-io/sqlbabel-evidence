@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.try_hex_decoded_text",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "3f3e6b1e28474b9e575f9d8956ff0c68adc373fed9f05d7785f3d62410556621",
+  "lowering_sha256": "30c63551f53c687f27f63d277d16f720bfc71ff9da92c570100f87a64f584fbb",
+  "duckdb_lowering_sha256": "b4aca217b0e57dc204f3a07d9037ca5dbe76e51fc1e5551b43209aef0f84d3b3",
+  "duckdb": {
+    "2.0.1": "41f90a7d69d2596117e70f4fe1cbb26eb514c2fabbe436c6f6813b8ac971a871"
+  },
+  "writer_results_sha256": "41f90a7d69d2596117e70f4fe1cbb26eb514c2fabbe436c6f6813b8ac971a871",
+  "mutations": [
+    {
+      "name": "Missing digits as empty",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "d253f321e3569b94f513fd9ed084805f1721115c334f2eba30eaccdfb09d3e3b",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "232916101686dfdbc245cc964c63ffaa78c0a4c92a606ed1d1da0148226f903a"
+    },
+    {
+      "name": "Drops trailing bytes",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "2ce45cb5e4f181d540f82675ccd210281fe82d7b1670e674a12e5f0319099df4",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "5367211a8df47a508a322cb1480f3b553a34b4f05488eed83033f2838930c204"
+    },
+    {
+      "name": "Drops byte order mark",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "5737344f4c6f7c9c219da955558137fc32029237eec47e2e02a482224c2e69b1",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "14f8582f6da5191cc30b74d85b1d6f2a78f90421c0d8e131b98550dd69e15f49"
+    },
+    {
+      "name": "Replaces NUL",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "5a7b857250068dd3e7ed4d9ae471988e8a701c54097ad30b6b18e01de5c5c8bc",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "a12ce7f1cb27a63c33be3bb9616ec01171471b320dc7927b08ba5a908b27abae"
+    }
+  ],
+  "receipt_sha256": "7020ace73a580cbb5d9b987c0ae83f3f6e5f00c2e5ec8897d86254664481e25a"
+}
