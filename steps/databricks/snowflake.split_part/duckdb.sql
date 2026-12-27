@@ -1,0 +1,1 @@
+list_transform([struct_pack(t := {text}, d := {delimiter}, n := {part})], lambda s: CASE WHEN s['d'] IS NULL THEN NULL WHEN s['d'] <> '' THEN split_part(s['t'], s['d'], (CASE WHEN s['n'] = 0 THEN 1 ELSE s['n'] END)) WHEN s['n'] IN (0, 1, -1) THEN s['t'] WHEN s['t'] IS NOT NULL AND s['n'] IS NOT NULL THEN '' END)[1]

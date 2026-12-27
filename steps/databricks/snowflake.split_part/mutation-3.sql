@@ -1,0 +1,1 @@
+CASE WHEN lower({text}) IS NULL OR {delimiter} IS NULL OR {part} IS NULL THEN NULL WHEN {part} NOT BETWEEN -2147483647 AND 2147483647 THEN '' WHEN {delimiter} = '' THEN IF({part} BETWEEN -1 AND 1, lower({text}), '') ELSE SPLIT_PART(lower({text}), {delimiter}, CAST(IF({part}=0, 1, {part}) AS INT)) END
