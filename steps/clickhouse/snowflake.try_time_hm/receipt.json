@@ -1,0 +1,65 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.try_time_hm",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "74550507e8aeea29098f257118c07a7ef845548050f11c001b2927ada6a9a321",
+  "lowering_sha256": "e445006ce0a7b28983b0d518a038462c240701560a65192eaea7ca3664ca1be2",
+  "duckdb_lowering_sha256": "a592e2a14ad463f22853298c9d4f5bfc7f692d42aae4f8cf385d7af7d65d5616",
+  "duckdb": {
+    "2.0.1": "02e25b16e6f4ab78b53e914273d9ae124a66649c9d6af01866d1cf76983fdbd3"
+  },
+  "writer_results_sha256": "02e25b16e6f4ab78b53e914273d9ae124a66649c9d6af01866d1cf76983fdbd3",
+  "mutations": [
+    {
+      "name": "Always null",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "85de943fb934f5ed822a92ce12676b6ef2631f1cdc9c852c3199088bfc33cc64",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "e27aa0e0d8ed0cf3da3cf3c413b7ce3c6f8aa1f5586df557eec8d4bfb6865137",
+      "guards_sha256": "36177f24776106207ccc5c242670e9175d93631bfc9078b965b98923247ac2fa"
+    },
+    {
+      "name": "Drops null",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "07f203eeda63838dbe8322aad3ce0a47760d2ed7b6c3d3c62c4d97e5f6ec77ec",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "a36e0868021a155d76535cf328ee4e7700b7d4cadaae69b45358e67fdc197b4d",
+      "guards_sha256": "512a4662c4c00ad50260bdd5ea496b6bc04ec7d73dfe7cea61f2df84d2785556"
+    },
+    {
+      "name": "Loses noon",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "8b392ad940443916822cf702e6a1ded19bf7d2024a0edcc53d0ec2549af8ec8b",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "69094418bedf7bce9b252d2aa0736f620a1ebe6424c74521e1753074048c6090",
+      "guards_sha256": "4c9fca946740afe1831d9857570ccec61d8c590df4649fb1f66386f28b0dbef9"
+    },
+    {
+      "name": "Drops minutes",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "d6f1eddebb30de1e1c268442046aef0249798a7830c3bd23bc0035f85729db66",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "c1d3e099ab9e82c5e9db0232c0a1d845e8c8c8bd1dd703f5a81471b93ea4f1e6",
+      "guards_sha256": "4c9fca946740afe1831d9857570ccec61d8c590df4649fb1f66386f28b0dbef9"
+    },
+    {
+      "name": "Wraps evening",
+      "lowering": "mutation-4.sql",
+      "lowering_sha256": "b018a2a25cbc34e104df6816875825f9843e49e54f8db06fa7b1b8b4ad774cd4",
+      "results": "mutation-4.jsonl",
+      "results_sha256": "5e25b5bde43320454809b828edd744f896bf1e6840e41438b96e6bcd7e571374",
+      "guards_sha256": "4c9fca946740afe1831d9857570ccec61d8c590df4649fb1f66386f28b0dbef9"
+    }
+  ],
+  "guards": {
+    "unrecorded spelling": "date_text_spelling#?: text spelled as no recording shows Snowflake reading or rejecting as a time"
+  },
+  "guard_rows_sha256": "f910a44c417d2b4d432ddcd2e870e049a63f2c3fba225714c31a062298dfa79c",
+  "duckdb_guards": {
+    "2.0.1": "4c9fca946740afe1831d9857570ccec61d8c590df4649fb1f66386f28b0dbef9"
+  },
+  "writer_guards_sha256": "4c9fca946740afe1831d9857570ccec61d8c590df4649fb1f66386f28b0dbef9",
+  "receipt_sha256": "b91bd4b7249f86c0f9ecee1a1fb9a29b93f7110d5886442fbfcf91919e7f8bc3"
+}
