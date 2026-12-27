@@ -1,0 +1,1 @@
+SELECT toString(ROW_NUMBER() OVER (ORDER BY COALESCE(c0, 0) ASC NULLS LAST, ordinal)) FROM values('ordinal UInt32, c0 Nullable(Float64)', (0, NULL), (1, '4'), (2, '-3'), (3, '0'), (4, '2'), (5, '4'), (6, NULL), (7, '-9'), (8, '0'), (9, '2'), (10, '-1'), (11, NULL), (12, '-3'), (13, '9'), (14, '1'), (15, '-2')) ORDER BY ordinal FORMAT JSONCompactEachRow

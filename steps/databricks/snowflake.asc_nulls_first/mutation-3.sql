@@ -1,0 +1,1 @@
+COALESCE({key}, 0) ASC NULLS FIRST
