@@ -1,0 +1,1 @@
+CAST(LEVENSHTEIN(coalesce({a}, ''), {b}) AS BIGINT)

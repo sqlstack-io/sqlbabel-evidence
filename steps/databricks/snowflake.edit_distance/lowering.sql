@@ -1,0 +1,1 @@
+CAST(LEVENSHTEIN({a}, {b}) AS BIGINT)
