@@ -1,0 +1,1 @@
+multiIf(isNull({text}) OR isNull({delimiter}) OR isNull({part}), NULL, {delimiter} = '', if({part} BETWEEN -1 AND 1, {text}, ''), unhex(replaceAll(splitByString('|', replaceAll(replaceRegexpAll(hex(assumeNotNull({text})), '(..)', ':\\1'), replaceRegexpAll(hex(assumeNotNull({delimiter})), '(..)', ':\\1'), '|'))[if({part}=0, 1, assumeNotNull({part}))], ':', '')))

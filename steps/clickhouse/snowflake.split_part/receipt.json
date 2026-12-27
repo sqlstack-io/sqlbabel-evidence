@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.split_part",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "264ced2fd9733fef38a82f1ffaf71878a144e87bc3da19347ecab1d5a11a3348",
+  "lowering_sha256": "fed168450071c1971cfc2851cc63b6a2e666178549efb364923efd9547cde59d",
+  "duckdb_lowering_sha256": "94cfcbab3b8b981a5d6ca9f33cc24cea28ac797187b98124fbc9b89bfd4341f8",
+  "duckdb": {
+    "2.0.1": "18a9821e516585bca4a7a9206fb6bef52fd3bddcfc25e9d486f6a718bd4d4434"
+  },
+  "writer_results_sha256": "18a9821e516585bca4a7a9206fb6bef52fd3bddcfc25e9d486f6a718bd4d4434",
+  "mutations": [
+    {
+      "name": "Always first",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "e52933602f3fb88f90bb347cdf41bfcebfad027735af9b31f3a7ded1116712a8",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "acf39a65c345cbc7230d29662e1bda4707d6481e0eba2d3d4b6bebed7a1c42c4"
+    },
+    {
+      "name": "Zero selects second",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "4296479f0269645ee07218cb91c10e5864280bbae362222f7dd77cd6b29f8bd9",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "fb739ee1e8967e3c1629eea81e872ba03fab39dfd523468673063e54ef84c5b8"
+    },
+    {
+      "name": "No negative positions",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "0365834a5340bf9d7484d024aab74c7d468f549ff72700d473e674e982ddcad2",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "d0ff5c11acc5edc3899d266718de64ea05a63c04aeb6d49f40e66b33352cbacd"
+    },
+    {
+      "name": "Ignores case",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "5ea54541ee1e127d447b4a62d359374250f4e0c2d8ef0a7d02622ffb708f03f4",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "dec789c48cb5e30f0533fbf0f1fa473b268d6a6fb2e12a6a7472d3735e4461e4"
+    }
+  ],
+  "receipt_sha256": "0edd76489ce366a9d4d1270e0adda930f120053c6f2a3e6bd8cbd6442c789c55"
+}
