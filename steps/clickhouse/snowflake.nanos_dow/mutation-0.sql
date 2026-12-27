@@ -1,0 +1,1 @@
+(toInt64(toDayOfWeek({date}) % 7)) - 1

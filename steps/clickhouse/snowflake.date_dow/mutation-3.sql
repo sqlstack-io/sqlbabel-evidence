@@ -1,1 +1,1 @@
-CAST(toInt64(toDayOfWeek(if({date} = CAST('2024-01-01' AS Date32), CAST('2023-12-31' AS Date32), {date})) % 7) AS Nullable(Decimal(2, 0)))
+toInt64(toDayOfWeek(if({date} = CAST('2024-12-30' AS Date32), CAST('2024-12-29' AS Date32), {date})) % 7)

@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.timestamp_day",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "88f23d161853d4573dafc71359357ef2f155dadf28aeeea05f57b94da0f52216",
+  "lowering_sha256": "fc73d51992f0d45d8dc496a8e5f93483a7caf4e80402776fbc1e9c55cc86eaa0",
+  "duckdb_lowering_sha256": "d0eee602d5bf00db70dd7474c835a0303f039c693a188614d48188739f16b527",
+  "duckdb": {
+    "2.0.1": "6ddce1caa91272c3ed4cd6b8c0ebaf608bd04945dd827c871c41823a21cc110a"
+  },
+  "writer_results_sha256": "6ddce1caa91272c3ed4cd6b8c0ebaf608bd04945dd827c871c41823a21cc110a",
+  "mutations": [
+    {
+      "name": "Starts one lower",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "c40d19b934aa8dba6e4bdc2f48c7c88082d93b102be6345fdc302b795e174405",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "30ea5670e65e1149bb4748616771b91433e178798192aac447ebe84a248f8c29"
+    },
+    {
+      "name": "Returns zero for NULL",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "a2650341d3ad2610f6fceb80b0f10e3ac26c4ed60a78b861ea417d9eaba02928",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "6d9e40805dc7531d7e5413d4043b574da40a030a1115a72fd331a5e065b8f1d1"
+    },
+    {
+      "name": "Misreads the calendar day on 2021-01-01",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "79d3dbcd5893288b58624e9b910aedbbd56741978337752871f1bf865b836e49",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "100bebbf23ca9274d709284a500e834ee567c889452194fb0b25b313fb93915b"
+    },
+    {
+      "name": "Misreads the calendar day on 2024-12-30",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "d0d6366562811335598c6da6e31cdca21970f96682455f14d51715ccdfbccfd6",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "e918292a8e844fbf71b0c61ef889e1026f74189f21c88c503a1193caf2bf41f4"
+    }
+  ],
+  "receipt_sha256": "2f81a1f3f046da49586922092bc83bbde31fb51fb628f7aa3d451bc973da9e6f"
+}

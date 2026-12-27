@@ -1,0 +1,1 @@
+coalesce(toInt64(toDayOfMonth({date})), 0)

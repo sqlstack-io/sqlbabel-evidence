@@ -1,0 +1,1 @@
+day(make_timestamp((epoch_ns({date}) // 1000 - (CASE WHEN epoch_ns({date}) % 1000 < 0 THEN 1 ELSE 0 END))))

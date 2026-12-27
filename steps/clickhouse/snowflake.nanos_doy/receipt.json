@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.nanos_doy",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "f8bdd8496153e986c7dea7721965bd3a8d2e581fe54ae9caf3470e478a8d7cc5",
+  "lowering_sha256": "745b2a935c6756b717f90c21363c72fef560da7e045d97d253ef72f2b970346c",
+  "duckdb_lowering_sha256": "de4270b4e95391acd8fde6c7157a39d23bd8063837c4deabf236dd2bf63a23a7",
+  "duckdb": {
+    "2.0.1": "728a0d7d2c8be82913a2ef2d8ba19bd7f24e9b387a2f43d4eca56ee2806b1fd6"
+  },
+  "writer_results_sha256": "728a0d7d2c8be82913a2ef2d8ba19bd7f24e9b387a2f43d4eca56ee2806b1fd6",
+  "mutations": [
+    {
+      "name": "Starts one lower",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "d1bba2477f057752e3609c465ad35854078f8036dc87edca620ffe413f2ff6d1",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "cd2778e770d56b57e2a30b17f65bd6a6c7bd20921cfea8fbac5075deac1eba2c"
+    },
+    {
+      "name": "Returns zero for NULL",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "9987bdf63a0299393cf9cc0aff3888ca8cc2b534ef1901b1ad8a7de3040a49da",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "4b70d4019376a23052d368484e2d9be91b17faa97dd60be861ee28f0c9b4f2d4"
+    },
+    {
+      "name": "Misreads the calendar day on 2021-01-01",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "906748609c48a2a66459fd19bc5549fc68772f926aa8ed3a01c50ddcc8da356c",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "29d819de55dd3fba3da2b6e41cb2390f45d7c9909e474f4586fe36db309dcfc5"
+    },
+    {
+      "name": "Misreads the calendar day on 2024-12-30",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "dda69c5784772d00ba2c27acd9693ed92587b8db74c13d5cc00c197b8901b9a1",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "c0e94be52d8a46bfffab38a5cd69bb7068e6f531c3a0de5fc3c4ba49b2fad84f"
+    }
+  ],
+  "receipt_sha256": "aa79567d140af378df8fc6dc6c70bbfdd75a263ed8a632e8db597e7bc8e95758"
+}

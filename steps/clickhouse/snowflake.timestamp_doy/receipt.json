@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.timestamp_doy",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "88f23d161853d4573dafc71359357ef2f155dadf28aeeea05f57b94da0f52216",
+  "lowering_sha256": "745b2a935c6756b717f90c21363c72fef560da7e045d97d253ef72f2b970346c",
+  "duckdb_lowering_sha256": "54020c197dd79706732a5706e3737e5b2837882e2aa263e2e90494aed6101987",
+  "duckdb": {
+    "2.0.1": "60198ee664c62ea678a51bfc10b1b6b05867bcda2290d503cad0f6f1ee69917e"
+  },
+  "writer_results_sha256": "60198ee664c62ea678a51bfc10b1b6b05867bcda2290d503cad0f6f1ee69917e",
+  "mutations": [
+    {
+      "name": "Starts one lower",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "d1bba2477f057752e3609c465ad35854078f8036dc87edca620ffe413f2ff6d1",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "1e96f2b76c93b08acd20d996b58c59dda82cf0f1a53f2784939e48d075825d83"
+    },
+    {
+      "name": "Returns zero for NULL",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "9987bdf63a0299393cf9cc0aff3888ca8cc2b534ef1901b1ad8a7de3040a49da",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "03f27e0bd2d98ff604a14a2b6198f564ed345525555d8279690df18b2664e30d"
+    },
+    {
+      "name": "Misreads the calendar day on 2021-01-01",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "906748609c48a2a66459fd19bc5549fc68772f926aa8ed3a01c50ddcc8da356c",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "8b23aedd2129138911e4f91708655ddb213f799bb1ba3ec4ea8faa50ec0ec9fd"
+    },
+    {
+      "name": "Misreads the calendar day on 2024-12-30",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "dda69c5784772d00ba2c27acd9693ed92587b8db74c13d5cc00c197b8901b9a1",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "03e355b8328e623a79a0859611a11d11eaea256aebd448bdc4c075cdebeaea49"
+    }
+  ],
+  "receipt_sha256": "46dbf3dfca11210e2ee86b0d16c5761b630e0f5e8914debf679f2044cd432fa0"
+}

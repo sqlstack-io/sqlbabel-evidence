@@ -1,1 +1,1 @@
-coalesce(CAST(toInt64(toDayOfWeek({date}) % 7) AS Nullable(Decimal(2, 0))), 0)
+toInt64(toDayOfWeek(if({date} = CAST('2021-01-01' AS Date32), CAST('2021-01-04' AS Date32), {date})) % 7)

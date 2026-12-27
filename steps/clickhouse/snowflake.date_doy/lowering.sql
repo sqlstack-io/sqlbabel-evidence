@@ -1,1 +1,1 @@
-CAST(dateDiff('day', toDate32(concat(toString(toYear({date})), '-01-01')), {date}) + 1 AS Nullable(Decimal(4, 0)))
+dateDiff('day', toDate32(concat(toString(toYear({date})), '-01-01')), {date}) + 1

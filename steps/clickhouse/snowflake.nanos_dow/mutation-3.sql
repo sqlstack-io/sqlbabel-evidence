@@ -1,0 +1,1 @@
+toInt64(toDayOfWeek(if({date} = CAST('2024-12-30 00:00:00' AS DateTime64(6, 'UTC')), CAST('2024-12-29 00:00:00' AS DateTime64(6, 'UTC')), {date})) % 7)
