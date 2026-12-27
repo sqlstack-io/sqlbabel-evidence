@@ -1,0 +1,1 @@
+list_transform([{units}], lambda epoch_units: CASE WHEN epoch_units < -62135596800000000 OR epoch_units > 253402300799999999 THEN CAST(CAST('timestamp_range#?: an epoch count outside the years 1 to 9999 or DuckDB''s range' AS INTEGER) AS "NULL") ELSE make_timestamp(CAST(epoch_units AS BIGINT) * 1) END)[1]

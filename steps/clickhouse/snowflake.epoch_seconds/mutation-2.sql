@@ -1,0 +1,1 @@
+fromUnixTimestamp64Micro(multiIf(({units}+1) IS NULL, NULL, ({units}+1) NOT BETWEEN -62135596800 AND 253402300799, toInt64(throwIf(1, {guard.0})), ({units}+1) NOT BETWEEN -2208988800 AND 10413791999, toInt64(throwIf(1, 'DateTime64 out of range')), toInt64(({units}+1)) * 1000000), 'UTC')
