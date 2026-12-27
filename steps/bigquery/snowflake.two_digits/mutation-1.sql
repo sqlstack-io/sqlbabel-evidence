@@ -1,0 +1,1 @@
+coalesce(CAST({part} AS NUMERIC), 0)

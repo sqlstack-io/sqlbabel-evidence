@@ -1,0 +1,1 @@
+CAST(ABS({part}) AS NUMERIC)

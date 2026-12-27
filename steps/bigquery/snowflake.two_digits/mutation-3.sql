@@ -1,0 +1,1 @@
+CAST(({part} - MOD({part},2)) AS NUMERIC)

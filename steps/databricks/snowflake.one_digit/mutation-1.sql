@@ -1,0 +1,1 @@
+coalesce(CAST({part} AS DECIMAL(1,0)), 0)

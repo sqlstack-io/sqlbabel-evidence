@@ -1,0 +1,1 @@
+coalesce(CAST({part} AS Nullable(Decimal(1, 0))), 0)

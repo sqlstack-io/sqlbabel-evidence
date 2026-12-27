@@ -1,0 +1,1 @@
+SELECT CAST(CAST(NULLIF(c0,9) AS DECIMAL(1,0)) AS STRING) FROM (SELECT ordinal, CAST(c0 AS INT) AS c0 FROM VALUES (0, NULL), (1, '-9'), (2, '-8'), (3, '-7'), (4, '-6'), (5, '-5'), (6, '-4'), (7, '-3'), (8, '-2'), (9, '-1'), (10, '0'), (11, '1'), (12, '2'), (13, '3'), (14, '4'), (15, '5'), (16, '6'), (17, '7'), (18, '8'), (19, '9') AS t(ordinal, c0)) ORDER BY ordinal
