@@ -1,0 +1,4 @@
+CREATE SEQUENCE "CODES" START 27 INCREMENT 5;
+SELECT sequence_name AS "name", coalesce(last_value + increment_by, start_value)::DECIMAL(38,0) AS "next_value", increment_by::DECIMAL(38,0) AS "interval", 'Y' AS "ordered" FROM duckdb_sequences() WHERE database_name = current_database() AND schema_name = current_schema() AND sequence_name = 'CODES';
+CREATE SEQUENCE "IDS" START 13 INCREMENT 3;
+SELECT sequence_name AS "name", coalesce(last_value + increment_by, start_value)::DECIMAL(38,0) AS "next_value", increment_by::DECIMAL(38,0) AS "interval", 'Y' AS "ordered" FROM duckdb_sequences() WHERE database_name = current_database() AND schema_name = current_schema() AND sequence_name = 'IDS';
