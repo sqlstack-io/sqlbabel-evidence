@@ -1,0 +1,1 @@
+SELECT toString(toDate32(if(throwIf(ifNull(toString(toDate32OrNull(left(c0,10))) != left(c0,10), isNotNull(c0)), 'timestamp_range#?: offset timestamp outside the supported date range'), NULL, left(c0,10)))) FROM values('ordinal UInt32, c0 Nullable(String)', (0, '0000-12-31 23:30:00.250 -0800')) ORDER BY ordinal FORMAT JSONCompactEachRow

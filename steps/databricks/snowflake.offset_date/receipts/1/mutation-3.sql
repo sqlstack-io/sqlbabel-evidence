@@ -1,0 +1,1 @@
+if({stamp}='2021-06-17 00:12:50.123456789 +05:30',CAST('2021-06-16' AS DATE),IF(LEFT({stamp}, 4) = '0000', RAISE_ERROR({guard.0}), CAST(LEFT({stamp}, 10) AS DATE)))

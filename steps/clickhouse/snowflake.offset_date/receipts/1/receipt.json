@@ -1,0 +1,65 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.offset_date",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "2dbdd9d8a78497848226c3f3ebc971bc2c66f30ccf577ccd6f1ba18cb520c521",
+  "lowering_sha256": "4fe464b6fb8e4a75ff015916d35c8e3db367b0740c0a2de2de030304a2183096",
+  "duckdb_lowering_sha256": "9cfa395a8c6f4d0c080027f13d0889df8e5cfb57b5bf6a3befa19e3d2b1e8765",
+  "duckdb": {
+    "2.0.1": "cd664902f01f32e63a3f079b266c9fa7537bdc378a34d04f8e4f50f785e910fa"
+  },
+  "writer_results_sha256": "cd664902f01f32e63a3f079b266c9fa7537bdc378a34d04f8e4f50f785e910fa",
+  "mutations": [
+    {
+      "name": "Freezes the input day",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "9530e66ab22dcdb6545bd83ee6ccc849ab3867c8377e8dd86fb212e18fb669e7",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "f6527e075487c75c1a9dcaf448e289bcf779b68605e5cfe12b7850510310d2b9",
+      "guards_sha256": "39c91aaf4f5e3988068d39b67537e24436e88f9ffbb5142b8d2e5b12ab63925c"
+    },
+    {
+      "name": "Replaces NULL with epoch",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "927f48a5de00fc4cff6bd9b25ccfa7ee6f23020085627a1d8026a8c708fa72ab",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "e41d8b5400677d16cd71789df6a7140dac0ef5f5cb74bd5d10c0777fcb5f6e56",
+      "guards_sha256": "060631491301f58502753ff97569eea66af9207a4e5e8c56ea2b276e5864c612"
+    },
+    {
+      "name": "Shifts local date across midnight for 1900-01-01 23:30:00.250 -0800",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "5ac4dd5840e76d6bc2e16de52c22f2de6490835d6aafe82b2a918735065fee44",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "71f8aaf42628468b46ff2ebc4ebd89a671241baacc52346ff19001b0493b069c",
+      "guards_sha256": "3671213c7d7d1384c868987761bebc6aabcaaebeefdbf8adfd9b2f4fad7eac60"
+    },
+    {
+      "name": "Shifts local date across midnight for 2021-06-17 00:12:50.123456789 +05:30",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "f7da5fef368046644ba015c3ed362395accfaa28ebff14f4a144911b973d2161",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "44fbd4a76f7160ce0d4ce2f762019ed8e916db9d7c1038e84603d43e787f4aac",
+      "guards_sha256": "91605e25353dcdc481342324d51b51287fe12431f51bd3ff35b12c89c227954c"
+    },
+    {
+      "name": "Shifts local date across midnight for 2024-12-31 23:30:00.250 -0800",
+      "lowering": "mutation-4.sql",
+      "lowering_sha256": "ebf4ec8f17835ab62203d3eb6323b1ac7915fbc8812f3f370534c5846120bb6d",
+      "results": "mutation-4.jsonl",
+      "results_sha256": "689e04657610beae0e8bcae2c1bd820280e3e2295ca485c36e408628634f6c83",
+      "guards_sha256": "91605e25353dcdc481342324d51b51287fe12431f51bd3ff35b12c89c227954c"
+    }
+  ],
+  "guards": {
+    "offset date range": "timestamp_range#?: offset timestamp outside the supported date range"
+  },
+  "guard_rows_sha256": "68d6bc1c999485651a8e810183562dc11f89e9749ecf0d23bca64b66e0ef393e",
+  "duckdb_guards": {
+    "2.0.1": "91605e25353dcdc481342324d51b51287fe12431f51bd3ff35b12c89c227954c"
+  },
+  "writer_guards_sha256": "91605e25353dcdc481342324d51b51287fe12431f51bd3ff35b12c89c227954c",
+  "receipt_sha256": "9090dab81a7ceb9e04377ef2219dae703f3a309b296a4b312c744dccfce43df5"
+}

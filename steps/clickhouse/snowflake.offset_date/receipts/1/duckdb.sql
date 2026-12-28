@@ -1,0 +1,1 @@
+IF(left({stamp}, 4) = '0000', CAST(CAST('timestamp_range#?: offset timestamp outside the supported date range' AS INTEGER) AS "NULL"), CAST(left({stamp}, 10) AS DATE))

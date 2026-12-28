@@ -1,0 +1,1 @@
+IF(LEFT({stamp}, 4) = '0000', ERROR({guard.0}), CAST(LEFT({stamp}, 10) AS DATE))
