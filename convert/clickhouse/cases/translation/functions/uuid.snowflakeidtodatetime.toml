@@ -1,0 +1,37 @@
+category = "translation"
+construct = "ch.functions.uuid.snowflakeidtodatetime"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "uuid.snowflakeidtodatetime with UInt32."
+columns = [{ name = "x1", type = "UInt32" }]
+rows = [
+  ["4194304"],
+]
+query = "SELECT snowflakeIDToDateTime(toUInt64(x1)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "uuid.snowflakeidtodatetime with Nullable(UInt32)."
+columns = [{ name = "x1", type = "Nullable(UInt32)" }]
+rows = [
+  ["NULL"],
+  ["4194304"],
+]
+query = "SELECT snowflakeIDToDateTime(toUInt64(x1)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "uuid.snowflakeidtodatetime with UInt32 at the input boundary."
+columns = [{ name = "x1", type = "UInt32" }]
+rows = [
+  ["0"],
+]
+query = "SELECT snowflakeIDToDateTime(toUInt64(x1)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

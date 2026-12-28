@@ -1,0 +1,37 @@
+category = "translation"
+construct = "ch.functions.json.jsonallpaths"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "json.jsonallpaths with String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'{\"a\":1}'"],
+]
+query = "SELECT JSONAllPaths(CAST(x1 AS JSON)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "json.jsonallpaths with Nullable(String) rejected by ClickHouse."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'{\"a\":1}'"],
+]
+query = "SELECT JSONAllPaths(CAST(x1 AS JSON)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "json.jsonallpaths with String at the input boundary rejected by ClickHouse."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["''"],
+]
+query = "SELECT JSONAllPaths(CAST(x1 AS JSON)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

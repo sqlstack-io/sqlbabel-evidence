@@ -1,0 +1,37 @@
+category = "translation"
+construct = "ch.functions.date-time.fromdayssinceyearzero32"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "date-time.fromdayssinceyearzero32 with UInt32."
+columns = [{ name = "x1", type = "UInt32" }]
+rows = [
+  ["738000"],
+]
+query = "SELECT fromDaysSinceYearZero32(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "date-time.fromdayssinceyearzero32 with Nullable(UInt32)."
+columns = [{ name = "x1", type = "Nullable(UInt32)" }]
+rows = [
+  ["NULL"],
+  ["738000"],
+]
+query = "SELECT fromDaysSinceYearZero32(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "date-time.fromdayssinceyearzero32 with UInt32 at the input boundary."
+columns = [{ name = "x1", type = "UInt32" }]
+rows = [
+  ["0"],
+]
+query = "SELECT fromDaysSinceYearZero32(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

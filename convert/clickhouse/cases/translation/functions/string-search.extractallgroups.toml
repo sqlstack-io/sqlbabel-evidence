@@ -1,0 +1,37 @@
+category = "translation"
+construct = "ch.functions.string-search.extractallgroups"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "string-search.extractallgroups with String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'a1 b2'"],
+]
+query = "SELECT extractAllGroups(x1, '([a-z])([0-9])') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "string-search.extractallgroups with Nullable(String) rejected by ClickHouse."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'a1 b2'"],
+]
+query = "SELECT extractAllGroups(x1, '([a-z])([0-9])') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "string-search.extractallgroups with String at the input boundary."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["''"],
+]
+query = "SELECT extractAllGroups(x1, '([a-z])([0-9])') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

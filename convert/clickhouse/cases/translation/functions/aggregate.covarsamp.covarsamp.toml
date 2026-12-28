@@ -1,0 +1,49 @@
+category = "translation"
+construct = "ch.functions.aggregate.covarsamp.covarsamp"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "aggregate.covarsamp.covarsamp with UInt32."
+columns = [{ name = "x1", type = "UInt32" }]
+rows = [
+  ["3"],
+  ["8"],
+  ["1"],
+  ["7"],
+  ["5"],
+]
+query = "SELECT covarSamp(x1, ordinal) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "aggregate.covarsamp.covarsamp with Nullable(UInt32)."
+columns = [{ name = "x1", type = "Nullable(UInt32)" }]
+rows = [
+  ["NULL"],
+  ["3"],
+  ["8"],
+  ["1"],
+  ["7"],
+  ["5"],
+]
+query = "SELECT covarSamp(x1, ordinal) AS r FROM input"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "aggregate.covarsamp.covarsamp with UInt32 at the input boundary."
+columns = [{ name = "x1", type = "UInt32" }]
+rows = [
+  ["0"],
+  ["4294967295"],
+  ["3"],
+  ["2"],
+  ["3"],
+]
+query = "SELECT covarSamp(x1, ordinal) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]

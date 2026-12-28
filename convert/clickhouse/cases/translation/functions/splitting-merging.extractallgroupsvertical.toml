@@ -1,0 +1,40 @@
+category = "translation"
+construct = "ch.functions.splitting-merging.extractallgroupsvertical"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "splitting-merging.extractallgroupsvertical with String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'a b'"],
+  ["'Blue stone road'"],
+]
+query = "SELECT extractAllGroupsVertical(x1, '([a-z])') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "splitting-merging.extractallgroupsvertical with Nullable(String) rejected by ClickHouse."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'a b'"],
+  ["'Blue stone road'"],
+]
+query = "SELECT extractAllGroupsVertical(x1, '([a-z])') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "splitting-merging.extractallgroupsvertical with String at the input boundary."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["''"],
+  ["'Z'"],
+]
+query = "SELECT extractAllGroupsVertical(x1, '([a-z])') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

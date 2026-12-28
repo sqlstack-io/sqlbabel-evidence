@@ -1,0 +1,40 @@
+category = "translation"
+construct = "ch.functions.ip-address.isipv6string"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "ip-address.isipv6string with String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'a'"],
+  ["'Blue stone road'"],
+]
+query = "SELECT isIPv6String(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "ip-address.isipv6string with Nullable(String)."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'a'"],
+  ["'Blue stone road'"],
+]
+query = "SELECT isIPv6String(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "ip-address.isipv6string with String at the input boundary."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["''"],
+  ["'Z'"],
+]
+query = "SELECT isIPv6String(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

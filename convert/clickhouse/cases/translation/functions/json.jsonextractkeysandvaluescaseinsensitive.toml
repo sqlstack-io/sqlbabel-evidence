@@ -1,0 +1,37 @@
+category = "translation"
+construct = "ch.functions.json.jsonextractkeysandvaluescaseinsensitive"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "json.jsonextractkeysandvaluescaseinsensitive with String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'{\"x\":3,\"y\":7}'"],
+]
+query = "SELECT JSONExtractKeysAndValuesCaseInsensitive(x1, 'UInt64') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "json.jsonextractkeysandvaluescaseinsensitive with Nullable(String) rejected by ClickHouse."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'{\"x\":3,\"y\":7}'"],
+]
+query = "SELECT JSONExtractKeysAndValuesCaseInsensitive(x1, 'UInt64') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "json.jsonextractkeysandvaluescaseinsensitive with String at the input boundary."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["''"],
+]
+query = "SELECT JSONExtractKeysAndValuesCaseInsensitive(x1, 'UInt64') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

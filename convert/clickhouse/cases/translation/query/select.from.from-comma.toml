@@ -1,0 +1,40 @@
+category = "translation"
+construct = "ch.query.select.from.from-comma"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "select.from.from-comma with Int32."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["7"],
+  ["-2"],
+]
+query = "SELECT l.x1 AS r, b.x1 AS s FROM input AS l, input AS b ORDER BY l.ordinal, b.ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "select.from.from-comma with Nullable(Int32)."
+columns = [{ name = "x1", type = "Nullable(Int32)" }]
+rows = [
+  ["NULL"],
+  ["7"],
+  ["-2"],
+]
+query = "SELECT l.x1 AS r, b.x1 AS s FROM input AS l, input AS b ORDER BY l.ordinal, b.ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "select.from.from-comma with Int32 at the input boundary."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["0"],
+  ["2147483647"],
+]
+query = "SELECT l.x1 AS r, b.x1 AS s FROM input AS l, input AS b ORDER BY l.ordinal, b.ordinal"
+order = "ordered"
+tags = ["boundary"]

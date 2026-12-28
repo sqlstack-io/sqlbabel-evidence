@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "case_hash": "9e1839eab19bdd1212b881da077809d41c9e9115d07f409f275f65414f9691ec",
+  "outcome": "error",
+  "recorder": "sqlbabel import-clickhouse 0.167.0",
+  "connector": "HTTP, JSONCompactEachRowWithNamesAndTypes, text cells, each DateTime as its instant in UTC (date_time_output_format=iso)",
+  "query_id_sha256": null,
+  "warehouse_version": "26.1.12.23",
+  "duckdb_version": "v2.0.1",
+  "recorded_at": "2026-12-28T06:16:13Z",
+  "session_parameters": {},
+  "columns": [],
+  "row_count": null,
+  "arrow_sha256": null,
+  "error": {
+    "errno": 43,
+    "sqlstate": null,
+    "message": "First tuple member in the second argument for function arrayReduceInRanges must be ints or uints: In scope WITH input AS (SELECT * FROM values('ordinal UInt32, x1 Nullable(UInt8)', (1, NULL), (2, 1), (3, 4))) SELECT arrayReduceInRanges('uniq', [(x1, 2)], [1, 2]) AS r FROM input ORDER BY ordinal ASC"
+  },
+  "source_dialect": "clickhouse"
+}

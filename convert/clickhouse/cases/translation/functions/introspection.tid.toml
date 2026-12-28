@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.introspection.tid"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "introspection.tid with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT tid() >= 0 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

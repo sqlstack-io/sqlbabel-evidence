@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.array.arraypartialshuffle"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "array.arraypartialshuffle with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT arrayPartialShuffle([3, 1, 2], 2, 42) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

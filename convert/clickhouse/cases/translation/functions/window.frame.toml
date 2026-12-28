@@ -1,0 +1,43 @@
+category = "translation"
+construct = "ch.functions.window.frame"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "window.frame with Int32."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["1"],
+  ["2"],
+  ["3"],
+  ["4"],
+]
+query = "SELECT count(x1) OVER (ORDER BY ordinal ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "window.frame with Nullable(Int32)."
+columns = [{ name = "x1", type = "Nullable(Int32)" }]
+rows = [
+  ["NULL"],
+  ["1"],
+  ["2"],
+  ["3"],
+  ["4"],
+]
+query = "SELECT count(x1) OVER (ORDER BY ordinal ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "window.frame with Int32 at the input boundary."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["0"],
+]
+query = "SELECT count(x1) OVER (ORDER BY ordinal ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

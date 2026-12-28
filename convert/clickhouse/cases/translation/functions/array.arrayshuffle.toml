@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.array.arrayshuffle"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "array.arrayshuffle with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT arrayShuffle([3, 1, 2], 42) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

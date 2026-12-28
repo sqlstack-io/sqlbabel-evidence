@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.other.hostname"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "other.hostname with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT length(toString(hostName())) > 0 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

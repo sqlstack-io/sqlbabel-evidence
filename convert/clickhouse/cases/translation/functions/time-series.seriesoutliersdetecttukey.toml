@@ -1,0 +1,39 @@
+category = "translation"
+construct = "ch.functions.time-series.seriesoutliersdetecttukey"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "time-series.seriesoutliersdetecttukey with UInt8."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [
+  ["1"],
+  ["4"],
+]
+query = "SELECT seriesOutliersDetectTukey([x1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "time-series.seriesoutliersdetecttukey with Nullable(UInt8) rejected by ClickHouse."
+columns = [{ name = "x1", type = "Nullable(UInt8)" }]
+rows = [
+  ["NULL"],
+  ["1"],
+  ["4"],
+]
+query = "SELECT seriesOutliersDetectTukey([x1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "time-series.seriesoutliersdetecttukey with UInt8 at the input boundary."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [
+  ["0"],
+]
+query = "SELECT seriesOutliersDetectTukey([x1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
