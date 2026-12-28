@@ -47,3 +47,48 @@ rows = [
 query = "SELECT covarSamp(x1, ordinal) AS r FROM input"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Filter out the group before accumulation."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [["1"]]
+query = "SELECT covarSamp(x1, ordinal) AS r FROM input WHERE x1 < 0"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v005_boundary"
+description = "Keep one non-null observation."
+columns = [{ name = "x1", type = "Nullable(Int32)" }]
+rows = [["NULL"], ["7"]]
+query = "SELECT covarSamp(x1, ordinal) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v006_boundary"
+description = "Keep a constant input."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [["2"], ["2"], ["2"]]
+query = "SELECT covarSamp(x1, ordinal) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v007_null"
+description = "Accumulate only the 0 complete pairs."
+columns = [{ name = "x1", type = "Nullable(Int32)" }, { name = "x2", type = "Nullable(Int32)" }]
+rows = [["1", "NULL"], ["NULL", "2"]]
+query = "SELECT covarSamp(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v008_null"
+description = "Accumulate only the 3 complete pairs."
+columns = [{ name = "x1", type = "Nullable(Int32)" }, { name = "x2", type = "Nullable(Int32)" }]
+rows = [["1", "7"], ["NULL", "1"], ["3", "5"], ["8", "NULL"], ["2", "9"]]
+query = "SELECT covarSamp(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["null"]

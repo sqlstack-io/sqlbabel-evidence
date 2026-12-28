@@ -47,3 +47,30 @@ rows = [
 query = "SELECT stddevSamp(x1) AS r FROM input"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Filter out the group before accumulation."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [["1"]]
+query = "SELECT stddevSamp(x1) AS r FROM input WHERE x1 < 0"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v005_boundary"
+description = "Keep one non-null observation."
+columns = [{ name = "x1", type = "Nullable(Int32)" }]
+rows = [["NULL"], ["7"]]
+query = "SELECT stddevSamp(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v006_boundary"
+description = "Keep a constant input."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [["2"], ["2"], ["2"]]
+query = "SELECT stddevSamp(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
