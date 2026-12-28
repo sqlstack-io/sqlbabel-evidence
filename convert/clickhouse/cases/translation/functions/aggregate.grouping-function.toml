@@ -48,3 +48,14 @@ rows = [
 query = "SELECT GROUPING(x1) AS r FROM input GROUP BY x1 WITH ROLLUP ORDER BY r, x1"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_isolated"
+description = "Group by the argument without a rollup or ordering."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [
+  ["3"],
+]
+query = "SELECT GROUPING(x1) AS r FROM input GROUP BY x1"
+order = "ordered"
+tags = ["type-combination"]
