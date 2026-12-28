@@ -1,9 +1,3 @@
-SELECT 'ITEMS' AS `name`, CAST(CAST('2' AS INT) AS DECIMAL(38,0)) AS `rows` WHERE 1 = 0;
-SELECT 'ITEMS' AS `table_name`, 'ID' AS `column_name` WHERE 1 = 0;
-SELECT 'STOCK' AS `name`, 'false' AS `is_secure`, 'false' AS `is_materialized` WHERE 1 = 0;
-SELECT 'TOTALS' AS `name`, 'DOWNSTREAM' AS `target_lag`, 'FULL' AS `refresh_mode`, 'ACTIVE' AS `scheduling_state` WHERE 1 = 0;
-SELECT 'TOTALS' AS `name`, 'DOWNSTREAM' AS `target_lag`, 'FULL' AS `refresh_mode`, 'ACTIVE' AS `scheduling_state` WHERE 1 = 0;
-SELECT 'TOTALS' AS `name`, 'DOWNSTREAM' AS `target_lag`, 'FULL' AS `refresh_mode`, 'SUSPENDED' AS `scheduling_state` WHERE 1 = 0;
 SELECT 'Weekly' AS `TAG_VALUE` WHERE 1 = 0;
 SELECT CAST(CAST('0' AS INT) AS DECIMAL(18,0)) AS `N` WHERE 1 = 0;
 SELECT 'TOTALS' AS `name`, 'DailyUnits' AS `comment` WHERE 1 = 0;

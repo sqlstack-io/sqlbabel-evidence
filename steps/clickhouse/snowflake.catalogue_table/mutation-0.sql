@@ -1,9 +1,3 @@
-SELECT CAST('ITEMS' AS Nullable(String)) AS `name`, CAST('2' AS Nullable(Decimal(38, 0))) AS `rows` WHERE 1 = 0;
-SELECT CAST('ITEMS' AS Nullable(String)) AS `table_name`, CAST('ID' AS Nullable(String)) AS `column_name` WHERE 1 = 0;
-SELECT CAST('STOCK' AS Nullable(String)) AS `name`, CAST('false' AS Nullable(String)) AS `is_secure`, CAST('false' AS Nullable(String)) AS `is_materialized` WHERE 1 = 0;
-SELECT CAST('TOTALS' AS Nullable(String)) AS `name`, CAST('DOWNSTREAM' AS Nullable(String)) AS `target_lag`, CAST('FULL' AS Nullable(String)) AS `refresh_mode`, CAST('ACTIVE' AS Nullable(String)) AS `scheduling_state` WHERE 1 = 0;
-SELECT CAST('TOTALS' AS Nullable(String)) AS `name`, CAST('DOWNSTREAM' AS Nullable(String)) AS `target_lag`, CAST('FULL' AS Nullable(String)) AS `refresh_mode`, CAST('ACTIVE' AS Nullable(String)) AS `scheduling_state` WHERE 1 = 0;
-SELECT CAST('TOTALS' AS Nullable(String)) AS `name`, CAST('DOWNSTREAM' AS Nullable(String)) AS `target_lag`, CAST('FULL' AS Nullable(String)) AS `refresh_mode`, CAST('SUSPENDED' AS Nullable(String)) AS `scheduling_state` WHERE 1 = 0;
 SELECT CAST('Weekly' AS Nullable(String)) AS `TAG_VALUE` WHERE 1 = 0;
 SELECT CAST('0' AS Nullable(Decimal(18, 0))) AS `N` WHERE 1 = 0;
 SELECT CAST('TOTALS' AS Nullable(String)) AS `name`, CAST('DailyUnits' AS Nullable(String)) AS `comment` WHERE 1 = 0;
