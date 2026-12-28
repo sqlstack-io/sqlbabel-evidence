@@ -1,0 +1,9 @@
+SELECT CAST('Weekly' AS Nullable(String)) AS `TAG_VALUE` WHERE 1 = 0;
+SELECT CAST('0' AS Nullable(Decimal(18, 0))) AS `N` WHERE 1 = 0;
+SELECT CAST('TOTALS' AS Nullable(String)) AS `name`, CAST('DailyUnits' AS Nullable(String)) AS `comment` WHERE 1 = 0;
+SELECT CAST('Group42' AS Nullable(String)) AS `TAG_VALUE` WHERE 1 = 0;
+SELECT CAST('Group42' AS Nullable(String)) AS `TAG_VALUE` WHERE 1 = 0;
+SELECT CAST('Group42' AS Nullable(String)) AS `TAG_VALUE` WHERE 1 = 0;
+SELECT CAST('inventory' AS Nullable(String)) AS `TAG_VALUE` WHERE 1 = 0;
+SELECT CAST('identifier' AS Nullable(String)) AS `TAG_VALUE` WHERE 1 = 0;
+SELECT CAST('available' AS Nullable(String)) AS `TAG_VALUE` WHERE 1 = 0
