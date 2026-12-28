@@ -1,0 +1,1 @@
+arrayMap(s -> if(isNull(s), NULL, arrayStringConcat(arrayMap(c -> if(match(c, '[ƛɤᲉᲊꟋ-꟏꟒-ꟕꟚ-Ƛ𐵐-𐵥𐵰-𐶅𖺠-𖺸𖺻-𖻓]'), c, lowerUTF8(c)), extractAll(assumeNotNull(s), '(?s).')))), [trim({text})])[1]

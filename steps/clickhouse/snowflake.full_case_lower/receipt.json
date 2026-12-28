@@ -1,0 +1,45 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.full_case_lower",
+  "writer": "clickhouse",
+  "engine": "ClickHouse 26.1.12.23",
+  "settings": {},
+  "inputs_sha256": "cdb33128e2f2b445dc127ebd67e0a9bb41e65eb9b847f4b00fa21750951aef12",
+  "lowering_sha256": "b6d2b955e5dc4828180e0c13d13ac15cdaf147640d9e3629faa329c09ff76787",
+  "duckdb_lowering_sha256": "d311c28a922a3d0f8d235026fcd62017a74dc1fd09691202a892ee34b96ef882",
+  "duckdb": {
+    "2.0.1": "0d8a4476a219a021e8285459c494a1bf6ff9c2fe2228343d3a7ab754f7df9d15"
+  },
+  "writer_results_sha256": "0d8a4476a219a021e8285459c494a1bf6ff9c2fe2228343d3a7ab754f7df9d15",
+  "mutations": [
+    {
+      "name": "Missing input as empty",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "8c9548ae7482b8a86ac5a5094eaeacf1a65794709a54d2bbed14ccf4dbe0dd56",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "c458d9c15a3da0d665bdbbdb93fbf9f258973da7b769db0a90d65d41ad0a44f4"
+    },
+    {
+      "name": "No mapping",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "ada0db1bcc3bb7d19b34d0911e00ffde1acb4bb632f2f2d6b8b8ced3470ec673",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "cdb33128e2f2b445dc127ebd67e0a9bb41e65eb9b847f4b00fa21750951aef12"
+    },
+    {
+      "name": "Trims outside spaces",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "5d893a80bf9aa36f338a3c4fb2634b476585e59426a423c332ec006c375ee6db",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "db7289b51783c3b2d394bf4cb28ef293127b182713c0044c9f8799f4217cace1"
+    },
+    {
+      "name": "Contextual final sigma",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "af45c2bf3c61ecd2cb3d7e61c49b9d01de731323c1a2da3ac012be21cbda3b8e",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "628756173e0ea281749165b4dc7df4bea9a5a1b9c308af50c28f920ea8247ce3"
+    }
+  ],
+  "receipt_sha256": "6573a6d8a9df139f5be6d6894880c48a28fe0c5d8e7297a056dbde01cfd47b64"
+}
