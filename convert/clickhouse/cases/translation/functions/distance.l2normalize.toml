@@ -37,3 +37,21 @@ rows = [
 query = "SELECT L2Normalize((x1, 2)) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Normalize a zero pair and a maximal unsigned component."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [["0"], ["255"], ["1"]]
+query = "SELECT L2Normalize((0, x1)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v005_boundary"
+description = "Propagate a missing second component to both fields."
+columns = [{ name = "x1", type = "Nullable(UInt8)" }]
+rows = [["NULL"], ["0"], ["255"]]
+query = "SELECT L2Normalize((1, x1)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

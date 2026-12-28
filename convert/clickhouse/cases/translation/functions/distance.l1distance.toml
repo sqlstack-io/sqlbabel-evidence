@@ -37,3 +37,12 @@ rows = [
 query = "SELECT L1Distance([x1, 4], [2, 1]) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Vary both vectors and keep differences wider than unsigned bytes."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [["0"], ["255"], ["1"], ["27"]]
+query = "SELECT L1Distance([x1, 0], [0, x1]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

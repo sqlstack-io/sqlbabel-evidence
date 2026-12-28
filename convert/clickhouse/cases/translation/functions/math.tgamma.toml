@@ -66,3 +66,12 @@ rows = [
 query = "SELECT tgamma(x1) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary"
+description = "Check tgamma at its domain and representation boundaries."
+columns = [{ name = "x1", type = "Nullable(Int64)" }]
+rows = [["NULL"], ["-2"], ["-1"], ["0"], ["1"], ["171"], ["172"]]
+query = "SELECT tgamma(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

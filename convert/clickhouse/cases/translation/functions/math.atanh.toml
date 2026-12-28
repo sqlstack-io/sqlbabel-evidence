@@ -66,3 +66,12 @@ rows = [
 query = "SELECT atanh(x1) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary"
+description = "Check atanh at its domain and representation boundaries."
+columns = [{ name = "x1", type = "Nullable(Int64)" }]
+rows = [["NULL"], ["-2"], ["-1"], ["0"], ["1"], ["2"]]
+query = "SELECT atanh(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
