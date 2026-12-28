@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.random.fuzzbits"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "random.fuzzbits with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT length(fuzzBits('abc', 0.1)) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]

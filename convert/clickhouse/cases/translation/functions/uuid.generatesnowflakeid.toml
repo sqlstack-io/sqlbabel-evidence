@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.uuid.generatesnowflakeid"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "uuid.generatesnowflakeid with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT generateSnowflakeID() > 0 AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]

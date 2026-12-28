@@ -1,0 +1,39 @@
+category = "translation"
+construct = "ch.functions.aggregate.distinctjsonpathsandtypes"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "aggregate.distinctjsonpathsandtypes with String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'{\"a\":1}'"],
+  ["'{\"a\":2}'"],
+]
+query = "SELECT distinctJSONPathsAndTypes(CAST(x1 AS JSON)) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "aggregate.distinctjsonpathsandtypes with Nullable(String) rejected by ClickHouse."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'{\"a\":1}'"],
+  ["'{\"a\":2}'"],
+]
+query = "SELECT distinctJSONPathsAndTypes(CAST(x1 AS JSON)) AS r FROM input"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "aggregate.distinctjsonpathsandtypes with String at the input boundary."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'{}'"],
+]
+query = "SELECT distinctJSONPathsAndTypes(CAST(x1 AS JSON)) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]

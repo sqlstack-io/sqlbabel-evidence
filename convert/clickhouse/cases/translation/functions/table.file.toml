@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.table.file"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "table.file with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT count() FROM file('absent.csv', CSV, 'x UInt8') SETTINGS engine_file_empty_if_not_exists = 1"
+order = "ordered"
+tags = ["type-combination"]

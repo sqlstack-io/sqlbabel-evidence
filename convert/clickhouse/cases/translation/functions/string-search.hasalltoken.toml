@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.string-search.hasalltoken"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "string-search.hasalltoken with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT hasAllToken('a blue boat', ['blue', 'boat']) AS r FROM input SETTINGS enable_full_text_index = 1"
+order = "ordered"
+tags = ["type-combination"]

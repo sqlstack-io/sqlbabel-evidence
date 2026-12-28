@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.encryption.hmac"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "encryption.hmac with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT hex(HMAC('SHA256', 'abc', 'key')) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]

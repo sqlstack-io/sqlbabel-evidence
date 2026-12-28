@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.encryption.aes-decrypt-mysql"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "encryption.aes-decrypt-mysql with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT hex(aes_decrypt_mysql('aes-128-ecb', aes_encrypt_mysql('aes-128-ecb', 'abc', '0123456789abcdef'), '0123456789abcdef')) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]

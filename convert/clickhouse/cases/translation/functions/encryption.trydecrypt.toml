@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.encryption.trydecrypt"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "encryption.trydecrypt with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT hex(tryDecrypt('aes-128-ecb', encrypt('aes-128-ecb', 'abc', '0123456789abcdef'), '0123456789abcdef')) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]

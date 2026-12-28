@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "case_hash": "df3405e25c597517acbb9de95db6a7d131d53869fb72be74db6db42e45a6be25",
+  "outcome": "error",
+  "recorder": "sqlbabel import-clickhouse 0.167.0",
+  "connector": "HTTP, JSONCompactEachRowWithNamesAndTypes, text cells, each DateTime as its instant in UTC (date_time_output_format=iso)",
+  "query_id_sha256": null,
+  "warehouse_version": "26.1.12.23",
+  "duckdb_version": "v2.0.1",
+  "recorded_at": "2026-12-28T07:33:58Z",
+  "session_parameters": {},
+  "columns": [],
+  "row_count": null,
+  "arrow_sha256": null,
+  "error": {
+    "errno": 43,
+    "sqlstate": null,
+    "message": "Unexpected type Array(Nullable(UInt8)) of argument of function bitmapBuild: In scope WITH input AS (SELECT * FROM values('ordinal UInt32, x1 Nullable(UInt8)', (1, NULL), (2, 3), (3, 8), (4, 1), (5, 7), (6, 3), (7, 3))) SELECT bitmapToArray(groupBitmapOrState(bitmapBuild([x1, 2]))) AS r FROM input"
+  },
+  "source_dialect": "clickhouse"
+}
