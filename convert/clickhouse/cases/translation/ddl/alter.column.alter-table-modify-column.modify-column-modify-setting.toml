@@ -1,0 +1,15 @@
+category = "effect"
+construct = "ch.ddl.alter.column.alter-table-modify-column.modify-column-modify-setting"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER TABLE items MODIFY COLUMN units MODIFY SETTING max_compress_block_size = 65536"
+columns = []
+rows = []
+setup = ["CREATE TABLE items (id Int32, units Int32) ENGINE = MergeTree ORDER BY id", "INSERT INTO items VALUES (1, 8), (2, 3)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE items MODIFY COLUMN units MODIFY SETTING max_compress_block_size = 65536"]
+state = [{ catalogue = "tables" }]

@@ -1,0 +1,15 @@
+category = "effect"
+construct = "ch.ddl.drop.table"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "e001"
+description = "DROP TABLE items"
+columns = []
+rows = []
+setup = ["CREATE TABLE items (id Int32, units Int32) ENGINE = Memory", "INSERT INTO items VALUES (1, 8), (2, 3)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DROP TABLE items"]
+state = [{ catalogue = "tables" }]

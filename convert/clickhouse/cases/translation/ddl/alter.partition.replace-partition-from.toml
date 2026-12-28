@@ -1,0 +1,15 @@
+category = "effect"
+construct = "ch.ddl.alter.partition.replace-partition-from"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER TABLE items REPLACE PARTITION 1 FROM archive"
+columns = []
+rows = []
+setup = ["CREATE TABLE items (id Int32, units Int32) ENGINE = MergeTree PARTITION BY id ORDER BY id", "INSERT INTO items VALUES (1, 8), (2, 3)", "CREATE TABLE archive (id Int32, units Int32) ENGINE = MergeTree PARTITION BY id ORDER BY id", "INSERT INTO archive VALUES (1, 25), (3, 33)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE items REPLACE PARTITION 1 FROM archive"]
+state = [{ table = "items" }, { table = "archive" }]

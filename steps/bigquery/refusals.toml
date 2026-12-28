@@ -1,4 +1,36 @@
 [[refusal]]
+step = "clickhouse.array_identity"
+reason = "The writer has no proven lowering preserving order and element nullability for this array lambda."
+
+[[refusal]]
+step = "clickhouse.array_add"
+reason = "The writer has no proven lowering for integer promotion before addition inside an array lambda."
+
+[[refusal]]
+step = "clickhouse.array_multiply"
+reason = "The writer has no proven lowering for integer promotion before multiplication inside an array lambda."
+
+[[refusal]]
+step = "clickhouse.shift_days"
+reason = "The writer has no proven lowering for day shifts wrapping at the UInt16 date bounds."
+
+[[refusal]]
+step = "clickhouse.shift_seconds"
+reason = "The writer has no proven lowering for UTC second shifts wrapping at the UInt32 timestamp bounds."
+
+[[refusal]]
+step = "clickhouse.map"
+reason = "The writer has no proven lowering preserving key identity, association and order for these map types."
+
+[[refusal]]
+step = "clickhouse.tuple"
+reason = "The writer has no proven lowering for these ordered positional fields with their original nullability."
+
+[[refusal]]
+step = "clickhouse.array"
+reason = "The writer has no proven lowering for the ordered ClickHouse element types and their common array type."
+
+[[refusal]]
 step = "snowflake.h3_grid_disk"
 reason = "BigQuery has no native H3_GRID_DISK function to enumerate integer cells."
 

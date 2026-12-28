@@ -1,0 +1,15 @@
+category = "effect"
+construct = "ch.ddl.alter.partition.drop-partition-part"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER TABLE items DROP PARTITION 2"
+columns = []
+rows = []
+setup = ["CREATE TABLE items (id Int32, units Int32) ENGINE = MergeTree PARTITION BY id ORDER BY id", "INSERT INTO items VALUES (1, 8), (2, 3)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE items DROP PARTITION 2"]
+state = [{ table = "items" }]

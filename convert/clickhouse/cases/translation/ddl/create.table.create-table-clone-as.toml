@@ -1,0 +1,15 @@
+category = "effect"
+construct = "ch.ddl.create.table.create-table-clone-as"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE items CLONE AS archive"
+columns = []
+rows = []
+setup = ["CREATE TABLE archive (id Int32, units Int32) ENGINE = MergeTree PARTITION BY id ORDER BY id", "INSERT INTO archive VALUES (2, 9)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE items CLONE AS archive"]
+state = [{ catalogue = "tables" }, { catalogue = "columns", table = "items" }]

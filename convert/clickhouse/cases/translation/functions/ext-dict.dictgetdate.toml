@@ -1,0 +1,40 @@
+category = "translation"
+construct = "ch.functions.ext-dict.dictgetdate"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "ext-dict.dictgetdate with UInt64."
+columns = [{ name = "x1", type = "UInt64" }]
+rows = [
+  ["1"],
+  ["2"],
+]
+query = "SELECT dictGetDate('reader_samples.item_values', 'vDate', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "ext-dict.dictgetdate with Nullable(UInt64)."
+columns = [{ name = "x1", type = "Nullable(UInt64)" }]
+rows = [
+  ["NULL"],
+  ["1"],
+  ["2"],
+]
+query = "SELECT dictGetDate('reader_samples.item_values', 'vDate', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "ext-dict.dictgetdate with UInt64 at the input boundary."
+columns = [{ name = "x1", type = "UInt64" }]
+rows = [
+  ["0"],
+  ["3"],
+]
+query = "SELECT dictGetDate('reader_samples.item_values', 'vDate', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

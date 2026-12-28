@@ -1,0 +1,15 @@
+category = "effect"
+construct = "ch.ddl.alter.column.rename-column-to"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER TABLE items RENAME COLUMN units TO total"
+columns = []
+rows = []
+setup = ["CREATE TABLE items (id Int32, units Int32) ENGINE = MergeTree ORDER BY id", "INSERT INTO items VALUES (1, 8), (2, 3)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE items RENAME COLUMN units TO total"]
+state = [{ catalogue = "columns", table = "items" }, { table = "items" }]

@@ -1,0 +1,27 @@
+category = "effect"
+construct = "ch.ddl.alter.partition.detach-partition-part"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER TABLE items DETACH PARTITION 1"
+columns = []
+rows = []
+setup = ["CREATE TABLE items (id Int32, units Int32) ENGINE = MergeTree PARTITION BY id ORDER BY id", "INSERT INTO items VALUES (1, 8), (2, 3)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE items DETACH PARTITION 1"]
+state = [{ table = "items" }]
+
+[[case]]
+id = "e002"
+description = "Reattaching partition 1 recovers its rows alongside the untouched partition."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (id Int32, units Int32) ENGINE = MergeTree PARTITION BY id ORDER BY id", "INSERT INTO items VALUES (1, 8), (2, 3)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE items DETACH PARTITION 1", "ALTER TABLE items ATTACH PARTITION 1", "INSERT INTO items VALUES (3, 5)"]
+state = [{ table = "items" }]

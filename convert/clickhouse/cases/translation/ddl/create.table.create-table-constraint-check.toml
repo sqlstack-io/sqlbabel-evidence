@@ -1,0 +1,15 @@
+category = "effect"
+construct = "ch.ddl.create.table.create-table-constraint-check"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE items (id Int32, units Int32, CONSTRAINT positive CHECK units > 0) ENGINE = MergeTree ORDER BY id"
+columns = []
+rows = []
+setup = []
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE items (id Int32, units Int32, CONSTRAINT positive CHECK units > 0) ENGINE = MergeTree ORDER BY id"]
+state = [{ catalogue = "tables" }, { catalogue = "columns", table = "items" }]

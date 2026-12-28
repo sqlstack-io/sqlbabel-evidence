@@ -1,0 +1,27 @@
+category = "effect"
+construct = "ch.ddl.detach"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "e001"
+description = "DETACH TABLE items"
+columns = []
+rows = []
+setup = ["CREATE TABLE items (id Int32, units Int32) ENGINE = Memory", "INSERT INTO items VALUES (1, 8), (2, 3)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DETACH TABLE items"]
+state = [{ catalogue = "tables" }]
+
+[[case]]
+id = "e002"
+description = "Reattaching a detached table recovers its rows before the next insert."
+columns = []
+rows = []
+setup = ["CREATE TABLE items (id Int32, units Int32) ENGINE = MergeTree ORDER BY id", "INSERT INTO items VALUES (1, 8), (2, 3)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["DETACH TABLE items", "ATTACH TABLE items", "INSERT INTO items VALUES (3, 5)"]
+state = [{ table = "items" }]

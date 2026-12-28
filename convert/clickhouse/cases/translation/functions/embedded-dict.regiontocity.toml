@@ -1,0 +1,40 @@
+category = "translation"
+construct = "ch.functions.embedded-dict.regiontocity"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "embedded-dict.regiontocity with UInt32."
+columns = [{ name = "x1", type = "UInt32" }]
+rows = [
+  ["5"],
+  ["2"],
+]
+query = "SELECT regionToCity(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "embedded-dict.regiontocity with Nullable(UInt32)."
+columns = [{ name = "x1", type = "Nullable(UInt32)" }]
+rows = [
+  ["NULL"],
+  ["5"],
+  ["2"],
+]
+query = "SELECT regionToCity(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "embedded-dict.regiontocity with UInt32 at the input boundary."
+columns = [{ name = "x1", type = "UInt32" }]
+rows = [
+  ["0"],
+  ["6"],
+]
+query = "SELECT regionToCity(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

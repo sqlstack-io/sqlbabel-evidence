@@ -1,0 +1,15 @@
+category = "effect"
+construct = "ch.ddl.alter.sample-by.modify-sample-by"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER TABLE items MODIFY SAMPLE BY id"
+columns = []
+rows = []
+setup = ["CREATE TABLE items (id UInt32, units UInt32) ENGINE = MergeTree ORDER BY id"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE items MODIFY SAMPLE BY id"]
+state = [{ catalogue = "tables" }]
