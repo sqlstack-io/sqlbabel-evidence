@@ -47,3 +47,39 @@ rows = [
 query = "SELECT avg(x1) AS r FROM input"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Filter out every input row."
+columns = [{ name = "x1", type = "Int64" }]
+rows = [["1"]]
+query = "SELECT avg(x1) AS r FROM input WHERE x1 < 0"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v005_boundary"
+description = "Keep only missing values."
+columns = [{ name = "x1", type = "Nullable(Int64)" }]
+rows = [["NULL"]]
+query = "SELECT avg(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v006_boundary"
+description = "Wrap an unsigned sum before computing the result."
+columns = [{ name = "x1", type = "UInt64" }]
+rows = [["18446744073709551615"], ["3"]]
+query = "SELECT avg(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v007_boundary"
+description = "Wrap a signed sum at the positive endpoint."
+columns = [{ name = "x1", type = "Int64" }]
+rows = [["9223372036854775807"], ["1"]]
+query = "SELECT avg(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]

@@ -48,3 +48,48 @@ rows = [
 query = "SELECT quantileExactInclusive(0.5)(x1) AS r FROM input"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Filter out every input row."
+columns = [{ name = "x1", type = "Int16" }]
+rows = [["1"]]
+query = "SELECT quantileExactInclusive(0.5)(x1) AS r FROM input WHERE x1 < 0"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v005_boundary"
+description = "Keep only missing values."
+columns = [{ name = "x1", type = "Nullable(Int16)" }]
+rows = [["NULL"]]
+query = "SELECT quantileExactInclusive(0.5)(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v006_boundary"
+description = "Interpolate at the signed subtraction limit."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [["-2147483648"], ["-1"]]
+query = "SELECT quantileExactInclusive(0.5)(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v007_boundary"
+description = "Exceed the signed subtraction limit by one."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [["-2147483648"], ["0"]]
+query = "SELECT quantileExactInclusive(0.5)(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v008_boundary"
+description = "Interpolate across the full unsigned range."
+columns = [{ name = "x1", type = "UInt32" }]
+rows = [["0"], ["4294967295"]]
+query = "SELECT quantileExactInclusive(0.5)(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
