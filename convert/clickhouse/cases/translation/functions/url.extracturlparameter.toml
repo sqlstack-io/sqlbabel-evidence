@@ -36,3 +36,12 @@ rows = [
 query = "SELECT extractURLParameter(x1, 'x') AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Check www and www2, nested paths and first, middle, last, sole and missing parameters."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [["'https://www.test/a/b?x=1&y=2'"], ["'http://www2.test/a?z=A&x=2&b=7'"], ["'http://a.b.test/?z=9&x=4'"], ["'https://example.org/?x='"], ["'https://example.net/?xx=123'"], ["'https://www.docs.example.com/a/b/c?x=abc'"], ["''"], ["NULL"]]
+query = "SELECT extractURLParameter(x1, 'x') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
