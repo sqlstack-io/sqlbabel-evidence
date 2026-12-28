@@ -38,3 +38,21 @@ rows = [
 query = "SELECT normalizeUTF8NFD(x1) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Compare ordered decompositions, compatibility characters and compositions outside the input range. ClickHouse ICU 78.1 (Unicode 17.0), unicode-normalization 0.1.26 (Unicode 18.0)."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [["'A\u0304'"], ["'\u00b5'"], ["'\u0344'"], ["'\u00c5\u0301'"], ["'\u00bd'"], ["''"], ["NULL"]]
+query = "SELECT normalizeUTF8NFD(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v005_boundary"
+description = "Reordering combining marks requires a whole-string proof. ClickHouse ICU 78.1 (Unicode 17.0), unicode-normalization 0.1.26 (Unicode 18.0)."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [["'a\u0315\u0300'"], ["'\u00c5\u0327'"]]
+query = "SELECT normalizeUTF8NFD(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
