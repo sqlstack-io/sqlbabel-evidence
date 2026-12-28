@@ -48,3 +48,30 @@ rows = [
 query = "SELECT median(x1) AS r FROM input"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Reduce an empty group."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [["1"]]
+query = "SELECT median(x1) AS r FROM input WHERE x1 < 0"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v005_boundary"
+description = "Skip every missing value."
+columns = [{ name = "x1", type = "Nullable(UInt8)" }]
+rows = [["NULL"], ["NULL"]]
+query = "SELECT median(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v006_boundary"
+description = "Keep both endpoints."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [["0"], ["255"]]
+query = "SELECT median(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
