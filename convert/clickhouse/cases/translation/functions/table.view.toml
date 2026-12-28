@@ -12,3 +12,14 @@ rows = [
 query = "SELECT count() FROM (SELECT * FROM view(SELECT 3 AS x) LIMIT 2)"
 order = "ordered"
 tags = ["type-combination"]
+
+[[case]]
+id = "v002_isolated"
+description = "Read the view directly without a wrapping subquery."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT * FROM view(SELECT 3 AS x)"
+order = "ordered"
+tags = ["boundary"]

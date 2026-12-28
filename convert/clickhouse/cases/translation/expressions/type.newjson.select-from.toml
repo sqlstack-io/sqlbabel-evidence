@@ -12,3 +12,14 @@ rows = [
 query = "SELECT c1 . a . b [ ] . c , c1 . a . b [ ] . f , c1 . a . b [ ] . d FROM ( SELECT CAST ( '{\"a\":{\"b\":[{\"c\":1,\"f\":2,\"d\":3}]}}' AS JSON ) AS c1 )"
 order = "ordered"
 tags = ["type-combination"]
+
+[[case]]
+id = "v002_isolated"
+description = "Traverse a JSON array without a derived table."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT length(c1.a.b[].c) AS r ORDER BY (CAST('{\"a\":{\"b\":[{\"c\":1}]}}' AS JSON) AS c1)"
+order = "ordered"
+tags = ["boundary"]
