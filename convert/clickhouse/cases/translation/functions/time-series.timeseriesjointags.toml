@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.time-series.timeseriesjointags"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "time-series.timeseriesjointags with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT timeSeriesJoinTags(toUInt64(0), 'c', '-', ['a', 'b']) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]

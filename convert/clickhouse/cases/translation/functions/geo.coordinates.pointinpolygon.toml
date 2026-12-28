@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.geo.coordinates.pointinpolygon"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "geo.coordinates.pointinpolygon with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT pointInPolygon((1, 2), [(0, 0), (4, 0), (0, 5)]) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]

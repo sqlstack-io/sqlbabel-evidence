@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.uniqtheta.uniqthetaintersect"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "uniqtheta.uniqthetaintersect with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT finalizeAggregation(uniqThetaIntersect(uniqThetaState(1), uniqThetaState(6))) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]

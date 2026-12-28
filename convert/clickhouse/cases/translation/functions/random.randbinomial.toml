@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.random.randbinomial"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "random.randbinomial with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT randBinomial(4, 0.5) BETWEEN 0 AND 4 AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]

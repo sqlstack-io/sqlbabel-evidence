@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.expressions.type.newjson.select-from"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "type.newjson.select-from with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT c1 . a . b [ ] . c , c1 . a . b [ ] . f , c1 . a . b [ ] . d FROM ( SELECT CAST ( '{\"a\":{\"b\":[{\"c\":1,\"f\":2,\"d\":3}]}}' AS JSON ) AS c1 )"
+order = "ordered"
+tags = ["type-combination"]

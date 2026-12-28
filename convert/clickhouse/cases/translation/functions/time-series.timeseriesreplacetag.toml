@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.time-series.timeseriesreplacetag"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "time-series.timeseriesreplacetag with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT timeSeriesReplaceTag(toUInt64(0), 'c', 'z', 'a', 'x') AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]

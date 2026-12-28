@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.time-series.timeseriesidtotagsgroup"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "time-series.timeseriesidtotagsgroup with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT timeSeriesIdToTagsGroup(timeSeriesStoreTags(toUInt64(1), [('a', 'x')])) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]

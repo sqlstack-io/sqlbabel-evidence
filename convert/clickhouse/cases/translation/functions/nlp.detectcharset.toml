@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.nlp.detectcharset"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "nlp.detectcharset with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT detectCharset('A green tree grows by the river.') AS r FROM input SETTINGS allow_experimental_nlp_functions = 1"
+order = "ordered"
+tags = ["type-combination"]

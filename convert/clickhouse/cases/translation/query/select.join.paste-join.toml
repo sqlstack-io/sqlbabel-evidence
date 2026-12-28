@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.query.select.join.paste-join"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "select.join.paste-join with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT a.x, b.y FROM (SELECT 3 AS x) AS a PASTE JOIN (SELECT 5 AS y) AS b"
+order = "ordered"
+tags = ["type-combination"]

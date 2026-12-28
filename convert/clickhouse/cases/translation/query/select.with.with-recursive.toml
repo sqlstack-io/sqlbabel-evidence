@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.query.select.with.with-recursive"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "select.with.with-recursive with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT * FROM (WITH RECURSIVE steps AS (SELECT toUInt32(1) AS n UNION ALL SELECT n + 1 FROM steps WHERE n < 3) SELECT n FROM steps ORDER BY n)"
+order = "ordered"
+tags = ["type-combination"]

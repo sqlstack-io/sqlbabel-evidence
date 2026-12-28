@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.uniqtheta.uniqthetaunion"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "uniqtheta.uniqthetaunion with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT finalizeAggregation(uniqThetaUnion(uniqThetaState(1), uniqThetaState(8))) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]

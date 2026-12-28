@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.table.format"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "table.format with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT count() FROM (SELECT * FROM format(TSV, 'c1 UInt8', '3') LIMIT 2)"
+order = "ordered"
+tags = ["type-combination"]

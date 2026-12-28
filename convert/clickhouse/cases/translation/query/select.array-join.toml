@@ -1,0 +1,45 @@
+category = "translation"
+construct = "ch.query.select.array-join"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "select.array-join with Int32."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["3"],
+  ["-1"],
+  ["3"],
+  ["8"],
+]
+query = "SELECT x1, v FROM input ARRAY JOIN [1, 2] AS v ORDER BY ordinal, v"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "select.array-join with Nullable(Int32)."
+columns = [{ name = "x1", type = "Nullable(Int32)" }]
+rows = [
+  ["NULL"],
+  ["3"],
+  ["-1"],
+  ["3"],
+  ["8"],
+]
+query = "SELECT x1, v FROM input ARRAY JOIN [1, 2] AS v ORDER BY ordinal, v"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "select.array-join with Int32 at the input boundary."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["0"],
+  ["2147483646"],
+  ["0"],
+]
+query = "SELECT x1, v FROM input ARRAY JOIN [1, 2] AS v ORDER BY ordinal, v"
+order = "ordered"
+tags = ["boundary"]

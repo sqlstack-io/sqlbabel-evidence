@@ -1,0 +1,50 @@
+category = "translation"
+construct = "ch.functions.aggregate.quantileexactweighted.quantileexactweighted"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "aggregate.quantileexactweighted.quantileexactweighted with UInt8."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [
+  ["3"],
+  ["8"],
+  ["1"],
+  ["7"],
+  ["3"],
+  ["3"],
+]
+query = "SELECT quantileExactWeighted(0.5)(x1, ordinal) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "aggregate.quantileexactweighted.quantileexactweighted with Nullable(UInt8)."
+columns = [{ name = "x1", type = "Nullable(UInt8)" }]
+rows = [
+  ["NULL"],
+  ["3"],
+  ["8"],
+  ["1"],
+  ["7"],
+  ["3"],
+  ["3"],
+]
+query = "SELECT quantileExactWeighted(0.5)(x1, ordinal) AS r FROM input"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "aggregate.quantileexactweighted.quantileexactweighted with UInt8 at the input boundary."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [
+  ["0"],
+  ["255"],
+  ["3"],
+  ["2"],
+]
+query = "SELECT quantileExactWeighted(0.5)(x1, ordinal) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]

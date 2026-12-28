@@ -1,0 +1,45 @@
+category = "translation"
+construct = "ch.query.select.from.from-first"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "select.from.from-first with Int32."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["3"],
+  ["-1"],
+  ["3"],
+  ["8"],
+]
+query = "SELECT * FROM (FROM input SELECT x1 AS r ORDER BY ordinal)"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "select.from.from-first with Nullable(Int32)."
+columns = [{ name = "x1", type = "Nullable(Int32)" }]
+rows = [
+  ["NULL"],
+  ["3"],
+  ["-1"],
+  ["3"],
+  ["8"],
+]
+query = "SELECT * FROM (FROM input SELECT x1 AS r ORDER BY ordinal)"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "select.from.from-first with Int32 at the input boundary."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [
+  ["0"],
+  ["2147483646"],
+  ["0"],
+]
+query = "SELECT * FROM (FROM input SELECT x1 AS r ORDER BY ordinal)"
+order = "ordered"
+tags = ["boundary"]
