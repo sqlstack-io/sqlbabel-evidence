@@ -48,3 +48,30 @@ rows = [
 query = "SELECT argMax(x1, ordinal) AS r FROM input"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Separate the ranks of an even group."
+columns = [{ name = "x1", type = "UInt8" }, { name = "x2", type = "UInt32" }]
+rows = [["5", "7"], ["1", "2"]]
+query = "SELECT argMax(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v005_boundary"
+description = "Skip missing observations before reducing."
+columns = [{ name = "x1", type = "Nullable(UInt8)" }, { name = "x2", type = "UInt32" }]
+rows = [["NULL", "1"], ["NULL", "2"]]
+query = "SELECT argMax(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v006_boundary"
+description = "Filter away the entire group."
+columns = [{ name = "x1", type = "UInt8" }, { name = "x2", type = "UInt32" }]
+rows = [["5", "1"]]
+query = "SELECT argMax(x1, x2) AS r FROM input WHERE x1 < 0"
+order = "ordered"
+tags = ["boundary"]
