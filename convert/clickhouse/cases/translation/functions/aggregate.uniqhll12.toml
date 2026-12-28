@@ -47,3 +47,48 @@ rows = [
 query = "SELECT uniqHLL12(x1) AS r FROM input"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Keep one observation between missing values."
+columns = [{ name = "x1", type = "Nullable(UInt32)" }]
+rows = [["NULL"], ["7"], ["NULL"]]
+query = "SELECT uniqHLL12(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v005_boundary"
+description = "Reduce missing observations only."
+columns = [{ name = "x1", type = "Nullable(UInt32)" }]
+rows = [["NULL"], ["NULL"]]
+query = "SELECT uniqHLL12(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v006_boundary"
+description = "Filter away the entire group."
+columns = [{ name = "x1", type = "UInt32" }]
+rows = [["5"]]
+query = "SELECT uniqHLL12(x1) AS r FROM input WHERE x1 < 0"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v007_boundary"
+description = "Reduce two distinct observations."
+columns = [{ name = "x1", type = "UInt32" }]
+rows = [["5"], ["1"]]
+query = "SELECT uniqHLL12(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v008_boundary"
+description = "Fill the small set with distinct inputs."
+columns = [{ name = "x1", type = "UInt32" }]
+rows = [["0"], ["1"], ["2"], ["3"], ["4"], ["5"], ["6"], ["7"], ["8"], ["9"], ["10"], ["11"], ["12"], ["13"], ["14"], ["15"]]
+query = "SELECT uniqHLL12(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]

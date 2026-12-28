@@ -48,3 +48,39 @@ rows = [
 query = "SELECT quantilesExactExclusive(0.25, 0.75)(x1) AS r FROM input"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Keep one observation between missing values."
+columns = [{ name = "x1", type = "Nullable(UInt8)" }]
+rows = [["NULL"], ["7"], ["NULL"]]
+query = "SELECT quantilesExactExclusive(0.25, 0.75)(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v005_boundary"
+description = "Reduce missing observations only."
+columns = [{ name = "x1", type = "Nullable(UInt8)" }]
+rows = [["NULL"], ["NULL"]]
+query = "SELECT quantilesExactExclusive(0.25, 0.75)(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v006_boundary"
+description = "Filter away the entire group."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [["5"]]
+query = "SELECT quantilesExactExclusive(0.25, 0.75)(x1) AS r FROM input WHERE x1 < 0"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v007_boundary"
+description = "Reduce two distinct observations."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [["5"], ["1"]]
+query = "SELECT quantilesExactExclusive(0.25, 0.75)(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]

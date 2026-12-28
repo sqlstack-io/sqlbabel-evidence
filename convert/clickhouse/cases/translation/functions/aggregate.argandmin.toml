@@ -48,3 +48,39 @@ rows = [
 query = "SELECT argAndMin(x1, ordinal) AS r FROM input"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Keep one observation between missing values."
+columns = [{ name = "x1", type = "Nullable(UInt8)" }, { name = "x2", type = "UInt32" }]
+rows = [["NULL", "1"], ["7", "2"], ["NULL", "3"]]
+query = "SELECT argAndMin(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v005_boundary"
+description = "Reduce missing observations only."
+columns = [{ name = "x1", type = "Nullable(UInt8)" }, { name = "x2", type = "UInt32" }]
+rows = [["NULL", "1"], ["NULL", "2"]]
+query = "SELECT argAndMin(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v006_boundary"
+description = "Filter away the entire group."
+columns = [{ name = "x1", type = "UInt8" }, { name = "x2", type = "UInt32" }]
+rows = [["5", "1"]]
+query = "SELECT argAndMin(x1, x2) AS r FROM input WHERE x1 < 0"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v007_boundary"
+description = "Reduce two distinct observations."
+columns = [{ name = "x1", type = "UInt8" }, { name = "x2", type = "UInt32" }]
+rows = [["5", "7"], ["1", "2"]]
+query = "SELECT argAndMin(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
