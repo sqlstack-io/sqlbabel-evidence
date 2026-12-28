@@ -47,3 +47,57 @@ rows = [
 query = "SELECT intervalLengthSum(x1, ordinal) AS r FROM input"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Normalize reversed endpoints across the full range."
+columns = [{ name = "x1", type = "UInt32" }, { name = "x2", type = "UInt32" }]
+rows = [["4294967295", "0"]]
+query = "SELECT intervalLengthSum(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v005_boundary"
+description = "Count overlaps and duplicates once across a gap."
+columns = [{ name = "x1", type = "Nullable(UInt32)" }, { name = "x2", type = "UInt32" }]
+rows = [["1", "5"], ["2", "6"], ["NULL", "7"], ["9", "15"], ["15", "9"]]
+query = "SELECT intervalLengthSum(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v006_boundary"
+description = "Skip missing endpoints."
+columns = [{ name = "x1", type = "Nullable(UInt32)" }, { name = "x2", type = "UInt32" }]
+rows = [["NULL", "5"], ["NULL", "9"]]
+query = "SELECT intervalLengthSum(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v007_boundary"
+description = "Keep a point at zero length."
+columns = [{ name = "x1", type = "UInt32" }, { name = "x2", type = "UInt32" }]
+rows = [["7", "7"]]
+query = "SELECT intervalLengthSum(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v008_boundary"
+description = "Filter away every span."
+columns = [{ name = "x1", type = "UInt32" }, { name = "x2", type = "UInt32" }]
+rows = [["1", "5"]]
+query = "SELECT intervalLengthSum(x1, x2) AS r FROM input WHERE x1 < 0"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v009_boundary"
+description = "Retain all spans at the input limit."
+columns = [{ name = "x1", type = "UInt32" }, { name = "x2", type = "UInt32" }]
+rows = [["0", "3"], ["4", "7"], ["8", "11"], ["12", "15"], ["16", "19"], ["20", "23"], ["24", "27"], ["28", "31"], ["32", "35"], ["36", "39"], ["40", "43"], ["44", "47"], ["48", "51"], ["52", "55"], ["56", "59"], ["60", "63"], ["64", "67"], ["68", "71"], ["72", "75"], ["76", "79"], ["80", "83"], ["84", "87"], ["88", "91"], ["92", "95"], ["96", "99"], ["100", "103"], ["104", "107"], ["108", "111"], ["112", "115"], ["116", "119"], ["120", "123"], ["124", "127"], ["128", "131"], ["132", "135"], ["136", "139"], ["140", "143"], ["144", "147"], ["148", "151"], ["152", "155"], ["156", "159"], ["160", "163"], ["164", "167"], ["168", "171"], ["172", "175"], ["176", "179"], ["180", "183"], ["184", "187"], ["188", "191"], ["192", "195"]]
+query = "SELECT intervalLengthSum(x1, x2) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
