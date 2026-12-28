@@ -37,3 +37,21 @@ rows = [
 query = "SELECT arrayPopBack([x1, 2]) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "An empty list stays empty."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [["0"]]
+query = "SELECT arrayPopBack(arrayPopFront([x1])) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v005_boundary"
+description = "Preserve the positions of duplicate and NULL elements."
+columns = [{ name = "x1", type = "Nullable(UInt8)" }]
+rows = [["NULL"], ["7"], ["1"]]
+query = "SELECT arrayPopBack([x1, 2, NULL, 2, 1]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

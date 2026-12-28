@@ -1,4 +1,16 @@
 [[refusal]]
+step = "clickhouse.exact_median"
+reason = "The writer has no proven whole-group discrete half-rank with the original integer and empty-group result."
+
+[[refusal]]
+step = "clickhouse.bitmap_result"
+reason = "The writer has no proven unsigned bitmap set operations with ordered output and empty-set bounds."
+
+[[refusal]]
+step = "clickhouse.array_project"
+reason = "The writer has no proven list projections preserving integer order, element nullability and empty arrays."
+
+[[refusal]]
 step = "clickhouse.array_identity"
 reason = "The writer has no proven lowering preserving order and element nullability for this array lambda."
 
