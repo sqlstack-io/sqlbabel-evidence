@@ -1,0 +1,2 @@
+SELECT CAST('codes' AS Nullable(String)) AS `name`, CAST('8' AS Nullable(Decimal(38, 0))) AS `next_value`, CAST('6' AS Nullable(Decimal(38, 0))) AS `interval`, CAST('y' AS Nullable(String)) AS `ordered`;
+SELECT CAST('ids' AS Nullable(String)) AS `name`, CAST('4' AS Nullable(Decimal(38, 0))) AS `next_value`, CAST('4' AS Nullable(Decimal(38, 0))) AS `interval`, CAST('y' AS Nullable(String)) AS `ordered`
