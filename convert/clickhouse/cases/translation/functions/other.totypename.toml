@@ -37,3 +37,21 @@ rows = [
 query = "SELECT toTypeName(x1) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Mix missing values and repeated maxima."
+columns = [{ name = "x1", type = "Nullable(UInt8)" }]
+rows = [["NULL"], ["255"], ["0"], ["255"]]
+query = "SELECT toTypeName(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v005_boundary"
+description = "Read only missing observations."
+columns = [{ name = "x1", type = "Nullable(UInt8)" }]
+rows = [["NULL"], ["NULL"]]
+query = "SELECT toTypeName(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

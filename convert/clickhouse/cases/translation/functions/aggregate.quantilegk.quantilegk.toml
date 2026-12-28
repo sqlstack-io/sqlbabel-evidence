@@ -48,3 +48,48 @@ rows = [
 query = "SELECT quantileGK(100, 0.5)(x1) AS r FROM input"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Keep one observation between missing values."
+columns = [{ name = "x1", type = "Nullable(UInt8)" }]
+rows = [["NULL"], ["7"], ["NULL"]]
+query = "SELECT quantileGK(100, 0.5)(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v005_boundary"
+description = "Reduce missing observations only."
+columns = [{ name = "x1", type = "Nullable(UInt8)" }]
+rows = [["NULL"], ["NULL"]]
+query = "SELECT quantileGK(100, 0.5)(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v006_boundary"
+description = "Filter away the entire group."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [["5"]]
+query = "SELECT quantileGK(100, 0.5)(x1) AS r FROM input WHERE x1 < 0"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v007_boundary"
+description = "Reduce two distinct observations."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [["5"], ["1"]]
+query = "SELECT quantileGK(100, 0.5)(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v008_boundary"
+description = "Keep every observation at the exact group bound."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [["0"], ["1"], ["2"], ["3"], ["4"], ["5"], ["6"], ["7"], ["8"], ["9"], ["10"], ["11"], ["12"], ["13"], ["14"], ["15"], ["16"], ["17"], ["18"], ["19"], ["20"], ["21"], ["22"], ["23"], ["24"], ["25"], ["26"], ["27"], ["28"], ["29"], ["30"], ["31"], ["32"], ["33"], ["34"], ["35"], ["36"], ["37"], ["38"], ["39"], ["40"], ["41"], ["42"], ["43"], ["44"], ["45"], ["46"], ["47"], ["48"]]
+query = "SELECT quantileGK(100, 0.5)(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
