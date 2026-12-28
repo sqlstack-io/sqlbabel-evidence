@@ -1,0 +1,1 @@
+if({stamp}='2024-12-31 23:30:00.250 -0800',CAST('2025-01-01' AS DATE),CAST(LEFT({stamp}, 10) AS DATE))

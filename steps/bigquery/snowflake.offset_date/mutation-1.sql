@@ -1,0 +1,1 @@
+coalesce(CAST(LEFT({stamp}, 10) AS DATE),CAST('1970-01-01' AS DATE))
