@@ -1,0 +1,149 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.divide",
+  "writer": "bigquery",
+  "engine": "bigquery v2 jobs.insert, location US, useLegacySql false",
+  "settings": {},
+  "inputs_sha256": "04a1831dbb0d3234af642f99f92c528d0fc7596d024e3a670095fa47a2f5f5be",
+  "lowering_sha256": "0d180912efe11ae3bc62fa99ead0088542814a69f5120e4d99075c1f4f0e9859",
+  "duckdb_lowering_sha256": "bd18c6e10dbba6d0fc40ba2f0b4dce74d05f19c5dc050aff9eba93d34859a1d1",
+  "duckdb": {
+    "2.0.1": "b8bc8e9bd28382efdb49f68a0d990800400ec3303f9e392639d1d6e1de2a268f"
+  },
+  "writer_results_sha256": "b8bc8e9bd28382efdb49f68a0d990800400ec3303f9e392639d1d6e1de2a268f",
+  "mutations": [
+    {
+      "name": "result negated",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "4db49b26ea9fbefaa829d160b02bf6da93497d31311b64174dd6ba9541975a20",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "6670df26b5bbc8d33a671b2d75c1ca0005b3f58e221cd892d3c583763d6cd72d",
+      "guards_sha256": "4a3e504856922e2ad01a2f6d0baba9dc85e1bb4edb07191d07bd45259df26f3c"
+    },
+    {
+      "name": "right operand dropped",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "be33f5d5f8a1cc2c0037d7ea63cb05e709fd9397b87fee24737cf98215294e18",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "3432213a1b2226690bbc468b560632d6d83e0b0cd78988be9795ed276ef3a559",
+      "guards_sha256": "a417b862d0b8baf8ae762ae843326053060db3dd4f13c8b85191ccffe9449391"
+    },
+    {
+      "name": "zero divisor unguarded",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "ee84914ec6fe512841f2681dacb51243c86f0273ca113ea548bb514522b322db",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "b8bc8e9bd28382efdb49f68a0d990800400ec3303f9e392639d1d6e1de2a268f",
+      "guards_sha256": "4946cc77f1b3d16ba75620ac496a77c6ab4dff2c223b5484e21346b4be067aec"
+    }
+  ],
+  "guards": {
+    "zero divisor": "sqlbabel:100051#?: Division by zero"
+  },
+  "guard_rows_sha256": "7cbb9c158831311969a17cee4f0752c3a048805c5693d4499e4548214ac4b12b",
+  "duckdb_guards": {
+    "2.0.1": "a417b862d0b8baf8ae762ae843326053060db3dd4f13c8b85191ccffe9449391"
+  },
+  "writer_guards_sha256": "a417b862d0b8baf8ae762ae843326053060db3dd4f13c8b85191ccffe9449391",
+  "runs": [
+    {
+      "query": "writer.run.sql",
+      "id_sha256": "56b4b562e4317a87306e099f73a9fc600aada8b7966478636203ed8422fa540c",
+      "cached": false
+    },
+    {
+      "query": "writer.guard-0.run.sql",
+      "id_sha256": "130c83fdc920003b95ba05d2da2ce01d59c2c7b0819a31e3746f1fdab7fb4571",
+      "cached": false
+    },
+    {
+      "query": "writer.guard-1.run.sql",
+      "id_sha256": "aa5023644f7c09f22f3fc2356fac39b933e3e55d6971ad6f7f06c68d9246a745",
+      "cached": false
+    },
+    {
+      "query": "writer.guard-2.run.sql",
+      "id_sha256": "c7db1dfcb93adfd733a716354956069dd60210dcc4d3edac804e6c1bef5122a7",
+      "cached": false
+    },
+    {
+      "query": "mutation-0.run.sql",
+      "id_sha256": "44eb0d402517cde6e6c7e0a8e7b43686c9d5b15fab7d71cc5df6241a5414e6e6",
+      "cached": false
+    },
+    {
+      "query": "mutation-0.guard-0.run.sql",
+      "id_sha256": "15071746144d050314e26ebcb990dcaf8d5101e541314ac62a6eb03f46cf2981",
+      "cached": false
+    },
+    {
+      "query": "mutation-0.guard-1.run.sql",
+      "id_sha256": "22062bd1252d3bdfe1e100c238d2a8d3c472470064a2805cc85ba3415511adb2",
+      "cached": false
+    },
+    {
+      "query": "mutation-0.guard-2.run.sql",
+      "id_sha256": "98e0113fccb4853e1f4e535e822d4f25a9bb62680270f18b49d71c22445b612c",
+      "cached": false
+    },
+    {
+      "query": "mutation-1.run.sql",
+      "id_sha256": "ba7d9d64fa933eb5c27d255674ef6213bb022f9946cc97c828b07585966ea44e",
+      "cached": false
+    },
+    {
+      "query": "mutation-1.guard-0.run.sql",
+      "id_sha256": "2ba3b78c5d4fe58f00084f65748b0a9cae96ad9ce1f846578d2b0ba8186e3c0d",
+      "cached": false
+    },
+    {
+      "query": "mutation-1.guard-1.run.sql",
+      "id_sha256": "69aea5dff260fc898c0dab8bb892e9c0476cfcd4cda00225d1d10b5db93c4386",
+      "cached": false
+    },
+    {
+      "query": "mutation-1.guard-2.run.sql",
+      "id_sha256": "ec4a4e038c3571311bf47a72bdb1560cd88dec25923a62af92aada9cec24e938",
+      "cached": false
+    },
+    {
+      "query": "mutation-2.run.sql",
+      "id_sha256": "9ea3651106fa519db08c2226cc4e51a523c29bc7b92500018ef8880e20a951f9",
+      "cached": false
+    },
+    {
+      "query": "mutation-2.guard-0.run.sql",
+      "id_sha256": "6f29939030d89d3924f3fe29c9c2120a621acece9a1636a648a80f468db43432",
+      "cached": false
+    },
+    {
+      "query": "mutation-2.guard-1.run.sql",
+      "id_sha256": "9b301c080e94fc2251cc10c9832031ecf96af7a765fcf2145cfb2f0c9a2480fa",
+      "cached": false
+    },
+    {
+      "query": "mutation-2.guard-2.run.sql",
+      "id_sha256": "b03e60bb2a77eb707d0207f95d1577d753466382209c59947f2aad3beca006c8",
+      "cached": false
+    }
+  ],
+  "class": {
+    "types": [
+      [
+        7,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        13,
+        7
+      ]
+    ],
+    "key_sha256": "5d375881b91959124036abebf9a8e7844eb4a9d3a9843d3e49323def4a3b1b0b",
+    "members_sha256": "894718a4dd80787a07a828ab21b8d03416c0ee3821c5d1d1085dc7f660a913f0"
+  },
+  "receipt_sha256": "23adb09c4f3468e506eb0a2fc881de86666cea00c5095cc98c6f9daf0b30f9f2"
+}
