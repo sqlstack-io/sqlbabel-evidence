@@ -1,0 +1,2 @@
+SELECT 'codes' AS `name`, CAST(CAST('8' AS INT) AS DECIMAL(38,0)) AS `next_value`, CAST(CAST('6' AS INT) AS DECIMAL(38,0)) AS `interval`, 'y' AS `ordered`;
+SELECT 'ids' AS `name`, CAST(CAST('4' AS INT) AS DECIMAL(38,0)) AS `next_value`, CAST(CAST('4' AS INT) AS DECIMAL(38,0)) AS `interval`, 'y' AS `ordered`

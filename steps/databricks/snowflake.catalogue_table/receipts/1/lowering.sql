@@ -1,0 +1,9 @@
+SELECT 'Weekly' AS `TAG_VALUE`;
+SELECT CAST(CAST('0' AS INT) AS DECIMAL(18,0)) AS `N`;
+SELECT 'TOTALS' AS `name`, 'DailyUnits' AS `comment`;
+SELECT 'Group42' AS `TAG_VALUE`;
+SELECT 'Group42' AS `TAG_VALUE`;
+SELECT 'Group42' AS `TAG_VALUE`;
+SELECT 'inventory' AS `TAG_VALUE`;
+SELECT 'identifier' AS `TAG_VALUE`;
+SELECT 'available' AS `TAG_VALUE`
