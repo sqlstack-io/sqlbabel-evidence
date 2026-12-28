@@ -1,0 +1,37 @@
+category = "translation"
+construct = "ch.functions.geo.h3.h3hexareakm2"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "geo.h3.h3hexareakm2 with UInt8."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [
+  ["6"],
+]
+query = "SELECT h3HexAreaKm2(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "geo.h3.h3hexareakm2 with Nullable(UInt8)."
+columns = [{ name = "x1", type = "Nullable(UInt8)" }]
+rows = [
+  ["NULL"],
+  ["6"],
+]
+query = "SELECT h3HexAreaKm2(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "geo.h3.h3hexareakm2 with UInt8 at the input boundary."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [
+  ["15"],
+]
+query = "SELECT h3HexAreaKm2(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

@@ -1,0 +1,37 @@
+category = "translation"
+construct = "ch.functions.time-window.hopstart"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "time-window.hopstart with String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'2024-02-29 23:59:59'"],
+]
+query = "SELECT hopStart(toDateTime(x1), INTERVAL 5 MINUTE, INTERVAL 15 MINUTE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "time-window.hopstart with Nullable(String) rejected by ClickHouse."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'2024-02-29 23:59:59'"],
+]
+query = "SELECT hopStart(toDateTime(x1), INTERVAL 5 MINUTE, INTERVAL 15 MINUTE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "time-window.hopstart with String at the input boundary rejected by ClickHouse."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'1970-01-01 00:00:00'"],
+]
+query = "SELECT hopStart(toDateTime(x1), INTERVAL 5 MINUTE, INTERVAL 15 MINUTE) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

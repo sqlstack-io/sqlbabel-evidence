@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.other.runningconcurrency"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "other.runningconcurrency with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT runningConcurrency(toDateTime(1), toDateTime(2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

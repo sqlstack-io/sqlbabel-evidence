@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "case_hash": "0b58583e0667b1b972a5e81400996f534f4fc6e2c56a35295399aed824fe09f8",
+  "outcome": "error",
+  "recorder": "sqlbabel import-clickhouse 0.167.0",
+  "connector": "HTTP, JSONCompactEachRowWithNamesAndTypes, text cells, each DateTime as its instant in UTC (date_time_output_format=iso)",
+  "query_id_sha256": null,
+  "warehouse_version": "26.1.12.23",
+  "duckdb_version": "v2.0.1",
+  "recorded_at": "2026-12-28T06:16:07Z",
+  "session_parameters": {},
+  "columns": [],
+  "row_count": null,
+  "arrow_sha256": null,
+  "error": {
+    "errno": 43,
+    "sqlstate": null,
+    "message": "A value of illegal type was provided as 1st argument 'cashflow' to function 'financialInternalRateOfReturnExtended'. Expected: Array[Float64|Float32|Int64|Int32|Int16|Int8], got: Array(Nullable(Int64)): In scope WITH input AS (SELECT * FROM values('ordinal UInt32, x1 Nullable(UInt32)', (1, NULL), (2, 10000))) SELECT financialInternalRateOfReturnExtended([-x1, 5750, 4250, 3250], [toDate('2020-01-01'), toDate('2020-03-01'), toDate('2020-10-30'), toDate('2021-02-15')]) AS r FROM input ORDER BY ordinal ASC"
+  },
+  "source_dialect": "clickhouse"
+}

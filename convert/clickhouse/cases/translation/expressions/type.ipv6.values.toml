@@ -1,0 +1,26 @@
+category = "translation"
+construct = "ch.expressions.type.ipv6"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "type.ipv6 with String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'2001:db8::1'"],
+]
+query = "SELECT CAST(x1 AS IPv6) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "type.ipv6 with Nullable(String) rejected by ClickHouse."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'2001:db8::1'"],
+]
+query = "SELECT CAST(x1 AS IPv6) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

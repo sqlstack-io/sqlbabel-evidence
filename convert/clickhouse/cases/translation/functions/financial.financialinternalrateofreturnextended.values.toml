@@ -1,0 +1,37 @@
+category = "translation"
+construct = "ch.functions.financial.financialinternalrateofreturnextended"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "financial.financialinternalrateofreturnextended with UInt32."
+columns = [{ name = "x1", type = "UInt32" }]
+rows = [
+  ["10000"],
+]
+query = "SELECT financialInternalRateOfReturnExtended([-x1, 5750, 4250, 3250], [toDate('2020-01-01'), toDate('2020-03-01'), toDate('2020-10-30'), toDate('2021-02-15')]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "financial.financialinternalrateofreturnextended with Nullable(UInt32) rejected by ClickHouse."
+columns = [{ name = "x1", type = "Nullable(UInt32)" }]
+rows = [
+  ["NULL"],
+  ["10000"],
+]
+query = "SELECT financialInternalRateOfReturnExtended([-x1, 5750, 4250, 3250], [toDate('2020-01-01'), toDate('2020-03-01'), toDate('2020-10-30'), toDate('2021-02-15')]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "financial.financialinternalrateofreturnextended with UInt32 at the input boundary."
+columns = [{ name = "x1", type = "UInt32" }]
+rows = [
+  ["0"],
+]
+query = "SELECT financialInternalRateOfReturnExtended([-x1, 5750, 4250, 3250], [toDate('2020-01-01'), toDate('2020-03-01'), toDate('2020-10-30'), toDate('2021-02-15')]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "case_hash": "fb8f2d54138fadb4c82f3470b4ce4750572b5331f798798d572307c40db8f1c8",
+  "outcome": "error",
+  "recorder": "sqlbabel import-clickhouse 0.167.0",
+  "connector": "HTTP, JSONCompactEachRowWithNamesAndTypes, text cells, each DateTime as its instant in UTC (date_time_output_format=iso)",
+  "query_id_sha256": null,
+  "warehouse_version": "26.1.12.23",
+  "duckdb_version": "v2.0.1",
+  "recorded_at": "2026-12-28T06:16:10Z",
+  "session_parameters": {},
+  "columns": [],
+  "row_count": null,
+  "arrow_sha256": null,
+  "error": {
+    "errno": 43,
+    "sqlstate": null,
+    "message": "Nested type MultiLineString cannot be inside Nullable type: In scope WITH input AS (SELECT * FROM values('ordinal UInt32, x1 Nullable(String)', (1, NULL), (2, 'MULTILINESTRING ((1 2, 3 4))'))) SELECT readWKBMultiLineString(WKB(readWKTMultiLineString(x1))) AS r FROM input ORDER BY ordinal ASC"
+  },
+  "source_dialect": "clickhouse"
+}

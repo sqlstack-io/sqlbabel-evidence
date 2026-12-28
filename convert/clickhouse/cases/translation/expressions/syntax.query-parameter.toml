@@ -1,0 +1,33 @@
+category = "translation"
+construct = "ch.expressions.syntax.query-parameter"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "Read an unsigned integer query parameter in a fresh session."
+columns = []
+rows = [[]]
+setup = ["SET param_p = 7"]
+query = "SELECT {p:UInt32} AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "Read a NULL query parameter as a nullable unsigned integer."
+columns = []
+rows = [[]]
+setup = ["SET param_optional = '\\\\N'"]
+query = "SELECT {optional:Nullable(UInt32)} AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "Read the largest UInt32 query parameter."
+columns = []
+rows = [[]]
+setup = ["SET param_limit = 4294967295"]
+query = "SELECT {limit:UInt32} AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

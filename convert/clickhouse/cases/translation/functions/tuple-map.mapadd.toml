@@ -1,0 +1,40 @@
+category = "translation"
+construct = "ch.functions.tuple-map.mapadd"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "tuple-map.mapadd with String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'a'"],
+  ["'Blue stone road'"],
+]
+query = "SELECT mapAdd(map(x1, 1), map('a', 2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "tuple-map.mapadd with Nullable(String) rejected by ClickHouse."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'a'"],
+  ["'Blue stone road'"],
+]
+query = "SELECT mapAdd(map(x1, 1), map('a', 2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "tuple-map.mapadd with String at the input boundary."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["''"],
+  ["'Z'"],
+]
+query = "SELECT mapAdd(map(x1, 1), map('a', 2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

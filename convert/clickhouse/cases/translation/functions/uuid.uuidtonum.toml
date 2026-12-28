@@ -1,0 +1,26 @@
+category = "translation"
+construct = "ch.functions.uuid.uuidtonum"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "uuid.uuidtonum with String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'00000000-0000-4000-8000-000000000001'"],
+]
+query = "SELECT hex(UUIDToNum(toUUID(x1), 2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "uuid.uuidtonum with Nullable(String)."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'00000000-0000-4000-8000-000000000001'"],
+]
+query = "SELECT hex(UUIDToNum(toUUID(x1), 2)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

@@ -1,0 +1,37 @@
+category = "translation"
+construct = "ch.functions.geo.h3.h3togeoboundary"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "geo.h3.h3togeoboundary with UInt64."
+columns = [{ name = "x1", type = "UInt64" }]
+rows = [
+  ["601044364495421439"],
+]
+query = "SELECT h3ToGeoBoundary(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "geo.h3.h3togeoboundary with Nullable(UInt64) rejected by ClickHouse."
+columns = [{ name = "x1", type = "Nullable(UInt64)" }]
+rows = [
+  ["NULL"],
+  ["601044364495421439"],
+]
+query = "SELECT h3ToGeoBoundary(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "geo.h3.h3togeoboundary with UInt64 at the input boundary rejected by ClickHouse."
+columns = [{ name = "x1", type = "UInt64" }]
+rows = [
+  ["0"],
+]
+query = "SELECT h3ToGeoBoundary(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

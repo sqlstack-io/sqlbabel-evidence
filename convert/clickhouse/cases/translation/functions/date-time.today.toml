@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.date-time.today"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "date-time.today with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT today() > toDate('2000-01-01') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

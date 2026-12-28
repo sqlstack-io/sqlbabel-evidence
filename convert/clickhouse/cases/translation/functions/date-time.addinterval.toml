@@ -1,0 +1,39 @@
+category = "translation"
+construct = "ch.functions.date-time.addinterval"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "date-time.addinterval with UInt8."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [
+  ["2"],
+  ["4"],
+]
+query = "SELECT addInterval(INTERVAL 3 DAY, INTERVAL x1 HOUR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "date-time.addinterval with Nullable(UInt8)."
+columns = [{ name = "x1", type = "Nullable(UInt8)" }]
+rows = [
+  ["NULL"],
+  ["2"],
+  ["4"],
+]
+query = "SELECT addInterval(INTERVAL 3 DAY, INTERVAL x1 HOUR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "date-time.addinterval with UInt8 at the input boundary."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [
+  ["0"],
+]
+query = "SELECT addInterval(INTERVAL 3 DAY, INTERVAL x1 HOUR) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

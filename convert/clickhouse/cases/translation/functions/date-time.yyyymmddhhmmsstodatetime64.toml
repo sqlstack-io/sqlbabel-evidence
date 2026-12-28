@@ -1,0 +1,37 @@
+category = "translation"
+construct = "ch.functions.date-time.yyyymmddhhmmsstodatetime64"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "date-time.yyyymmddhhmmsstodatetime64 with UInt64."
+columns = [{ name = "x1", type = "UInt64" }]
+rows = [
+  ["20240229154530"],
+]
+query = "SELECT YYYYMMDDhhmmssToDateTime64(x1, 3, 'UTC') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "date-time.yyyymmddhhmmsstodatetime64 with Nullable(UInt64)."
+columns = [{ name = "x1", type = "Nullable(UInt64)" }]
+rows = [
+  ["NULL"],
+  ["20240229154530"],
+]
+query = "SELECT YYYYMMDDhhmmssToDateTime64(x1, 3, 'UTC') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "date-time.yyyymmddhhmmsstodatetime64 with UInt64 at the input boundary."
+columns = [{ name = "x1", type = "UInt64" }]
+rows = [
+  ["0"],
+]
+query = "SELECT YYYYMMDDhhmmssToDateTime64(x1, 3, 'UTC') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

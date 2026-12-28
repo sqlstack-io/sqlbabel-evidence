@@ -1,0 +1,39 @@
+category = "translation"
+construct = "ch.functions.array.arraylast"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "array.arraylast with UInt8."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [
+  ["1"],
+  ["4"],
+]
+query = "SELECT arrayLast((x, y) -> x > y, [x1, 3], [2, 1]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "array.arraylast with Nullable(UInt8)."
+columns = [{ name = "x1", type = "Nullable(UInt8)" }]
+rows = [
+  ["NULL"],
+  ["1"],
+  ["4"],
+]
+query = "SELECT arrayLast((x, y) -> x > y, [x1, 3], [2, 1]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "array.arraylast with UInt8 at the input boundary."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [
+  ["0"],
+]
+query = "SELECT arrayLast((x, y) -> x > y, [x1, 3], [2, 1]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

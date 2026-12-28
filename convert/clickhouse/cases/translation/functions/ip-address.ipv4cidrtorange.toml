@@ -1,0 +1,26 @@
+category = "translation"
+construct = "ch.functions.ip-address.ipv4cidrtorange"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "ip-address.ipv4cidrtorange with String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'192.0.2.1'"],
+]
+query = "SELECT IPv4CIDRToRange(toIPv4(x1), 24) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "ip-address.ipv4cidrtorange with Nullable(String)."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'192.0.2.1'"],
+]
+query = "SELECT IPv4CIDRToRange(toIPv4(x1), 24) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]

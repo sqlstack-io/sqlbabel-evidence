@@ -1,0 +1,40 @@
+category = "translation"
+construct = "ch.functions.financial.financialnetpresentvalueextended"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "financial.financialnetpresentvalueextended with Float64."
+columns = [{ name = "x1", type = "Float64" }]
+rows = [
+  ["0.1"],
+  ["0.5"],
+]
+query = "SELECT financialNetPresentValueExtended(x1, [-10000., 5750., 4250., 3250.], [toDate('2020-01-01'), toDate('2020-03-01'), toDate('2020-10-30'), toDate('2021-02-15')]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "financial.financialnetpresentvalueextended with Nullable(Float64)."
+columns = [{ name = "x1", type = "Nullable(Float64)" }]
+rows = [
+  ["NULL"],
+  ["0.1"],
+  ["0.5"],
+]
+query = "SELECT financialNetPresentValueExtended(x1, [-10000., 5750., 4250., 3250.], [toDate('2020-01-01'), toDate('2020-03-01'), toDate('2020-10-30'), toDate('2021-02-15')]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "financial.financialnetpresentvalueextended with Float64 at the input boundary."
+columns = [{ name = "x1", type = "Float64" }]
+rows = [
+  ["0.0"],
+  ["-0.0"],
+]
+query = "SELECT financialNetPresentValueExtended(x1, [-10000., 5750., 4250., 3250.], [toDate('2020-01-01'), toDate('2020-03-01'), toDate('2020-10-30'), toDate('2021-02-15')]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

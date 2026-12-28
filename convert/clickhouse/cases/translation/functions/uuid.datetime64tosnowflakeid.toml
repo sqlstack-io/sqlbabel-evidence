@@ -1,0 +1,37 @@
+category = "translation"
+construct = "ch.functions.uuid.datetime64tosnowflakeid"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "uuid.datetime64tosnowflakeid with String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'2024-01-01 12:00:00.123'"],
+]
+query = "SELECT dateTime64ToSnowflakeID(toDateTime64(x1, 3)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "uuid.datetime64tosnowflakeid with Nullable(String)."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'2024-01-01 12:00:00.123'"],
+]
+query = "SELECT dateTime64ToSnowflakeID(toDateTime64(x1, 3)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "uuid.datetime64tosnowflakeid with String at the input boundary."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'1970-01-01 00:00:00'"],
+]
+query = "SELECT dateTime64ToSnowflakeID(toDateTime64(x1, 3)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.expressions.type.aggregatefunction"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "type.aggregatefunction with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT finalizeAggregation(CAST(sumState(toUInt64(3)) AS AggregateFunction(sum, UInt64))) AS r FROM input"
+order = "ordered"
+tags = ["type-combination"]

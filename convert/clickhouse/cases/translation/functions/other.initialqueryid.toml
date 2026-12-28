@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.other.initialqueryid"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "other.initialqueryid with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT length(toString(initialQueryID())) > 0 AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

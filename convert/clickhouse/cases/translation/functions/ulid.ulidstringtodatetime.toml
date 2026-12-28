@@ -1,0 +1,37 @@
+category = "translation"
+construct = "ch.functions.ulid.ulidstringtodatetime"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "ulid.ulidstringtodatetime with String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'01ARZ3NDEKTSV4RRFFQ69G5FAV'"],
+]
+query = "SELECT ULIDStringToDateTime(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "ulid.ulidstringtodatetime with Nullable(String) rejected by ClickHouse."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'01ARZ3NDEKTSV4RRFFQ69G5FAV'"],
+]
+query = "SELECT ULIDStringToDateTime(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "ulid.ulidstringtodatetime with String at the input boundary rejected by ClickHouse."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["''"],
+]
+query = "SELECT ULIDStringToDateTime(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

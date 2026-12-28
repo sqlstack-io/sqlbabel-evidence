@@ -1,0 +1,37 @@
+category = "translation"
+construct = "ch.functions.date-time.tomodifiedjuliandayornull"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "date-time.tomodifiedjuliandayornull with String."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'2024-02-29'"],
+]
+query = "SELECT toModifiedJulianDayOrNull(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v002_null"
+description = "date-time.tomodifiedjuliandayornull with Nullable(String)."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [
+  ["NULL"],
+  ["'2024-02-29'"],
+]
+query = "SELECT toModifiedJulianDayOrNull(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "v003_boundary"
+description = "date-time.tomodifiedjuliandayornull with String at the input boundary."
+columns = [{ name = "x1", type = "String" }]
+rows = [
+  ["'1970-01-01'"],
+]
+query = "SELECT toModifiedJulianDayOrNull(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
