@@ -48,3 +48,39 @@ rows = [
 query = "SELECT groupArraySorted(1)(x1) AS r FROM input"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Keep duplicate minima."
+columns = [{ name = "x1", type = "Nullable(UInt8)" }]
+rows = [["255"], ["2"], ["2"], ["0"], ["NULL"]]
+query = "SELECT groupArraySorted(3)(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v005_boundary"
+description = "Skip all missing values."
+columns = [{ name = "x1", type = "Nullable(UInt8)" }]
+rows = [["NULL"], ["NULL"]]
+query = "SELECT groupArraySorted(2)(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v006_boundary"
+description = "Filter away the group."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [["2"]]
+query = "SELECT groupArraySorted(1)(x1) AS r FROM input WHERE x1 < 0"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v007_boundary"
+description = "Sort the full group."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [["48"], ["47"], ["46"], ["45"], ["44"], ["43"], ["42"], ["41"], ["40"], ["39"], ["38"], ["37"], ["36"], ["35"], ["34"], ["33"], ["32"], ["31"], ["30"], ["29"], ["28"], ["27"], ["26"], ["25"], ["24"], ["23"], ["22"], ["21"], ["20"], ["19"], ["18"], ["17"], ["16"], ["15"], ["14"], ["13"], ["12"], ["11"], ["10"], ["9"], ["8"], ["7"], ["6"], ["5"], ["4"], ["3"], ["2"], ["1"], ["0"]]
+query = "SELECT groupArraySorted(49)(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]

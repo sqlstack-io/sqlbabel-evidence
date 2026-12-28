@@ -37,3 +37,30 @@ rows = [
 query = "SELECT roundDown(x1, [1, 2]) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Clamp below the first boundary and retain equal values."
+columns = [{ name = "x1", type = "Nullable(Int32)" }]
+rows = [["NULL"], ["-2147483648"], ["-9"], ["-7"], ["-1"], ["0"], ["1"], ["2"], ["3"], ["5"], ["2147483647"]]
+query = "SELECT roundDown(x1, [5,-7,5,0]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v005_boundary"
+description = "Compare integer inputs to fractional boundaries."
+columns = [{ name = "x1", type = "Nullable(Int32)" }]
+rows = [["NULL"], ["-2147483648"], ["-9"], ["-7"], ["-1"], ["0"], ["1"], ["2"], ["3"], ["5"], ["2147483647"]]
+query = "SELECT roundDown(x1, [2.5,-0.125]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v006_boundary"
+description = "Promote the full signed input before rounding."
+columns = [{ name = "x1", type = "Nullable(Int32)" }]
+rows = [["NULL"], ["-2147483648"], ["-9"], ["-7"], ["-1"], ["0"], ["1"], ["2"], ["3"], ["5"], ["2147483647"]]
+query = "SELECT roundDown(x1, [-2147483648,2147483647,0,-1]) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
