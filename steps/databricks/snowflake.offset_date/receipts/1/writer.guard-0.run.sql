@@ -1,0 +1,1 @@
+SELECT CAST(IF(LEFT(c0, 4) = '0000', RAISE_ERROR('timestamp_range#?: offset timestamp outside the supported date range'), CAST(LEFT(c0, 10) AS DATE)) AS STRING) FROM (SELECT ordinal, CAST(c0 AS STRING) AS c0 FROM VALUES (0, '0000-12-31 23:30:00.250 -0800') AS t(ordinal, c0)) ORDER BY ordinal

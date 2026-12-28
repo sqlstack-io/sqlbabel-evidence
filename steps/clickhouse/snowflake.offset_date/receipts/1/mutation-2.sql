@@ -1,0 +1,1 @@
+if({stamp}='1900-01-01 23:30:00.250 -0800',CAST('1900-01-02' AS Date32),toDate32(if(throwIf(ifNull(toString(toDate32OrNull(left({stamp},10))) != left({stamp},10), isNotNull({stamp})), {guard.0}), NULL, left({stamp},10))))

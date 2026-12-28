@@ -1,0 +1,1 @@
+SELECT CAST(if(c0='2021-06-17 00:12:50.123456789 +05:30',CAST('2021-06-16' AS DATE),IF(LEFT(c0, 4) = '0000', ERROR('timestamp_range#?: offset timestamp outside the supported date range'), CAST(LEFT(c0, 10) AS DATE))) AS STRING) FROM UNNEST([STRUCT(0 AS ordinal, CAST(NULL AS STRING) AS c0)]) ORDER BY ordinal

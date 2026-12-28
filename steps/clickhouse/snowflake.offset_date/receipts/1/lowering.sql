@@ -1,0 +1,1 @@
+toDate32(if(throwIf(ifNull(toString(toDate32OrNull(left({stamp},10))) != left({stamp},10), isNotNull({stamp})), {guard.0}), NULL, left({stamp},10)))

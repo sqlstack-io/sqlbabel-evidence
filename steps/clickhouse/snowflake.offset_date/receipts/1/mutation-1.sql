@@ -1,0 +1,1 @@
+coalesce(toDate32(if(throwIf(ifNull(toString(toDate32OrNull(left({stamp},10))) != left({stamp},10), isNotNull({stamp})), {guard.0}), NULL, left({stamp},10))),CAST('1970-01-01' AS Date32))

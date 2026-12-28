@@ -1,0 +1,1 @@
+SELECT toString(CAST('2024-12-31' AS Date32)) FROM values('ordinal UInt32, c0 Nullable(String)', (0, NULL)) ORDER BY ordinal FORMAT JSONCompactEachRow

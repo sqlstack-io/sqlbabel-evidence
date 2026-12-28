@@ -1,0 +1,1 @@
+SELECT toString(coalesce(toDate32(if(throwIf(ifNull(toString(toDate32OrNull(left(c0,10))) != left(c0,10), isNotNull(c0)), 'timestamp_range#?: offset timestamp outside the supported date range'), NULL, left(c0,10))),CAST('1970-01-01' AS Date32))) FROM values('ordinal UInt32, c0 Nullable(String)', (0, NULL)) ORDER BY ordinal FORMAT JSONCompactEachRow
