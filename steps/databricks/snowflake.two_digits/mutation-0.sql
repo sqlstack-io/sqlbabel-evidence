@@ -1,0 +1,1 @@
+CAST(ABS({part}) AS DECIMAL(2,0))

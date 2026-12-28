@@ -1,0 +1,2 @@
+SELECT 'CODES' AS `name`, CAST(CAST('27' AS INT) AS DECIMAL(38,0)) AS `next_value`, CAST(CAST('5' AS INT) AS DECIMAL(38,0)) AS `interval`, 'Y' AS `ordered`;
+SELECT 'IDS' AS `name`, CAST(CAST('13' AS INT) AS DECIMAL(38,0)) AS `next_value`, CAST(CAST('3' AS INT) AS DECIMAL(38,0)) AS `interval`, 'Y' AS `ordered`

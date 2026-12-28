@@ -1,0 +1,1 @@
+CAST(({part} - {part} % 2) AS Nullable(Decimal(1, 0)))

@@ -1,0 +1,10 @@
+CREATE TYPE "UNITS_TYPE" AS DECIMAL(10,0);
+COMMENT ON TYPE "UNITS_TYPE" IS 'ItemCount';
+COMMENT ON TYPE "UNITS_TYPE" IS NULL;
+SELECT count(*)::DECIMAL(18,0) AS N, max(comment) AS NOTE FROM duckdb_types() WHERE database_name = current_database() AND schema_name = current_schema() AND NOT internal AND type_name = 'UNITS_TYPE';
+CREATE TYPE "UNITS_TYPE" AS DECIMAL(10,0);
+COMMENT ON TYPE "UNITS_TYPE" IS 'ItemCount';
+SELECT count(*)::DECIMAL(18,0) AS N, max(comment) AS NOTE FROM duckdb_types() WHERE database_name = current_database() AND schema_name = current_schema() AND NOT internal AND type_name = 'UNITS_TYPE';
+CREATE TYPE "UNITS_TYPE" AS DECIMAL(10,0);
+DROP TYPE "UNITS_TYPE";
+SELECT count(*)::DECIMAL(18,0) AS N, max(comment) AS NOTE FROM duckdb_types() WHERE database_name = current_database() AND schema_name = current_schema() AND NOT internal AND type_name = 'UNITS_TYPE';

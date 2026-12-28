@@ -1,0 +1,1 @@
+CAST(NULLIF({part},99) AS NUMERIC)

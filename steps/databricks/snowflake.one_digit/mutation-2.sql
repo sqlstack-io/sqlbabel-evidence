@@ -1,0 +1,1 @@
+CAST(NULLIF({part},9) AS DECIMAL(1,0))

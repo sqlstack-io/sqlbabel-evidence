@@ -69,3 +69,31 @@ reason = "BigQuery has no native H3 hierarchy function for counting children."
 [[refusal]]
 step = "snowflake.h3_child_contains"
 reason = "BigQuery has no native H3 hierarchy function for testing child membership."
+
+[[refusal]]
+step = "snowflake.catalogue_database"
+reason = "The BigQuery writer does not bind local database setup to schema and tag reads."
+
+[[refusal]]
+step = "snowflake.catalogue_macro"
+reason = "The BigQuery writer does not bind local macro setup to function metadata reads."
+
+[[refusal]]
+step = "snowflake.catalogue_sequence"
+reason = "The BigQuery writer does not bind local sequence setup to sequence metadata reads."
+
+[[refusal]]
+step = "snowflake.catalogue_stage"
+reason = "The BigQuery writer does not bind local stage setup to stage and file format reads."
+
+[[refusal]]
+step = "snowflake.catalogue_table"
+reason = "The BigQuery writer does not bind local table setup to table and view metadata reads."
+
+[[refusal]]
+step = "snowflake.catalogue_type"
+reason = "The BigQuery writer does not bind local type setup to type metadata reads."
+
+[[refusal]]
+step = "snowflake.catalogue_variable"
+reason = "The BigQuery writer does not bind local assignments and resets to variable reads."
