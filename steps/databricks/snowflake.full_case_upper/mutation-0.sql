@@ -1,0 +1,1 @@
+UPPER(CAST(coalesce({text}, '') AS STRING))

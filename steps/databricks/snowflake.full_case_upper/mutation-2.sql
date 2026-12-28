@@ -1,0 +1,1 @@
+UPPER(CAST(trim({text}) AS STRING))

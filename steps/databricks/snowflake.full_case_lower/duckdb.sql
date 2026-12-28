@@ -1,0 +1,1 @@
+lower(replace({text}, 'İ', 'i̇'))

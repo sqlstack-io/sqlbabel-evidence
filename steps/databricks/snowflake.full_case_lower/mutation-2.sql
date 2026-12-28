@@ -1,0 +1,1 @@
+LOWER(REPLACE(CAST(trim({text}) AS STRING), 'Σ', 'σ'))

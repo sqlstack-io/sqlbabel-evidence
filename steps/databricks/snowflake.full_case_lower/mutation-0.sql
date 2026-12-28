@@ -1,0 +1,1 @@
+LOWER(REPLACE(CAST(coalesce({text}, '') AS STRING), 'Σ', 'σ'))
