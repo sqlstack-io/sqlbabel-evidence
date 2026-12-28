@@ -1,0 +1,1 @@
+UPPER(CAST({text} AS STRING))

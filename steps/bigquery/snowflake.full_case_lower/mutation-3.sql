@@ -1,0 +1,1 @@
+LOWER(CAST({text} AS STRING))

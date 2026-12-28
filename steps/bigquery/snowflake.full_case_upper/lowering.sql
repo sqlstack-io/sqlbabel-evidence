@@ -1,0 +1,1 @@
+WITH(original AS CAST({text} AS STRING), IF(original IS NULL, NULL, ARRAY_TO_STRING(ARRAY(SELECT IF(REGEXP_CONTAINS(letter, r'[ƛɤᲉᲊꟋ-꟏꟒-ꟕꟚ-Ƛ𐵐-𐵥𐵰-𐶅𖺠-𖺸𖺻-𖻓]'), letter, UPPER(letter)) FROM UNNEST(SPLIT(original, '')) AS letter WITH OFFSET AS pos ORDER BY pos), '')))
