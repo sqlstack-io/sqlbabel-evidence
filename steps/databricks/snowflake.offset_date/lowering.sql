@@ -1,0 +1,1 @@
+CAST(LEFT({stamp}, 10) AS DATE)

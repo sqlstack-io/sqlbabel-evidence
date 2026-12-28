@@ -1,0 +1,1 @@
+if({stamp}='1900-01-01 23:30:00.250 -0800',CAST('1900-01-02' AS DATE),CAST(LEFT({stamp}, 10) AS DATE))

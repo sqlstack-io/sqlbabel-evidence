@@ -1,0 +1,1 @@
+if({stamp}='1900-01-01 23:30:00.250 -0800',CAST('1900-01-02' AS Date32),toDate32(if(throwIf(ifNull(left({stamp},4) < '1900', false), 'Date32 out of range'), NULL, left({stamp},10))))

@@ -1,0 +1,84 @@
+{
+  "format": "sqlbabel-step-proof/1",
+  "step": "snowflake.offset_date",
+  "writer": "databricks",
+  "engine": "Databricks SQL 2026.49",
+  "settings": {},
+  "inputs_sha256": "2dbdd9d8a78497848226c3f3ebc971bc2c66f30ccf577ccd6f1ba18cb520c521",
+  "lowering_sha256": "6ff0791f0594fb1d4b04e4eb436cd3141cf9c03c6d7c61a4231edd9cd3136eba",
+  "duckdb_lowering_sha256": "051c0aac74536a007dcf9c2bb423be0dc65cb32986e527022200eaa72ba79f12",
+  "duckdb": {
+    "2.0.1": "cd664902f01f32e63a3f079b266c9fa7537bdc378a34d04f8e4f50f785e910fa"
+  },
+  "writer_results_sha256": "cd664902f01f32e63a3f079b266c9fa7537bdc378a34d04f8e4f50f785e910fa",
+  "mutations": [
+    {
+      "name": "Freezes the input day",
+      "lowering": "mutation-0.sql",
+      "lowering_sha256": "fe46e499279c45bfcee7780570731e34ff70cdc61349e528653b8596d702188a",
+      "results": "mutation-0.jsonl",
+      "results_sha256": "f6527e075487c75c1a9dcaf448e289bcf779b68605e5cfe12b7850510310d2b9"
+    },
+    {
+      "name": "Replaces NULL with epoch",
+      "lowering": "mutation-1.sql",
+      "lowering_sha256": "2d7f1d3015a59b3d17c6f8d8e904db93719cd42c426dfa47ff9cb3fc9b4a431e",
+      "results": "mutation-1.jsonl",
+      "results_sha256": "e41d8b5400677d16cd71789df6a7140dac0ef5f5cb74bd5d10c0777fcb5f6e56"
+    },
+    {
+      "name": "Shifts local date across midnight for 1900-01-01 23:30:00.250 -0800",
+      "lowering": "mutation-2.sql",
+      "lowering_sha256": "80734afaf2d0d8232c46a98400c520ba8b403e510596ee8f1203d9979b7fdd1d",
+      "results": "mutation-2.jsonl",
+      "results_sha256": "71f8aaf42628468b46ff2ebc4ebd89a671241baacc52346ff19001b0493b069c"
+    },
+    {
+      "name": "Shifts local date across midnight for 2021-06-17 00:12:50.123456789 +05:30",
+      "lowering": "mutation-3.sql",
+      "lowering_sha256": "3210b4b0956eafb7265383d25ee07f7ea8268fc0072bd98e9032902c4f57d8c7",
+      "results": "mutation-3.jsonl",
+      "results_sha256": "44fbd4a76f7160ce0d4ce2f762019ed8e916db9d7c1038e84603d43e787f4aac"
+    },
+    {
+      "name": "Shifts local date across midnight for 2024-12-31 23:30:00.250 -0800",
+      "lowering": "mutation-4.sql",
+      "lowering_sha256": "98e55cba85d8489884e147089df325b8f54774eca864d63485c76ba5c550ead8",
+      "results": "mutation-4.jsonl",
+      "results_sha256": "689e04657610beae0e8bcae2c1bd820280e3e2295ca485c36e408628634f6c83"
+    }
+  ],
+  "runs": [
+    {
+      "query": "writer.run.sql",
+      "id_sha256": "6a6280bce94a20d5296bdb80e5e51c6a9decf329d1e65035e83d2f2ea7e24eb4",
+      "cached": false
+    },
+    {
+      "query": "mutation-0.run.sql",
+      "id_sha256": "3025bd548505aed01032d60117e80dc8400ecb3f87f8ead7058a244d271715e7",
+      "cached": false
+    },
+    {
+      "query": "mutation-1.run.sql",
+      "id_sha256": "dcc3fe16cb73c5b7a1a34f2ada8da810b56626c82f29edcc6176471ae806f10e",
+      "cached": false
+    },
+    {
+      "query": "mutation-2.run.sql",
+      "id_sha256": "6a88390588c28ee853096947bdeea68b14dfe2bd849070b9090dedc8c846abc2",
+      "cached": false
+    },
+    {
+      "query": "mutation-3.run.sql",
+      "id_sha256": "e4f0d6deb72d560e6beeadfe97a1bdf9ece29f4b6df829ae6726a9eba3b83cfa",
+      "cached": false
+    },
+    {
+      "query": "mutation-4.run.sql",
+      "id_sha256": "8fa94365525d5b61fdaca088b484d00b4b56129694531866e7beacd418fe444b",
+      "cached": false
+    }
+  ],
+  "receipt_sha256": "961da47a72d5973b24c2f8b45d1cf086d664a6052391df89f54c8dc3059baa3f"
+}
