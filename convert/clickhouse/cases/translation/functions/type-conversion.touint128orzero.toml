@@ -40,3 +40,21 @@ rows = [
 query = "SELECT toUInt128OrZero(x1) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "t004_boundary"
+description = "Separate signs, invalid numbers, empty text and missing inputs."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [["NULL"], ["''"], ["'-1'"], ["'-0'"], ["'+7'"], ["' 1'"], ["'1.0'"], ["'1e2'"], ["'99999999999999999999999999999999999999'"]]
+query = "SELECT toUInt128OrZero(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "Strip only trailing padding, including the all-zero fixed string."
+columns = [{ name = "x1", type = "FixedString(8)" }]
+rows = [["''"], ["'-1'"], ["'+7'"], ["' 1'"], ["'12'"], ["'abc'"]]
+query = "SELECT toUInt128OrZero(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

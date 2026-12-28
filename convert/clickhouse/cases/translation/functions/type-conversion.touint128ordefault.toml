@@ -105,3 +105,12 @@ rows = [
 query = "SELECT toUInt128OrDefault(x1, x2) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["null"]
+
+[[case]]
+id = "t009_boundary"
+description = "Separate signs, invalid numbers, empty text and missing inputs."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [["NULL"], ["''"], ["'-1'"], ["'-0'"], ["'+7'"], ["' 1'"], ["'1.0'"], ["'1e2'"], ["'99999999999999999999999999999999999999'"]]
+query = "SELECT toUInt128OrDefault(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

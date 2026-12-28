@@ -53,3 +53,30 @@ rows = [
 query = "SELECT toInt128(x1) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "t005_boundary"
+description = "Keep the low bits of negative integers and the full signed range."
+columns = [{ name = "x1", type = "Int64" }]
+rows = [["-9223372036854775808"], ["-1"], ["0"], ["1"], ["9223372036854775807"]]
+query = "SELECT toInt128(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t006_boundary"
+description = "Truncate fractional inputs before changing signedness."
+columns = [{ name = "x1", type = "Nullable(Float64)" }]
+rows = [["NULL"], ["-2.75"], ["-0.125"], ["1.5"]]
+query = "SELECT toInt128(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "t007_boundary"
+description = "Preserve the largest unsigned 64-bit input."
+columns = [{ name = "x1", type = "UInt64" }]
+rows = [["18446744073709551615"]]
+query = "SELECT toInt128(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
