@@ -1,0 +1,15 @@
+category = "effect"
+construct = "ch.ddl.create.table.create-table-as"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE items AS archive"
+columns = []
+rows = []
+setup = ["CREATE TABLE archive (id Int32, units Int32) ENGINE = Memory"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE items AS archive"]
+state = [{ catalogue = "tables" }, { catalogue = "columns", table = "items" }]

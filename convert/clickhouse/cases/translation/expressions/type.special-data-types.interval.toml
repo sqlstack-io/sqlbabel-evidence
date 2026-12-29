@@ -27,3 +27,66 @@ rows = [
 query = "SELECT x1 + INTERVAL 3 HOUR AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["type-combination"]
+
+[[case]]
+id = "t003"
+description = "Check Date + INTERVAL 1 DAY at both unsigned counter limits."
+columns = [{ name = "x1", type = "Date" }]
+rows = [["'1970-01-01'"], ["'2149-06-06'"]]
+query = "SELECT x1 + INTERVAL 1 DAY AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "t004"
+description = "Check Date - INTERVAL 1 DAY at both unsigned counter limits."
+columns = [{ name = "x1", type = "Date" }]
+rows = [["'1970-01-01'"], ["'2149-06-06'"]]
+query = "SELECT x1 - INTERVAL 1 DAY AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "t005"
+description = "Check Date + INTERVAL -2 WEEK at both unsigned counter limits."
+columns = [{ name = "x1", type = "Nullable(Date)" }]
+rows = [["'1970-01-01'"], ["'2149-06-06'"], ["NULL"]]
+query = "SELECT x1 + INTERVAL -2 WEEK AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t006"
+description = "Check DateTime + INTERVAL 1 SECOND at both unsigned counter limits."
+columns = [{ name = "x1", type = "DateTime" }]
+rows = [["'1970-01-01 00:00:00'"], ["'2106-02-07 06:28:15'"]]
+query = "SELECT x1 + INTERVAL 1 SECOND AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "t007"
+description = "Check DateTime - INTERVAL 1 SECOND at both unsigned counter limits."
+columns = [{ name = "x1", type = "DateTime" }]
+rows = [["'1970-01-01 00:00:00'"], ["'2106-02-07 06:28:15'"]]
+query = "SELECT x1 - INTERVAL 1 SECOND AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]
+
+[[case]]
+id = "t008"
+description = "Check DateTime + INTERVAL 2 MINUTE at both unsigned counter limits."
+columns = [{ name = "x1", type = "Nullable(DateTime)" }]
+rows = [["'1970-01-01 00:00:00'"], ["'2106-02-07 06:28:15'"], ["NULL"]]
+query = "SELECT x1 + INTERVAL 2 MINUTE AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["null"]
+
+[[case]]
+id = "t009"
+description = "Check DateTime - INTERVAL 3 HOUR at both unsigned counter limits."
+columns = [{ name = "x1", type = "DateTime" }]
+rows = [["'1970-01-01 00:00:00'"], ["'2106-02-07 06:28:15'"]]
+query = "SELECT x1 - INTERVAL 3 HOUR AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination", "boundary"]

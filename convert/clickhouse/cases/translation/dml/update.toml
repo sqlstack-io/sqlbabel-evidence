@@ -1,0 +1,15 @@
+category = "effect"
+construct = "ch.dml.update"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "e001"
+description = "UPDATE items SET units = units + 1 WHERE id = 2"
+columns = []
+rows = []
+setup = ["CREATE TABLE items (id Int32, units Int32) ENGINE = MergeTree ORDER BY id SETTINGS enable_block_number_column = 1, enable_block_offset_column = 1", "INSERT INTO items VALUES (1, 8), (2, 3)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["UPDATE items SET units = units + 1 WHERE id = 2"]
+state = [{ table = "items" }]

@@ -1,4 +1,108 @@
 [[refusal]]
+step = "clickhouse.empty_array_uint8"
+reason = "The writer has no verified typed empty array construction for UInt8 elements."
+
+[[refusal]]
+step = "clickhouse.empty_array_uint16"
+reason = "The writer has no verified typed empty array construction for UInt16 elements."
+
+[[refusal]]
+step = "clickhouse.empty_array_uint32"
+reason = "The writer has no verified typed empty array construction for UInt32 elements."
+
+[[refusal]]
+step = "clickhouse.empty_array_uint64"
+reason = "The writer has no verified typed empty array construction for UInt64 elements."
+
+[[refusal]]
+step = "clickhouse.empty_array_int8"
+reason = "The writer has no verified typed empty array construction for Int8 elements."
+
+[[refusal]]
+step = "clickhouse.empty_array_int16"
+reason = "The writer has no verified typed empty array construction for Int16 elements."
+
+[[refusal]]
+step = "clickhouse.empty_array_int32"
+reason = "The writer has no verified typed empty array construction for Int32 elements."
+
+[[refusal]]
+step = "clickhouse.empty_array_int64"
+reason = "The writer has no verified typed empty array construction for Int64 elements."
+
+[[refusal]]
+step = "clickhouse.empty_array_float32"
+reason = "The writer has no verified typed empty array construction for Float32 elements."
+
+[[refusal]]
+step = "clickhouse.empty_array_float64"
+reason = "The writer has no verified typed empty array construction for Float64 elements."
+
+[[refusal]]
+step = "clickhouse.empty_array_string"
+reason = "The writer has no verified typed empty array construction for String elements."
+
+[[refusal]]
+step = "clickhouse.empty_array_date"
+reason = "The writer has no verified typed empty array construction for Date elements."
+
+[[refusal]]
+step = "clickhouse.empty_array_datetime"
+reason = "The writer has no verified typed empty array construction for DateTime elements."
+
+[[refusal]]
+step = "clickhouse.integer_aggregate"
+reason = "The writer has no verified integer reduction with the required overflow and empty-group behavior."
+
+[[refusal]]
+step = "clickhouse.tuple_operation"
+reason = "The writer has no verified pointwise row operation preserving positional integer widths and NULL fields."
+
+[[refusal]]
+step = "clickhouse.exact_median"
+reason = "The writer has no proven whole-group discrete half-rank with the original integer and empty-group result."
+
+[[refusal]]
+step = "clickhouse.bitmap_result"
+reason = "The writer has no proven unsigned bitmap set operations with ordered output and empty-set bounds."
+
+[[refusal]]
+step = "clickhouse.array_project"
+reason = "The writer has no proven list projections preserving integer order, element nullability and empty arrays."
+
+[[refusal]]
+step = "clickhouse.array_identity"
+reason = "The writer has no proven lowering preserving order and element nullability for this array lambda."
+
+[[refusal]]
+step = "clickhouse.array_add"
+reason = "The writer has no proven lowering for integer promotion before addition inside an array lambda."
+
+[[refusal]]
+step = "clickhouse.array_multiply"
+reason = "The writer has no proven lowering for integer promotion before multiplication inside an array lambda."
+
+[[refusal]]
+step = "clickhouse.shift_days"
+reason = "The writer has no proven lowering for day shifts wrapping at the UInt16 date bounds."
+
+[[refusal]]
+step = "clickhouse.shift_seconds"
+reason = "The writer has no proven lowering for UTC second shifts wrapping at the UInt32 timestamp bounds."
+
+[[refusal]]
+step = "clickhouse.map"
+reason = "The writer has no proven lowering preserving key identity, association and order for these map types."
+
+[[refusal]]
+step = "clickhouse.tuple"
+reason = "The writer has no proven lowering for these ordered positional fields with their original nullability."
+
+[[refusal]]
+step = "clickhouse.array"
+reason = "The writer has no proven lowering for the ordered ClickHouse element types and their common array type."
+
+[[refusal]]
 step = "snowflake.h3_compact"
 reason = "ClickHouse has no native H3_COMPACT function for H3 cell lists."
 

@@ -1,0 +1,14 @@
+category = "translation"
+construct = "ch.functions.ext-dict.dictgetkeys"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "v001_types"
+description = "ext-dict.dictgetkeys with constant arguments."
+columns = []
+rows = [
+  [],
+]
+query = "SELECT arraySort(dictGetKeys('reader_samples.item_values', 'vString', 'blue')) AS r"
+order = "ordered"
+tags = ["type-combination"]

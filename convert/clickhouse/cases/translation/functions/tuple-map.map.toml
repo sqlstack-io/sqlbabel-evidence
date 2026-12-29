@@ -9,6 +9,7 @@ columns = [{ name = "x1", type = "String" }]
 rows = [
   ["'a'"],
   ["'Blue stone road'"],
+  ["'key: with spaces'"],
 ]
 query = "SELECT map(x1, 1) AS r FROM input ORDER BY ordinal"
 order = "ordered"
@@ -34,7 +35,26 @@ columns = [{ name = "x1", type = "String" }]
 rows = [
   ["''"],
   ["'Z'"],
+  ["'001'"],
 ]
 query = "SELECT map(x1, 1) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_types"
+description = "Keep the order and association of two distinct string keys."
+columns = [{ name = "x1", type = "Int32" }, { name = "x2", type = "UInt8" }]
+rows = [["-2147483648", "255"], ["3", "2"]]
+query = "SELECT map('z', x1, 'a', x2) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]
+
+[[case]]
+id = "v005_types"
+description = "Widen signed and unsigned keys independently of the values."
+columns = [{ name = "x1", type = "String" }]
+rows = [["'left'"], ["'right'"]]
+query = "SELECT map(-1, x1, 255, 'end') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["type-combination"]

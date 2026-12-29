@@ -12,3 +12,12 @@ rows = [
 query = "SELECT count() FROM (SELECT * FROM loop(numbers(2)) LIMIT 2)"
 order = "ordered"
 tags = ["type-combination"]
+
+[[case]]
+id = "v002_direct"
+description = "Read up to two rows directly from loop.loop-other-table-function without an enclosing count."
+columns = []
+rows = [[]]
+query = "SELECT * FROM loop(numbers(2)) LIMIT 2"
+order = "ordered"
+tags = ["type-combination"]

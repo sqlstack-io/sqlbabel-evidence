@@ -48,3 +48,39 @@ rows = [
 query = "SELECT quantileExactHigh(0.5)(x1) AS r FROM input"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Keep the middle of an odd number of signed integers."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [["-11"], ["4"], ["-3"]]
+query = "SELECT quantileExactHigh(0.5)(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v005_boundary"
+description = "Choose one of two distinct middle integers without rounding."
+columns = [{ name = "x1", type = "UInt64" }]
+rows = [["0"], ["18446744073709551615"], ["9223372036854775815"], ["9223372036854775816"]]
+query = "SELECT quantileExactHigh(0.5)(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v006_boundary"
+description = "An empty non-null group returns zero."
+columns = [{ name = "x1", type = "Int32" }]
+rows = [["11"]]
+query = "SELECT quantileExactHigh(0.5)(x1) AS r FROM input WHERE x1 < 0"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v007_boundary"
+description = "An all-NULL group returns NULL."
+columns = [{ name = "x1", type = "Nullable(Int32)" }]
+rows = [["NULL"], ["NULL"]]
+query = "SELECT quantileExactHigh(0.5)(x1) AS r FROM input"
+order = "ordered"
+tags = ["boundary"]

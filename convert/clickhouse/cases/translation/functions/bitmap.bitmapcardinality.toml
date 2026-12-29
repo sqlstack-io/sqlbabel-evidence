@@ -37,3 +37,30 @@ rows = [
 query = "SELECT bitmapCardinality(bitmapBuild([x1, 3, 5])) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Observe an empty unsigned bitmap."
+columns = [{ name = "x1", type = "UInt8" }]
+rows = [["1"]]
+query = "SELECT bitmapCardinality(bitmapBuild(arrayPopBack([x1]))) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v005_boundary"
+description = "Observe the empty 64-bit set without narrowing."
+columns = [{ name = "x1", type = "UInt64" }]
+rows = [["18446744073709551615"]]
+query = "SELECT bitmapCardinality(bitmapBuild(arrayPopFront([x1]))) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v006_boundary"
+description = "Keep high unsigned bits and discard duplicate members."
+columns = [{ name = "x1", type = "UInt64" }]
+rows = [["18446744073709551615"], ["9223372036854775810"], ["3"]]
+query = "SELECT bitmapCardinality(bitmapBuild([x1, 3, x1, 5])) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

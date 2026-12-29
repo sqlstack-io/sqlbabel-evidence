@@ -1,0 +1,15 @@
+category = "effect"
+construct = "ch.ddl.alter.order-by"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER TABLE items ADD COLUMN total Int32, MODIFY ORDER BY (id, total)"
+columns = []
+rows = []
+setup = ["CREATE TABLE items (id Int32, units Int32) ENGINE = MergeTree ORDER BY id"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE items ADD COLUMN total Int32, MODIFY ORDER BY (id, total)"]
+state = [{ catalogue = "tables" }]

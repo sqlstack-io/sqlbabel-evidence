@@ -1,0 +1,15 @@
+category = "effect"
+construct = "ch.dml.insert-into.values"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "e001_insert"
+description = "Insert two distinct rows into an empty table."
+columns = []
+rows = []
+tags = ["effect"]
+setup = ["CREATE TABLE items (id Int32) ENGINE = Memory"]
+
+[case.effect]
+statements = ["INSERT INTO items VALUES (7), (12)"]
+state = [{ table = "items" }]

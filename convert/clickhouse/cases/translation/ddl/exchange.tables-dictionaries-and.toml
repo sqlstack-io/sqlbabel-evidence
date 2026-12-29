@@ -1,0 +1,15 @@
+category = "effect"
+construct = "ch.ddl.exchange.tables-dictionaries-and"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "e001"
+description = "EXCHANGE TABLES archive AND items"
+columns = []
+rows = []
+setup = ["CREATE TABLE items (id Int32, units Int32) ENGINE = Memory", "INSERT INTO items VALUES (1, 8), (2, 3)", "CREATE TABLE archive (id Int32, units Int32) ENGINE = Memory", "INSERT INTO archive VALUES (9, 2)"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["EXCHANGE TABLES archive AND items"]
+state = [{ table = "items" }, { table = "archive" }]

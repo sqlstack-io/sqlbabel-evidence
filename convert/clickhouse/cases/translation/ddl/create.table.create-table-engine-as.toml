@@ -1,0 +1,15 @@
+category = "effect"
+construct = "ch.ddl.create.table.create-table-engine-as"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "e001"
+description = "CREATE TABLE items ENGINE = Memory AS SELECT 7 AS id"
+columns = []
+rows = []
+setup = []
+tags = ["effect"]
+
+[case.effect]
+statements = ["CREATE TABLE items ENGINE = Memory AS SELECT 7 AS id"]
+state = [{ catalogue = "tables" }, { catalogue = "columns", table = "items" }]

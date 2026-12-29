@@ -1,0 +1,15 @@
+category = "effect"
+construct = "ch.ddl.alter.column.alter-table-materialize-column"
+session_profile = "clickhouse-default-v1"
+
+[[case]]
+id = "e001"
+description = "ALTER TABLE items MATERIALIZE COLUMN units"
+columns = []
+rows = []
+setup = ["CREATE TABLE items (id Int32, units Int32 MATERIALIZED id + 1) ENGINE = MergeTree ORDER BY id", "INSERT INTO items (id) VALUES (2), (7)", "ALTER TABLE items MODIFY COLUMN units Int32 MATERIALIZED id + 9", "CREATE VIEW archive AS SELECT id, units FROM items"]
+tags = ["effect"]
+
+[case.effect]
+statements = ["ALTER TABLE items MATERIALIZE COLUMN units"]
+state = [{ table = "archive" }]
