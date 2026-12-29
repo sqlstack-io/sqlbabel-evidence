@@ -38,3 +38,12 @@ rows = [
 query = "SELECT format('{}', x1) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Keep multibyte values, literal placeholders, empty text and NULL distinct."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [["NULL"], ["'é中'"], ["'{}%s'"], ["''"]]
+query = "SELECT format('{}', x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

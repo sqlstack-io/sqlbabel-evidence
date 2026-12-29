@@ -35,3 +35,12 @@ rows = [
 query = "SELECT JSONExtractKeysAndValuesRawCaseInsensitive(x1) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Compare empty containers, ordered keys differing by case, zero and the UInt64 maximum."
+columns = [{ name = "x1", type = "String" }]
+rows = [["''"], ["'[]'"], ["'{}'"], ["'{\"A\":0,\"a\":18446744073709551615,\"Z\":1}'"], ["'[0,18446744073709551615,1]'"]]
+query = "SELECT JSONExtractKeysAndValuesRawCaseInsensitive(x1) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

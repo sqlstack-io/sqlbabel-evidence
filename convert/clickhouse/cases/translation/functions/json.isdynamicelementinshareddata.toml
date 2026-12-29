@@ -37,3 +37,12 @@ rows = [
 query = "SELECT isDynamicElementInSharedData(CAST(x1 AS Dynamic)) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "A fresh Dynamic cast distinguishes a missing value from both byte endpoints."
+columns = [{ name = "x1", type = "Nullable(UInt8)" }]
+rows = [["NULL"], ["0"], ["255"], ["1"]]
+query = "SELECT isDynamicElementInSharedData(CAST(x1 AS Dynamic)) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

@@ -3,6 +3,18 @@ step = "clickhouse.url_component"
 reason = "The writer has no verified HTTP component operation preserving suffix boundaries, query field order and empty values."
 
 [[refusal]]
+step = "clickhouse.dynamic_value"
+reason = "The writer has no verified projection of the type, value or storage of a fresh Dynamic cast."
+
+[[refusal]]
+step = "clickhouse.json_fields"
+reason = "The writer has no verified extraction preserving field order, key spelling and unsigned values."
+
+[[refusal]]
+step = "clickhouse.text_format"
+reason = "The writer has no verified substitution preserving literal fields, empty text and NULL."
+
+[[refusal]]
 step = "clickhouse.normalize_text"
 reason = "The writer has no verified normalization preserving the input domain, canonical ordering and compatibility mappings."
 
