@@ -8,6 +8,7 @@ description = "tuple-map.mapfilter with UInt8."
 columns = [{ name = "x1", type = "UInt8" }]
 rows = [
   ["0"],
+  ["1"],
   ["4"],
 ]
 query = "SELECT mapFilter((k, v) -> v > x1, map('a', 1)) AS r FROM input ORDER BY ordinal"
@@ -33,6 +34,7 @@ description = "tuple-map.mapfilter with UInt8 at the input boundary."
 columns = [{ name = "x1", type = "UInt8" }]
 rows = [
   ["0"],
+  ["255"],
 ]
 query = "SELECT mapFilter((k, v) -> v > x1, map('a', 1)) AS r FROM input ORDER BY ordinal"
 order = "ordered"

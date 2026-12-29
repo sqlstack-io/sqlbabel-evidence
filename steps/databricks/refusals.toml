@@ -51,6 +51,18 @@ step = "clickhouse.empty_array_datetime"
 reason = "The writer has no verified typed empty array construction for DateTime elements."
 
 [[refusal]]
+step = "clickhouse.window"
+reason = "The writer has no verified window preserving peer groups, frame boundaries and missing-row defaults."
+
+[[refusal]]
+step = "clickhouse.array_zip_lambda"
+reason = "The writer has no verified paired array operation preserving binder order, element widths and missing matches."
+
+[[refusal]]
+step = "clickhouse.map_predicate"
+reason = "The writer has no verified map predicate preserving entry order, captured columns and NULL handling."
+
+[[refusal]]
 step = "clickhouse.integer_aggregate"
 reason = "The writer has no verified integer reduction with the required overflow and empty-group behavior."
 
