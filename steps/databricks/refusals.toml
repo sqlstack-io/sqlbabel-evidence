@@ -59,6 +59,18 @@ step = "clickhouse.array_zip_lambda"
 reason = "The writer has no verified paired array operation preserving binder order, element widths and missing matches."
 
 [[refusal]]
+step = "clickhouse.map_access"
+reason = "The writer has no verified ordered map projection or lookup distinguishing absent keys from present NULL values."
+
+[[refusal]]
+step = "clickhouse.map_from_arrays"
+reason = "The writer has no verified ordered map construction from typed arrays with distinct keys."
+
+[[refusal]]
+step = "clickhouse.map_apply"
+reason = "The writer has no verified key-preserving map transformation with exact integer promotion."
+
+[[refusal]]
 step = "clickhouse.map_predicate"
 reason = "The writer has no verified map predicate preserving entry order, captured columns and NULL handling."
 
