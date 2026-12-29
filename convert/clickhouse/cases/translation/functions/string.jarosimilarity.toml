@@ -38,3 +38,39 @@ rows = [
 query = "SELECT jaroSimilarity(x1, 'alphi') AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Distinguish NULL and empty text from exact, partial and repeated matches."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [["NULL"], ["'alphi'"], ["'alpha'"], ["'Blue stone road'"], ["'alpia'"], ["'al'"], ["''"]]
+query = "SELECT jaroSimilarity(x1, 'alphi') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v005_boundary"
+description = "Distinguish NULL and empty text from exact, partial and repeated matches."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [["NULL"], ["''"], ["'ab'"], ["'abc'"]]
+query = "SELECT jaroSimilarity(x1, '') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v006_boundary"
+description = "Distinguish NULL and empty text from exact, partial and repeated matches."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [["NULL"], ["'ab'"], ["'ac'"], ["'aa'"], ["'abcd'"], ["''"]]
+query = "SELECT jaroSimilarity(x1, 'ac') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
+
+[[case]]
+id = "v007_boundary"
+description = "Distinguish NULL and empty text from exact, partial and repeated matches."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [["NULL"], ["'abcdeg'"], ["'abc'"], ["'zzzz'"], ["'abcdef'"], ["''"]]
+query = "SELECT jaroSimilarity(x1, 'abcdef') AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]

@@ -38,3 +38,12 @@ rows = [
 query = "SELECT multiMatchAny(x1, ['zz', 'bc']) AS r FROM input ORDER BY ordinal"
 order = "ordered"
 tags = ["boundary"]
+
+[[case]]
+id = "v004_boundary"
+description = "Distinguish NULL and empty text from exact, partial and repeated matches."
+columns = [{ name = "x1", type = "Nullable(String)" }]
+rows = [["NULL"], ["'abc'"], ["'ABC'"], ["'zzbc'"], ["'Zz'"], ["'ab'"], ["'bc'"], ["'bC'"], ["'zzzz'"], ["''"]]
+query = "SELECT multiMatchAny(x1, ['zz', 'bc']) AS r FROM input ORDER BY ordinal"
+order = "ordered"
+tags = ["boundary"]
